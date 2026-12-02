@@ -53,10 +53,23 @@ def _load_secret_values(env_file: Path | None) -> dict[str, str]:
     return secrets
 
 
+def _env_secret_values() -> dict[str, str]:
+    """Key values already present in the process environment (not only the env file)."""
+    return {
+        name: value
+        for name, value in os.environ.items()
+        if value and (name == "G2B_SERVICE_KEY" or (name.startswith("G2B_") and name.endswith("_API_KEY")))
+    }
+
+
 def _case_summary(case: str, result: dict[str, Any]) -> dict[str, Any]:
     error_obj = result.get("error")
     error: dict[str, Any] = error_obj if isinstance(error_obj, dict) else {}
-    status = "pass" if not error and str(result.get("result_code", "")) in {"", "00"} else "error"
+    # A case passes only when the upstream API explicitly answered "00" (OK) or
+    # "03" (no data). Error envelopes, missing result codes, and local
+    # validation failures all surface as errors instead of zero-result passes.
+    ok_codes = server.UPSTREAM_OK_CODES | server.UPSTREAM_NO_DATA_CODES
+    status = "pass" if not error and str(result.get("result_code", "")) in ok_codes else "error"
     return {
         "case": case,
         "status": status,
@@ -67,6 +80,8 @@ def _case_summary(case: str, result: dict[str, Any]) -> dict[str, Any]:
         "credential_source": result.get("credential_source", ""),
         "result_code": result.get("result_code", ""),
         "result_msg": result.get("result_msg", ""),
+        "upstream_result_code": error.get("upstream_result_code", ""),
+        "attempts": result.get("attempts", error.get("attempts", 1)),
         "total_count": result.get("total_count", ""),
         "item_count": result.get("item_count", ""),
         "sanitized_item_count": len(result.get("sanitized_items") or []),
@@ -92,8 +107,9 @@ def run_smoke(env_file: Path | None, days: int, limit: int, include_items: bool)
         loaded = {}
     os.environ["G2B_ENABLE_LIVE_FETCH"] = "1"
 
+    # ``days`` is the inclusive window length: days=7 covers today and the 6 prior days.
     today = dt.date.today()
-    start = today - dt.timedelta(days=days)
+    start = today - dt.timedelta(days=days - 1)
     start_yyyymmdd = start.strftime("%Y%m%d")
     end_yyyymmdd = today.strftime("%Y%m%d")
 
@@ -125,7 +141,7 @@ def run_smoke(env_file: Path | None, days: int, limit: int, include_items: bool)
         "cases": safe_cases,
     }
     rendered = json.dumps(report, ensure_ascii=False, sort_keys=True)
-    report["privacy_scan"] = _privacy_scan(rendered, _load_secret_values(env_file))
+    report["privacy_scan"] = _privacy_scan(rendered, {**_env_secret_values(), **_load_secret_values(env_file)})
     report["overall_passed"] = all(case["status"] == "pass" for case in summaries) and report["privacy_scan"]["passed"]
     return report
 
@@ -133,13 +149,20 @@ def run_smoke(env_file: Path | None, days: int, limit: int, include_items: bool)
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run bounded live G2B MCP smoke checks without exposing secrets.")
     parser.add_argument("--env-file", type=Path, default=Path.home() / ".config/g2b-mcp/.env", help="Local env file with G2B_SERVICE_KEY or G2B_*_API_KEY values.")
-    parser.add_argument("--days", type=int, default=14, help="Lookback window for date-based live queries.")
+    parser.add_argument(
+        "--days",
+        type=int,
+        default=server.MAX_SEARCH_WINDOW_DAYS,
+        help=f"Inclusive lookback window in calendar days, including today (1-{server.MAX_SEARCH_WINDOW_DAYS}; the G2B search APIs reject longer windows).",
+    )
     parser.add_argument("--limit", type=int, default=2, help="Rows requested per live query; capped by MCP sanitizer at 10.")
     parser.add_argument("--output", type=Path, default=None, help="Optional path to write the safe JSON report.")
     parser.add_argument("--include-sanitized-items", action="store_true", help="Include sanitized item previews in the JSON report. Never includes raw rows.")
     args = parser.parse_args()
+    if not 1 <= args.days <= server.MAX_SEARCH_WINDOW_DAYS:
+        parser.error(f"--days must be between 1 and {server.MAX_SEARCH_WINDOW_DAYS} (G2B search APIs reject longer windows)")
 
-    report = run_smoke(args.env_file.expanduser() if args.env_file else None, max(1, args.days), max(1, min(args.limit, 10)), args.include_sanitized_items)
+    report = run_smoke(args.env_file.expanduser() if args.env_file else None, args.days, max(1, min(args.limit, 10)), args.include_sanitized_items)
     text = json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True)
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)

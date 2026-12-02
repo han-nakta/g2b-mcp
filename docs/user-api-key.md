@@ -70,7 +70,7 @@ After setup, users or maintainers can run the repeatable local live smoke script
 ```bash
 g2b-live-smoke \
   --env-file ~/.config/g2b-mcp/.env \
-  --days 14 \
+  --days 7 \
   --limit 2 \
   --output /tmp/g2b_live_smoke_matrix.json
 ```
@@ -81,6 +81,8 @@ The matrix covers:
 - successful-bid summaries: goods
 - contract summaries: goods
 
+`--days` is the inclusive window length including today and must be 1-7, because the G2B search APIs reject windows longer than 7 calendar days. A case passes only when the API explicitly answers `00` (OK) or `03` (no data); upstream error envelopes are reported as errors.
+
 The script enables live fetch only inside its own process, caps row requests, writes only sanitized summaries, and fails if the safe JSON report contains exact secret values, authenticated URLs, email-like values, phone-like values, or business-id-like values.
 
 Docker live smoke uses the same rule: load the env file, mount it read-only for leak scanning, and never paste the key into the command line.
@@ -90,7 +92,7 @@ docker run --rm \
   --env-file ~/.config/g2b-mcp/.env \
   -v ~/.config/g2b-mcp/.env:/tmp/g2b.env:ro \
   g2b-procurement-intelligence \
-  g2b-live-smoke --env-file /tmp/g2b.env --days 7 --limit 2
+  g2b-live-smoke --env-file /tmp/g2b.env --days 3 --limit 2
 ```
 
 ## MCP client configuration examples
@@ -147,7 +149,7 @@ mcp_servers:
     args: ["--mode", "stdio", "--enable-live-fetch", "--api-key-env-file", "~/.config/g2b-mcp/.env"]
 ```
 
-The `--enable-live-fetch` flag sets `G2B_ENABLE_LIVE_FETCH=1` inside the server process. Prefer the setup wizard's local `0600` env file path over pasting keys into client config. Live summaries are bounded (`numOfRows` capped at 10), sanitized, and never include full authenticated URLs or raw rows. For a user-facing workflow entrypoint, use `g2b_procurement_research(task="market scan", query="...", start_date="YYYYMMDD", end_date="YYYYMMDD")`; it returns workflow steps, sanitized results, and compact `next_queries` hints.
+The `--enable-live-fetch` flag sets `G2B_ENABLE_LIVE_FETCH=1` inside the server process. Prefer the setup wizard's local `0600` env file path over pasting keys into client config. Live summaries are bounded (`numOfRows` capped at 10), sanitized, and never include full authenticated URLs or raw rows. For a user-facing workflow entrypoint, use `g2b_procurement_research(task="market scan", query="...", start_date="YYYYMMDD", end_date="YYYYMMDD")` with a window of at most 7 calendar days; it returns workflow steps, sanitized results, and compact `next_queries` hints.
 
 ## Safety rules for future live tools
 

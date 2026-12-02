@@ -8,10 +8,14 @@ expose raw rows, credentials, or authenticated URLs.
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import getpass
+import http.client
 import json
 import os
 import re
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -56,6 +60,15 @@ LIVE_PRIVACY_NOTICE = {
 }
 
 MAX_LIVE_RESPONSE_BYTES = 10 * 1024 * 1024
+# Seconds to wait before each retry of a transient network failure (connection
+# reset, timeout, HTTP 429/5xx). Upstream result errors are never retried.
+LIVE_FETCH_RETRY_DELAYS: tuple[float, ...] = (1.0, 2.0)
+# The G2B list/search operations used by the search tools reject windows longer
+# than 7 calendar days (inclusive) with resultCode 07 "입력범위값 초과 에러".
+MAX_SEARCH_WINDOW_DAYS = 7
+# Upstream result codes that mean "request succeeded" (00) or "no data" (03).
+UPSTREAM_OK_CODES = {"00"}
+UPSTREAM_NO_DATA_CODES = {"03"}
 DEFAULT_API_KEY_ENV_FILE = Path.home() / ".config" / "g2b-mcp" / ".env"
 
 
@@ -536,23 +549,59 @@ def _sanitize_item(item: dict[str, Any]) -> dict[str, Any]:
     return safe
 
 
+def _response_envelope(payload: dict[str, Any]) -> dict[str, Any]:
+    """Return the dict holding header/body across G2B response shapes.
+
+    Normal responses use ``{"response": {...}}``. Error responses arrive as
+    ``{"nkoneps.com.response.ResponseError": {"header": ...}}`` and data.go.kr
+    gateway errors as ``{"OpenAPI_ServiceResponse": {"cmmMsgHeader": ...}}``.
+    """
+    response = payload.get("response")
+    if isinstance(response, dict):
+        return response
+    for value in payload.values():
+        if isinstance(value, dict) and ("header" in value or "cmmMsgHeader" in value):
+            return value
+    return payload
+
+
 def _summarize_payload(payload: dict[str, Any], request_preview: dict[str, Any]) -> dict[str, Any]:
-    response = payload.get("response", payload)
-    header = response.get("header", {}) if isinstance(response, dict) else {}
-    body = response.get("body", {}) if isinstance(response, dict) else {}
+    response = _response_envelope(payload)
+    header_obj = response.get("header") or response.get("cmmMsgHeader") or {}
+    header: dict[str, Any] = header_obj if isinstance(header_obj, dict) else {}
+    body_obj = response.get("body", {})
+    body: dict[str, Any] = body_obj if isinstance(body_obj, dict) else {}
     items = _body_items(body)
     field_names = sorted({str(k) for item in items for k in item.keys() if not _sensitive_categories([str(k)])})
     sanitized_items = [_sanitize_item(item) for item in items[:3]]
+    result_code = header.get("resultCode") or header.get("result_code") or header.get("returnReasonCode") or ""
+    result_msg = header.get("resultMsg") or header.get("result_msg") or header.get("returnAuthMsg") or header.get("errMsg") or ""
     return {
-        "result_code": header.get("resultCode") or header.get("result_code") or "",
-        "result_msg": _safe_value(header.get("resultMsg") or header.get("result_msg") or ""),
-        "total_count": (body.get("totalCount") or body.get("total_count") or 0) if isinstance(body, dict) else 0,
+        "result_code": str(result_code),
+        "result_msg": _safe_value(result_msg),
+        "total_count": body.get("totalCount") or body.get("total_count") or 0,
         "item_count": len(items),
         "field_names": field_names[:50],
         "sanitized_items": sanitized_items,
         "request": request_preview,
         "privacy": _live_privacy(),
     }
+
+
+def _fetch_live_payload(req: urllib.request.Request) -> dict[str, Any]:
+    with urllib.request.urlopen(req, timeout=20) as response:
+        body = response.read(MAX_LIVE_RESPONSE_BYTES + 1)
+    if len(body) > MAX_LIVE_RESPONSE_BYTES:
+        raise ValueError("live response exceeds size limit")
+    return _parse_json_or_xml(body)
+
+
+def _is_retryable_fetch_error(exc: BaseException) -> bool:
+    """Retry only transient transport failures, never parse/size/upstream errors."""
+    if isinstance(exc, urllib.error.HTTPError):
+        return exc.code == 429 or exc.code >= 500
+    # URLError, ConnectionResetError, TimeoutError and socket errors are OSError subclasses.
+    return isinstance(exc, (OSError, http.client.HTTPException))
 
 
 def g2b_call_operation_summary(service: str, operation: str, params: dict[str, Any], num_rows: int = 10) -> dict[str, Any]:
@@ -581,30 +630,53 @@ def g2b_call_operation_summary(service: str, operation: str, params: dict[str, A
     preview = g2b_build_safe_request_preview(service, operation, cleaned)
     url = _build_live_url(str(op.get("endpoint", "")), cleaned, _auth_param_name(op), api_key)
     req = urllib.request.Request(url, method="GET", headers={"User-Agent": "g2b-mcp/0.3-live-alpha"})
-    try:
-        with urllib.request.urlopen(req, timeout=20) as response:
-            body = response.read(MAX_LIVE_RESPONSE_BYTES + 1)
-            if len(body) > MAX_LIVE_RESPONSE_BYTES:
-                raise ValueError("live response exceeds size limit")
-            payload = _parse_json_or_xml(body)
-    except Exception:
-        return {
-            "marker": _failure_marker("LIVE_FETCH_FAILED"),
-            "error": {
-                "code": "LIVE_FETCH_FAILED",
-                "message": "Live G2B request failed. Credential values, authenticated URLs, and upstream bodies are intentionally redacted.",
-            },
-            "request": preview,
-            "privacy": _live_privacy(),
-            "next_queries": _next_queries("market_scan"),
-        }
+    max_attempts = 1 + len(LIVE_FETCH_RETRY_DELAYS)
+    attempts = 0
+    while True:
+        attempts += 1
+        try:
+            payload = _fetch_live_payload(req)
+            break
+        except Exception as exc:
+            if attempts < max_attempts and _is_retryable_fetch_error(exc):
+                time.sleep(LIVE_FETCH_RETRY_DELAYS[attempts - 1])
+                continue
+            return {
+                "marker": _failure_marker("LIVE_FETCH_FAILED"),
+                "error": {
+                    "code": "LIVE_FETCH_FAILED",
+                    "message": "Live G2B request failed. Credential values, authenticated URLs, and upstream bodies are intentionally redacted.",
+                    "attempts": attempts,
+                },
+                "request": preview,
+                "privacy": _live_privacy(),
+                "next_queries": _next_queries("market_scan"),
+            }
     summary = _summarize_payload(payload, preview)
     summary.update({"service": svc.get("slug", service), "operation": op.get("operation", operation)})
-    try:
-        if int(summary.get("total_count") or 0) == 0 or int(summary.get("item_count") or 0) == 0:
-            summary["marker"] = _failure_marker("ZERO_RESULTS", kind="NOT_FOUND")
-    except (TypeError, ValueError):
-        pass
+    if attempts > 1:
+        summary["attempts"] = attempts
+    result_code = str(summary.get("result_code") or "")
+    if result_code and result_code not in UPSTREAM_OK_CODES | UPSTREAM_NO_DATA_CODES:
+        summary["marker"] = _failure_marker("UPSTREAM_ERROR")
+        summary["error"] = {
+            "code": "UPSTREAM_ERROR",
+            "message": "G2B API returned an error result code; see upstream_result_code/upstream_result_msg.",
+            "upstream_result_code": _safe_value(result_code),
+            "upstream_result_msg": summary.get("result_msg", ""),
+        }
+    elif not result_code and not summary.get("item_count"):
+        summary["marker"] = _failure_marker("UNEXPECTED_RESPONSE")
+        summary["error"] = {
+            "code": "UNEXPECTED_RESPONSE",
+            "message": "G2B API response had no result code and no items; treated as a failure rather than zero results.",
+        }
+    else:
+        try:
+            if int(summary.get("total_count") or 0) == 0 or int(summary.get("item_count") or 0) == 0:
+                summary["marker"] = _failure_marker("ZERO_RESULTS", kind="NOT_FOUND")
+        except (TypeError, ValueError):
+            pass
     if env_name:
         summary["credential_source"] = env_name
     summary.setdefault("next_queries", _next_queries("market_scan"))
@@ -655,64 +727,119 @@ def _add_first_supported_keyword(params: dict[str, Any], allowed: set[str], keyw
     return False
 
 
-def g2b_search_bid_notices(keyword: str, start_date: str, end_date: str, category: str = "goods", limit: int = 10) -> dict[str, Any]:
-    """Small opt-in live bid notice search over common notice categories."""
+def _search_window_error(start_date: str, end_date: str) -> dict[str, Any] | None:
+    """Validate a search window locally so invalid ranges never reach the API."""
+    try:
+        start = dt.datetime.strptime(_date_yyyymmdd(start_date), "%Y%m%d").date()
+        end = dt.datetime.strptime(_date_yyyymmdd(end_date), "%Y%m%d").date()
+    except ValueError:
+        message = "start_date and end_date are required as YYYYMMDD."
+    else:
+        if end < start:
+            message = "end_date must be on or after start_date."
+        elif (end - start).days + 1 > MAX_SEARCH_WINDOW_DAYS:
+            message = (
+                f"G2B search APIs accept at most {MAX_SEARCH_WINDOW_DAYS} calendar days per request "
+                "(start and end inclusive, e.g. 20261126-20261202); split longer ranges into several calls."
+            )
+        else:
+            return None
+    return {
+        "marker": _failure_marker("INVALID_DATE_RANGE"),
+        "error": {"code": "INVALID_DATE_RANGE", "message": message, "max_window_days": MAX_SEARCH_WINDOW_DAYS},
+        "start_date": _safe_value(start_date),
+        "end_date": _safe_value(end_date),
+        "privacy": _live_privacy(),
+    }
+
+
+def _run_search(
+    kind: str,
+    service: str,
+    operation: str,
+    keyword_operation: str,
+    keyword_candidates: list[str],
+    keyword: str,
+    start_date: str,
+    end_date: str,
+    category: str,
+    limit: int,
+) -> dict[str, Any]:
+    """Shared bounded search: validate window, pick operation, call, annotate."""
     normalized, suffix = _category_operation_suffix(category)
-    operation = f"getBidPblancListInfo{suffix}02"
-    svc = _find_service("bid_public_info")
-    op = _find_operation(svc, operation)
-    allowed = _operation_param_names(op)
-    params: dict[str, Any] = {"inqryDiv": "1", "numOfRows": _coerce_num_rows(limit), "pageNo": 1, "type": "json"}
-    params.update(_date_window_params_for_allowed(allowed, start_date, end_date))
-    keyword_candidates = ["bidNtceNm", "ntceInsttNm", "dminsttNm", "prdctClsfcNoNm"]
-    keyword_added = _add_first_supported_keyword(params, allowed, keyword, keyword_candidates)
-    result = g2b_call_operation_summary("bid_public_info", operation, params, num_rows=limit)
-    result.setdefault("service", "bid_public_info")
-    result.setdefault("operation", operation)
+    operation = operation.format(suffix=suffix)
+    keyword_operation = keyword_operation.format(suffix=suffix)
+    if keyword:
+        operation = keyword_operation
+    window_error = _search_window_error(start_date, end_date)
+    if window_error is not None:
+        result = window_error
+        result.update({"service": service, "operation": operation})
+    else:
+        op = _find_operation(_find_service(service), operation)
+        allowed = _operation_param_names(op)
+        params: dict[str, Any] = {"inqryDiv": "1", "numOfRows": _coerce_num_rows(limit), "pageNo": 1, "type": "json"}
+        params.update(_date_window_params_for_allowed(allowed, start_date, end_date))
+        keyword_added = _add_first_supported_keyword(params, allowed, keyword, keyword_candidates)
+        result = g2b_call_operation_summary(service, operation, params, num_rows=limit)
+        result.setdefault("service", service)
+        result.setdefault("operation", operation)
+        if keyword and not keyword_added:
+            result["keyword_note"] = "No cataloged keyword parameter for this operation; searched by date window only."
     result["category"] = normalized
-    if keyword and not keyword_added:
-        result["keyword_note"] = "No cataloged keyword parameter for this operation; searched by date window only."
-    return _attach_next_queries(result, "bid_notices", keyword, start_date, end_date, normalized)
+    return _attach_next_queries(result, kind, keyword, start_date, end_date, normalized)
+
+
+def g2b_search_bid_notices(keyword: str, start_date: str, end_date: str, category: str = "goods", limit: int = 10) -> dict[str, Any]:
+    """Small opt-in live bid notice search over common notice categories.
+
+    The window may span at most 7 calendar days. A keyword switches to the
+    PPSSrch02 search operation, which filters by notice title (bidNtceNm).
+    """
+    return _run_search(
+        "bid_notices",
+        "bid_public_info",
+        "getBidPblancListInfo{suffix}02",
+        "getBidPblancListInfo{suffix}PPSSrch02",
+        ["bidNtceNm", "ntceInsttNm", "dminsttNm", "prdctClsfcNoNm"],
+        keyword,
+        start_date,
+        end_date,
+        category,
+        limit,
+    )
 
 
 def g2b_search_successful_bids(keyword: str = "", start_date: str = "", end_date: str = "", category: str = "goods", limit: int = 10) -> dict[str, Any]:
-    """Small opt-in live successful-bid search over goods/services/works summaries."""
-    normalized, suffix = _category_operation_suffix(category)
-    operation = f"getScsbidListSttus{suffix}PPSSrch"
-    svc = _find_service("scsbid_info")
-    op = _find_operation(svc, operation)
-    allowed = _operation_param_names(op)
-    params: dict[str, Any] = {"inqryDiv": "1", "numOfRows": _coerce_num_rows(limit), "pageNo": 1, "type": "json"}
-    params.update(_date_window_params_for_allowed(allowed, start_date, end_date))
-    keyword_candidates = ["bidNtceNm", "ntceInsttNm", "dminsttNm", "prdctClsfcNoNm"]
-    keyword_added = _add_first_supported_keyword(params, allowed, keyword, keyword_candidates)
-    result = g2b_call_operation_summary("scsbid_info", operation, params, num_rows=limit)
-    result.setdefault("service", "scsbid_info")
-    result.setdefault("operation", operation)
-    result["category"] = normalized
-    if keyword and not keyword_added:
-        result["keyword_note"] = "No cataloged keyword parameter for this operation; searched by date window only."
-    return _attach_next_queries(result, "successful_bids", keyword, start_date, end_date, normalized)
+    """Small opt-in live successful-bid search over goods/services/works summaries (max 7-day window)."""
+    return _run_search(
+        "successful_bids",
+        "scsbid_info",
+        "getScsbidListSttus{suffix}PPSSrch",
+        "getScsbidListSttus{suffix}PPSSrch",
+        ["bidNtceNm", "ntceInsttNm", "dminsttNm", "prdctClsfcNoNm"],
+        keyword,
+        start_date,
+        end_date,
+        category,
+        limit,
+    )
 
 
 def g2b_search_contracts(keyword: str = "", start_date: str = "", end_date: str = "", category: str = "goods", limit: int = 10) -> dict[str, Any]:
-    """Small opt-in live contract search over goods/services/works summaries."""
-    normalized, suffix = _category_operation_suffix(category)
-    operation = f"getCntrctInfoList{suffix}PPSSrch"
-    svc = _find_service("cntrct_info")
-    op = _find_operation(svc, operation)
-    allowed = _operation_param_names(op)
-    params: dict[str, Any] = {"inqryDiv": "1", "numOfRows": _coerce_num_rows(limit), "pageNo": 1, "type": "json"}
-    params.update(_date_window_params_for_allowed(allowed, start_date, end_date))
-    keyword_candidates = ["cntrctNm", "cnstwkNm", "prdctClsfcNoNm", "insttNm"]
-    keyword_added = _add_first_supported_keyword(params, allowed, keyword, keyword_candidates)
-    result = g2b_call_operation_summary("cntrct_info", operation, params, num_rows=limit)
-    result.setdefault("service", "cntrct_info")
-    result.setdefault("operation", operation)
-    result["category"] = normalized
-    if keyword and not keyword_added:
-        result["keyword_note"] = "No cataloged keyword parameter for this operation; searched by date window only."
-    return _attach_next_queries(result, "contracts", keyword, start_date, end_date, normalized)
+    """Small opt-in live contract search over goods/services/works summaries (max 7-day window)."""
+    return _run_search(
+        "contracts",
+        "cntrct_info",
+        "getCntrctInfoList{suffix}PPSSrch",
+        "getCntrctInfoList{suffix}PPSSrch",
+        ["cntrctNm", "cnstwkNm", "prdctClsfcNoNm", "insttNm"],
+        keyword,
+        start_date,
+        end_date,
+        category,
+        limit,
+    )
 
 
 def _normalize_research_task(task: str) -> str:

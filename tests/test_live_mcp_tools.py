@@ -2,6 +2,8 @@ import json
 import os
 import sys
 import unittest
+import urllib.error
+import urllib.parse
 from pathlib import Path
 from unittest.mock import patch
 
@@ -35,9 +37,23 @@ class LiveMcpToolTests(unittest.TestCase):
         }
         self.env_patcher = patch.dict(os.environ, self.env, clear=False)
         self.env_patcher.start()
+        self.delay_patcher = patch.object(server, "LIVE_FETCH_RETRY_DELAYS", (0.0, 0.0))
+        self.delay_patcher.start()
 
     def tearDown(self):
+        self.delay_patcher.stop()
         self.env_patcher.stop()
+
+    def _enable_live(self):
+        os.environ["G2B_ENABLE_LIVE_FETCH"] = "1"
+        os.environ["G2B_SERVICE_KEY"] = "TOPSECRET"
+
+    def _call_bid_goods(self):
+        return server.g2b_call_operation_summary(
+            "bid_public_info",
+            "getBidPblancListInfoThng02",
+            {"inqryDiv": "1", "inqryBgnDt": "202406010000", "inqryEndDt": "202406012359"},
+        )
 
     def test_check_api_key_default_disabled_and_unconfigured_without_exposure(self):
         result = server.g2b_check_api_key()
@@ -217,7 +233,7 @@ class LiveMcpToolTests(unittest.TestCase):
         os.environ["G2B_SERVICE_KEY"] = "TOPSECRET"
         payload = {"response": {"header": {"resultCode": "00", "resultMsg": "OK"}, "body": {"totalCount": 0, "items": []}}}
         with patch("urllib.request.urlopen", return_value=_FakeResponse(payload)):
-            result = server.g2b_search_bid_notices("laptop", "20240601", "20240602", category="goods", limit=25)
+            result = server.g2b_search_bid_notices("", "20240601", "20240602", category="goods", limit=25)
         self.assertEqual(result["service"], "bid_public_info")
         self.assertEqual(result["operation"], "getBidPblancListInfoThng02")
         self.assertEqual(result["category"], "goods")
@@ -317,6 +333,152 @@ class LiveMcpToolTests(unittest.TestCase):
         self.assertNotIn(phone_fixture, serialized)
         self.assertNotIn(biz_fixture, serialized)
         self.assertIn("[REDACTED]", serialized)
+
+    # --- upstream error envelopes -------------------------------------------------
+
+    def test_nkoneps_error_envelope_is_upstream_error_not_zero_results(self):
+        self._enable_live()
+        payload = {"nkoneps.com.response.ResponseError": {"header": {"resultCode": "07", "resultMsg": "입력범위값 초과 에러"}}}
+        with patch("urllib.request.urlopen", return_value=_FakeResponse(payload)):
+            result = self._call_bid_goods()
+        self.assertEqual(result["marker"], "[FAILED] UPSTREAM_ERROR")
+        self.assertEqual(result["error"]["code"], "UPSTREAM_ERROR")
+        self.assertEqual(result["error"]["upstream_result_code"], "07")
+        self.assertEqual(result["result_code"], "07")
+        self.assertEqual(result["result_msg"], "입력범위값 초과 에러")
+        self.assertNotIn("TOPSECRET", repr(result))
+
+    def test_gateway_xml_error_envelope_is_upstream_error(self):
+        self._enable_live()
+        response = _FakeResponse({})
+        response.payload = (
+            "<OpenAPI_ServiceResponse><cmmMsgHeader><errMsg>SERVICE ERROR</errMsg>"
+            "<returnAuthMsg>SERVICE_KEY_IS_NOT_REGISTERED_ERROR</returnAuthMsg>"
+            "<returnReasonCode>30</returnReasonCode></cmmMsgHeader></OpenAPI_ServiceResponse>"
+        ).encode("utf-8")
+        with patch("urllib.request.urlopen", return_value=response):
+            result = self._call_bid_goods()
+        self.assertEqual(result["error"]["code"], "UPSTREAM_ERROR")
+        self.assertEqual(result["error"]["upstream_result_code"], "30")
+        self.assertEqual(result["result_msg"], "SERVICE_KEY_IS_NOT_REGISTERED_ERROR")
+
+    def test_response_without_result_code_or_items_is_unexpected(self):
+        self._enable_live()
+        with patch("urllib.request.urlopen", return_value=_FakeResponse({"something": "else"})):
+            result = self._call_bid_goods()
+        self.assertEqual(result["marker"], "[FAILED] UNEXPECTED_RESPONSE")
+        self.assertEqual(result["error"]["code"], "UNEXPECTED_RESPONSE")
+
+    def test_no_data_code_is_zero_results_without_error(self):
+        self._enable_live()
+        payload = {"response": {"header": {"resultCode": "03", "resultMsg": "NODATA_ERROR"}, "body": {"totalCount": 0}}}
+        with patch("urllib.request.urlopen", return_value=_FakeResponse(payload)):
+            result = self._call_bid_goods()
+        self.assertEqual(result["marker"], "[NOT_FOUND] ZERO_RESULTS")
+        self.assertNotIn("error", result)
+
+    # --- retries ------------------------------------------------------------------
+
+    def test_transient_network_error_is_retried(self):
+        self._enable_live()
+        payload = {"response": {"header": {"resultCode": "00", "resultMsg": "OK"}, "body": {"totalCount": 1, "items": [{"bidNtceNm": "Laptop"}]}}}
+        side_effect = [ConnectionResetError("reset"), urllib.error.URLError("timeout"), _FakeResponse(payload)]
+        with patch("urllib.request.urlopen", side_effect=side_effect) as urlopen:
+            result = self._call_bid_goods()
+        self.assertEqual(urlopen.call_count, 3)
+        self.assertEqual(result["result_code"], "00")
+        self.assertEqual(result["attempts"], 3)
+        self.assertNotIn("error", result)
+
+    def test_retries_are_bounded_and_failure_reports_attempts(self):
+        self._enable_live()
+        with patch("urllib.request.urlopen", side_effect=ConnectionResetError("reset ServiceKey=TOPSECRET")) as urlopen:
+            result = self._call_bid_goods()
+        self.assertEqual(urlopen.call_count, 1 + len(server.LIVE_FETCH_RETRY_DELAYS))
+        self.assertEqual(result["error"]["code"], "LIVE_FETCH_FAILED")
+        self.assertEqual(result["error"]["attempts"], 3)
+        self.assertNotIn("TOPSECRET", repr(result))
+
+    def test_client_http_error_and_non_network_errors_are_not_retried(self):
+        self._enable_live()
+        http_400 = urllib.error.HTTPError("https://example.test", 400, "Bad Request", {}, None)  # type: ignore[arg-type]
+        for error in (http_400, RuntimeError("boom")):
+            with patch("urllib.request.urlopen", side_effect=error) as urlopen:
+                result = self._call_bid_goods()
+            self.assertEqual(urlopen.call_count, 1)
+            self.assertEqual(result["error"]["code"], "LIVE_FETCH_FAILED")
+
+    def test_server_http_error_is_retried(self):
+        self._enable_live()
+        http_503 = urllib.error.HTTPError("https://example.test", 503, "Unavailable", {}, None)  # type: ignore[arg-type]
+        payload = {"response": {"header": {"resultCode": "00", "resultMsg": "OK"}, "body": {"totalCount": 0, "items": []}}}
+        with patch("urllib.request.urlopen", side_effect=[http_503, _FakeResponse(payload)]) as urlopen:
+            result = self._call_bid_goods()
+        self.assertEqual(urlopen.call_count, 2)
+        self.assertEqual(result["result_code"], "00")
+
+    # --- search date window -------------------------------------------------------
+
+    def test_search_window_over_seven_days_is_rejected_without_network(self):
+        self._enable_live()
+        searches = (server.g2b_search_bid_notices, server.g2b_search_successful_bids, server.g2b_search_contracts)
+        with patch("urllib.request.urlopen") as urlopen:
+            for search in searches:
+                result = search("", "20261125", "20261202", "goods", 5)
+                self.assertEqual(result["marker"], "[FAILED] INVALID_DATE_RANGE")
+                self.assertEqual(result["error"]["max_window_days"], 7)
+                self.assertIn("next_queries", result)
+            reversed_window = server.g2b_search_bid_notices("", "20261202", "20261201")
+            missing_dates = server.g2b_search_contracts("", "", "")
+        urlopen.assert_not_called()
+        self.assertEqual(reversed_window["error"]["code"], "INVALID_DATE_RANGE")
+        self.assertEqual(missing_dates["error"]["code"], "INVALID_DATE_RANGE")
+
+    def test_search_window_of_exactly_seven_days_is_sent(self):
+        self._enable_live()
+        payload = {"response": {"header": {"resultCode": "00", "resultMsg": "OK"}, "body": {"totalCount": 0, "items": []}}}
+        with patch("urllib.request.urlopen", return_value=_FakeResponse(payload)) as urlopen:
+            result = server.g2b_search_contracts("", "20261126", "20261202", "goods", 5)
+        urlopen.assert_called_once()
+        self.assertNotIn("error", result)
+        params = result["request"]["sanitized_params"]
+        self.assertEqual((params["inqryBgnDate"], params["inqryEndDate"]), ("20261126", "20261202"))
+
+    # --- keyword filtering --------------------------------------------------------
+
+    def test_bid_notice_keyword_uses_pps_search_operation_and_sends_title_filter(self):
+        self._enable_live()
+        payload = {"response": {"header": {"resultCode": "00", "resultMsg": "OK"}, "body": {"totalCount": 0, "items": []}}}
+        for category, operation in (
+            ("goods", "getBidPblancListInfoThngPPSSrch02"),
+            ("services", "getBidPblancListInfoServcPPSSrch02"),
+            ("works", "getBidPblancListInfoCnstwkPPSSrch02"),
+        ):
+            with patch("urllib.request.urlopen", return_value=_FakeResponse(payload)) as urlopen:
+                result = server.g2b_search_bid_notices("노트북", "20261126", "20261202", category, 5)
+            request = urlopen.call_args.args[0]
+            query = urllib.parse.parse_qs(urllib.parse.urlsplit(request.full_url).query)
+            self.assertEqual(result["operation"], operation)
+            self.assertTrue(request.full_url.split("?")[0].endswith("/" + operation))
+            self.assertEqual(query["bidNtceNm"], ["노트북"])
+            self.assertEqual(result["request"]["sanitized_params"]["bidNtceNm"], "노트북")
+            self.assertNotIn("keyword_note", result)
+
+    def test_successful_bid_and_contract_keywords_are_sent(self):
+        self._enable_live()
+        payload = {"response": {"header": {"resultCode": "00", "resultMsg": "OK"}, "body": {"totalCount": 0, "items": []}}}
+        cases = (
+            (server.g2b_search_successful_bids, "goods", "bidNtceNm"),
+            (server.g2b_search_contracts, "goods", "prdctClsfcNoNm"),
+            (server.g2b_search_contracts, "services", "cntrctNm"),
+            (server.g2b_search_contracts, "works", "cnstwkNm"),
+        )
+        for search, category, param in cases:
+            with patch("urllib.request.urlopen", return_value=_FakeResponse(payload)) as urlopen:
+                result = search("노트북", "20261126", "20261202", category, 5)
+            query = urllib.parse.parse_qs(urllib.parse.urlsplit(urlopen.call_args.args[0].full_url).query)
+            self.assertEqual(query[param], ["노트북"], (search.__name__, category))
+            self.assertNotIn("keyword_note", result)
 
 
 if __name__ == "__main__":

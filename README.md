@@ -62,11 +62,13 @@ Use this to confirm that the public server is not reading private operator cache
 After `g2b-mcp --setup-api-key` and starting the server with `--enable-live-fetch`, ask for small sanitized summaries:
 
 ```text
-g2b_search_bid_notices(keyword="노트북", start_date="20260601", end_date="20260612", category="goods", limit=5)
-g2b_search_successful_bids(keyword="노트북", start_date="20260601", end_date="20260612", category="goods", limit=5)
-g2b_search_contracts(keyword="노트북", start_date="20260601", end_date="20260612", category="goods", limit=5)
-g2b_procurement_research(task="market scan", query="노트북", start_date="20260601", end_date="20260612", category="goods", limit=5)
+g2b_search_bid_notices(keyword="노트북", start_date="20260606", end_date="20260612", category="goods", limit=5)
+g2b_search_successful_bids(keyword="노트북", start_date="20260606", end_date="20260612", category="goods", limit=5)
+g2b_search_contracts(keyword="노트북", start_date="20260606", end_date="20260612", category="goods", limit=5)
+g2b_procurement_research(task="market scan", query="노트북", start_date="20260606", end_date="20260612", category="goods", limit=5)
 ```
+
+Each search window may span at most 7 calendar days (start and end inclusive); the G2B search APIs reject longer windows, so the tools return `[FAILED] INVALID_DATE_RANGE` locally without calling the API. Split longer periods into several calls. A `keyword` filters by notice/award title (`bidNtceNm`) or by the contract name/product-class parameter the operation supports; bid notice searches with a keyword use the `...PPSSrch02` search operation.
 
 `g2b_procurement_research` is the consolidated user-facing router. It accepts natural-ish Korean/English task phrases for bid notices, successful bids, contracts, and market scans; unknown tasks return a `[NOT_FOUND]` marker with suggestions instead of raising. Market scan runs the notice → award → contract summary workflow and returns `workflow_steps`, compact `results`, `next_queries`, and the privacy notice. These tools return counts, field coverage, next-query hints, and sanitized item previews only. They do not return raw rows, key values, authenticated URLs, contacts, business identifiers, or full request URLs.
 
@@ -175,7 +177,7 @@ docker run --rm \
   --env-file ~/.config/g2b-mcp/.env \
   -v ~/.config/g2b-mcp/.env:/tmp/g2b.env:ro \
   g2b-procurement-intelligence \
-  g2b-live-smoke --env-file /tmp/g2b.env --days 7 --limit 2
+  g2b-live-smoke --env-file /tmp/g2b.env --days 3 --limit 2
 ```
 
 The smoke script calls only bounded summary reads and reports whether privacy checks passed. It does not print key values, authenticated URLs, or raw rows.
@@ -189,7 +191,7 @@ g2b-mcp --setup-api-key
 g2b-mcp --mode stdio --enable-live-fetch --api-key-env-file ~/.config/g2b-mcp/.env
 ```
 
-Without `--enable-live-fetch`, live tools return marker `[FAILED] LIVE_FETCH_DISABLED` and make no network request. If no local key is configured, they return `[FAILED] API_KEY_NOT_CONFIGURED`. Zero-result live summaries return `[NOT_FOUND] ZERO_RESULTS`. Live responses are capped, summarized, and sanitized; they do not return raw rows, key values, or authenticated URLs.
+Without `--enable-live-fetch`, live tools return marker `[FAILED] LIVE_FETCH_DISABLED` and make no network request. If no local key is configured, they return `[FAILED] API_KEY_NOT_CONFIGURED`. Zero-result live summaries return `[NOT_FOUND] ZERO_RESULTS` only when the API answered OK (`00`) or no-data (`03`). An upstream error result (for example `07` 입력범위값 초과 에러, `08` 필수값 입력 에러, or a gateway key error) returns `[FAILED] UPSTREAM_ERROR` with `upstream_result_code`/`upstream_result_msg`; a response with neither a result code nor items returns `[FAILED] UNEXPECTED_RESPONSE`. Transient network failures (connection resets, timeouts, HTTP 429/5xx) are retried twice with a short backoff before `[FAILED] LIVE_FETCH_FAILED`. Live responses are capped, summarized, and sanitized; they do not return raw rows, key values, or authenticated URLs.
 
 ### MCP client onboarding
 
@@ -284,6 +286,7 @@ python3 -m py_compile \
   tests/test_api_key_setup.py \
   tests/test_artifacts.py \
   tests/test_live_mcp_tools.py \
+  tests/test_live_smoke.py \
   tests/test_mcp_transport.py \
   tests/test_privacy_scan.py \
   tests/test_public_mcp_tools.py
@@ -296,12 +299,12 @@ Optional local-secret live smoke, skipped from CI by design:
 ```bash
 g2b-live-smoke \
   --env-file ~/.config/g2b-mcp/.env \
-  --days 14 \
+  --days 7 \
   --limit 2 \
   --output /tmp/g2b_live_smoke_matrix.json
 ```
 
-The smoke matrix covers bid notices for goods/services/works plus goods successful-bid and contract summaries. It exits non-zero if any bounded live call fails or if exact secret values, authenticated URLs, email-like values, phone-like values, or business-id-like values appear in the safe JSON report.
+The smoke matrix covers bid notices for goods/services/works plus goods successful-bid and contract summaries. `--days` is the inclusive window length including today (1-7, default 7). A case passes only when the API explicitly answers `00` or `03`; error envelopes are failures, not zero-result passes. It exits non-zero if any bounded live call fails or if exact secret values, authenticated URLs, email-like values, phone-like values, or business-id-like values appear in the safe JSON report.
 
 ## Deployment posture
 
