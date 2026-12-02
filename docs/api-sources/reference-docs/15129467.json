@@ -1,0 +1,260 @@
+{
+ "source": "data.go.kr 참고문서 (조달청 OpenAPI참고자료)",
+ "public_data_pk": "15129467",
+ "file_name": "조달청_OpenAPI참고자료_나라장터_업종및근거법규서비스_1.1.docx",
+ "revision_history": [
+  {
+   "version": "1.0",
+   "date": "2025",
+   "change_type": "최초 개정",
+   "reason": "최초 개정"
+  },
+  {
+   "version": "1.1",
+   "date": "2026.3.17",
+   "change_type": "수정",
+   "reason": "오퍼레이션명칭 수정"
+  }
+ ],
+ "service": {
+  "서비스 정보 / 서비스 ID": "IndstrytyBaseLawrgltInfoService",
+  "서비스 정보 / 서비스명(국문)": "나라장터 업종 및 근거법규서비스",
+  "서비스 정보 / 서비스명(영문)": "IndstrytyBaseLawrgltInfoService",
+  "서비스 정보 / 서비스 설명": "나라장터 업종 및 근거법규를 조회한다.\n법제처가 분류하고 있는 법 분야에 따라 업종이 분류되어 있으며 법 분야별로 업종을 코드화하여 제공\n법령의 제정∙개정∙폐지 등으로 업종이 추가/수정/삭제될 경우 조회시점에 유효한 업종 정보만 제공",
+  "서비스 보안 / 서비스 인증/권한": "[O] 서비스 Key[ ] 인증서 (GPKI)\n[] Basic (ID/PW) [ ] 없음 | [ ]WS-Security",
+  "서비스 보안 / 메시지 레벨 암호화": "[ ] 전자서명 [ ] 암호화 [O] 없음 | [ ]WS-Security",
+  "서비스 보안 / 전송 레벨 암호화": "[ ] SSL [ O] 없음",
+  "적용 기술 수준 / 인터페이스 표준": "[ ] SOAP 1.2\n(RPC-Encoded, Document Literal, Document Literal Wrapped)\n[ O ] REST (GET)\n[ ] RSS 1.0 [ ] RSS 2.0 [ ] Atom 1.0 [ ] 기타",
+  "적용 기술 수준 / 교환 데이터 표준": "[ O ] XML [ O ] JSON [ ] MIME [ ] MTOM",
+  "서비스 URL / 개발환경": "http://apis.data.go.kr/1230000/ao/IndstrytyBaseLawrgltInfoService",
+  "서비스 URL / 운영환경": "http://apis.data.go.kr/1230000/ao/IndstrytyBaseLawrgltInfoService",
+  "서비스 WADL / 개발환경": "N/A",
+  "서비스 WADL / 운영환경": "N/A",
+  "서비스 배포 정보 / 서비스 버전": "1.0",
+  "서비스 배포 정보 / 서비스 시작일": "2025-01-06 | 배포 일자 | 2025-01-06",
+  "서비스 배포 정보 / 서비스 이력": "N/A",
+  "메시지 로깅 수준 / 성공": "[O] Header [ ] Body | 실패 | [O] Header [O} Body"
+ },
+ "operation_list": [
+  {
+   "no": "1",
+   "operation": "getIndstrytyBaseLawrgltInfoList",
+   "name_ko": "업종 및 근거법규 정보 조회"
+  }
+ ],
+ "operations": [
+  {
+   "no": "1",
+   "operation": "getIndstrytyBaseLawrgltInfoList",
+   "name_ko": "업종 및 근거법규 정보 조회",
+   "type": "조회(목록)",
+   "description": "업종 및 근거법규 정보 목록을 조회할 수 있다.\n- 조건 입력을 하지 않을 경우 전체 조회",
+   "max_message_size": "4000bytes",
+   "avg_response_time": "500 ms",
+   "max_tps": "30 tps",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "size": "4",
+     "required": true,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "size": "4",
+     "required": true,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "size": "400",
+     "required": true,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "size": "4",
+     "required": false,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    },
+    {
+     "name": "indstrytyClsfcCd",
+     "name_ko": "업종분류코드",
+     "size": "23",
+     "required": false,
+     "sample": "41",
+     "description": "검색하고자하는 업종을 분류하는 코드"
+    },
+    {
+     "name": "indstrytyNm",
+     "name_ko": "업종명",
+     "size": "200",
+     "required": false,
+     "description": "검색하고자하는 업종에 대한 분류 명"
+    },
+    {
+     "name": "indstrytyCd",
+     "name_ko": "업종코드",
+     "size": "4",
+     "required": false,
+     "sample": "4161",
+     "description": "검색하고자하는 업종을 분류하는 코드\n코드값)"
+    },
+    {
+     "name": "inqryBgnDt",
+     "name_ko": "조회시작일시",
+     "size": "12",
+     "required": false,
+     "sample": "201801010000",
+     "description": "검색하고자하는 업종등록일 기준 조회시작일시"
+    },
+    {
+     "name": "inqryEndDt",
+     "name_ko": "조회종료일시",
+     "size": "12",
+     "required": false,
+     "sample": "201807312359",
+     "description": "검색하고자하는 업종등록일 기준 조회종료일시"
+    },
+    {
+     "name": "indstrytyUseYn",
+     "name_ko": "업종사용여부",
+     "size": "1",
+     "required": false,
+     "sample": "Y",
+     "description": "업종사용여부, 값이 없을 경우 전체 조회"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "size": "2",
+     "required": true,
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "size": "50",
+     "required": true,
+     "description": "결과메세지"
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "size": "4",
+     "required": true,
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "size": "4",
+     "required": true,
+     "description": "페이지 번호"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "전체 결과 수",
+     "size": "4",
+     "required": true,
+     "description": "전체 결과 수"
+    },
+    {
+     "name": "indstrytyClsfcCd",
+     "name_ko": "업종분류코드",
+     "size": "3",
+     "required": true,
+     "description": "분류코드는 법제처의 「법분야」에 따라 업종 분류(단,분류코드 ='99' : 근거법령 및 관련규정이 없는 임의로 부여한 업종)"
+    },
+    {
+     "name": "indstrytyClsfcNm",
+     "name_ko": "업종분류명",
+     "size": "100",
+     "required": true,
+     "description": "업종에 대한 분류 명"
+    },
+    {
+     "name": "indstrytyCd",
+     "name_ko": "업종코드",
+     "size": "20",
+     "required": true,
+     "description": "업종코드: 국가종합전자조달시스템(나라장터) 입찰참가자격등록규정에 따라 조달청이 업종DB분류체계에 의하여 법령분야별로 업종을 분류한 4자리 숫자 코드"
+    },
+    {
+     "name": "indstrytyNm",
+     "name_ko": "업종명",
+     "size": "200",
+     "required": true,
+     "description": "업종에 대한 명"
+    },
+    {
+     "name": "baseLawordNm",
+     "name_ko": "근거법령명",
+     "size": "220",
+     "required": false,
+     "description": "근거법령"
+    },
+    {
+     "name": "baseLawordArtclClauseNm",
+     "name_ko": "근거법령조항명",
+     "size": "220",
+     "required": false,
+     "description": "근거법령"
+    },
+    {
+     "name": "baseLawordUrl",
+     "name_ko": "근거법령URL",
+     "size": "250",
+     "required": false,
+     "description": "관련법령PDF 파일 URL링크"
+    },
+    {
+     "name": "rltnRgltCntnts",
+     "name_ko": "관련규정내용",
+     "size": "500",
+     "required": false,
+     "description": "관련 규정 내용"
+    },
+    {
+     "name": "inclsnLcns",
+     "name_ko": "포함면허",
+     "size": "2000",
+     "required": false,
+     "description": "업종의 제한업종과 허용업종에 관한 서브데이터셋\n[순번^제한업종코드^제한업종명^허용업종코드^허용업종명]"
+    },
+    {
+     "name": "indstrytyUseYn",
+     "name_ko": "업종사용여부",
+     "size": "1",
+     "required": false,
+     "description": "업종사용여부"
+    },
+    {
+     "name": "indstrytyRgstDt",
+     "name_ko": "업종등록일시",
+     "size": "20",
+     "required": true,
+     "description": "업종의 등록일시\n\"YYYY-MM-DD HH:MM\""
+    },
+    {
+     "name": "indstrytyChgDt",
+     "name_ko": "업종변경일시",
+     "size": "20",
+     "required": false,
+     "description": "업종의 변경일시\n\"YYYY-MM-DD HH:MM\""
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/IndstrytyBaseLawrgltInfoService/getIndstrytyBaseLawrgltInfoList?indstrytyClsfcCd=49&pageNo=1&numOfRows=10&ServiceKey=인증키"
+  }
+ ]
+}

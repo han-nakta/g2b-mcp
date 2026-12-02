@@ -1,0 +1,173 @@
+{
+ "source": "data.g2b.go.kr",
+ "services": [
+  {
+   "oapi_srvc_no": "00001",
+   "name": "나라장터 쇼핑몰 품목정보 서비스(ShoppingMallPrdctInfoService)",
+   "updated": "20160928",
+   "operation_count": 9,
+   "reference_docs": [],
+   "incomplete_operations": []
+  },
+  {
+   "oapi_srvc_no": "00002",
+   "name": "나라장터 가격정보현황서비스(PriceInfoService)",
+   "updated": "20240612",
+   "operation_count": 11,
+   "reference_docs": [],
+   "incomplete_operations": []
+  },
+  {
+   "oapi_srvc_no": "00003",
+   "name": "나라장터 계약과정통합공개서비스(CntrctProcssIntgOpenService)",
+   "updated": "20240830",
+   "operation_count": 4,
+   "reference_docs": [],
+   "incomplete_operations": []
+  },
+  {
+   "oapi_srvc_no": "00004",
+   "name": "조달청 물품관리정보서비스(PrdctMngInfoService)",
+   "updated": "20240805",
+   "operation_count": 1,
+   "reference_docs": [
+    "조달청_OpenAPI참고자료_조달청_물품관리정보서비스_1.0.docx"
+   ],
+   "incomplete_operations": []
+  },
+  {
+   "oapi_srvc_no": "00005",
+   "name": "조달청 물품목록정보서비스(ThngListInfoService)",
+   "updated": "20240805",
+   "operation_count": 12,
+   "reference_docs": [
+    "조달청_OpenAPI참고자료_물품목록정보서비스_1.2.docx"
+   ],
+   "incomplete_operations": []
+  },
+  {
+   "oapi_srvc_no": "00006",
+   "name": "나라장터 업종 및 근거법규서비스(IndstrytyBaseLawrgltInfoService)",
+   "updated": "20240805",
+   "operation_count": 1,
+   "reference_docs": [
+    "조달청_OpenAPI참고자료_나라장터_업종및근거법규서비스_1.1.docx"
+   ],
+   "incomplete_operations": []
+  },
+  {
+   "oapi_srvc_no": "00007",
+   "name": "나라장터 낙찰정보서비스(ScsbidInfoService)",
+   "updated": "20240805",
+   "operation_count": 23,
+   "reference_docs": [
+    "조달청_OpenAPI참고자료_나라장터_낙찰정보서비스_1.2.docx"
+   ],
+   "incomplete_operations": []
+  },
+  {
+   "oapi_srvc_no": "00008",
+   "name": "나라장터 계약정보서비스(CntrctInfoService)",
+   "updated": "20240805",
+   "operation_count": 21,
+   "reference_docs": [],
+   "incomplete_operations": []
+  },
+  {
+   "oapi_srvc_no": "00009",
+   "name": "나라장터 발주계획현황서비스(OrderPlanSttusService)",
+   "updated": "20240805",
+   "operation_count": 8,
+   "reference_docs": [
+    "조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx"
+   ],
+   "incomplete_operations": []
+  },
+  {
+   "oapi_srvc_no": "00010",
+   "name": "나라장터 사전규격정보서비스(HrcspSsstndrdInfoService)",
+   "updated": "20240805",
+   "operation_count": 20,
+   "reference_docs": [],
+   "incomplete_operations": []
+  },
+  {
+   "oapi_srvc_no": "00011",
+   "name": "나라장터 입찰공고정보서비스(BidPublicInfoService)",
+   "updated": "20240805",
+   "operation_count": 25,
+   "reference_docs": [
+    "조달청_OpenAPI참고자료_나라장터_입찰공고정보서비스_1.3.docx"
+   ],
+   "incomplete_operations": []
+  },
+  {
+   "oapi_srvc_no": "00012",
+   "name": "나라장터 조달요청서비스(PrcrmntReqInfoService)",
+   "updated": "20240805",
+   "operation_count": 12,
+   "reference_docs": [
+    "조달청_OpenAPI참고자료_나라장터_조달요청서비스_1.2.docx"
+   ],
+   "incomplete_operations": []
+  },
+  {
+   "oapi_srvc_no": "00013",
+   "name": "공공조달통계정보서비스(PubPrcrmntStatInfoService)",
+   "updated": "20211203",
+   "operation_count": 14,
+   "reference_docs": [],
+   "incomplete_operations": []
+  },
+  {
+   "oapi_srvc_no": "00014",
+   "name": "누리장터 민간입찰공고서비스(PrvtBidNtceService)",
+   "updated": "20240805",
+   "operation_count": 10,
+   "reference_docs": [
+    "조달청_OpenAPI참고자료_누리장터_민간입찰공고서비스_1.0.docx"
+   ],
+   "incomplete_operations": []
+  },
+  {
+   "oapi_srvc_no": "00015",
+   "name": "나라장터 사용자정보서비스(UsrInfoService)",
+   "updated": "20240805",
+   "operation_count": 4,
+   "reference_docs": [
+    "조달청_OpenAPI참고자료_나라장터_사용자정보서비스_1.1.docx"
+   ],
+   "incomplete_operations": []
+  },
+  {
+   "oapi_srvc_no": "00016",
+   "name": "누리장터 민간낙찰정보서비스(PrvtScsbidInfoService)",
+   "updated": "20240805",
+   "operation_count": 7,
+   "reference_docs": [
+    "조달청_OpenAPI참고자료_누리장터_민간낙찰정보서비스_1.0.docx"
+   ],
+   "incomplete_operations": []
+  },
+  {
+   "oapi_srvc_no": "00017",
+   "name": "누리장터 민간계약정보서비스(PrvtCntrctInfoService)",
+   "updated": "20240805",
+   "operation_count": 4,
+   "reference_docs": [
+    "조달청_OpenAPI참고자료_누리장터_민간계약정보서비스_1.0.docx"
+   ],
+   "incomplete_operations": []
+  },
+  {
+   "oapi_srvc_no": "00018",
+   "name": "나라장터 공공데이터개방표준서비스(PubDataOpnStdService)",
+   "updated": "20240805",
+   "operation_count": 4,
+   "reference_docs": [
+    "조달청_OpenAPI참고자료_나라장터_공공데이터개방표준서비스_1.2.docx"
+   ],
+   "incomplete_operations": []
+  }
+ ]
+}

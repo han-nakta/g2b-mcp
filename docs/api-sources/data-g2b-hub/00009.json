@@ -1,0 +1,3791 @@
+{
+ "source": "data.g2b.go.kr 조달데이터허브 > 데이터이용안내 > 오픈API 목록/상세",
+ "source_url": "https://data.g2b.go.kr/",
+ "oapi_srvc_no": "00009",
+ "service": {
+  "name": "나라장터 발주계획현황서비스(OrderPlanSttusService)",
+  "name_en": "OrderPlanSttusService",
+  "formats": "XML,JSON",
+  "service_type": "REST",
+  "registered": "20161226",
+  "updated": "20240805",
+  "approval": {
+   "development": "자동승인",
+   "production": "자동승인"
+  },
+  "business_area": "물품,일반용역,기술용역,공사",
+  "stage": "발주",
+  "description": "발주기관들이 나라장터에 등록한 발주계획정보를 제공하는 서비스로 각 발주기관들이 당해 회계연도에 조달할 공사, 물품, 용역, 외자에 대한 분기별 발주계획(조달대상, 예산액, 발주예정시기, 발주방법, 발주기관 주소, 연락처 등) 공고 내역를 제공하는 나라장터 발주계획현황서비스",
+  "reference_docs": [
+   {
+    "file_name": "조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx",
+    "uploaded": "2026/10/23 15:37:38"
+   }
+  ]
+ },
+ "messages": [
+  {
+   "code": "01",
+   "name": "Application Error",
+   "category": "제공자시스템에러",
+   "description": "제공기관 서비스 제공 상태가 원할하지 않습니다.",
+   "action": "서비스 제공기관의 관리자에게 문의하시기 바랍니다."
+  },
+  {
+   "code": "02",
+   "name": "DB Error",
+   "category": "제공자시스템에러",
+   "description": "제공기관 서비스 제공 상태가 원할하지 않습니다.",
+   "action": "서비스 제공기관의 관리자에게 문의하시기 바랍니다."
+  },
+  {
+   "code": "03",
+   "name": "No Data",
+   "category": "제공자시스템에러",
+   "description": "데이터없음 에러",
+   "action": ""
+  },
+  {
+   "code": "04",
+   "name": "HTTP Error",
+   "category": "제공자시스템에러",
+   "description": "제공기관 서비스 제공 상태가 원할하지 않습니다.",
+   "action": "서비스 제공기관의 관리자에게 문의하시기 바랍니다."
+  },
+  {
+   "code": "05",
+   "name": "service time out",
+   "category": "제공자시스템에러",
+   "description": "제공기관 서비스 제공 상태가 원할하지 않습니다.",
+   "action": "서비스 제공기관의 관리자에게 문의하시기 바랍니다."
+  },
+  {
+   "code": "06",
+   "name": "날짜Format 에러",
+   "category": "제공자시스템에러",
+   "description": "날짜 Default, Format Error",
+   "action": "날짜형식을 확인 하시기 바랍니다."
+  },
+  {
+   "code": "07",
+   "name": "입력범위값 초과 에러",
+   "category": "제공자시스템에러",
+   "description": "요청하신 OpenAPI의 파라미터 입력값 범위가 초과 되었습니다.",
+   "action": "기술문서를 다시 한번 확인하여 주시기 바랍니다."
+  },
+  {
+   "code": "08",
+   "name": "필수값 입력 에러",
+   "category": "제공자시스템에러",
+   "description": "요청하신 OpenAPI의 필수 파라미터가 누락되었습니다.",
+   "action": "기술문서를 다시 한번 확인하여 주시기 바랍니다."
+  },
+  {
+   "code": "10",
+   "name": "잘못된 요청 파라메터 에러",
+   "category": "요청메세지에러",
+   "description": "OpenAPI 요청시 ServiceKey 파라미터가 없음",
+   "action": "OpenAPI 요청 URL을 확인하시기 바랍니다."
+  },
+  {
+   "code": "11",
+   "name": "필수요청 파라메터가 없음",
+   "category": "요청메세지에러",
+   "description": "요청하신 OpenAPI의 필수 파라미터가 누락되었습니다.",
+   "action": "기술문서를 다시 한번 확인하시어 주시기 바랍니다."
+  },
+  {
+   "code": "12",
+   "name": "해당 오픈API서비스가 없거나 폐기됨",
+   "category": "요청메세지에러",
+   "description": "OpenAPI 호출시 URL이 잘못됨",
+   "action": "제공기관 관리자에게 폐기된 서비스인지 확인바랍니다.\n폐기된 서비스가 아니면 개발가이드에서 OpenAPI요청 URL을 다시 확인하시기 바랍니다."
+  },
+  {
+   "code": "20",
+   "name": "서비스 접근거부",
+   "category": "서비스정책위반에러",
+   "description": "활용승인이 되지 않은 OpenAPI호출",
+   "action": "OpenAPI활용신청정보의 승인상태를 확인하시기 바랍니다."
+  },
+  {
+   "code": "21",
+   "name": "일시적으로 사용할 수 없는 서비스 키",
+   "category": "서비스정책위반에러",
+   "description": "일시적으로 사용할 수 없는 서비스 키",
+   "action": "일시적으로 사용할 수 없는 서비스 키"
+  },
+  {
+   "code": "22",
+   "name": "서비스 요청제한횟수 초과에러(일별 요청한도 등)",
+   "category": "서비스정책위반에러",
+   "description": "일일 활용건수가 초과함(활용건수 증가 필요)",
+   "action": "OpenAPI활용신청정보의 서비스 상세기능별 일일 트래픽량을 확인하시기 바랍니다."
+  },
+  {
+   "code": "30",
+   "name": "등록되지 않는 서비스 키",
+   "category": "유효하지않은서비스키",
+   "description": "잘못된 서비스키를 사용하였거나 서비스키를 URL인코딩하지 않음",
+   "action": "OpenAPI활용신청정보의 발급받은 서비스키를 다시 확인하시기 바랍니다."
+  },
+  {
+   "code": "31",
+   "name": "기한만료된 서비스 키",
+   "category": "유효하지않은서비스키",
+   "description": "OpenAPI 사용기간이 만료됨",
+   "action": "OpenAPI 활용신청정보의 활용기간을 확인합니다."
+  },
+  {
+   "code": "32",
+   "name": "등록되지 않은 IP주소",
+   "category": "유효하지않은서비스키",
+   "description": "활용신청한 서버의 IP와 실제 OpenAPI호출한 서버가 다를 경우",
+   "action": "OpenAPI 활용신청정보의 등록된 도메인명이나 IP주소를 다시 확인합니다."
+  }
+ ],
+ "operation_count": 8,
+ "operations": [
+  {
+   "seq": 1,
+   "operation": "getOrderPlanSttusListThng",
+   "name_ko": "발주계획현황에 대한 물품조회",
+   "description": "검색조건을 조회구분, 발주년월범위, 게시일자범위, 발주기관코드, 발주기관명, 발주계획통합번호로 하여 발주년도, 발주기관, 소관기관, 계약방법, 발주도급금액, 물품분류 정보, 규격항목정보 등 물품에 대한 발주계획현황 조회",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/ao/OrderPlanSttusService/getOrderPlanSttusListThng",
+   "request_params": [
+    {
+     "name": "orderEndYm",
+     "name_ko": "발주종료년월",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 6,
+     "sample": "201608",
+     "description": "검색하고자하는 발주년도, 발주월 기준 조회종료 “YYYYMM” * 입력값이 없을 경우 현재일로부터 한달기준 조회 조회구분이 1인 경우 필수"
+    },
+    {
+     "name": "inqryBgnDt",
+     "name_ko": "조회시작일시",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 12,
+     "sample": "201606010000",
+     "description": "검색하고자하는 게시일시 기준 조회시작 “YYYYMMDDHHMM” * 입력값이 없을 경우 현재일로 부터 하루기준 조회, 조회구분이 1인 경우 필수"
+    },
+    {
+     "name": "inqryEndDt",
+     "name_ko": "조회종료일시",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 12,
+     "sample": "201606282359",
+     "description": "검색하고자하는 게시일시 기준 조회종료 “YYYYMMDDHHMM” * 입력값이 없을 경우 현재일로부터 하루기준 조회, 조회구분이 1인 경우 필수"
+    },
+    {
+     "name": "orderInsttNm",
+     "name_ko": "발주기관명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 200,
+     "description": "검색하고자하는 발주기관명 조회구분이 1인 경우 선택"
+    },
+    {
+     "name": "orderBgnYm",
+     "name_ko": "발주시작년월",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 6,
+     "sample": "201606",
+     "description": "검색하고자하는 발주년도, 발주월 기준 조회시작 “YYYYMM” * 입력값이 없을 경우 현재일로부터 한달기준 조회 조회구분이 1인 경우 필수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포탈에서 받은 인증키",
+     "description": "공공데이터포탈에서 받은 인증키"
+    },
+    {
+     "name": "orderInsttCd",
+     "name_ko": "발주기관코드",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 7,
+     "sample": "7000126",
+     "description": "검색하고자하는 발주기관코드 조회구분이 1인 경우 선택"
+    },
+    {
+     "name": "inqryDiv",
+     "name_ko": "조회구분",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 1,
+     "sample": "1",
+     "description": "검색하고자하는 조회구분 1. 발주년월, 게시일시 2. 발주계획통합번호"
+    },
+    {
+     "name": "orderPlanUntyNo",
+     "name_ko": "발주계획통합번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 30,
+     "sample": "1-1-2016-7000126-000009",
+     "description": "검색하고자하는 업무구분코드(1)-업무유형코드(3)-발주년도(4)-기관코드(7)-발주계획순번(6) 로 구성됨, 조회구분이 2인 경우 필수"
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "totalCount",
+     "name_ko": "데이터 총 개수",
+     "description": "데이터 총개수"
+    },
+    {
+     "name": "bsnsDivCd",
+     "name_ko": "업무구분코드",
+     "description": "업무구분코드가 1이면 물품 2면 외자 3이면 공사 5면 용역"
+    },
+    {
+     "name": "cnsttyDivNm",
+     "name_ko": "공종구분명",
+     "description": "발주계획의 공종구분명"
+    },
+    {
+     "name": "telNo",
+     "name_ko": "전화번호",
+     "description": "발주계획의 전화번호"
+    },
+    {
+     "name": "cnstwkMngNo",
+     "name_ko": "공사관리번호",
+     "description": "발주계획의 공사관리번호"
+    },
+    {
+     "name": "bdgtDivCd",
+     "name_ko": "예산구분코드",
+     "description": "발주계획의 예산구분코드"
+    },
+    {
+     "name": "orderInsttNm",
+     "name_ko": "발주기관명",
+     "description": "발주기관명"
+    },
+    {
+     "name": "bizNm",
+     "name_ko": "사업명",
+     "description": "발주계획의 사업명"
+    },
+    {
+     "name": "usgCntnts",
+     "name_ko": "용도내용",
+     "description": "발주계획의 용도내용"
+    },
+    {
+     "name": "specItemNm2",
+     "name_ko": "규격항목명2",
+     "description": "발주계획의 규격항목명2"
+    },
+    {
+     "name": "specItemCntnts1",
+     "name_ko": "규격항목내용1",
+     "description": "발주계획의 규격항목내용1"
+    },
+    {
+     "name": "nticeDt",
+     "name_ko": "게시일시",
+     "description": "발주계획의 게시일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "rmrkCntnts",
+     "name_ko": "비고내용",
+     "description": "발주계획의 비고내용(담당부서 정보)"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "jrsdctnDivCd",
+     "name_ko": "소관구분코드",
+     "description": "소관구분코드 \n01 : 국가기관 \n02 : 지자체\n03 : 교육기관\n51 : 공기업\n52 : 준정부기관\n53 : 기타공공기관\n71 : 지방공기업\n72 : 기타기관\n81 : 지자체 출자출연기관"
+    },
+    {
+     "name": "deptNm",
+     "name_ko": "부서명",
+     "description": "발주계획의 담당부서명"
+    },
+    {
+     "name": "specItemNm4",
+     "name_ko": "규격항목명4",
+     "description": "발주계획의 규격항목명4"
+    },
+    {
+     "name": "specItemCntnts4",
+     "name_ko": "규격항목내용4",
+     "description": "발주계획의 규격항목내용4"
+    },
+    {
+     "name": "dtilPrdctClsfcNoNm",
+     "name_ko": "세부품명",
+     "description": "세부품명번호 10자리에 대한 한글명"
+    },
+    {
+     "name": "specCntnts",
+     "name_ko": "규격내용",
+     "description": "발주계획의 규격내용"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "bsnsTyCd",
+     "name_ko": "업무유형코드",
+     "description": "업무유형코드 1이면 신규, 2면 장기 나머지는 \"해당없음\""
+    },
+    {
+     "name": "jrsdctnDivNm",
+     "name_ko": "소관구분명",
+     "description": "소관구분명"
+    },
+    {
+     "name": "cntrctMthdNm",
+     "name_ko": "계약방법명",
+     "description": "발주계획의 계약방법명"
+    },
+    {
+     "name": "orderContrctAmt",
+     "name_ko": "발주도급금액",
+     "description": "발주도급금액(원화,원)"
+    },
+    {
+     "name": "unit",
+     "name_ko": "단위",
+     "description": "발주계획의 수량단위"
+    },
+    {
+     "name": "orderOrd",
+     "name_ko": "발주차수",
+     "description": "발주차수는 입찰공고의 입찰공고차수와 동일하게 관리됨, 입찰공고의 입찰공고차수가 변경되면 연관된 발주계획의 발주차수가 동일하게 변경됨"
+    },
+    {
+     "name": "sumOrderDolAmt",
+     "name_ko": "합계발주미화금액",
+     "description": "발주계획의 합계발주미화금액(달러)"
+    },
+    {
+     "name": "specItemNm1",
+     "name_ko": "규격항목명1",
+     "description": "발주계획의 규격항목명1"
+    },
+    {
+     "name": "specItemNm3",
+     "name_ko": "규격항목명3",
+     "description": "발주계획의 규격항목명3"
+    },
+    {
+     "name": "orderThtmContrctAmt",
+     "name_ko": "발주금차도급금액",
+     "description": "발주계획의 발주금차도급금액(원화,원)"
+    },
+    {
+     "name": "orderNtntrsAuxAmt",
+     "name_ko": "발주국고보조금액",
+     "description": "발주계획의 발주국고보조금액(원화,원)"
+    },
+    {
+     "name": "dsgnDocRdngPlceNm",
+     "name_ko": "설계문서열람장소명",
+     "description": "발주계획의 설계서열람장소명"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 수",
+     "description": "페이지 수"
+    },
+    {
+     "name": "orderMnth",
+     "name_ko": "발주월",
+     "description": "발주월 \"MM\""
+    },
+    {
+     "name": "orderEtcAmt",
+     "name_ko": "발주기타금액",
+     "description": "발주기타금액(원화,원)"
+    },
+    {
+     "name": "agrmntYn",
+     "name_ko": "협정여부",
+     "description": "발주계획의 협정여부"
+    },
+    {
+     "name": "specItemCntnts3",
+     "name_ko": "규격항목내용3",
+     "description": "발주계획의 규격항목내용3"
+    },
+    {
+     "name": "orderInsttCd",
+     "name_ko": "발주기관코드",
+     "description": "발주기관코드는 행자부코드(행정자치부에서 부여한 기관코드)가 있는 경우 행자부코드가 행자부코드가 없는 경우 조달청에서 부여한 발주기관 코드가 표기됨"
+    },
+    {
+     "name": "bsnsTyNm",
+     "name_ko": "업무유형명",
+     "description": "업무유형명"
+    },
+    {
+     "name": "totlmngInsttNm",
+     "name_ko": "총괄기관명",
+     "description": "총괄기관명"
+    },
+    {
+     "name": "orderPlanSno",
+     "name_ko": "발주계획순번",
+     "description": "발주계획순번"
+    },
+    {
+     "name": "cnstwkRgnNm",
+     "name_ko": "공사지역명",
+     "description": "발주계획의 공사지역명"
+    },
+    {
+     "name": "orderGovsplyMtrcst",
+     "name_ko": "발주관급자재비",
+     "description": "발주관급자재비(원화,원)"
+    },
+    {
+     "name": "sumOrderAmt",
+     "name_ko": "합계발주금액",
+     "description": "합계발주금액(원화,원)"
+    },
+    {
+     "name": "ofclNm",
+     "name_ko": "담당자명",
+     "description": "발주계획의 담당자명"
+    },
+    {
+     "name": "prdctClsfcNo",
+     "name_ko": "물품분류번호",
+     "description": "품명에 대한 분류번호로서 8자리로 표시"
+    },
+    {
+     "name": "dtilPrdctClsfcNo",
+     "name_ko": "세부품명번호",
+     "description": "품명에 대한 분류번호로서 10자리로 표시"
+    },
+    {
+     "name": "prdctClsfcNoNm",
+     "name_ko": "품명",
+     "description": "물품분류번호 8자리에 해당하는 물품의 한글이름"
+    },
+    {
+     "name": "specItemNm5",
+     "name_ko": "규격항목명5",
+     "description": "발주계획의 규격항목명5"
+    },
+    {
+     "name": "bidNtceNoList",
+     "name_ko": "입찰공고번호목록",
+     "description": "관련된 입찰공고번호 정보 \"입찰공고번호1,입찰공고번호2\""
+    },
+    {
+     "name": "orderYear",
+     "name_ko": "발주년도",
+     "description": "발주년도"
+    },
+    {
+     "name": "prcrmntMethd",
+     "name_ko": "조달방식",
+     "description": "조달방식은 중앙조달과 자체조달로 구분됨"
+    },
+    {
+     "name": "ntceNticeYn",
+     "name_ko": "공고게시여부",
+     "description": "발주계획의 공고게시여부"
+    },
+    {
+     "name": "specItemCntnts2",
+     "name_ko": "규격항목내용2",
+     "description": "발주계획의 규격항목내용2"
+    },
+    {
+     "name": "cnstwkPrdCntnts",
+     "name_ko": "공사기간내용",
+     "description": "발주계획의 공사기간내용"
+    },
+    {
+     "name": "bsnsDivNm",
+     "name_ko": "업무구분명",
+     "description": "업무구분명"
+    },
+    {
+     "name": "qtyCntnts",
+     "name_ko": "수량내용",
+     "description": "발주계획의 수량내용"
+    },
+    {
+     "name": "rcritRgstNo",
+     "name_ko": "모집등록번호",
+     "description": "발주계획의 모집등록번호"
+    },
+    {
+     "name": "specItemCntnts5",
+     "name_ko": "규격항목내용5",
+     "description": "발주계획의 규격항목내용5"
+    },
+    {
+     "name": "dsgnDocRdngPrdCntnts",
+     "name_ko": "설계문서열람기간내용",
+     "description": "발주계획의 설계서열람기간내용"
+    },
+    {
+     "name": "orderPlanUntyNo",
+     "name_ko": "발주계획통합번호",
+     "description": "업무구분코드(1)-업무유형코드(3)-발주년도(4)-기관코드(7)-발주계획순번(6) 로 구성됨"
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "chgDt",
+     "name_ko": "변경일시",
+     "description": "발주계획의 변경일시 \"YYYY-MM-DD HH:MM:SS\""
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/OrderPlanSttusService/getOrderPlanSttusListThng?inqryDiv=1&orderBgnYm=201606&orderEndYm=201606&inqryBgnDt=201606010000&inqryEndDt=201606282359&orderInsttCd=7000126&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  },
+  {
+   "seq": 2,
+   "operation": "getOrderPlanSttusListCnstwk",
+   "name_ko": "발주계획현황에 대한 공사조회",
+   "description": "검색조건을 조회구분, 발주년월범위, 게시일자범위, 발주기관코드, 발주기관명, 발주계획통합번호로 하여 발주년도, 발주기관, 소관기관, 계약방법, 발주도급금액, 물품분류 정보, 규격항목정보 등 공사에 대한 발주계획현황 조회",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/ao/OrderPlanSttusService/getOrderPlanSttusListCnstwk",
+   "request_params": [
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "inqryBgnDt",
+     "name_ko": "조회시작일시",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 12,
+     "sample": "201606010000",
+     "description": "검색하고자하는 게시일시 기준 조회시작 “YYYYMMDDHHMM” * 입력값이 없을 경우 현재일로 부터 하루기준 조회, 조회구분이 1인 경우 필수"
+    },
+    {
+     "name": "orderPlanUntyNo",
+     "name_ko": "발주계획통합번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 30,
+     "sample": "3-1-2016-8781000- 000051",
+     "description": "검색하고자하는 업무구분코드(1)-업무유형코드(3)-발주년도(4)-기관코드(7)-발주계획순번(6) 로 구성됨, 조회구분이 2인 경우 필수"
+    },
+    {
+     "name": "inqryDiv",
+     "name_ko": "조회구분",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 1,
+     "sample": "1",
+     "description": "검색하고자하는 조회구분 1. 발주년월, 게시일시 2. 발주계획통합번호"
+    },
+    {
+     "name": "orderBgnYm",
+     "name_ko": "발주시작년월",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 6,
+     "sample": "201606",
+     "description": "검색하고자하는 발주년도, 발주월 기준 조회시작 “YYYYMM” * 입력값이 없을 경우 현재일로부터 한달기준 조회 조회구분이 1인 경우 필수"
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포탈에서 받은 인증키",
+     "description": "공공데이터포탈에서 받은 인증키"
+    },
+    {
+     "name": "orderEndYm",
+     "name_ko": "발주종료년월",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 6,
+     "sample": "201608",
+     "description": "검색하고자하는 발주년도, 발주월 기준 조회종료 “YYYYMM” * 입력값이 없을 경우 현재일로부터 한달기준 조회 조회구분이 1인 경우 필수"
+    },
+    {
+     "name": "inqryEndDt",
+     "name_ko": "조회종료일시",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 12,
+     "sample": "201606282359",
+     "description": "검색하고자하는 게시일시 기준 조회종료 “YYYYMMDDHHMM” * 입력값이 없을 경우 현재일로부터 하루기준 조회, 조회구분이 1인 경우 필수"
+    },
+    {
+     "name": "orderInsttCd",
+     "name_ko": "발주기관코드",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 7,
+     "sample": "7000126",
+     "description": "검색하고자하는 발주기관코드 조회구분이 1인 경우 선택"
+    },
+    {
+     "name": "orderInsttNm",
+     "name_ko": "발주기관명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 200,
+     "description": "검색하고자하는 발주기관명 조회구분이 1인 경우 선택"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "totlmngInsttNm",
+     "name_ko": "총괄기관명",
+     "description": "총괄기관"
+    },
+    {
+     "name": "orderPlanSno",
+     "name_ko": "발주계획순번",
+     "description": "발주계획순번"
+    },
+    {
+     "name": "orderGovsplyMtrcst",
+     "name_ko": "발주관급자재비",
+     "description": "발주관급자재비(원화,원)"
+    },
+    {
+     "name": "qtyCntnts",
+     "name_ko": "수량내용",
+     "description": "발주계획의 수량내용"
+    },
+    {
+     "name": "dtilPrdctClsfcNo",
+     "name_ko": "세부품명번호",
+     "description": "품명에 대한 분류번호로서 10자리로 표시"
+    },
+    {
+     "name": "specItemCntnts1",
+     "name_ko": "규격항목내용1",
+     "description": "발주계획의 규격항목내용1"
+    },
+    {
+     "name": "specItemCntnts5",
+     "name_ko": "규격항목내용5",
+     "description": "발주계획의 규격항목내용5"
+    },
+    {
+     "name": "cnstwkPrdCntnts",
+     "name_ko": "공사기간내용",
+     "description": "발주계획의 공사기간내용"
+    },
+    {
+     "name": "rmrkCntnts",
+     "name_ko": "비고내용",
+     "description": "발주계획의 비고내용(담당부서 정보)"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 수",
+     "description": "페이지 수"
+    },
+    {
+     "name": "orderYear",
+     "name_ko": "발주년도",
+     "description": "발주년도"
+    },
+    {
+     "name": "jrsdctnDivCd",
+     "name_ko": "소관구분코드",
+     "description": "소관구분코드 \n01 : 국가기관 \n02 : 지자체\n03 : 교육기관\n51 : 공기업\n52 : 준정부기관\n53 : 기타공공기관\n71 : 지방공기업\n72 : 기타기관\n81 : 지자체 출자출연기관"
+    },
+    {
+     "name": "orderContrctAmt",
+     "name_ko": "발주도급금액",
+     "description": "발주도급금액(원화,원)"
+    },
+    {
+     "name": "orderEtcAmt",
+     "name_ko": "발주기타금액",
+     "description": "발주기타금액(원화,원)"
+    },
+    {
+     "name": "telNo",
+     "name_ko": "전화번호",
+     "description": "발주계획의 전화번호"
+    },
+    {
+     "name": "prdctClsfcNo",
+     "name_ko": "물품분류번호",
+     "description": "품명에 대한 분류번호로서 8자리로 표시"
+    },
+    {
+     "name": "orderOrd",
+     "name_ko": "발주차수",
+     "description": "발주차수는 입찰공고의 입찰공고차수와 동일하게 관리됨, 입찰공고의 입찰공고차수가 변경되면 연관된 발주계획의 발주차수가 동일하게 변경됨"
+    },
+    {
+     "name": "sumOrderDolAmt",
+     "name_ko": "합계발주미화금액",
+     "description": "발주계획의 합계발주미화금액(달러)"
+    },
+    {
+     "name": "rcritRgstNo",
+     "name_ko": "모집등록번호",
+     "description": "발주계획의 모집등록번호"
+    },
+    {
+     "name": "specItemNm1",
+     "name_ko": "규격항목명1",
+     "description": "발주계획의 규격항목명1"
+    },
+    {
+     "name": "specItemNm5",
+     "name_ko": "규격항목명5",
+     "description": "발주계획의 규격항목명5"
+    },
+    {
+     "name": "dtilPrdctClsfcNoNm",
+     "name_ko": "세부품명",
+     "description": "세부품명번호 10자리에 대한 한글명"
+    },
+    {
+     "name": "bsnsDivCd",
+     "name_ko": "업무구분코드",
+     "description": "업무구분코드가 1이면 물품 2면 외자 3이면 공사 5면 용역"
+    },
+    {
+     "name": "bizNm",
+     "name_ko": "사업명",
+     "description": "발주계획의 사업명"
+    },
+    {
+     "name": "ofclNm",
+     "name_ko": "담당자명",
+     "description": "발주계획의 담당자명"
+    },
+    {
+     "name": "specItemNm2",
+     "name_ko": "규격항목명2",
+     "description": "발주계획의 규격항목명2"
+    },
+    {
+     "name": "orderThtmContrctAmt",
+     "name_ko": "발주금차도급금액",
+     "description": "발주계획의 발주금차도급금액(원화,원)"
+    },
+    {
+     "name": "bsnsTyCd",
+     "name_ko": "업무유형코드",
+     "description": "업무유형코드 1이면 신규, 2면 장기 나머지는 \"해당없음\""
+    },
+    {
+     "name": "prcrmntMethd",
+     "name_ko": "조달방식",
+     "description": "조달방식은 중앙조달과 자체조달로 구분됨"
+    },
+    {
+     "name": "agrmntYn",
+     "name_ko": "협정여부",
+     "description": "발주계획의 협정여부"
+    },
+    {
+     "name": "ntceNticeYn",
+     "name_ko": "공고게시여부",
+     "description": "발주계획의 공고게시여부"
+    },
+    {
+     "name": "bdgtDivCd",
+     "name_ko": "예산구분코드",
+     "description": "발주계획의 예산구분코드"
+    },
+    {
+     "name": "dsgnDocRdngPlceNm",
+     "name_ko": "설계문서열람장소명",
+     "description": "발주계획의 설계서열람장소명"
+    },
+    {
+     "name": "orderPlanUntyNo",
+     "name_ko": "발주계획통합번호",
+     "description": "업무구분코드(1)-업무유형코드(3)-발주년도(4)-기관코드(7)-발주계획순번(6) 로 구성됨"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "데이터 총 개수",
+     "description": "데이터 총개수"
+    },
+    {
+     "name": "orderMnth",
+     "name_ko": "발주월",
+     "description": "발주월 \"MM\""
+    },
+    {
+     "name": "unit",
+     "name_ko": "단위",
+     "description": "발주계획의 수량단위"
+    },
+    {
+     "name": "specItemCntnts4",
+     "name_ko": "규격항목내용4",
+     "description": "발주계획의 규격항목내용4"
+    },
+    {
+     "name": "nticeDt",
+     "name_ko": "게시일시",
+     "description": "발주계획의 게시일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "sumOrderAmt",
+     "name_ko": "합계발주금액",
+     "description": "합계발주금액(원화,원)"
+    },
+    {
+     "name": "usgCntnts",
+     "name_ko": "용도내용",
+     "description": "발주계획의 용도내용"
+    },
+    {
+     "name": "specItemCntnts3",
+     "name_ko": "규격항목내용3",
+     "description": "발주계획의 규격항목내용3"
+    },
+    {
+     "name": "orderNtntrsAuxAmt",
+     "name_ko": "발주국고보조금액",
+     "description": "발주계획의 발주국고보조금액(원화,원)"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "deptNm",
+     "name_ko": "부서명",
+     "description": "발주계획의 담당부서명"
+    },
+    {
+     "name": "bidNtceNoList",
+     "name_ko": "입찰공고번호목록",
+     "description": "관련된 입찰공고번호 정보 \"입찰공고번호1,입찰공고번호2\""
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "bsnsDivNm",
+     "name_ko": "업무구분명",
+     "description": "업무구분명"
+    },
+    {
+     "name": "bsnsTyNm",
+     "name_ko": "업무유형명",
+     "description": "업무유형명"
+    },
+    {
+     "name": "jrsdctnDivNm",
+     "name_ko": "소관구분명",
+     "description": "소관구분명"
+    },
+    {
+     "name": "cnstwkRgnNm",
+     "name_ko": "공사지역명",
+     "description": "발주계획의 공사지역명"
+    },
+    {
+     "name": "cnsttyDivNm",
+     "name_ko": "공종구분명",
+     "description": "발주계획의 공종구분명"
+    },
+    {
+     "name": "cntrctMthdNm",
+     "name_ko": "계약방법명",
+     "description": "발주계획의 계약방법명"
+    },
+    {
+     "name": "prdctClsfcNoNm",
+     "name_ko": "품명",
+     "description": "물품분류번호 8자리에 해당하는 물품의 한글이름"
+    },
+    {
+     "name": "cnstwkMngNo",
+     "name_ko": "공사관리번호",
+     "description": "발주계획의 공사관리번호"
+    },
+    {
+     "name": "specItemNm3",
+     "name_ko": "규격항목명3",
+     "description": "발주계획의 규격항목명3"
+    },
+    {
+     "name": "specItemNm4",
+     "name_ko": "규격항목명4",
+     "description": "발주계획의 규격항목명4"
+    },
+    {
+     "name": "specItemCntnts2",
+     "name_ko": "규격항목내용2",
+     "description": "발주계획의 규격항목내용2"
+    },
+    {
+     "name": "specCntnts",
+     "name_ko": "규격내용",
+     "description": "발주계획의 규격내용"
+    },
+    {
+     "name": "dsgnDocRdngPrdCntnts",
+     "name_ko": "설계문서열람기간내용",
+     "description": "발주계획의 설계서열람기간내용"
+    },
+    {
+     "name": "orderInsttCd",
+     "name_ko": "발주기관코드",
+     "description": "발주기관코드는 행자부코드(행정자치부에서 부여한 기관코드)가 있는 경우 행자부코드가 행자부코드가 없는 경우 조달청에서 부여한 발주기관 코드가 표기됨"
+    },
+    {
+     "name": "orderInsttNm",
+     "name_ko": "발주기관명",
+     "description": "발주기관명"
+    },
+    {
+     "name": "chgDt",
+     "name_ko": "변경일시",
+     "description": "발주계획의 변경일시 \"YYYY-MM-DD HH:MM:SS\""
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/OrderPlanSttusService/getOrderPlanSttusListCnstwk?inqryDiv=1&orderBgnYm=201606&orderEndYm=201608&inqryBgnDt=201606250000&inqryEndDt=201606282359&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  },
+  {
+   "seq": 3,
+   "operation": "getOrderPlanSttusListServc",
+   "name_ko": "발주계획현황에 대한 용역조회",
+   "description": "검색조건을 조회구분, 발주년월범위, 게시일자범위, 발주기관코드, 발주기관명으로 하여 발주년도, 발주기관, 소관기관, 계약방법, 발주도급금액, 물품분류 정보, 규격항목정보 등 용역에 대한 발주계획현황 조회",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/ao/OrderPlanSttusService/getOrderPlanSttusListServc",
+   "request_params": [
+    {
+     "name": "inqryDiv",
+     "name_ko": "조회구분",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 1,
+     "sample": "1",
+     "description": "검색하고자하는 조회구분 1. 발주년월, 게시일시 2. 발주계획통합번호"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포탈에서 받은 인증키",
+     "description": "공공데이터포탈에서 받은 인증키"
+    },
+    {
+     "name": "orderBgnYm",
+     "name_ko": "발주시작년월",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 6,
+     "sample": "201606",
+     "description": "검색하고자하는 발주년도, 발주월 기준 조회시작 “YYYYMM” * 입력값이 없을 경우 현재일로부터 한달기준 조회 조회구분이 1인 경우 필수"
+    },
+    {
+     "name": "orderInsttCd",
+     "name_ko": "발주기관코드",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 7,
+     "sample": "7000126",
+     "description": "검색하고자하는 발주기관코드 조회구분이 1인 경우 선택"
+    },
+    {
+     "name": "orderInsttNm",
+     "name_ko": "발주기관명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 200,
+     "description": "검색하고자하는 발주기관명 조회구분이 1인 경우 선택"
+    },
+    {
+     "name": "inqryBgnDt",
+     "name_ko": "조회시작일시",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 12,
+     "sample": "201606010000",
+     "description": "검색하고자하는 게시일시 기준 조회시작 “YYYYMMDDHHMM” * 입력값이 없을 경우 현재일로 부터 하루기준 조회, 조회구분이 1인 경우 필수"
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "orderPlanUntyNo",
+     "name_ko": "발주계획통합번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 30,
+     "sample": "5-1-2016-7391000-000033",
+     "description": "검색하고자하는 업무구분코드(1)-업무유형코드(3)-발주년도(4)-기관코드(7)-발주계획순번(6) 로 구성됨, 조회구분이 2인 경우 필수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "orderEndYm",
+     "name_ko": "발주종료년월",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 6,
+     "sample": "201608",
+     "description": "검색하고자하는 발주년도, 발주월 기준 조회종료 “YYYYMM” * 입력값이 없을 경우 현재일로부터 한달기준 조회 조회구분이 1인 경우 필수"
+    },
+    {
+     "name": "inqryEndDt",
+     "name_ko": "조회종료일시",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 12,
+     "sample": "201606282359",
+     "description": "검색하고자하는 게시일시 기준 조회종료 “YYYYMMDDHHMM” * 입력값이 없을 경우 현재일로부터 하루기준 조회, 조회구분이 1인 경우 필수"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "totalCount",
+     "name_ko": "데이터 총 개수",
+     "description": "데이터 총개수"
+    },
+    {
+     "name": "bsnsTyCd",
+     "name_ko": "업무유형코드",
+     "description": "업무유형코드 1이면 신규, 2면 장기 나머지는 \"해당없음\""
+    },
+    {
+     "name": "totlmngInsttNm",
+     "name_ko": "총괄기관명",
+     "description": "총괄기관"
+    },
+    {
+     "name": "jrsdctnDivCd",
+     "name_ko": "소관구분코드",
+     "description": "소관구분코드 \n01 : 국가기관 \n02 : 지자체\n03 : 교육기관\n51 : 공기업\n52 : 준정부기관\n53 : 기타공공기관\n71 : 지방공기업\n72 : 기타기관\n81 : 지자체 출자출연기관"
+    },
+    {
+     "name": "qtyCntnts",
+     "name_ko": "수량내용",
+     "description": "발주계획의 수량내용"
+    },
+    {
+     "name": "prdctClsfcNo",
+     "name_ko": "물품분류번호",
+     "description": "품명에 대한 분류번호로서 8자리로 표시"
+    },
+    {
+     "name": "specItemNm2",
+     "name_ko": "규격항목명2",
+     "description": "발주계획의 규격항목명2"
+    },
+    {
+     "name": "specItemCntnts4",
+     "name_ko": "규격항목내용4",
+     "description": "발주계획의 규격항목내용4"
+    },
+    {
+     "name": "dsgnDocRdngPrdCntnts",
+     "name_ko": "설계문서열람기간내용",
+     "description": "발주계획의 설계서열람기간내용"
+    },
+    {
+     "name": "bidNtceNoList",
+     "name_ko": "입찰공고번호목록",
+     "description": "관련된 입찰공고번호 정보 \"입찰공고번호1,입찰공고번호2\""
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "orderContrctAmt",
+     "name_ko": "발주도급금액",
+     "description": "발주도급금액(원화,원)"
+    },
+    {
+     "name": "deptNm",
+     "name_ko": "부서명",
+     "description": "발주계획의 담당부서명"
+    },
+    {
+     "name": "ofclNm",
+     "name_ko": "담당자명",
+     "description": "발주계획의 담당자명"
+    },
+    {
+     "name": "telNo",
+     "name_ko": "전화번호",
+     "description": "발주계획의 전화번호"
+    },
+    {
+     "name": "cnstwkMngNo",
+     "name_ko": "공사관리번호",
+     "description": "발주계획의 공사관리번호"
+    },
+    {
+     "name": "rcritRgstNo",
+     "name_ko": "모집등록번호",
+     "description": "발주계획의 모집등록번호"
+    },
+    {
+     "name": "specItemCntnts3",
+     "name_ko": "규격항목내용3",
+     "description": "발주계획의 규격항목내용3"
+    },
+    {
+     "name": "bdgtDivCd",
+     "name_ko": "예산구분코드",
+     "description": "발주계획의 예산구분코드"
+    },
+    {
+     "name": "bsnsDivCd",
+     "name_ko": "업무구분코드",
+     "description": "업무구분코드가 1이면 물품 2면 외자 3이면 공사 5면 용역"
+    },
+    {
+     "name": "bsnsDivNm",
+     "name_ko": "업무구분명",
+     "description": "업무구분명"
+    },
+    {
+     "name": "orderYear",
+     "name_ko": "발주년도",
+     "description": "발주년도"
+    },
+    {
+     "name": "jrsdctnDivNm",
+     "name_ko": "소관구분명",
+     "description": "소관구분명"
+    },
+    {
+     "name": "cnstwkRgnNm",
+     "name_ko": "공사지역명",
+     "description": "발주계획의 공사지역명"
+    },
+    {
+     "name": "orderGovsplyMtrcst",
+     "name_ko": "발주관급자재비",
+     "description": "발주관급자재비(원화,원)"
+    },
+    {
+     "name": "usgCntnts",
+     "name_ko": "용도내용",
+     "description": "발주계획의 용도내용"
+    },
+    {
+     "name": "prdctClsfcNoNm",
+     "name_ko": "품명",
+     "description": "물품분류번호 8자리에 해당하는 물품의 한글이름"
+    },
+    {
+     "name": "specItemNm1",
+     "name_ko": "규격항목명1",
+     "description": "발주계획의 규격항목명1"
+    },
+    {
+     "name": "specItemNm3",
+     "name_ko": "규격항목명3",
+     "description": "발주계획의 규격항목명3"
+    },
+    {
+     "name": "specItemNm5",
+     "name_ko": "규격항목명5",
+     "description": "발주계획의 규격항목명5"
+    },
+    {
+     "name": "specItemCntnts1",
+     "name_ko": "규격항목내용1",
+     "description": "발주계획의 규격항목내용1"
+    },
+    {
+     "name": "specItemCntnts5",
+     "name_ko": "규격항목내용5",
+     "description": "발주계획의 규격항목내용5"
+    },
+    {
+     "name": "orderThtmContrctAmt",
+     "name_ko": "발주금차도급금액",
+     "description": "발주계획의 발주금차도급금액(원화,원)"
+    },
+    {
+     "name": "orderNtntrsAuxAmt",
+     "name_ko": "발주국고보조금액",
+     "description": "발주계획의 발주국고보조금액(원화,원)"
+    },
+    {
+     "name": "bsnsTyNm",
+     "name_ko": "업무유형명",
+     "description": "업무유형명"
+    },
+    {
+     "name": "orderMnth",
+     "name_ko": "발주월",
+     "description": "발주월 \"MM\""
+    },
+    {
+     "name": "bizNm",
+     "name_ko": "사업명",
+     "description": "발주계획의 사업명"
+    },
+    {
+     "name": "cntrctMthdNm",
+     "name_ko": "계약방법명",
+     "description": "발주계획의 계약방법명"
+    },
+    {
+     "name": "unit",
+     "name_ko": "단위",
+     "description": "발주계획의 수량단위"
+    },
+    {
+     "name": "sumOrderDolAmt",
+     "name_ko": "합계발주미화금액",
+     "description": "발주계획의 합계발주미화금액(달러)"
+    },
+    {
+     "name": "cnstwkPrdCntnts",
+     "name_ko": "공사기간내용",
+     "description": "발주계획의 공사기간내용"
+    },
+    {
+     "name": "dsgnDocRdngPlceNm",
+     "name_ko": "설계문서열람장소명",
+     "description": "발주계획의 설계서열람장소명"
+    },
+    {
+     "name": "orderInsttCd",
+     "name_ko": "발주기관코드",
+     "description": "발주기관코드는 행자부코드(행정자치부에서 부여한 기관코드)가 있는 경우 행자부코드가 행자부코드가 없는 경우 조달청에서 부여한 발주기관 코드가 표기됨"
+    },
+    {
+     "name": "orderInsttNm",
+     "name_ko": "발주기관명",
+     "description": "발주기관명"
+    },
+    {
+     "name": "orderPlanSno",
+     "name_ko": "발주계획순번",
+     "description": "발주계획순번"
+    },
+    {
+     "name": "specItemCntnts2",
+     "name_ko": "규격항목내용2",
+     "description": "발주계획의 규격항목내용2"
+    },
+    {
+     "name": "nticeDt",
+     "name_ko": "게시일시",
+     "description": "발주계획의 게시일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "dtilPrdctClsfcNoNm",
+     "name_ko": "세부품명",
+     "description": "세부품명번호 10자리에 대한 한글명"
+    },
+    {
+     "name": "prcrmntMethd",
+     "name_ko": "조달방식",
+     "description": "조달방식은 중앙조달과 자체조달로 구분됨"
+    },
+    {
+     "name": "sumOrderAmt",
+     "name_ko": "합계발주금액",
+     "description": "합계발주금액(원화,원)"
+    },
+    {
+     "name": "agrmntYn",
+     "name_ko": "협정여부",
+     "description": "발주계획의 협정여부"
+    },
+    {
+     "name": "ntceNticeYn",
+     "name_ko": "공고게시여부",
+     "description": "발주계획의 공고게시여부"
+    },
+    {
+     "name": "specCntnts",
+     "name_ko": "규격내용",
+     "description": "발주계획의 규격내용"
+    },
+    {
+     "name": "cnsttyDivNm",
+     "name_ko": "공종구분명",
+     "description": "발주계획의 공종구분명"
+    },
+    {
+     "name": "orderEtcAmt",
+     "name_ko": "발주기타금액",
+     "description": "발주기타금액(원화,원)"
+    },
+    {
+     "name": "dtilPrdctClsfcNo",
+     "name_ko": "세부품명번호",
+     "description": "품명에 대한 분류번호로서 10자리로 표시"
+    },
+    {
+     "name": "orderOrd",
+     "name_ko": "발주차수",
+     "description": "발주차수는 입찰공고의 입찰공고차수와 동일하게 관리됨, 입찰공고의 입찰공고차수가 변경되면 연관된 발주계획의 발주차수가 동일하게 변경됨"
+    },
+    {
+     "name": "specItemNm4",
+     "name_ko": "규격항목명4",
+     "description": "발주계획의 규격항목명4"
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "orderPlanUntyNo",
+     "name_ko": "발주계획통합번호",
+     "description": "업무구분코드(1)-업무유형코드(3)-발주년도(4)-기관코드(7)-발주계획순번(6) 로 구성됨"
+    },
+    {
+     "name": "rmrkCntnts",
+     "name_ko": "비고내용",
+     "description": "발주계획의 비고내용(담당부서 정보)"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 수",
+     "description": "페이지 수"
+    },
+    {
+     "name": "chgDt",
+     "name_ko": "변경일시",
+     "description": "발주계획의 변경일시 \"YYYY-MM-DD HH:MM:SS\""
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/OrderPlanSttusService/getOrderPlanSttusListServc?inqryDiv=1&orderBgnYm=201606&orderEndYm=201608&inqryBgnDt=201606010000&inqryEndDt=201606282359&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  },
+  {
+   "seq": 4,
+   "operation": "getOrderPlanSttusListFrgcpt",
+   "name_ko": "발주계획현황에 대한 외자조회",
+   "description": "검색조건을 조회구분, 발주년월범위, 게시일자범위, 발주기관코드, 발주기관명으로 하여 발주년도, 발주기관, 소관기관, 계약방법, 발주도급금액, 물품분류 정보, 규격항목정보 등 외자에 대한 발주계획현황 조회",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/ao/OrderPlanSttusService/getOrderPlanSttusListFrgcpt",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "orderEndYm",
+     "name_ko": "발주종료년월",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 6,
+     "sample": "202007",
+     "description": "검색하고자하는 발주년도, 발주월 기준 조회종료 “YYYYMM” * 입력값이 없을 경우 현재일로부터 한달기준 조회 조회구분이 1인 경우 필수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포탈에서 받은 인증키",
+     "description": "공공데이터포탈에서 받은 인증키"
+    },
+    {
+     "name": "inqryBgnDt",
+     "name_ko": "조회시작일시",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 12,
+     "sample": "202007010000",
+     "description": "검색하고자하는 게시일시 기준 조회시작 “YYYYMMDDHHMM” * 입력값이 없을 경우 현재일로 부터 하루기준 조회, 조회구분이 1인 경우 필수"
+    },
+    {
+     "name": "orderBgnYm",
+     "name_ko": "발주시작년월",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 6,
+     "sample": "202007",
+     "description": "검색하고자하는 발주년도, 발주월 기준 조회시작 “YYYYMM” * 입력값이 없을 경우 현재일로부터 한달기준 조회 조회구분이 1인 경우 필수"
+    },
+    {
+     "name": "inqryEndDt",
+     "name_ko": "조회종료일시",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 12,
+     "sample": "202007302359",
+     "description": "검색하고자하는 게시일시 기준 조회종료 “YYYYMMDDHHMM” * 입력값이 없을 경우 현재일로부터 하루기준 조회, 조회구분이 1인 경우 필수"
+    },
+    {
+     "name": "orderInsttNm",
+     "name_ko": "발주기관명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 200,
+     "description": "검색하고자하는 발주기관명 조회구분이 1인 경우 선택"
+    },
+    {
+     "name": "inqryDiv",
+     "name_ko": "조회구분",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 1,
+     "sample": "1",
+     "description": "검색하고자하는 조회구분 1. 발주년월, 게시일시 2. 발주계획통합번호"
+    },
+    {
+     "name": "orderPlanUntyNo",
+     "name_ko": "발주계획통합번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 30,
+     "sample": "2-1-2020-1371810-000002",
+     "description": "검색하고자하는 업무구분코드(1)-업무유형코드(3)-발주년도(4)-기관코드(7)-발주계획순번(6) 로 구성됨, 조회구분이 2인 경우 필수"
+    },
+    {
+     "name": "orderInsttCd",
+     "name_ko": "발주기관코드",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 7,
+     "sample": "1371810",
+     "description": "검색하고자하는 발주기관코드 조회구분이 1인 경우 선택"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "orderContrctAmt",
+     "name_ko": "발주도급금액",
+     "description": "발주도급금액(원화,원)"
+    },
+    {
+     "name": "specItemCntnts5",
+     "name_ko": "규격항목내용5",
+     "description": "발주계획의 규격항목내용5"
+    },
+    {
+     "name": "orderYear",
+     "name_ko": "발주년도",
+     "description": "발주년도"
+    },
+    {
+     "name": "prcrmntMethd",
+     "name_ko": "조달방식",
+     "description": "조달방식은 중앙조달과 자체조달로 구분됨"
+    },
+    {
+     "name": "bizNm",
+     "name_ko": "사업명",
+     "description": "발주계획의 사업명"
+    },
+    {
+     "name": "cnstwkRgnNm",
+     "name_ko": "공사지역명",
+     "description": "발주계획의 공사지역명"
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "데이터 총 개수",
+     "description": "데이터 총개수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 수",
+     "description": "페이지 수"
+    },
+    {
+     "name": "cnsttyDivNm",
+     "name_ko": "공종구분명",
+     "description": "발주계획의 공종구분명"
+    },
+    {
+     "name": "rcritRgstNo",
+     "name_ko": "모집등록번호",
+     "description": "발주계획의 모집등록번호"
+    },
+    {
+     "name": "rmrkCntnts",
+     "name_ko": "비고내용",
+     "description": "발주계획의 비고내용(담당부서 정보)"
+    },
+    {
+     "name": "sumOrderAmt",
+     "name_ko": "합계발주금액",
+     "description": "합계발주금액(원화,원)"
+    },
+    {
+     "name": "dtilPrdctClsfcNo",
+     "name_ko": "세부품명번호",
+     "description": "품명에 대한 분류번호로서 10자리로 표시"
+    },
+    {
+     "name": "orderOrd",
+     "name_ko": "발주차수",
+     "description": "발주차수는 입찰공고의 입찰공고차수와 동일하게 관리됨, 입찰공고의 입찰공고차수가 변경되면 연관된 발주계획의 발주차수가 동일하게 변경됨"
+    },
+    {
+     "name": "specItemCntnts1",
+     "name_ko": "규격항목내용1",
+     "description": "발주계획의 규격항목내용1"
+    },
+    {
+     "name": "dsgnDocRdngPlceNm",
+     "name_ko": "설계문서열람장소명",
+     "description": "발주계획의 설계서열람장소명"
+    },
+    {
+     "name": "bsnsDivCd",
+     "name_ko": "업무구분코드",
+     "description": "업무구분코드가 1이면 물품 2면 외자 3이면 공사 5면 용역"
+    },
+    {
+     "name": "cntrctMthdNm",
+     "name_ko": "계약방법명",
+     "description": "발주계획의 계약방법명"
+    },
+    {
+     "name": "ofclNm",
+     "name_ko": "담당자명",
+     "description": "발주계획의 담당자명"
+    },
+    {
+     "name": "telNo",
+     "name_ko": "전화번호",
+     "description": "발주계획의 전화번호"
+    },
+    {
+     "name": "qtyCntnts",
+     "name_ko": "수량내용",
+     "description": "발주계획의 수량내용"
+    },
+    {
+     "name": "sumOrderDolAmt",
+     "name_ko": "합계발주미화금액",
+     "description": "발주계획의 합계발주미화금액(달러)"
+    },
+    {
+     "name": "specItemNm2",
+     "name_ko": "규격항목명2",
+     "description": "발주계획의 규격항목명2"
+    },
+    {
+     "name": "specItemCntnts4",
+     "name_ko": "규격항목내용4",
+     "description": "발주계획의 규격항목내용4"
+    },
+    {
+     "name": "nticeDt",
+     "name_ko": "게시일시",
+     "description": "발주계획의 게시일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "dtilPrdctClsfcNoNm",
+     "name_ko": "세부품명",
+     "description": "세부품명번호 10자리에 대한 한글명"
+    },
+    {
+     "name": "specCntnts",
+     "name_ko": "규격내용",
+     "description": "발주계획의 규격내용"
+    },
+    {
+     "name": "bsnsTyNm",
+     "name_ko": "업무유형명",
+     "description": "업무유형명"
+    },
+    {
+     "name": "orderPlanSno",
+     "name_ko": "발주계획순번",
+     "description": "발주계획순번"
+    },
+    {
+     "name": "orderInsttNm",
+     "name_ko": "발주기관명",
+     "description": "발주기관명"
+    },
+    {
+     "name": "agrmntYn",
+     "name_ko": "협정여부",
+     "description": "발주계획의 협정여부"
+    },
+    {
+     "name": "prdctClsfcNo",
+     "name_ko": "물품분류번호",
+     "description": "품명에 대한 분류번호로서 8자리로 표시"
+    },
+    {
+     "name": "orderThtmContrctAmt",
+     "name_ko": "발주금차도급금액",
+     "description": "발주계획의 발주금차도급금액(원화,원)"
+    },
+    {
+     "name": "orderGovsplyMtrcst",
+     "name_ko": "발주관급자재비",
+     "description": "발주관급자재비(원화,원)"
+    },
+    {
+     "name": "deptNm",
+     "name_ko": "부서명",
+     "description": "발주계획의 담당부서명"
+    },
+    {
+     "name": "prdctClsfcNoNm",
+     "name_ko": "품명",
+     "description": "물품분류번호 8자리에 해당하는 물품의 한글이름"
+    },
+    {
+     "name": "cnstwkMngNo",
+     "name_ko": "공사관리번호",
+     "description": "발주계획의 공사관리번호"
+    },
+    {
+     "name": "specItemNm4",
+     "name_ko": "규격항목명4",
+     "description": "발주계획의 규격항목명4"
+    },
+    {
+     "name": "specItemCntnts2",
+     "name_ko": "규격항목내용2",
+     "description": "발주계획의 규격항목내용2"
+    },
+    {
+     "name": "bsnsTyCd",
+     "name_ko": "업무유형코드",
+     "description": "업무유형코드 1이면 신규, 2면 장기 나머지는 \"해당없음\""
+    },
+    {
+     "name": "specItemNm5",
+     "name_ko": "규격항목명5",
+     "description": "발주계획의 규격항목명5"
+    },
+    {
+     "name": "usgCntnts",
+     "name_ko": "용도내용",
+     "description": "발주계획의 용도내용"
+    },
+    {
+     "name": "specItemNm1",
+     "name_ko": "규격항목명1",
+     "description": "발주계획의 규격항목명1"
+    },
+    {
+     "name": "specItemNm3",
+     "name_ko": "규격항목명3",
+     "description": "발주계획의 규격항목명3"
+    },
+    {
+     "name": "specItemCntnts3",
+     "name_ko": "규격항목내용3",
+     "description": "발주계획의 규격항목내용3"
+    },
+    {
+     "name": "bdgtDivCd",
+     "name_ko": "예산구분코드",
+     "description": "발주계획의 예산구분코드"
+    },
+    {
+     "name": "dsgnDocRdngPrdCntnts",
+     "name_ko": "설계문서열람기간내용",
+     "description": "발주계획의 설계서열람기간내용"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "jrsdctnDivCd",
+     "name_ko": "소관구분코드",
+     "description": "소관구분코드 \n01 : 국가기관 \n02 : 지자체\n03 : 교육기관\n51 : 공기업\n52 : 준정부기관\n53 : 기타공공기관\n71 : 지방공기업\n72 : 기타기관\n81 : 지자체 출자출연기관"
+    },
+    {
+     "name": "jrsdctnDivNm",
+     "name_ko": "소관구분명",
+     "description": "소관구분명"
+    },
+    {
+     "name": "orderPlanUntyNo",
+     "name_ko": "발주계획통합번호",
+     "description": "업무구분코드(1)-업무유형코드(3)-발주년도(4)-기관코드(7)-발주계획순번(6) 로 구성됨"
+    },
+    {
+     "name": "cnstwkPrdCntnts",
+     "name_ko": "공사기간내용",
+     "description": "발주계획의 공사기간내용"
+    },
+    {
+     "name": "orderNtntrsAuxAmt",
+     "name_ko": "발주국고보조금액",
+     "description": "발주계획의 발주국고보조금액(원화,원)"
+    },
+    {
+     "name": "bidNtceNoList",
+     "name_ko": "입찰공고번호목록",
+     "description": "관련된 입찰공고번호 정보 \"입찰공고번호1,입찰공고번호2\""
+    },
+    {
+     "name": "bsnsDivNm",
+     "name_ko": "업무구분명",
+     "description": "업무구분명"
+    },
+    {
+     "name": "totlmngInsttNm",
+     "name_ko": "총괄기관명",
+     "description": "총괄기관"
+    },
+    {
+     "name": "orderMnth",
+     "name_ko": "발주월",
+     "description": "발주월 \"MM\""
+    },
+    {
+     "name": "orderInsttCd",
+     "name_ko": "발주기관코드",
+     "description": "발주기관코드는 행자부코드(행정자치부에서 부여한 기관코드)가 있는 경우 행자부코드가 행자부코드가 없는 경우 조달청에서 부여한 발주기관 코드가 표기됨"
+    },
+    {
+     "name": "orderEtcAmt",
+     "name_ko": "발주기타금액",
+     "description": "발주기타금액(원화,원)"
+    },
+    {
+     "name": "unit",
+     "name_ko": "단위",
+     "description": "발주계획의 수량단위"
+    },
+    {
+     "name": "ntceNticeYn",
+     "name_ko": "공고게시여부",
+     "description": "발주계획의 공고게시여부"
+    },
+    {
+     "name": "chgDt",
+     "name_ko": "변경일시",
+     "description": "발주계획의 변경일시 \"YYYY-MM-DD HH:MM:SS\""
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/OrderPlanSttusService/getOrderPlanSttusListFrgcpt?inqryDiv=1&orderBgnYm=201606&orderEndYm=201608&inqryBgnDt=201606010000&inqryEndDt=201606282359&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  },
+  {
+   "seq": 5,
+   "operation": "getOrderPlanSttusListThngPPSSrch",
+   "name_ko": "나라장터 검색조건에 의한 발주계획현황에 대한 물품조회",
+   "description": "검색조건을 발주시작년월, 발주종료년월, 게시일시, 발주기관코드, 발주기관명, 협정여부, 조달방식, 기관소재지, 세부품명번호, 사업명으로 하여 발주년도, 발주기관, 소관기관, 계약방법, 발주도급금액, 물품분류 정보, 규격항목정보 등 물품에 대한 발주계획현황 조회",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/ao/OrderPlanSttusService/getOrderPlanSttusListThngPPSSrch",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포탈에서 받은 인증키",
+     "description": "공공데이터포탈에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    },
+    {
+     "name": "orderBgnYm",
+     "name_ko": "발주시작년월",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 6,
+     "sample": "201606",
+     "description": "검색하고자하는 발주년도, 발주월 기준 조회시작 'YYYYMM'\n* 입력값이 없을 경우 현재일로부터 한달기준 조회"
+    },
+    {
+     "name": "orderEndYm",
+     "name_ko": "발주종료년월",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 6,
+     "sample": "201608",
+     "description": "검색하고자하는 발주년도, 발주월 기준 조회종료 'YYYYMM'\n* 입력값이 없을 경우 현재일로부터 한달기준 조회"
+    },
+    {
+     "name": "inqryBgnDt",
+     "name_ko": "조회시작일시",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 12,
+     "sample": "201606010000",
+     "description": "검색하고자하는 게시일시 기준 조회시작\n'YYYYMMDDHHmm'\n* 입력값이 없을 경우 현재일로 부터 하루기준 조회"
+    },
+    {
+     "name": "inqryEndDt",
+     "name_ko": "조회종료일시",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 12,
+     "sample": "201606282359",
+     "description": "검색하고자하는 게시일시 기준 조회종료 'YYYYMMDDHHmm'\n* 입력값이 없을 경우 현재일로부터 하루기준 조회"
+    },
+    {
+     "name": "orderInsttCd",
+     "name_ko": "발주기관코드",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 7,
+     "sample": "7000126",
+     "description": "검색하고자하는 발주기관코드"
+    },
+    {
+     "name": "orderInsttNm",
+     "name_ko": "발주기관명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 200,
+     "description": "검색하고자하는 발주기관명"
+    },
+    {
+     "name": "agrmntYn",
+     "name_ko": "협정여부",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 1,
+     "sample": "Y",
+     "description": "검색하고자하는 발주계획 협정여부"
+    },
+    {
+     "name": "prcrmntMethd",
+     "name_ko": "조달방식",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 20,
+     "sample": "자체조달",
+     "description": "검색하고자하는 조달방식 (중앙조달, 자체조달)"
+    },
+    {
+     "name": "insttLctNm",
+     "name_ko": "기관소재지명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 100,
+     "description": "검색하고자 하는 기관의 소재지"
+    },
+    {
+     "name": "dtilPrdctClsfcNo",
+     "name_ko": "세부품명번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 10,
+     "sample": "4110350201",
+     "description": "검색하고자하는 품명 분류번호"
+    },
+    {
+     "name": "bizNm",
+     "name_ko": "사업명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 400,
+     "description": "검색하고자하는 발주계획의 사업명"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "chgDt",
+     "name_ko": "변경일시",
+     "description": "발주계획의 변경일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "orderInsttCd",
+     "name_ko": "발주기관코드",
+     "description": "발주기관코드는\n행자부코드(행정자치부에서 부여한 기관코드)가 있는 경우 행자부코드가 행자부코드가 없는 경우 조달청에서 부여한 발주기관 코드가 표기됨"
+    },
+    {
+     "name": "orderInsttNm",
+     "name_ko": "발주기관명",
+     "description": "발주기관명"
+    },
+    {
+     "name": "agrmntYn",
+     "name_ko": "협정여부",
+     "description": "발주계획의 협정여부"
+    },
+    {
+     "name": "prcrmntMethd",
+     "name_ko": "조달방식",
+     "description": "조달방식은 중앙조달과 자체조달로 구분됨"
+    },
+    {
+     "name": "dtilPrdctClsfcNo",
+     "name_ko": "세부품명번호",
+     "description": "품명에 대한 분류번호로서 10자리로 표시"
+    },
+    {
+     "name": "bizNm",
+     "name_ko": "사업명",
+     "description": "발주계획의 사업명"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "데이터 총 개수",
+     "description": "데이터 총개수"
+    },
+    {
+     "name": "bsnsDivCd",
+     "name_ko": "업무구분코드",
+     "description": "업무구분코드가\n1이면 물품\n2면 외자\n3이면 공사\n5면 용역"
+    },
+    {
+     "name": "bsnsDivNm",
+     "name_ko": "업무구분명",
+     "description": "업무구분명"
+    },
+    {
+     "name": "bsnsTyCd",
+     "name_ko": "업무유형코드",
+     "description": "업무유형코드\n1이면 신규, 2면 장기 나머지는 \"해당없음\""
+    },
+    {
+     "name": "bsnsTyNm",
+     "name_ko": "업무유형명",
+     "description": "업무유형명"
+    },
+    {
+     "name": "orderYear",
+     "name_ko": "발주년도",
+     "description": "발주년도"
+    },
+    {
+     "name": "totlmngInsttNm",
+     "name_ko": "총괄기관명",
+     "description": "총괄기관명"
+    },
+    {
+     "name": "jrsdctnDivCd",
+     "name_ko": "소관구분코드",
+     "description": "소관구분코드 \n01 : 국가기관 \n02 : 지자체\n03 : 교육기관\n51 : 공기업\n52 : 준정부기관\n53 : 기타공공기관\n71 : 지방공기업\n72 : 기타기관\n81 : 지자체 출자출연기관"
+    },
+    {
+     "name": "jrsdctnDivNm",
+     "name_ko": "소관구분명",
+     "description": "소관구분명"
+    },
+    {
+     "name": "orderPlanSno",
+     "name_ko": "발주계획순번",
+     "description": "발주계획순번"
+    },
+    {
+     "name": "orderMnth",
+     "name_ko": "발주월",
+     "description": "발주월 \"MM\""
+    },
+    {
+     "name": "cnstwkRgnNm",
+     "name_ko": "공사지역명",
+     "description": "발주계획의 공사지역명"
+    },
+    {
+     "name": "cnsttyDivNm",
+     "name_ko": "공종구분명",
+     "description": "발주계획의 공종구분명"
+    },
+    {
+     "name": "cntrctMthdNm",
+     "name_ko": "계약방법명",
+     "description": "발주계획의 계약방법명"
+    },
+    {
+     "name": "orderContrctAmt",
+     "name_ko": "발주도급금액",
+     "description": "발주도급금액(원화,원)"
+    },
+    {
+     "name": "orderGovsplyMtrcst",
+     "name_ko": "발주관급자재비",
+     "description": "발주관급자재비(원화,원)"
+    },
+    {
+     "name": "orderEtcAmt",
+     "name_ko": "발주기타금액",
+     "description": "발주기타금액(원화,원)"
+    },
+    {
+     "name": "sumOrderAmt",
+     "name_ko": "합계발주금액",
+     "description": "합계발주금액(원화,원)"
+    },
+    {
+     "name": "deptNm",
+     "name_ko": "부서명",
+     "description": "발주계획의 담당부서명"
+    },
+    {
+     "name": "ofclNm",
+     "name_ko": "담당자명",
+     "description": "발주계획의 담당자명"
+    },
+    {
+     "name": "telNo",
+     "name_ko": "전화번호",
+     "description": "발주계획의 담당자 전화번호"
+    },
+    {
+     "name": "usgCntnts",
+     "name_ko": "용도내용",
+     "description": "발주계획의 용도내용"
+    },
+    {
+     "name": "qtyCntnts",
+     "name_ko": "수량내용",
+     "description": "발주계획의 수량내용"
+    },
+    {
+     "name": "unit",
+     "name_ko": "단위",
+     "description": "발주계획의 수량단위"
+    },
+    {
+     "name": "prdctClsfcNo",
+     "name_ko": "물품분류번호",
+     "description": "품명에 대한 분류번호로서 8자리로 표시"
+    },
+    {
+     "name": "prdctClsfcNoNm",
+     "name_ko": "품명",
+     "description": "물품분류번호 8자리에 해당하는 물품의 한글이름"
+    },
+    {
+     "name": "ntceNticeYn",
+     "name_ko": "공고게시여부",
+     "description": "발주계획의 공고게시여부"
+    },
+    {
+     "name": "cnstwkMngNo",
+     "name_ko": "공사관리번호",
+     "description": "발주계획의 공사관리번호"
+    },
+    {
+     "name": "orderOrd",
+     "name_ko": "발주차수",
+     "description": "발주차수는 입찰공고의 입찰공고차수와 동일하게 관리됨, 입찰공고의 입찰공고차수가 변경되면 연관된 발주계획의 발주차수가 동일하게 변경됨"
+    },
+    {
+     "name": "sumOrderDolAmt",
+     "name_ko": "합계발주미화금액",
+     "description": "발주계획의 합계발주미화금액(달러)"
+    },
+    {
+     "name": "rcritRgstNo",
+     "name_ko": "모집등록번호",
+     "description": "발주계획의 모집등록번호"
+    },
+    {
+     "name": "specItemNm1",
+     "name_ko": "규격항목명1",
+     "description": "발주계획의 규격항목명1"
+    },
+    {
+     "name": "specItemNm2",
+     "name_ko": "규격항목명2",
+     "description": "발주계획의 규격항목명2"
+    },
+    {
+     "name": "specItemNm3",
+     "name_ko": "규격항목명3",
+     "description": "발주계획의 규격항목명3"
+    },
+    {
+     "name": "specItemNm4",
+     "name_ko": "규격항목명4",
+     "description": "발주계획의 규격항목명4"
+    },
+    {
+     "name": "specItemNm5",
+     "name_ko": "규격항목명5",
+     "description": "발주계획의 규격항목명5"
+    },
+    {
+     "name": "specItemCntnts1",
+     "name_ko": "규격항목내용1",
+     "description": "발주계획의 규격항목내용1"
+    },
+    {
+     "name": "specItemCntnts2",
+     "name_ko": "규격항목내용2",
+     "description": "발주계획의 규격항목내용2"
+    },
+    {
+     "name": "specItemCntnts3",
+     "name_ko": "규격항목내용3",
+     "description": "발주계획의 규격항목내용3"
+    },
+    {
+     "name": "specItemCntnts4",
+     "name_ko": "규격항목내용4",
+     "description": "발주계획의 규격항목내용4"
+    },
+    {
+     "name": "specItemCntnts5",
+     "name_ko": "규격항목내용5",
+     "description": "발주계획의 규격항목내용5"
+    },
+    {
+     "name": "bdgtDivCd",
+     "name_ko": "예산구분코드",
+     "description": "발주계획의 예산구분코드"
+    },
+    {
+     "name": "cnstwkPrdCntnts",
+     "name_ko": "공사기간내용",
+     "description": "발주계획의 공사기간내용"
+    },
+    {
+     "name": "nticeDt",
+     "name_ko": "게시일시",
+     "description": "발주계획의 게시일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "orderThtmContrctAmt",
+     "name_ko": "발주금차도급금액",
+     "description": "발주계획의 발주금차도급금액(원화,원)"
+    },
+    {
+     "name": "orderNtntrsAuxAmt",
+     "name_ko": "발주국고보조금액",
+     "description": "발주계획의 발주국고보조금액(원화,원)"
+    },
+    {
+     "name": "dtilPrdctClsfcNoNm",
+     "name_ko": "세부품명",
+     "description": "세부품명번호 10자리에 대한 한글명"
+    },
+    {
+     "name": "specCntnts",
+     "name_ko": "규격내용",
+     "description": "발주계획의 규격내용"
+    },
+    {
+     "name": "dsgnDocRdngPlceNm",
+     "name_ko": "설계문서열람장소명",
+     "description": "발주계획의 설계서열람장소명"
+    },
+    {
+     "name": "dsgnDocRdngPrdCntnts",
+     "name_ko": "설계문서열람기간내용",
+     "description": "발주계획의 설계서열람기간내용"
+    },
+    {
+     "name": "rmrkCntnts",
+     "name_ko": "비고내용",
+     "description": "발주계획의 비고내용(담당부서 정보)"
+    },
+    {
+     "name": "orderPlanUntyNo",
+     "name_ko": "발주계획통합번호",
+     "description": "업무구분코드(1)-업무유형코드(3)-발주년도(4)-기관코드(7)-발주계획순번(6) 로 구성됨"
+    },
+    {
+     "name": "bidNtceNoList",
+     "name_ko": "입찰공고번호목록",
+     "description": "관련된 입찰공고번호 정보 \"입찰공고번호1,입찰공고번호2\""
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/OrderPlanSttusService/getOrderPlanSttusListThngPPSSrch?orderBgnYm=201606&orderEndYm=201606&inqryBgnDt=201606010000&inqryEndDt=201606282359&orderInsttCd=1270460&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  },
+  {
+   "seq": 6,
+   "operation": "getOrderPlanSttusListCnstwkPPSSrch",
+   "name_ko": "나라장터 검색조건에 의한 발주계획현황에 대한 공사조회",
+   "description": "검색조건을 발주시작년월, 발주종료년월, 게시일시, 발주기관코드, 발주기관명, 업무유형, 조달방식, 기관소재지, 공종, 사업명으로 하여 발주년도, 발주기관, 소관기관, 계약방법, 발주도급금액, 물품분류 정보, 규격항목정보 등 공사에 대한 발주계획현황 조회",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/ao/OrderPlanSttusService/getOrderPlanSttusListCnstwkPPSSrch",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포탈에서 받은 인증키",
+     "description": "공공데이터포탈에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    },
+    {
+     "name": "orderBgnYm",
+     "name_ko": "발주시작년월",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 6,
+     "sample": "201606",
+     "description": "검색하고자하는 발주년도, 발주월 기준 조회시작 'YYYYMM'\n* 입력값이 없을 경우 현재일로부터 한달기준 조회"
+    },
+    {
+     "name": "orderEndYm",
+     "name_ko": "발주종료년월",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 6,
+     "sample": "201608",
+     "description": "검색하고자하는 발주년도, 발주월 기준 조회종료 'YYYYMM'\n* 입력값이 없을 경우 현재일로부터 한달기준 조회"
+    },
+    {
+     "name": "inqryBgnDt",
+     "name_ko": "조회시작일시",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 12,
+     "sample": "201606010000",
+     "description": "검색하고자하는 게시일시 기준 조회시작\n'YYYYMMDDHHmm'\n* 입력값이 없을 경우 현재일로 부터 하루기준 조회"
+    },
+    {
+     "name": "inqryEndDt",
+     "name_ko": "조회종료일시",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 12,
+     "sample": "201606282359",
+     "description": "검색하고자하는 게시일시 기준 조회종료 'YYYYMMDDHHmm'\n* 입력값이 없을 경우 현재일로부터 하루기준 조회"
+    },
+    {
+     "name": "orderInsttCd",
+     "name_ko": "발주기관코드",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 7,
+     "sample": "8781000",
+     "description": "검색하고자하는 발주기관코드"
+    },
+    {
+     "name": "orderInsttNm",
+     "name_ko": "발주기관명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 200,
+     "description": "검색하고자하는 발주기관명"
+    },
+    {
+     "name": "bsnsTyCd",
+     "name_ko": "업무유형코드",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 3,
+     "sample": "1",
+     "description": "검색하고자하는 업무유형명\n업무유형코드 1이면 신규, 2면 장기 나머지는 \"해당없음\""
+    },
+    {
+     "name": "bsnsTyNm",
+     "name_ko": "업무유형명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 20,
+     "description": "검색하고자하는 업무유형명\n업무유형코드 1이면 신규, 2면 장기 나머지는 \"해당없음\""
+    },
+    {
+     "name": "prcrmntMethd",
+     "name_ko": "조달방식",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 20,
+     "sample": "자체조달",
+     "description": "검색하고자하는 조달방식 (중앙조달, 자체조달)"
+    },
+    {
+     "name": "insttLctNm",
+     "name_ko": "기관소재지명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 100,
+     "description": "검색하고자 하는 기관의 소재지"
+    },
+    {
+     "name": "cnsttyDivNm",
+     "name_ko": "공종구분명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 20,
+     "description": "검색하고자하는 발주계획의 공종구분명"
+    },
+    {
+     "name": "bizNm",
+     "name_ko": "사업명",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "description": "검색하고자하는 발주계획의 사업명"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "chgDt",
+     "name_ko": "변경일시",
+     "description": "발주계획의 변경일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "orderInsttCd",
+     "name_ko": "발주기관코드",
+     "description": "발주기관코드는\n행자부코드(행정자치부에서 부여한 기관코드)가 있는 경우 행자부코드가 행자부코드가 없는 경우 조달청에서 부여한 발주기관 코드가 표기됨"
+    },
+    {
+     "name": "orderInsttNm",
+     "name_ko": "발주기관명",
+     "description": "발주기관명"
+    },
+    {
+     "name": "bsnsTyCd",
+     "name_ko": "업무유형코드",
+     "description": "업무유형코드\n1이면 신규, 2면 장기 나머지는 \"해당없음\""
+    },
+    {
+     "name": "bsnsTyNm",
+     "name_ko": "업무유형명",
+     "description": "업무유형명"
+    },
+    {
+     "name": "prcrmntMethd",
+     "name_ko": "조달방식",
+     "description": "조달방식은 중앙조달과 자체조달로 구분됨"
+    },
+    {
+     "name": "cnsttyDivNm",
+     "name_ko": "공종구분명",
+     "description": "발주계획의 공종구분명"
+    },
+    {
+     "name": "bizNm",
+     "name_ko": "사업명",
+     "description": "발주계획의 사업명"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "데이터 총 개수",
+     "description": "데이터 총개수"
+    },
+    {
+     "name": "bsnsDivCd",
+     "name_ko": "업무구분코드",
+     "description": "업무구분코드가\n1이면 물품\n2면 외자\n3이면 공사\n5면 용역"
+    },
+    {
+     "name": "bsnsDivNm",
+     "name_ko": "업무구분명",
+     "description": "업무구분명"
+    },
+    {
+     "name": "orderYear",
+     "name_ko": "발주년도",
+     "description": "발주년도"
+    },
+    {
+     "name": "totlmngInsttNm",
+     "name_ko": "총괄기관명",
+     "description": "총괄기관명"
+    },
+    {
+     "name": "jrsdctnDivCd",
+     "name_ko": "소관구분코드",
+     "description": "소관구분코드 \n01 : 국가기관 \n02 : 지자체\n03 : 교육기관\n51 : 공기업\n52 : 준정부기관\n53 : 기타공공기관\n71 : 지방공기업\n72 : 기타기관\n81 : 지자체 출자출연기관"
+    },
+    {
+     "name": "jrsdctnDivNm",
+     "name_ko": "소관구분명",
+     "description": "소관구분명"
+    },
+    {
+     "name": "orderPlanSno",
+     "name_ko": "발주계획순번",
+     "description": "발주계획순번"
+    },
+    {
+     "name": "orderMnth",
+     "name_ko": "발주월",
+     "description": "발주월 \"MM\""
+    },
+    {
+     "name": "cnstwkRgnNm",
+     "name_ko": "공사지역명",
+     "description": "발주계획의 공사지역명"
+    },
+    {
+     "name": "cntrctMthdNm",
+     "name_ko": "계약방법명",
+     "description": "발주계획의 계약방법명"
+    },
+    {
+     "name": "orderContrctAmt",
+     "name_ko": "발주도급금액",
+     "description": "발주도급금액(원화,원)"
+    },
+    {
+     "name": "orderGovsplyMtrcst",
+     "name_ko": "발주관급자재비",
+     "description": "발주관급자재비(원화,원)"
+    },
+    {
+     "name": "orderEtcAmt",
+     "name_ko": "발주기타금액",
+     "description": "발주기타금액(원화,원)"
+    },
+    {
+     "name": "sumOrderAmt",
+     "name_ko": "합계발주금액",
+     "description": "합계발주금액(원화,원)"
+    },
+    {
+     "name": "deptNm",
+     "name_ko": "부서명",
+     "description": "발주계획의 담당부서명"
+    },
+    {
+     "name": "ofclNm",
+     "name_ko": "담당자명",
+     "description": "발주계획의 담당자명"
+    },
+    {
+     "name": "telNo",
+     "name_ko": "전화번호",
+     "description": "발주계획의 담당자 전화번호"
+    },
+    {
+     "name": "agrmntYn",
+     "name_ko": "협정여부",
+     "description": "발주계획의 협정여부"
+    },
+    {
+     "name": "usgCntnts",
+     "name_ko": "용도내용",
+     "description": "발주계획의 용도내용"
+    },
+    {
+     "name": "qtyCntnts",
+     "name_ko": "수량내용",
+     "description": "발주계획의 수량내용"
+    },
+    {
+     "name": "unit",
+     "name_ko": "단위",
+     "description": "발주계획의 수량단위"
+    },
+    {
+     "name": "prdctClsfcNo",
+     "name_ko": "물품분류번호",
+     "description": "품명에 대한 분류번호로서 8자리로 표시"
+    },
+    {
+     "name": "dtilPrdctClsfcNo",
+     "name_ko": "세부품명번호",
+     "description": "품명에 대한 분류번호로서 10자리로 표시"
+    },
+    {
+     "name": "prdctClsfcNoNm",
+     "name_ko": "품명",
+     "description": "물품분류번호 8자리에 해당하는 물품의 한글이름"
+    },
+    {
+     "name": "ntceNticeYn",
+     "name_ko": "공고게시여부",
+     "description": "발주계획의 공고게시여부"
+    },
+    {
+     "name": "cnstwkMngNo",
+     "name_ko": "공사관리번호",
+     "description": "발주계획의 공사관리번호"
+    },
+    {
+     "name": "orderOrd",
+     "name_ko": "발주차수",
+     "description": "발주차수는 입찰공고의 입찰공고차수와 동일하게 관리됨, 입찰공고의 입찰공고차수가 변경되면 연관된 발주계획의 발주차수가 동일하게 변경됨"
+    },
+    {
+     "name": "sumOrderDolAmt",
+     "name_ko": "합계발주미화금액",
+     "description": "발주계획의 합계발주미화금액(달러)"
+    },
+    {
+     "name": "rcritRgstNo",
+     "name_ko": "모집등록번호",
+     "description": "발주계획의 모집등록번호"
+    },
+    {
+     "name": "specItemNm1",
+     "name_ko": "규격항목명1",
+     "description": "발주계획의 규격항목명1"
+    },
+    {
+     "name": "specItemNm2",
+     "name_ko": "규격항목명2",
+     "description": "발주계획의 규격항목명2"
+    },
+    {
+     "name": "specItemNm3",
+     "name_ko": "규격항목명3",
+     "description": "발주계획의 규격항목명3"
+    },
+    {
+     "name": "specItemNm4",
+     "name_ko": "규격항목명4",
+     "description": "발주계획의 규격항목명4"
+    },
+    {
+     "name": "specItemNm5",
+     "name_ko": "규격항목명5",
+     "description": "발주계획의 규격항목명5"
+    },
+    {
+     "name": "specItemCntnts1",
+     "name_ko": "규격항목내용1",
+     "description": "발주계획의 규격항목내용1"
+    },
+    {
+     "name": "specItemCntnts2",
+     "name_ko": "규격항목내용2",
+     "description": "발주계획의 규격항목내용2"
+    },
+    {
+     "name": "specItemCntnts3",
+     "name_ko": "규격항목내용3",
+     "description": "발주계획의 규격항목내용3"
+    },
+    {
+     "name": "specItemCntnts4",
+     "name_ko": "규격항목내용4",
+     "description": "발주계획의 규격항목내용4"
+    },
+    {
+     "name": "specItemCntnts5",
+     "name_ko": "규격항목내용5",
+     "description": "발주계획의 규격항목내용5"
+    },
+    {
+     "name": "bdgtDivCd",
+     "name_ko": "예산구분코드",
+     "description": "발주계획의 예산구분코드"
+    },
+    {
+     "name": "cnstwkPrdCntnts",
+     "name_ko": "공사기간내용",
+     "description": "발주계획의 공사기간내용"
+    },
+    {
+     "name": "nticeDt",
+     "name_ko": "게시일시",
+     "description": "발주계획의 게시일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "orderThtmContrctAmt",
+     "name_ko": "발주금차도급금액",
+     "description": "발주계획의 발주금차도급금액(원화,원)"
+    },
+    {
+     "name": "orderNtntrsAuxAmt",
+     "name_ko": "발주국고보조금액",
+     "description": "발주계획의 발주국고보조금액(원화,원)"
+    },
+    {
+     "name": "dtilPrdctClsfcNoNm",
+     "name_ko": "세부품명",
+     "description": "세부품명번호 10자리에 대한 한글명"
+    },
+    {
+     "name": "specCntnts",
+     "name_ko": "규격내용",
+     "description": "발주계획의 규격내용"
+    },
+    {
+     "name": "dsgnDocRdngPlceNm",
+     "name_ko": "설계문서열람장소명",
+     "description": "발주계획의 설계서열람장소명"
+    },
+    {
+     "name": "dsgnDocRdngPrdCntnts",
+     "name_ko": "설계문서열람기간내용",
+     "description": "발주계획의 설계서열람기간내용"
+    },
+    {
+     "name": "rmrkCntnts",
+     "name_ko": "비고내용",
+     "description": "발주계획의 비고내용(담당부서 정보)"
+    },
+    {
+     "name": "orderPlanUntyNo",
+     "name_ko": "발주계획통합번호",
+     "description": "업무구분코드(1)-업무유형코드(3)-발주년도(4)-기관코드(7)-발주계획순번(6) 로 구성됨"
+    },
+    {
+     "name": "bidNtceNoList",
+     "name_ko": "입찰공고번호목록",
+     "description": "관련된 입찰공고번호 정보 \"입찰공고번호1,입찰공고번호2\""
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/OrderPlanSttusService/getOrderPlanSttusListCnstwkPPSSrch?orderBgnYm=201606&orderEndYm=201606&inqryBgnDt=201606010000&inqryEndDt=201606282359&bizNm=[REDACTED] 도심하천 생태복원사업 전기공사&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  },
+  {
+   "seq": 7,
+   "operation": "getOrderPlanSttusListServcPPSSrch",
+   "name_ko": "나라장터 검색조건에 의한 발주계획현황에 대한 용역조회",
+   "description": "검색조건을 발주시작년월, 발주종료년월, 게시일시, 발주기관코드, 발주기관명, 업무유형, 조달방식, 기관소재지, 공종, 사업명으로 하여 발주년도, 발주기관, 소관기관, 계약방법, 발주도급금액, 물품분류 정보, 규격항목정보 등 용역에 대한 발주계획현황 조회",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/ao/OrderPlanSttusService/getOrderPlanSttusListServcPPSSrch",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포탈에서 받은 인증키",
+     "description": "공공데이터포탈에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    },
+    {
+     "name": "orderBgnYm",
+     "name_ko": "발주시작년월",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 6,
+     "sample": "201606",
+     "description": "검색하고자하는 발주년도, 발주월 기준 조회시작 'YYYYMM'\n* 입력값이 없을 경우 현재일로부터 한달기준 조회"
+    },
+    {
+     "name": "orderEndYm",
+     "name_ko": "발주종료년월",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 6,
+     "sample": "201608",
+     "description": "검색하고자하는 발주년도, 발주월 기준 조회종료 'YYYYMM'\n* 입력값이 없을 경우 현재일로부터 한달기준 조회"
+    },
+    {
+     "name": "inqryBgnDt",
+     "name_ko": "조회시작일시",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 12,
+     "sample": "201606010000",
+     "description": "검색하고자하는 게시일시 기준 조회시작\n'YYYYMMDDHHmm'\n* 입력값이 없을 경우 현재일로 부터 하루기준 조회"
+    },
+    {
+     "name": "inqryEndDt",
+     "name_ko": "조회종료일시",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 12,
+     "sample": "201606282359",
+     "description": "검색하고자하는 게시일시 기준 조회종료 'YYYYMMDDHHmm'\n* 입력값이 없을 경우 현재일로부터 하루기준 조회"
+    },
+    {
+     "name": "orderInsttCd",
+     "name_ko": "발주기관코드",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 7,
+     "sample": "B551505",
+     "description": "검색하고자하는 발주기관코드"
+    },
+    {
+     "name": "orderInsttNm",
+     "name_ko": "발주기관명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 200,
+     "description": "검색하고자하는 발주기관명"
+    },
+    {
+     "name": "bsnsTyCd",
+     "name_ko": "업무유형코드",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 3,
+     "sample": "1",
+     "description": "검색하고자하는 업무유형코드\n업무유형코드 1이면 신규, 2면 장기 나머지는 \"해당없음\""
+    },
+    {
+     "name": "bsnsTyNm",
+     "name_ko": "업무유형명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 20,
+     "description": "검색하고자하는 업무유형명\n업무유형코드 1이면 신규, 2면 장기 나머지는 \"해당없음\""
+    },
+    {
+     "name": "prcrmntMethd",
+     "name_ko": "조달방식",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 20,
+     "sample": "자체조달",
+     "description": "검색하고자하는 조달방식 (중앙조달, 자체조달)"
+    },
+    {
+     "name": "insttLctNm",
+     "name_ko": "기관소재지명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 100,
+     "description": "검색하고자 하는 기관의 소재지"
+    },
+    {
+     "name": "cnsttyDivNm",
+     "name_ko": "공종구분명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 20,
+     "description": "검색하고자하는 발주계획의 공종구분명"
+    },
+    {
+     "name": "bizNm",
+     "name_ko": "사업명",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "description": "검색하고자하는 발주계획의 사업명"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "chgDt",
+     "name_ko": "변경일시",
+     "description": "발주계획의 변경일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "orderInsttCd",
+     "name_ko": "발주기관코드",
+     "description": "발주기관코드는 행자부코드(행정자치부에서 부여한 기관코드)가 있는 경우 행자부코드가 행자부코드가 없는 경우 조달청에서 부여한 발주기관 코드가 표기됨"
+    },
+    {
+     "name": "orderInsttNm",
+     "name_ko": "발주기관명",
+     "description": "발주기관명"
+    },
+    {
+     "name": "bsnsTyCd",
+     "name_ko": "업무유형코드",
+     "description": "업무유형코드 1이면 신규, 2면 장기 나머지는 \"해당없음\""
+    },
+    {
+     "name": "bsnsTyNm",
+     "name_ko": "업무유형명",
+     "description": "업무유형명"
+    },
+    {
+     "name": "prcrmntMethd",
+     "name_ko": "조달방식",
+     "description": "조달방식은 중앙조달과 자체조달로 구분됨"
+    },
+    {
+     "name": "cnsttyDivNm",
+     "name_ko": "공종구분명",
+     "description": "발주계획의 공종구분명"
+    },
+    {
+     "name": "bizNm",
+     "name_ko": "사업명",
+     "description": "발주계획의 사업명"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "데이터 총 개수",
+     "description": "데이터 총개수"
+    },
+    {
+     "name": "bsnsDivCd",
+     "name_ko": "업무구분코드",
+     "description": "업무구분코드가 1이면 물품, 2면 외자, 3이면 공사, 5면 용역"
+    },
+    {
+     "name": "bsnsDivNm",
+     "name_ko": "업무구분명",
+     "description": "업무구분명"
+    },
+    {
+     "name": "orderYear",
+     "name_ko": "발주년도",
+     "description": "발주년도"
+    },
+    {
+     "name": "totlmngInsttNm",
+     "name_ko": "총괄기관명",
+     "description": "총괄기관명"
+    },
+    {
+     "name": "jrsdctnDivCd",
+     "name_ko": "소관구분코드",
+     "description": "소관구분코드 \n01 : 국가기관 \n02 : 지자체\n03 : 교육기관\n51 : 공기업\n52 : 준정부기관\n53 : 기타공공기관\n71 : 지방공기업\n72 : 기타기관\n81 : 지자체 출자출연기관"
+    },
+    {
+     "name": "jrsdctnDivNm",
+     "name_ko": "소관구분명",
+     "description": "소관구분명"
+    },
+    {
+     "name": "orderPlanSno",
+     "name_ko": "발주계획순번",
+     "description": "발주계획순번"
+    },
+    {
+     "name": "orderMnth",
+     "name_ko": "발주월",
+     "description": "발주월 \"MM\""
+    },
+    {
+     "name": "cnstwkRgnNm",
+     "name_ko": "공사지역명",
+     "description": "발주계획의 공사지역명"
+    },
+    {
+     "name": "cntrctMthdNm",
+     "name_ko": "계약방법명",
+     "description": "발주계획의 계약방법명"
+    },
+    {
+     "name": "orderContrctAmt",
+     "name_ko": "발주도급금액",
+     "description": "발주도급금액(원화,원)"
+    },
+    {
+     "name": "orderGovsplyMtrcst",
+     "name_ko": "발주관급자재비",
+     "description": "발주관급자재비(원화,원)"
+    },
+    {
+     "name": "orderEtcAmt",
+     "name_ko": "발주기타금액",
+     "description": "발주기타금액(원화,원)"
+    },
+    {
+     "name": "sumOrderAmt",
+     "name_ko": "합계발주금액",
+     "description": "합계발주금액(원화,원)"
+    },
+    {
+     "name": "deptNm",
+     "name_ko": "부서명",
+     "description": "발주계획의 담당부서명"
+    },
+    {
+     "name": "ofclNm",
+     "name_ko": "담당자명",
+     "description": "발주계획의 담당자명"
+    },
+    {
+     "name": "telNo",
+     "name_ko": "전화번호",
+     "description": "발주계획의 담당자 전화번호"
+    },
+    {
+     "name": "agrmntYn",
+     "name_ko": "협정여부",
+     "description": "발주계획의 협정여부"
+    },
+    {
+     "name": "usgCntnts",
+     "name_ko": "용도내용",
+     "description": "발주계획의 용도내용"
+    },
+    {
+     "name": "qtyCntnts",
+     "name_ko": "수량내용",
+     "description": "발주계획의 수량내용"
+    },
+    {
+     "name": "unit",
+     "name_ko": "단위",
+     "description": "발주계획의 수량단위"
+    },
+    {
+     "name": "prdctClsfcNo",
+     "name_ko": "물품분류번호",
+     "description": "품명에 대한 분류번호로서 8자리로 표시"
+    },
+    {
+     "name": "dtilPrdctClsfcNo",
+     "name_ko": "세부품명번호",
+     "description": "품명에 대한 분류번호로서 10자리로 표시"
+    },
+    {
+     "name": "prdctClsfcNoNm",
+     "name_ko": "품명",
+     "description": "물품분류번호 8자리에 해당하는 물품의 한글이름"
+    },
+    {
+     "name": "ntceNticeYn",
+     "name_ko": "공고게시여부",
+     "description": "발주계획의 공고게시여부"
+    },
+    {
+     "name": "cnstwkMngNo",
+     "name_ko": "공사관리번호",
+     "description": "발주계획의 공사관리번호"
+    },
+    {
+     "name": "orderOrd",
+     "name_ko": "발주차수",
+     "description": "발주차수는 입찰공고의 입찰공고차수와 동일하게 관리됨, 입찰공고의 입찰공고차수가 변경되면 연관된 발주계획의 발주차수가 동일하게 변경됨"
+    },
+    {
+     "name": "sumOrderDolAmt",
+     "name_ko": "합계발주미화금액",
+     "description": "발주계획의 합계발주미화금액(달러)"
+    },
+    {
+     "name": "rcritRgstNo",
+     "name_ko": "모집등록번호",
+     "description": "발주계획의 모집등록번호"
+    },
+    {
+     "name": "specItemNm1",
+     "name_ko": "규격항목명1",
+     "description": "발주계획의 규격항목명1"
+    },
+    {
+     "name": "specItemNm2",
+     "name_ko": "규격항목명2",
+     "description": "발주계획의 규격항목명2"
+    },
+    {
+     "name": "specItemNm3",
+     "name_ko": "규격항목명3",
+     "description": "발주계획의 규격항목명3"
+    },
+    {
+     "name": "specItemNm4",
+     "name_ko": "규격항목명4",
+     "description": "발주계획의 규격항목명4"
+    },
+    {
+     "name": "specItemNm5",
+     "name_ko": "규격항목명5",
+     "description": "발주계획의 규격항목명5"
+    },
+    {
+     "name": "specItemCntnts1",
+     "name_ko": "규격항목내용1",
+     "description": "발주계획의 규격항목내용1"
+    },
+    {
+     "name": "specItemCntnts2",
+     "name_ko": "규격항목내용2",
+     "description": "발주계획의 규격항목내용2"
+    },
+    {
+     "name": "specItemCntnts3",
+     "name_ko": "규격항목내용3",
+     "description": "발주계획의 규격항목내용3"
+    },
+    {
+     "name": "specItemCntnts4",
+     "name_ko": "규격항목내용4",
+     "description": "발주계획의 규격항목내용4"
+    },
+    {
+     "name": "specItemCntnts5",
+     "name_ko": "규격항목내용5",
+     "description": "발주계획의 규격항목내용5"
+    },
+    {
+     "name": "bdgtDivCd",
+     "name_ko": "예산구분코드",
+     "description": "발주계획의 예산구분코드"
+    },
+    {
+     "name": "cnstwkPrdCntnts",
+     "name_ko": "공사기간내용",
+     "description": "발주계획의 공사기간내용"
+    },
+    {
+     "name": "nticeDt",
+     "name_ko": "게시일시",
+     "description": "발주계획의 게시일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "orderThtmContrctAmt",
+     "name_ko": "발주금차도급금액",
+     "description": "발주계획의 발주금차도급금액(원화,원)"
+    },
+    {
+     "name": "orderNtntrsAuxAmt",
+     "name_ko": "발주국고보조금액",
+     "description": "발주계획의 발주국고보조금액(원화,원)"
+    },
+    {
+     "name": "dtilPrdctClsfcNoNm",
+     "name_ko": "세부품명",
+     "description": "세부품명번호 10자리에 대한 한글명"
+    },
+    {
+     "name": "specCntnts",
+     "name_ko": "규격내용",
+     "description": "발주계획의 규격내용"
+    },
+    {
+     "name": "dsgnDocRdngPlceNm",
+     "name_ko": "설계문서열람장소명",
+     "description": "발주계획의 설계서열람장소명"
+    },
+    {
+     "name": "dsgnDocRdngPrdCntnts",
+     "name_ko": "설계문서열람기간내용",
+     "description": "발주계획의 설계서열람기간내용"
+    },
+    {
+     "name": "rmrkCntnts",
+     "name_ko": "비고내용",
+     "description": "발주계획의 비고내용(담당부서 정보)"
+    },
+    {
+     "name": "orderPlanUntyNo",
+     "name_ko": "발주계획통합번호",
+     "description": "업무구분코드(1)-업무유형코드(3)-발주년도(4)-기관코드(7)-발주계획순번(6) 로 구성됨"
+    },
+    {
+     "name": "bidNtceNoList",
+     "name_ko": "입찰공고번호목록",
+     "description": "관련된 입찰공고번호 정보 \"입찰공고번호1,입찰공고번호2\""
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/OrderPlanSttusService/getOrderPlanSttusListServcPPSSrch?orderBgnYm=201606&orderEndYm=201606&inqryBgnDt=201606010000&inqryEndDt=201606282359&bizNm=[REDACTED] 배수개선사업 세부설계 용역&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  },
+  {
+   "seq": 8,
+   "operation": "getOrderPlanSttusListFrgcptPPSSrch",
+   "name_ko": "나라장터 검색조건에 의한 발주계획현황에 대한 외자조회",
+   "description": "검색조건을 발주시작년월, 발주종료년월, 게시일시, 발주기관코드, 발주기관명, 업무유형, 조달방식, 기관소재지, 사업명으로 하여 발주년도, 발주기관, 소관기관, 계약방법, 발주도급금액, 물품분류 정보, 규격항목정보 등 외자에 대한 발주계획현황 조회",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/ao/OrderPlanSttusService/getOrderPlanSttusListFrgcptPPSSrch",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포탈에서 받은 인증키",
+     "description": "공공데이터포탈에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    },
+    {
+     "name": "orderBgnYm",
+     "name_ko": "발주시작년월",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 6,
+     "sample": "201606",
+     "description": "검색하고자하는 발주년도, 발주월 기준 조회시작 'YYYYMM'\n* 입력값이 없을 경우 현재일로부터 한달기준 조회"
+    },
+    {
+     "name": "orderEndYm",
+     "name_ko": "발주종료년월",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 6,
+     "sample": "201608",
+     "description": "검색하고자하는 발주년도, 발주월 기준 조회종료 'YYYYMM'\n* 입력값이 없을 경우 현재일로부터 한달기준 조회"
+    },
+    {
+     "name": "inqryBgnDt",
+     "name_ko": "조회시작일시",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 12,
+     "sample": "201606010000",
+     "description": "검색하고자하는 게시일시 기준 조회시작\n'YYYYMMDDHHmm'\n* 입력값이 없을 경우 현재일로 부터 하루기준 조회"
+    },
+    {
+     "name": "inqryEndDt",
+     "name_ko": "조회종료일시",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 12,
+     "sample": "201606282359",
+     "description": "검색하고자하는 게시일시 기준 조회종료 'YYYYMMDDHHmm'\n* 입력값이 없을 경우 현재일로부터 하루기준 조회"
+    },
+    {
+     "name": "orderInsttCd",
+     "name_ko": "발주기관코드",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 7,
+     "sample": "B350021",
+     "description": "검색하고자하는 발주기관코드"
+    },
+    {
+     "name": "orderInsttNm",
+     "name_ko": "발주기관명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 200,
+     "description": "검색하고자하는 발주기관명"
+    },
+    {
+     "name": "bsnsTyCd",
+     "name_ko": "업무유형코드",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 3,
+     "sample": "1",
+     "description": "검색하고자하는 업무유형명\n업무유형코드 1이면 신규, 2면 장기 나머지는 \"해당없음\""
+    },
+    {
+     "name": "bsnsTyNm",
+     "name_ko": "업무유형명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 20,
+     "description": "검색하고자하는 업무유형명\n업무유형코드 1이면 신규, 2면 장기 나머지는 \"해당없음\""
+    },
+    {
+     "name": "prcrmntMethd",
+     "name_ko": "조달방식",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 20,
+     "sample": "자체조달",
+     "description": "검색하고자하는 조달방식 (중앙조달, 자체조달)"
+    },
+    {
+     "name": "insttLctNm",
+     "name_ko": "기관소재지명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 100,
+     "description": "검색하고자 하는 기관의 소재지"
+    },
+    {
+     "name": "bizNm",
+     "name_ko": "사업명",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "description": "검색하고자하는 발주계획의 사업명"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "chgDt",
+     "name_ko": "변경일시",
+     "description": "발주계획의 변경일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "orderInsttCd",
+     "name_ko": "발주기관코드",
+     "description": "발주기관코드는 행자부코드(행정자치부에서 부여한 기관코드)가 있는 경우 행자부코드가 행자부코드가 없는 경우 조달청에서 부여한 발주기관 코드가 표기됨"
+    },
+    {
+     "name": "orderInsttNm",
+     "name_ko": "발주기관명",
+     "description": "발주기관명"
+    },
+    {
+     "name": "bsnsTyCd",
+     "name_ko": "업무유형코드",
+     "description": "업무유형코드 1이면 신규, 2면 장기 나머지는 \"해당없음\""
+    },
+    {
+     "name": "bsnsTyNm",
+     "name_ko": "업무유형명",
+     "description": "업무유형명"
+    },
+    {
+     "name": "prcrmntMethd",
+     "name_ko": "조달방식",
+     "description": "조달방식은 중앙조달과 자체조달로 구분됨"
+    },
+    {
+     "name": "bizNm",
+     "name_ko": "사업명",
+     "description": "발주계획의 사업명"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "데이터 총 개수",
+     "description": "데이터 총개수"
+    },
+    {
+     "name": "bsnsDivCd",
+     "name_ko": "업무구분코드",
+     "description": "업무구분코드가 1이면 물품, 2면 외자, 3이면 공사, 5면 용역"
+    },
+    {
+     "name": "bsnsDivNm",
+     "name_ko": "업무구분명",
+     "description": "업무구분명"
+    },
+    {
+     "name": "orderYear",
+     "name_ko": "발주년도",
+     "description": "발주년도"
+    },
+    {
+     "name": "totlmngInsttNm",
+     "name_ko": "총괄기관명",
+     "description": "총괄기관명"
+    },
+    {
+     "name": "jrsdctnDivCd",
+     "name_ko": "소관구분코드",
+     "description": "소관구분코드 \n01 : 국가기관 \n02 : 지자체\n03 : 교육기관\n51 : 공기업\n52 : 준정부기관\n53 : 기타공공기관\n71 : 지방공기업\n72 : 기타기관\n81 : 지자체 출자출연기관"
+    },
+    {
+     "name": "jrsdctnDivNm",
+     "name_ko": "소관구분명",
+     "description": "소관구분명"
+    },
+    {
+     "name": "orderPlanSno",
+     "name_ko": "발주계획순번",
+     "description": "발주계획순번"
+    },
+    {
+     "name": "orderMnth",
+     "name_ko": "발주월",
+     "description": "발주월 \"MM\""
+    },
+    {
+     "name": "cnstwkRgnNm",
+     "name_ko": "공사지역명",
+     "description": "발주계획의 공사지역명"
+    },
+    {
+     "name": "cnsttyDivNm",
+     "name_ko": "공종구분명",
+     "description": "발주계획의 공종구분명"
+    },
+    {
+     "name": "cntrctMthdNm",
+     "name_ko": "계약방법명",
+     "description": "발주계획의 계약방법명"
+    },
+    {
+     "name": "orderContrctAmt",
+     "name_ko": "발주도급금액",
+     "description": "발주도급금액(원화,원)"
+    },
+    {
+     "name": "orderGovsplyMtrcst",
+     "name_ko": "발주관급자재비",
+     "description": "발주관급자재비(원화,원)"
+    },
+    {
+     "name": "orderEtcAmt",
+     "name_ko": "발주기타금액",
+     "description": "발주기타금액(원화,원)"
+    },
+    {
+     "name": "sumOrderAmt",
+     "name_ko": "합계발주금액",
+     "description": "합계발주금액(원화,원)"
+    },
+    {
+     "name": "deptNm",
+     "name_ko": "부서명",
+     "description": "발주계획의 담당부서명"
+    },
+    {
+     "name": "ofclNm",
+     "name_ko": "담당자명",
+     "description": "발주계획의 담당자명"
+    },
+    {
+     "name": "telNo",
+     "name_ko": "전화번호",
+     "description": "발주계획의 담당자 전화번호"
+    },
+    {
+     "name": "agrmntYn",
+     "name_ko": "협정여부",
+     "description": "발주계획의 협정여부"
+    },
+    {
+     "name": "usgCntnts",
+     "name_ko": "용도내용",
+     "description": "발주계획의 용도내용"
+    },
+    {
+     "name": "qtyCntnts",
+     "name_ko": "수량내용",
+     "description": "발주계획의 수량내용"
+    },
+    {
+     "name": "unit",
+     "name_ko": "단위",
+     "description": "발주계획의 수량단위"
+    },
+    {
+     "name": "prdctClsfcNo",
+     "name_ko": "물품분류번호",
+     "description": "품명에 대한 분류번호로서 8자리로 표시"
+    },
+    {
+     "name": "dtilPrdctClsfcNo",
+     "name_ko": "세부품명번호",
+     "description": "품명에 대한 분류번호로서 10자리로 표시"
+    },
+    {
+     "name": "prdctClsfcNoNm",
+     "name_ko": "품명",
+     "description": "물품분류번호 8자리에 해당하는 물품의 한글이름"
+    },
+    {
+     "name": "ntceNticeYn",
+     "name_ko": "공고게시여부",
+     "description": "발주계획의 공고게시여부"
+    },
+    {
+     "name": "cnstwkMngNo",
+     "name_ko": "공사관리번호",
+     "description": "발주계획의 공사관리번호"
+    },
+    {
+     "name": "orderOrd",
+     "name_ko": "발주차수",
+     "description": "발주차수는 입찰공고의 입찰공고차수와 동일하게 관리됨, 입찰공고의 입찰공고차수가 변경되면 연관된 발주계획의 발주차수가 동일하게 변경됨"
+    },
+    {
+     "name": "sumOrderDolAmt",
+     "name_ko": "합계발주미화금액",
+     "description": "발주계획의 합계발주미화금액(달러)"
+    },
+    {
+     "name": "rcritRgstNo",
+     "name_ko": "모집등록번호",
+     "description": "발주계획의 모집등록번호"
+    },
+    {
+     "name": "specItemNm1",
+     "name_ko": "규격항목명1",
+     "description": "발주계획의 규격항목명1"
+    },
+    {
+     "name": "specItemNm2",
+     "name_ko": "규격항목명2",
+     "description": "발주계획의 규격항목명2"
+    },
+    {
+     "name": "specItemNm3",
+     "name_ko": "규격항목명3",
+     "description": "발주계획의 규격항목명3"
+    },
+    {
+     "name": "specItemNm4",
+     "name_ko": "규격항목명4",
+     "description": "발주계획의 규격항목명4"
+    },
+    {
+     "name": "specItemNm5",
+     "name_ko": "규격항목명5",
+     "description": "발주계획의 규격항목명5"
+    },
+    {
+     "name": "specItemCntnts1",
+     "name_ko": "규격항목내용1",
+     "description": "발주계획의 규격항목내용1"
+    },
+    {
+     "name": "specItemCntnts2",
+     "name_ko": "규격항목내용2",
+     "description": "발주계획의 규격항목내용2"
+    },
+    {
+     "name": "specItemCntnts3",
+     "name_ko": "규격항목내용3",
+     "description": "발주계획의 규격항목내용3"
+    },
+    {
+     "name": "specItemCntnts4",
+     "name_ko": "규격항목내용4",
+     "description": "발주계획의 규격항목내용4"
+    },
+    {
+     "name": "specItemCntnts5",
+     "name_ko": "규격항목내용5",
+     "description": "발주계획의 규격항목내용5"
+    },
+    {
+     "name": "bdgtDivCd",
+     "name_ko": "예산구분코드",
+     "description": "발주계획의 예산구분코드"
+    },
+    {
+     "name": "cnstwkPrdCntnts",
+     "name_ko": "공사기간내용",
+     "description": "발주계획의 공사기간내용"
+    },
+    {
+     "name": "nticeDt",
+     "name_ko": "게시일시",
+     "description": "발주계획의 게시일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "orderThtmContrctAmt",
+     "name_ko": "발주금차도급금액",
+     "description": "발주계획의 발주금차도급금액(원화,원)"
+    },
+    {
+     "name": "orderNtntrsAuxAmt",
+     "name_ko": "발주국고보조금액",
+     "description": "발주계획의 발주국고보조금액(원화,원)"
+    },
+    {
+     "name": "dtilPrdctClsfcNoNm",
+     "name_ko": "세부품명",
+     "description": "세부품명번호 10자리에 대한 한글명"
+    },
+    {
+     "name": "specCntnts",
+     "name_ko": "규격내용",
+     "description": "발주계획의 규격내용"
+    },
+    {
+     "name": "dsgnDocRdngPlceNm",
+     "name_ko": "설계문서열람장소명",
+     "description": "발주계획의 설계서열람장소명"
+    },
+    {
+     "name": "dsgnDocRdngPrdCntnts",
+     "name_ko": "설계문서열람기간내용",
+     "description": "발주계획의 설계서열람기간내용"
+    },
+    {
+     "name": "rmrkCntnts",
+     "name_ko": "비고내용",
+     "description": "발주계획의 비고내용(담당부서 정보)"
+    },
+    {
+     "name": "orderPlanUntyNo",
+     "name_ko": "발주계획통합번호",
+     "description": "업무구분코드(1)-업무유형코드(3)-발주년도(4)-기관코드(7)-발주계획순번(6) 로 구성됨"
+    },
+    {
+     "name": "bidNtceNoList",
+     "name_ko": "입찰공고번호목록",
+     "description": "관련된 입찰공고번호 정보 \"입찰공고번호1,입찰공고번호2\""
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/OrderPlanSttusService/getOrderPlanSttusListFrgcptPPSSrch?orderBgnYm=201606&orderEndYm=201606&inqryBgnDt=201606010000&inqryEndDt=201606282359&bizNm=[REDACTED] 전위분석 프로그램[GLP APD(Action Potential Duration) Software system]&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  }
+ ]
+}

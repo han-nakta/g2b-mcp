@@ -1,0 +1,1077 @@
+{
+ "source": "data.g2b.go.kr 조달데이터허브 > 데이터이용안내 > 오픈API 목록/상세",
+ "source_url": "https://data.g2b.go.kr/",
+ "oapi_srvc_no": "00003",
+ "service": {
+  "name": "나라장터 계약과정통합공개서비스(CntrctProcssIntgOpenService)",
+  "name_en": "CntrctProcssIntgOpenService",
+  "formats": "XML,JSON",
+  "service_type": "REST",
+  "registered": "20161026",
+  "updated": "20240830",
+  "approval": {
+   "development": "자동승인",
+   "production": "자동승인"
+  },
+  "business_area": "물품,일반용역,기술용역,공사",
+  "stage": "발주,입찰,계약",
+  "description": "나라장터 제공되는 계약과정통합공개를 구현한 서비스로 물품,외자,용역,공사 업무구분에 대하여 사용자가 [입찰공고번호,사전규격등록번호,발주계획번호,조달요청번호] 중 한 번호를 알고 있는 경우 해당 입찰공고의 진행과정 정보(사전규격정보,입찰공고정보,낙찰정보,계약정보목록 등)를 조회하는 서비스",
+  "reference_docs": []
+ },
+ "messages": [
+  {
+   "code": "01",
+   "name": "Application Error",
+   "category": "제공자시스템에러",
+   "description": "제공기관 서비스 제공 상태가 원할하지 않습니다.",
+   "action": "서비스 제공기관의 관리자에게 문의하시기 바랍니다."
+  },
+  {
+   "code": "02",
+   "name": "DB Error",
+   "category": "제공자시스템에러",
+   "description": "제공기관 서비스 제공 상태가 원할하지 않습니다.",
+   "action": "서비스 제공기관의 관리자에게 문의하시기 바랍니다."
+  },
+  {
+   "code": "03",
+   "name": "No Data",
+   "category": "제공자시스템에러",
+   "description": "데이터없음 에러",
+   "action": ""
+  },
+  {
+   "code": "04",
+   "name": "HTTP Error",
+   "category": "제공자시스템에러",
+   "description": "제공기관 서비스 제공 상태가 원할하지 않습니다.",
+   "action": "서비스 제공기관의 관리자에게 문의하시기 바랍니다."
+  },
+  {
+   "code": "05",
+   "name": "service time out",
+   "category": "제공자시스템에러",
+   "description": "제공기관 서비스 제공 상태가 원할하지 않습니다.",
+   "action": "서비스 제공기관의 관리자에게 문의하시기 바랍니다."
+  },
+  {
+   "code": "06",
+   "name": "날짜Format 에러",
+   "category": "제공자시스템에러",
+   "description": "날짜 Default, Format Error",
+   "action": "날짜형식을 확인 하시기 바랍니다."
+  },
+  {
+   "code": "07",
+   "name": "입력범위값 초과 에러",
+   "category": "제공자시스템에러",
+   "description": "요청하신 OpenAPI의 파라미터 입력값 범위가 초과 되었습니다.",
+   "action": "기술문서를 다시 한번 확인하여 주시기 바랍니다."
+  },
+  {
+   "code": "08",
+   "name": "필수값 입력 에러",
+   "category": "제공자시스템에러",
+   "description": "요청하신 OpenAPI의 필수 파라미터가 누락되었습니다.",
+   "action": "기술문서를 다시 한번 확인하여 주시기 바랍니다."
+  },
+  {
+   "code": "10",
+   "name": "잘못된 요청 파라메터 에러",
+   "category": "요청메세지에러",
+   "description": "OpenAPI 요청시 ServiceKey 파라미터가 없음",
+   "action": "OpenAPI 요청 URL을 확인하시기 바랍니다."
+  },
+  {
+   "code": "11",
+   "name": "필수요청 파라메터가 없음",
+   "category": "요청메세지에러",
+   "description": "요청하신 OpenAPI의 필수 파라미터가 누락되었습니다.",
+   "action": "기술문서를 다시 한번 확인하시어 주시기 바랍니다."
+  },
+  {
+   "code": "12",
+   "name": "해당 오픈API서비스가 없거나 폐기됨",
+   "category": "요청메세지에러",
+   "description": "OpenAPI 호출시 URL이 잘못됨",
+   "action": "제공기관 관리자에게 폐기된 서비스인지 확인바랍니다.\n폐기된 서비스가 아니면 개발가이드에서 OpenAPI요청 URL을 다시 확인하시기 바랍니다."
+  },
+  {
+   "code": "20",
+   "name": "서비스 접근거부",
+   "category": "서비스정책위반에러",
+   "description": "활용승인이 되지 않은 OpenAPI호출",
+   "action": "OpenAPI활용신청정보의 승인상태를 확인하시기 바랍니다."
+  },
+  {
+   "code": "21",
+   "name": "일시적으로 사용할 수 없는 서비스 키",
+   "category": "서비스정책위반에러",
+   "description": "일시적으로 사용할 수 없는 서비스 키",
+   "action": "일시적으로 사용할 수 없는 서비스 키"
+  },
+  {
+   "code": "22",
+   "name": "서비스 요청제한횟수 초과에러(일별 요청한도 등)",
+   "category": "서비스정책위반에러",
+   "description": "일일 활용건수가 초과함(활용건수 증가 필요)",
+   "action": "OpenAPI활용신청정보의 서비스 상세기능별 일일 트래픽량을 확인하시기 바랍니다."
+  },
+  {
+   "code": "30",
+   "name": "등록되지 않는 서비스 키",
+   "category": "유효하지않은서비스키",
+   "description": "잘못된 서비스키를 사용하였거나 서비스키를 URL인코딩하지 않음",
+   "action": "OpenAPI활용신청정보의 발급받은 서비스키를 다시 확인하시기 바랍니다."
+  },
+  {
+   "code": "31",
+   "name": "기한만료된 서비스 키",
+   "category": "유효하지않은서비스키",
+   "description": "OpenAPI 사용기간이 만료됨",
+   "action": "OpenAPI 활용신청정보의 활용기간을 확인합니다."
+  },
+  {
+   "code": "32",
+   "name": "등록되지 않은 IP주소",
+   "category": "유효하지않은서비스키",
+   "description": "활용신청한 서버의 IP와 실제 OpenAPI호출한 서버가 다를 경우",
+   "action": "OpenAPI 활용신청정보의 등록된 도메인명이나 IP주소를 다시 확인합니다."
+  }
+ ],
+ "operation_count": 4,
+ "operations": [
+  {
+   "seq": 1,
+   "operation": "getCntrctProcssIntgOpenFrgcpt",
+   "name_ko": "계약과정통합공개정보에 대한 외자조회",
+   "description": "사용자가 [입찰공고번호,사전규격등록번호,발주계획번호,조달요청번호] 중 한 번호를 알고 있는 경우 해당 외자입찰공고의 업무 진행과정<br/>\n(발주계획번호,사업명,발주기관명,사전규격등록번호,입찰공고명,낙찰업체명,낙찰금액,낙찰률,계약번호,계약건명 등)을 조회<br/>\n단, 입찰공고번호는 입찰공고차수를 입력하지 않아도 관련 공고 정보조회 가능",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/ao/CntrctProcssIntgOpenService/getCntrctProcssIntgOpenFrgcpt",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "inqryDiv",
+     "name_ko": "조회구분",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 1,
+     "sample": "1",
+     "description": "검색하고자 하는 조회구분\r\n1.입찰공고번호(선택: 입찰공고차수)\r\n2.사전규격등록번호\r\n3.발주계획번호\r\n4.조달요청번호"
+    },
+    {
+     "name": "bidNtceNo",
+     "name_ko": "입찰공고번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 11,
+     "sample": "20160312130",
+     "description": "검색하고자 하는 입찰공고번호(조회구분 1인 경우 필수"
+    },
+    {
+     "name": "bidNtceOrd",
+     "name_ko": "입찰공고차수",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 2,
+     "description": "검색하고자 하는 입찰공고번호에 따른 공고 차수 (조회구분 1인 경우 선택"
+    },
+    {
+     "name": "bfSpecRgstNo",
+     "name_ko": "사전규격등록번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 10,
+     "sample": "337425",
+     "description": "검색하고자 하는 입찰공고내역의 사전규격등록번호(조회구분 2인 경우 필수)"
+    },
+    {
+     "name": "orderPlanNo",
+     "name_ko": "발주계획번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 40,
+     "sample": "2-1-2016-1192266-000001",
+     "description": "검색하고자 하는 입찰공고내역의 발주계획번호 (조회구분 3인 경우 필수)"
+    },
+    {
+     "name": "prcrmntReqNo",
+     "name_ko": "조달요청번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 13,
+     "sample": "16GA0289",
+     "description": "검색하고자 하는 입찰공고내역의 조달요청번호(조회구분 4인 경우 필수"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "bidNtceNo",
+     "name_ko": "입찰공고번호",
+     "description": "입찰에 대한 공고번호"
+    },
+    {
+     "name": "bidNtceOrd",
+     "name_ko": "입찰공고차수",
+     "description": "입찰공고번호에 따른 공고 차수"
+    },
+    {
+     "name": "bfSpecRgstNo",
+     "name_ko": "사전규격등록번호",
+     "description": "사전규격 등록번호"
+    },
+    {
+     "name": "orderPlanNo",
+     "name_ko": "발주계획번호",
+     "description": "발주계획번호는 업무구분코드(1)-업무유형코드(3)-발주년도(4)-기관코드(7)-발주차수(2)로 구성(발주차수를 제외하면 발주계획통합번호임)"
+    },
+    {
+     "name": "prcrmntReqNo",
+     "name_ko": "조달요청번호",
+     "description": "조달요청번호"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "전체 결과 수",
+     "description": "전체 결과 수"
+    },
+    {
+     "name": "orderPlanUntyNo",
+     "name_ko": "발주계획통합번호",
+     "description": "발주계획통합번호는 발주계획번호에서 발주차수(2)를 제외한 번호임"
+    },
+    {
+     "name": "orderBizNm",
+     "name_ko": "발주사업명",
+     "description": "발주사업에 대한 사업 명"
+    },
+    {
+     "name": "orderInsttNm",
+     "name_ko": "발주기관명",
+     "description": "발주기관의 명"
+    },
+    {
+     "name": "orderYm",
+     "name_ko": "발주년월",
+     "description": "발주 년월 \"YYYY-MM\""
+    },
+    {
+     "name": "prcrmntMethdNm",
+     "name_ko": "조달방식명",
+     "description": "조달 방식에 대한 명"
+    },
+    {
+     "name": "cntrctCnclsMthdNm",
+     "name_ko": "계약체결방법명",
+     "description": "계약체결방법에 대한 명"
+    },
+    {
+     "name": "bfSpecBizNm",
+     "name_ko": "사전규격사업명",
+     "description": "사전규격 사업명"
+    },
+    {
+     "name": "bfSpecDminsttNm",
+     "name_ko": "사전규격수요기관명",
+     "description": "사전규격 수요기관명"
+    },
+    {
+     "name": "bfSpecNtceInsttNm",
+     "name_ko": "사전규격공고기관명",
+     "description": "사전규격 공고기관명"
+    },
+    {
+     "name": "opninRgstClseDt",
+     "name_ko": "의견등록마감일시",
+     "description": "의견등록 마감일시 \"YYYY-MM-DD HH:MM\""
+    },
+    {
+     "name": "bidNtceNm",
+     "name_ko": "입찰공고명",
+     "description": "입찰공고의 명"
+    },
+    {
+     "name": "bidDminsttNm",
+     "name_ko": "입찰수요기관명",
+     "description": "입찰공고 수요기관 명"
+    },
+    {
+     "name": "bidMthdNm",
+     "name_ko": "입찰방법명",
+     "description": "입찰방법명\r\n예) 직찰, 우편, 상시"
+    },
+    {
+     "name": "bidNtceDt",
+     "name_ko": "입찰공고일시",
+     "description": "입찰 공고 일시 \"YYYY-MM-DD HH:MM\""
+    },
+    {
+     "name": "bidwinrInfoList",
+     "name_ko": "낙찰자정보목록",
+     "description": "낙찰정보 [순번^낙찰업체명^낙찰업체사업자번호^대표자명^낙찰금액(원화,원)^낙찰률^참가업체수^개찰일시(YYYY-MM-DD HH:MM)]"
+    },
+    {
+     "name": "cntrctInfoList",
+     "name_ko": "계약정보목록",
+     "description": "입찰공고의 입찰공고번호와 연관된 계약정보목록제공  [순번^계약번호^계약명^계약기관명^계약수요기관명^계약체결방법명^계약금액(원화,원)^계약일자(YYYY-MM-DD)]"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/CntrctProcssIntgOpenService/getCntrctProcssIntgOpenFrgcpt?inqryDiv =1&bidNtceNo=20160312130&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  },
+  {
+   "seq": 2,
+   "operation": "getCntrctProcssIntgOpenThng",
+   "name_ko": "계약과정통합공개정보에 대한 물품조회",
+   "description": "사용자가 [입찰공고번호,사전규격등록번호,발주계획번호,조달요청번호] 중 한 번호를 알고 있는 경우 해당 물품입찰공고의 업무 진행과정<br/>\n(발주계획번호,사업명,발주기관명,사전규격등록번호,입찰공고명,낙찰업체명,낙찰금액,낙찰률,계약번호,계약건명 등)을 조회<br/>\n단, 입찰공고번호는 입찰공고차수를 입력하지 않아도 관련 공고 정보조회 가능",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/ao/CntrctProcssIntgOpenService/getCntrctProcssIntgOpenThng",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "inqryDiv",
+     "name_ko": "조회구분",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 1,
+     "sample": "1",
+     "description": "검색하고자 하는 조회구분\r\n1.입찰공고번호(선택: 입찰공고차수)\r\n2.사전규격등록번호\r\n3.발주계획번호\r\n4.조달요청번호"
+    },
+    {
+     "name": "bidNtceNo",
+     "name_ko": "입찰공고번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 11,
+     "sample": "[REDACTED]",
+     "description": "검색하고자 하는 입찰공고번호(조회구분 1인 경우 필수"
+    },
+    {
+     "name": "bidNtceOrd",
+     "name_ko": "입찰공고차수",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 2,
+     "description": "검색하고자 하는 입찰공고번호에 따른 공고 차수 (조회구분 1인 경우 선택"
+    },
+    {
+     "name": "bfSpecRgstNo",
+     "name_ko": "사전규격등록번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 10,
+     "sample": "333556",
+     "description": "검색하고자 하는 입찰공고내역의 사전규격등록번호(조회구분 2인 경우 필수)"
+    },
+    {
+     "name": "orderPlanNo",
+     "name_ko": "발주계획번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 40,
+     "sample": "1-3-2023-Z009268-000004",
+     "description": "검색하고자하는 입찰공고내역의 발주계획번호 (조회구분 3인 경우 필수)"
+    },
+    {
+     "name": "prcrmntReqNo",
+     "name_ko": "조달요청번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 13,
+     "sample": "2523304577",
+     "description": "검색하고자하는 입찰공고내역의 조달요청번호(조회구분 4인 경우 필수"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "bidNtceNo",
+     "name_ko": "입찰공고번호",
+     "description": "입찰에 대한 공고번호"
+    },
+    {
+     "name": "bidNtceOrd",
+     "name_ko": "입찰공고차수",
+     "description": "입찰공고번호에 따른 공고 차수"
+    },
+    {
+     "name": "bfSpecRgstNo",
+     "name_ko": "사전규격등록번호",
+     "description": "사전규격 등록번호"
+    },
+    {
+     "name": "orderPlanNo",
+     "name_ko": "발주계획번호",
+     "description": "발주계획번호는 업무구분코드(1)-업무유형코드(3)-발주년도(4)-기관코드(7)-발주차수(2)로 구성(발주차수를 제외하면 발주계획통합번호임)"
+    },
+    {
+     "name": "prcrmntReqNo",
+     "name_ko": "조달요청번호",
+     "description": "조달요청번호"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "전체 결과 수",
+     "description": "전체 결과 수"
+    },
+    {
+     "name": "orderPlanUntyNo",
+     "name_ko": "발주계획통합번호",
+     "description": "발주계획통합번호는 발주계획번호에서 발주차수(2)를 제외한 번호임"
+    },
+    {
+     "name": "orderBizNm",
+     "name_ko": "발주사업명",
+     "description": "발주사업에 대한 사업 명"
+    },
+    {
+     "name": "orderInsttNm",
+     "name_ko": "발주기관명",
+     "description": "발주기관의 명"
+    },
+    {
+     "name": "orderYm",
+     "name_ko": "발주년월",
+     "description": "발주 년월 \"YYYY-MM\""
+    },
+    {
+     "name": "prcrmntMethdNm",
+     "name_ko": "조달방식명",
+     "description": "조달 방식에 대한 명"
+    },
+    {
+     "name": "cntrctCnclsMthdNm",
+     "name_ko": "계약체결방법명",
+     "description": "계약체결방법에 대한 명"
+    },
+    {
+     "name": "bfSpecBizNm",
+     "name_ko": "사전규격사업명",
+     "description": "사전규격 사업명"
+    },
+    {
+     "name": "bfSpecDminsttNm",
+     "name_ko": "사전규격수요기관명",
+     "description": "사전규격 수요기관명"
+    },
+    {
+     "name": "bfSpecNtceInsttNm",
+     "name_ko": "사전규격공고기관명",
+     "description": "사전규격 공고기관명"
+    },
+    {
+     "name": "opninRgstClseDt",
+     "name_ko": "의견등록마감일시",
+     "description": "의견등록 마감일시 \"YYYY-MM-DD HH:MM\""
+    },
+    {
+     "name": "bidNtceNm",
+     "name_ko": "입찰공고명",
+     "description": "입찰공고의 명"
+    },
+    {
+     "name": "bidDminsttNm",
+     "name_ko": "입찰수요기관명",
+     "description": "입찰공고 수요기관 명"
+    },
+    {
+     "name": "bidMthdNm",
+     "name_ko": "입찰방법명",
+     "description": "입찰방법명\r\n예) 직찰, 우편, 상시"
+    },
+    {
+     "name": "bidNtceDt",
+     "name_ko": "입찰공고일시",
+     "description": "입찰 공고 일시 \"YYYY-MM-DD HH:MM\""
+    },
+    {
+     "name": "bidwinrInfoList",
+     "name_ko": "낙찰자정보목록",
+     "description": "입찰공고정보의 입찰공고번호와 연결된 낙찰자정보목록 [순번^낙찰업체명^낙찰업체사업자번호^대표자명^낙찰금액(원화,원)^낙찰률^참가업체수^개찰일시(YYYY-MM-DD)]"
+    },
+    {
+     "name": "cntrctInfoList",
+     "name_ko": "계약정보목록",
+     "description": "입찰공고의 입찰공고번호와 연관된 계약정보목록제공  [순번^계약번호^계약명^계약기관명^계약수요기관명^계약체결방법명^계약금액(원화,원)^계약일자(YYYY-MM-DD)]"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/CntrctProcssIntgOpenService/getCntrctProcssIntgOpenThng?inqryDiv =1&bidNtceNo=20160234982&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  },
+  {
+   "seq": 3,
+   "operation": "getCntrctProcssIntgOpenServc",
+   "name_ko": "계약과정통합공개정보에 대한 용역조회",
+   "description": "사용자가 [입찰공고번호,사전규격등록번호,발주계획번호,조달요청번호] 중 한 번호를 알고 있는 경우 해당 용역입찰공고의 업무 진행과정<br/>\n(발주계획번호,사업명,발주기관명,사전규격등록번호,입찰공고명,낙찰업체명,낙찰금액,낙찰률,계약번호,계약건명 등)을 조회<br/>\n단, 입찰공고번호는 입찰공고차수를 입력하지 않아도 관련 공고 정보조회 가능",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/ao/CntrctProcssIntgOpenService/getCntrctProcssIntgOpenServc",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "inqryDiv",
+     "name_ko": "조회구분",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 1,
+     "sample": "1",
+     "description": "검색하고자 하는 조회구분\r\n1.입찰공고번호(선택: 입찰공고차수)\r\n2.사전규격등록번호\r\n3.발주계획번호\r\n4.조달요청번호"
+    },
+    {
+     "name": "bidNtceNo",
+     "name_ko": "입찰공고번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 11,
+     "sample": "20160318205",
+     "description": "검색하고자하는 입찰공고번호(조회구분 1인 경우 필수"
+    },
+    {
+     "name": "bidNtceOrd",
+     "name_ko": "입찰공고차수",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 2,
+     "description": "검색하고자하는 입찰공고번호에 따른 공고 차수 (조회구분 1인 경우 옵션"
+    },
+    {
+     "name": "bfSpecRgstNo",
+     "name_ko": "사전규격등록번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 10,
+     "sample": "341367",
+     "description": "검색하고자하는 입찰공고내역의 사전규격등록번호(조회구분 2인 경우 필수)"
+    },
+    {
+     "name": "orderPlanNo",
+     "name_ko": "발주계획번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 40,
+     "sample": "5-1-2016-8340103-000004",
+     "description": "검색하고자하는 입찰공고내역의 발주계획번호 (조회구분 3인 경우 필수)"
+    },
+    {
+     "name": "prcrmntReqNo",
+     "name_ko": "조달요청번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 13,
+     "sample": "3516328049",
+     "description": "검색하고자하는 입찰공고내역의 조달요청번호(조회구분 4인 경우 필수"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "bfSpecDminsttNm",
+     "name_ko": "사전규격수요기관명",
+     "description": "사전규격 수요기관명"
+    },
+    {
+     "name": "bfSpecNtceInsttNm",
+     "name_ko": "사전규격공고기관명",
+     "description": "사전규격 공고기관명"
+    },
+    {
+     "name": "opninRgstClseDt",
+     "name_ko": "의견등록마감일시",
+     "description": "의견등록 마감일시 \"YYYY-MM-DD HH:MM\""
+    },
+    {
+     "name": "bidNtceNm",
+     "name_ko": "입찰공고명",
+     "description": "입찰공고의 명"
+    },
+    {
+     "name": "bidDminsttNm",
+     "name_ko": "입찰수요기관명",
+     "description": "입찰공고 수요기관 명"
+    },
+    {
+     "name": "bidMthdNm",
+     "name_ko": "입찰방법명",
+     "description": "입찰방법명\r\n예) 직찰, 우편, 상시"
+    },
+    {
+     "name": "bidNtceDt",
+     "name_ko": "입찰공고일시",
+     "description": "입찰 공고 일시 \"YYYY-MM-DD HH:MM\""
+    },
+    {
+     "name": "bidwinrInfoList",
+     "name_ko": "낙찰자정보목록",
+     "description": "입찰공고정보의 입찰공고번호와 연결된 낙찰자정보목록 [순번^낙찰업체명^낙찰업체사업자번호^대표자명^낙찰금액(원화,원)^낙찰률^참가업체수^개찰일시(YYYY-MM-DD)]"
+    },
+    {
+     "name": "cntrctInfoList",
+     "name_ko": "계약정보목록",
+     "description": "입찰공고의 입찰공고번호와 연관된 계약정보목록제공 [순번^계약번호^계약명^계약기관명^계약수요기관명^계약체결방법명^계약금액(원화,원)^계약일자(YYYY-MM-DD)]"
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "bidNtceNo",
+     "name_ko": "입찰공고번호",
+     "description": "입찰에 대한 공고번호"
+    },
+    {
+     "name": "bidNtceOrd",
+     "name_ko": "입찰공고차수",
+     "description": "입찰공고번호에 따른 공고 차수"
+    },
+    {
+     "name": "bfSpecRgstNo",
+     "name_ko": "사전규격등록번호",
+     "description": "사전규격 등록번호"
+    },
+    {
+     "name": "orderPlanNo",
+     "name_ko": "발주계획번호",
+     "description": "발주계획번호는 업무구분코드(1)-업무유형코드(3)-발주년도(4)-기관코드(7)-발주차수(2)로 구성(발주차수를 제외하면 발주계획통합번호임)"
+    },
+    {
+     "name": "prcrmntReqNo",
+     "name_ko": "조달요청번호",
+     "description": "조달요청번호"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "전체 결과 수",
+     "description": "전체 결과 수"
+    },
+    {
+     "name": "orderPlanUntyNo",
+     "name_ko": "발주계획통합번호",
+     "description": "발주계획통합번호는 발주계획번호에서 발주차수(2)를 제외한 번호임"
+    },
+    {
+     "name": "orderBizNm",
+     "name_ko": "발주사업명",
+     "description": "발주사업에 대한 사업 명"
+    },
+    {
+     "name": "orderInsttNm",
+     "name_ko": "발주기관명",
+     "description": "발주기관의 명"
+    },
+    {
+     "name": "orderYm",
+     "name_ko": "발주년월",
+     "description": "발주 년월 \"YYYY-MM\""
+    },
+    {
+     "name": "prcrmntMethdNm",
+     "name_ko": "조달방식명",
+     "description": "조달 방식에 대한 명"
+    },
+    {
+     "name": "cntrctCnclsMthdNm",
+     "name_ko": "계약체결방법명",
+     "description": "계약체결방법에 대한 명"
+    },
+    {
+     "name": "bfSpecBizNm",
+     "name_ko": "사전규격사업명",
+     "description": "사전규격 사업명"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/CntrctProcssIntgOpenService/getCntrctProcssIntgOpenServc?inqryDiv =1&bidNtceNo=20160318205&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  },
+  {
+   "seq": 4,
+   "operation": "getCntrctProcssIntgOpenCnstwk",
+   "name_ko": "계약과정통합공개정보에 대한 공사조회",
+   "description": "사용자가 [입찰공고번호,사전규격등록번호,발주계획번호,조달요청번호] 중 한 번호를 알고 있는 경우 해당 공사입찰공고 업무 진행과정<br/>\n(발주계획번호,사업명,발주기관명,사전규격등록번호,입찰공고명,낙찰업체명,낙찰금액,낙찰률,계약번호,계약건명 등)을 조회<br/>\n단, 입찰공고번호는 입찰공고차수를 입력하지 않아도 관련 공고 정보조회 가능",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/ao/CntrctProcssIntgOpenService/getCntrctProcssIntgOpenCnstwk",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "inqryDiv",
+     "name_ko": "조회구분",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 1,
+     "sample": "1",
+     "description": "검색하고자 하는 조회구분\r\n1.입찰공고번호(선택: 입찰공고차수)\r\n2.사전규격등록번호\r\n3.발주계획번호\r\n4.조달요청번호"
+    },
+    {
+     "name": "bidNtceNo",
+     "name_ko": "입찰공고번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 11,
+     "sample": "20160618729",
+     "description": "검색하고자 하는 입찰공고번호(조회구분 1인 경우 필수"
+    },
+    {
+     "name": "bidNtceOrd",
+     "name_ko": "입찰공고차수",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 2,
+     "description": "검색하고자 하는 입찰공고번호에 따른 공고 차수 (조회구분 1인 경우 선택"
+    },
+    {
+     "name": "bfSpecRgstNo",
+     "name_ko": "사전규격등록번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 10,
+     "sample": "368604",
+     "description": "검색하고자하는 입찰공고내역의 사전규격등록번호(조회구분 2인 경우 필수)"
+    },
+    {
+     "name": "orderPlanNo",
+     "name_ko": "발주계획번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 40,
+     "sample": "3-1-2016-8031000-000038",
+     "description": "검색하고자하는 입찰공고내역의 발주계획번호 (조회구분 3인 경우 필수)"
+    },
+    {
+     "name": "prcrmntReqNo",
+     "name_ko": "조달요청번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 13,
+     "sample": "2017000200",
+     "description": "검색하고자하는 입찰공고내역의 조달요청번호(조회구분 4인 경우 필수"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "bidNtceNo",
+     "name_ko": "입찰공고번호",
+     "description": "입찰에 대한 공고번호"
+    },
+    {
+     "name": "bidNtceOrd",
+     "name_ko": "입찰공고차수",
+     "description": "입찰공고번호에 따른 공고 차수"
+    },
+    {
+     "name": "bfSpecRgstNo",
+     "name_ko": "사전규격등록번호",
+     "description": "사전규격 등록번호"
+    },
+    {
+     "name": "orderPlanNo",
+     "name_ko": "발주계획번호",
+     "description": "발주계획번호는 업무구분코드(1)-업무유형코드(3)-발주년도(4)-기관코드(7)-발주차수(2)로 구성(발주차수를 제외하면 발주계획통합번호임)"
+    },
+    {
+     "name": "prcrmntReqNo",
+     "name_ko": "조달요청번호",
+     "description": "조달요청번호"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "전체 결과 수",
+     "description": "전체 결과 수"
+    },
+    {
+     "name": "orderPlanUntyNo",
+     "name_ko": "발주계획통합번호",
+     "description": "발주계획통합번호는 발주계획번호에서 발주차수(2)를 제외한 번호임"
+    },
+    {
+     "name": "orderBizNm",
+     "name_ko": "발주사업명",
+     "description": "발주사업에 대한 사업 명"
+    },
+    {
+     "name": "orderInsttNm",
+     "name_ko": "발주기관명",
+     "description": "발주기관의 명"
+    },
+    {
+     "name": "orderYm",
+     "name_ko": "발주년월",
+     "description": "발주 년월 \"YYYY-MM\""
+    },
+    {
+     "name": "prcrmntMethdNm",
+     "name_ko": "조달방식명",
+     "description": "조달 방식에 대한 명"
+    },
+    {
+     "name": "cntrctCnclsMthdNm",
+     "name_ko": "계약체결방법명",
+     "description": "계약체결방법에 대한 명"
+    },
+    {
+     "name": "bfSpecBizNm",
+     "name_ko": "사전규격사업명",
+     "description": "사전규격 사업명"
+    },
+    {
+     "name": "bfSpecDminsttNm",
+     "name_ko": "사전규격수요기관명",
+     "description": "사전규격 수요기관명"
+    },
+    {
+     "name": "bfSpecNtceInsttNm",
+     "name_ko": "사전규격공고기관명",
+     "description": "사전규격 공고기관명"
+    },
+    {
+     "name": "opninRgstClseDt",
+     "name_ko": "의견등록마감일시",
+     "description": "의견등록 마감일시 \"YYYY-MM-DD HH:MM\""
+    },
+    {
+     "name": "bidNtceNm",
+     "name_ko": "입찰공고명",
+     "description": "입찰공고의 명"
+    },
+    {
+     "name": "bidDminsttNm",
+     "name_ko": "입찰수요기관명",
+     "description": "입찰공고 수요기관 명"
+    },
+    {
+     "name": "bidMthdNm",
+     "name_ko": "입찰방법명",
+     "description": "입찰방법명\r\n예) 직찰, 우편, 상시"
+    },
+    {
+     "name": "bidNtceDt",
+     "name_ko": "입찰공고일시",
+     "description": "입찰 공고 일시 \"YYYY-MM-DD HH:MM\""
+    },
+    {
+     "name": "bidwinrInfoList",
+     "name_ko": "낙찰자정보목록",
+     "description": "입찰공고정보의 입찰공고번호와 연결된 낙찰정보 [순번^낙찰업체명^낙찰업체사업자번호^대표자명^낙찰금액(원화,원)^낙찰률^참가업체수^개찰일시(YYYY-MM-DD)]"
+    },
+    {
+     "name": "cntrctInfoList",
+     "name_ko": "계약정보목록",
+     "description": "입찰공고의 입찰공고번호와 연관된 계약정보목록제공  [순번^계약번호^계약명^계약기관명^계약수요기관명^계약체결방법명^계약금액(원화,원)#계약일자(YYYY-MM-DD)]"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/CntrctProcssIntgOpenService/getCntrctProcssIntgOpenCnstwk?inqryDiv =1&bidNtceNo=20160618729&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  }
+ ]
+}

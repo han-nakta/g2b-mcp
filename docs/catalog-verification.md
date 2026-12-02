@@ -28,6 +28,23 @@ Notes:
 - Fields that exist only in the earlier catalog were kept and marked `in_reference_doc: false` so name-based privacy
   checks do not lose them.
 
+## Provider documentation update (2026-12-02)
+
+The provider changed request limits after the checks above. `docs/api-sources/` stores the current data.go.kr pages,
+the parsed reference documents and the data.g2b.go.kr 상세 screens; `scripts/apply_api_sources_to_catalog.py` adds:
+
+- `query_windows` per operation. data.go.kr notices of 2026-11-10/11 cut the maximum query period of every
+  입찰공고/낙찰/계약 and 누리장터 operation from 1 month (1 year for 누리장터) to **7 days**, and 개방표준 계약정보 to 1 day.
+  The 7-day limit was confirmed live (7 days `00`, 8 days `07`) on 2026-12-02 for the four search operations.
+- `availability: suspended` for 공공조달통계정보서비스 (provider notice: temporarily suspended for performance reasons).
+- `documented_operations_not_in_catalog`: `getBidPblancListEvaluationIndstrytyMfrcInfo` appears in the data.go.kr Swagger
+  for 입찰공고정보서비스 but is not part of the approved catalog.
+- `result_codes`: provider result codes (data.g2b.go.kr 메세지 tab) and data.go.kr gateway codes.
+
+Request parameter names in the data.go.kr Swagger match the catalog for 193 of 195 operations; the two differences are
+`getPublicPrcureThngOpinionInfoFrgcpt` (Swagger also lists `numOfRows`) and `getSpcifyPrdlstPrcureInfoList` (Swagger lists
+`prdctClsfcNo`, `dtilPrdctClsfcNo`, `prdctIdntNo`; the catalog, from 활용신청 현황, lists `cntrctMthdCd`, `dmndInsttDivCd`).
+
 ## Operation notes learned from live calls
 
 - `inqryDiv` values need the matching date pair (`inqryBgnDt`/`inqryEndDt`, format `YYYYMMDDHHMM`) even though the pair is

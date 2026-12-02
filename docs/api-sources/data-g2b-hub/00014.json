@@ -1,0 +1,4727 @@
+{
+ "source": "data.g2b.go.kr 조달데이터허브 > 데이터이용안내 > 오픈API 목록/상세",
+ "source_url": "https://data.g2b.go.kr/",
+ "oapi_srvc_no": "00014",
+ "service": {
+  "name": "누리장터 민간입찰공고서비스(PrvtBidNtceService)",
+  "name_en": "PrvtBidNtceService",
+  "formats": "XML,JSON",
+  "service_type": "REST",
+  "registered": "20161226",
+  "updated": "20240805",
+  "approval": {
+   "development": "자동승인",
+   "production": "자동승인"
+  },
+  "business_area": "기타",
+  "stage": "입찰",
+  "description": "누리장터에 등록된 민간입찰공고정보를 제공하는 서비스로 용역, 물품, 공사, 기타 업무로 구분하여 입찰공고번호, 게시일시, 공고명, 입찰방식명, 개찰일시, 기준금액, 공고규격서, 아파트정보 등의 정보를 제공",
+  "reference_docs": [
+   {
+    "file_name": "조달청_OpenAPI참고자료_누리장터_민간입찰공고서비스_1.0.docx",
+    "uploaded": "2026/10/30 17:22:59"
+   }
+  ]
+ },
+ "messages": [
+  {
+   "code": "01",
+   "name": "Application Error",
+   "category": "제공자시스템에러",
+   "description": "제공기관 서비스 제공 상태가 원할하지 않습니다.",
+   "action": "서비스 제공기관의 관리자에게 문의하시기 바랍니다."
+  },
+  {
+   "code": "02",
+   "name": "DB Error",
+   "category": "제공자시스템에러",
+   "description": "제공기관 서비스 제공 상태가 원할하지 않습니다.",
+   "action": "서비스 제공기관의 관리자에게 문의하시기 바랍니다."
+  },
+  {
+   "code": "03",
+   "name": "No Data",
+   "category": "제공자시스템에러",
+   "description": "데이터없음 에러",
+   "action": ""
+  },
+  {
+   "code": "04",
+   "name": "HTTP Error",
+   "category": "제공자시스템에러",
+   "description": "제공기관 서비스 제공 상태가 원할하지 않습니다.",
+   "action": "서비스 제공기관의 관리자에게 문의하시기 바랍니다."
+  },
+  {
+   "code": "05",
+   "name": "service time out",
+   "category": "제공자시스템에러",
+   "description": "제공기관 서비스 제공 상태가 원할하지 않습니다.",
+   "action": "서비스 제공기관의 관리자에게 문의하시기 바랍니다."
+  },
+  {
+   "code": "06",
+   "name": "날짜Format 에러",
+   "category": "제공자시스템에러",
+   "description": "날짜 Default, Format Error",
+   "action": "날짜형식을 확인 하시기 바랍니다."
+  },
+  {
+   "code": "07",
+   "name": "입력범위값 초과 에러",
+   "category": "제공자시스템에러",
+   "description": "요청하신 OpenAPI의 파라미터 입력값 범위가 초과 되었습니다.",
+   "action": "기술문서를 다시 한번 확인하여 주시기 바랍니다."
+  },
+  {
+   "code": "08",
+   "name": "필수값 입력 에러",
+   "category": "제공자시스템에러",
+   "description": "요청하신 OpenAPI의 필수 파라미터가 누락되었습니다.",
+   "action": "기술문서를 다시 한번 확인하여 주시기 바랍니다."
+  },
+  {
+   "code": "10",
+   "name": "잘못된 요청 파라메터 에러",
+   "category": "요청메세지에러",
+   "description": "OpenAPI 요청시 ServiceKey 파라미터가 없음",
+   "action": "OpenAPI 요청 URL을 확인하시기 바랍니다."
+  },
+  {
+   "code": "11",
+   "name": "필수요청 파라메터가 없음",
+   "category": "요청메세지에러",
+   "description": "요청하신 OpenAPI의 필수 파라미터가 누락되었습니다.",
+   "action": "기술문서를 다시 한번 확인하시어 주시기 바랍니다."
+  },
+  {
+   "code": "12",
+   "name": "해당 오픈API서비스가 없거나 폐기됨",
+   "category": "요청메세지에러",
+   "description": "OpenAPI 호출시 URL이 잘못됨",
+   "action": "제공기관 관리자에게 폐기된 서비스인지 확인바랍니다.\n폐기된 서비스가 아니면 개발가이드에서 OpenAPI요청 URL을 다시 확인하시기 바랍니다."
+  },
+  {
+   "code": "20",
+   "name": "서비스 접근거부",
+   "category": "서비스정책위반에러",
+   "description": "활용승인이 되지 않은 OpenAPI호출",
+   "action": "OpenAPI활용신청정보의 승인상태를 확인하시기 바랍니다."
+  },
+  {
+   "code": "21",
+   "name": "일시적으로 사용할 수 없는 서비스 키",
+   "category": "서비스정책위반에러",
+   "description": "일시적으로 사용할 수 없는 서비스 키",
+   "action": "일시적으로 사용할 수 없는 서비스 키"
+  },
+  {
+   "code": "22",
+   "name": "서비스 요청제한횟수 초과에러(일별 요청한도 등)",
+   "category": "서비스정책위반에러",
+   "description": "일일 활용건수가 초과함(활용건수 증가 필요)",
+   "action": "OpenAPI활용신청정보의 서비스 상세기능별 일일 트래픽량을 확인하시기 바랍니다."
+  },
+  {
+   "code": "30",
+   "name": "등록되지 않는 서비스 키",
+   "category": "유효하지않은서비스키",
+   "description": "잘못된 서비스키를 사용하였거나 서비스키를 URL인코딩하지 않음",
+   "action": "OpenAPI활용신청정보의 발급받은 서비스키를 다시 확인하시기 바랍니다."
+  },
+  {
+   "code": "31",
+   "name": "기한만료된 서비스 키",
+   "category": "유효하지않은서비스키",
+   "description": "OpenAPI 사용기간이 만료됨",
+   "action": "OpenAPI 활용신청정보의 활용기간을 확인합니다."
+  },
+  {
+   "code": "32",
+   "name": "등록되지 않은 IP주소",
+   "category": "유효하지않은서비스키",
+   "description": "활용신청한 서버의 IP와 실제 OpenAPI호출한 서버가 다를 경우",
+   "action": "OpenAPI 활용신청정보의 등록된 도메인명이나 IP주소를 다시 확인합니다."
+  }
+ ],
+ "operation_count": 10,
+ "operations": [
+  {
+   "seq": 1,
+   "operation": "getPrvtBidPblancListInfoServc",
+   "name_ko": "민간입찰공고정보에 대한 용역조회",
+   "description": "검색조건을 조회구분, 등록일범위, 공고일범위, 개찰일범위, 입찰공고번호를 입력하여 입찰공고번호, 입찰공고차수, 입찰공고분류, 게시일시, 참조번호, 공고명, 공고구분명, 공고기관명, 입찰방식명, 계약방법명, 낙찰방법명, 재입찰구분명, 입찰자격명, 담당자명, 담당자전화번호, 담당자이메일, 입찰개시일시, 입찰마감일시, 개찰일시, 개찰장소, 입찰보증서접수마감일시, 현장설명일시, 현장설명장소, 부가가치세포함여부명, 기준금액사용여부, 기준금액공개여부, 기준금액, 배정예산금액, 기준금액설명, 지역제한구분명, 용역상세목록, 공고서URL, 아파트정보, 등록일시 등의 누리장터시스템에 등록된 용역 입찰공고 정보 조회",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/ao/PrvtBidNtceService/getPrvtBidPblancListInfoServc",
+   "request_params": [
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "inqryDiv",
+     "name_ko": "조회구분",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 1,
+     "sample": "1",
+     "description": "검색하고자하는 조회구분, 1:등록일시 , 2.공고게시일시, 3. 개찰일시, 4.입찰공고번호"
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "inqryBgnDt",
+     "name_ko": "조회시작일시",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 12,
+     "sample": "201605010000",
+     "description": "검색하고자하는 조회시작일시 \"YYYYMMDDHHMM\",(조회구분 1,2,3 선택시 필수)"
+    },
+    {
+     "name": "inqryEndDt",
+     "name_ko": "조회종료일시",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 12,
+     "sample": "201605052359",
+     "description": "검색하고자하는 조회종료일시 \"YYYYMMDDHHMM\",(조회구분 1,2,3 선택시 필수)"
+    },
+    {
+     "name": "bidNtceNo",
+     "name_ko": "입찰공고번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 40,
+     "sample": "20160430911",
+     "description": "검색하고자 하는 입찰공고번호 (조회구분 '4' 선택시 필수)"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "nticeDt",
+     "name_ko": "게시일시",
+     "description": "입찰공고 게시일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "bidMethdNm",
+     "name_ko": "입찰방식명",
+     "description": "누리장터 입찰공고의 입찰방식명[수기입찰, 전자입찰, 역경매]"
+    },
+    {
+     "name": "bidClseDt",
+     "name_ko": "입찰마감일시",
+     "description": "누리장터 입찰공고의 입찰마감일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "refAmtUseYn",
+     "name_ko": "기준금액사용여부",
+     "description": "누리장터 입찰공고의 기준가격사용여부[Y,N]"
+    },
+    {
+     "name": "refAmtDscrpt",
+     "name_ko": "기준금액설명",
+     "description": "고정된 안내 문구"
+    },
+    {
+     "name": "ntceSpecDocUrl3",
+     "name_ko": "공고규격서URL3",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl5",
+     "name_ko": "공고규격서URL5",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocNm2",
+     "name_ko": "공고규격서명2",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "aptHmpgUrl",
+     "name_ko": "아파트홈페이지URL",
+     "description": "누리장터 입찰공고 공고기관 아파트 홈페이지URL"
+    },
+    {
+     "name": "aptMngcstLevyArea",
+     "name_ko": "아파트관리비부과면적",
+     "description": "누리장터 입찰공고 공고기관 아파트 관리비부과면적 (㎡)"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 수",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "ntceNm",
+     "name_ko": "공고명",
+     "description": "누리장터 입찰공고의 공고명"
+    },
+    {
+     "name": "cntrctMthdNm",
+     "name_ko": "계약방법명",
+     "description": "누리장터 입찰공고의 계약방식명 [일반경쟁, 제한경쟁,지명경쟁]"
+    },
+    {
+     "name": "opengDt",
+     "name_ko": "개찰일시",
+     "description": "누리장터 입찰공고의 개찰(입찰)일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "dtchacOpenDt",
+     "name_ko": "역경매공개일시",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 누리장터 입찰공고의 공개일시, “YYYY-MM-DD HH:MM:SS”"
+    },
+    {
+     "name": "ntceSpecDocUrl2",
+     "name_ko": "공고규격서URL2",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocNm7",
+     "name_ko": "공고규격서명7",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "refNo",
+     "name_ko": "참조번호",
+     "description": "입찰공고 등과 관련하여 참조가 되는 관리번호(사용자 문서번호)\n나라장터 중앙조달 물품/일반용역/외자 : 구매관리번호, 조달요청번호\n나라장터 중앙조달 공사/기술용역 : 관리번호\n나라장터 자체조달 : 사용자 문서번호(연계된 문서의 번호)\n자체전자조달시스템 : 해당기관에서 관리하는 사용자 문서번호"
+    },
+    {
+     "name": "sucsfbidMthdNm",
+     "name_ko": "낙찰방법명",
+     "description": "누리장터 입찰공고의 낙찰방식명 [최저가, 최고가, 일적격심사최저가, 적격심사최고가]"
+    },
+    {
+     "name": "bidWgrnteeRcptClseDt",
+     "name_ko": "입찰보증서접수마감일시",
+     "description": "누리장터 입찰공고의 접수마감일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "refAmtOpenYn",
+     "name_ko": "기준금액공개여부",
+     "description": "누리장터 입찰공고의 기준가격공개여부[Y,N]"
+    },
+    {
+     "name": "bssAmtDtlScrnUrl",
+     "name_ko": "기초금액상세화면URL",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 기초금액상세화면URL"
+    },
+    {
+     "name": "dtchacMinRdctnRt",
+     "name_ko": "역경매최소인하비율",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 누리장터 입찰공고의 최소인하비율을 보여줌"
+    },
+    {
+     "name": "ntceSpecDocUrl1",
+     "name_ko": "공고규격서URL1",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocNm1",
+     "name_ko": "공고규격서명1",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ntceSpecDocNm4",
+     "name_ko": "공고규격서명4",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "aptMngOfficeTelNo",
+     "name_ko": "아파트관리사무소전화번호",
+     "description": "누리장터 입찰공고 공고기관 아파트 전화번호"
+    },
+    {
+     "name": "bidNtceOrd",
+     "name_ko": "입찰공고차수",
+     "description": "입찰공고차수"
+    },
+    {
+     "name": "ofclEmail",
+     "name_ko": "담당자이메일",
+     "description": "누리장터 입찰공고의 담당자 메일주소"
+    },
+    {
+     "name": "bidBeginDt",
+     "name_ko": "입찰개시일시",
+     "description": "누리장터 입찰공고의 입찰개시일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "refAmt",
+     "name_ko": "기준금액",
+     "description": "투찰의 상한금액(원화,원)"
+    },
+    {
+     "name": "rgnLmtDivNm",
+     "name_ko": "지역제한구분명",
+     "description": "누리장터 입찰공고의 투찰제한내역으로 투찰제한이나 공고서 참조로 표기"
+    },
+    {
+     "name": "dtchacEtBidDocClseDt",
+     "name_ko": "역경매연장입찰문서마감일시",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 연장입찰문서마감일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "servcDtlList",
+     "name_ko": "용역상세목록",
+     "description": "용역상세목록 [순번^용역명^용역현장명^완수기한일자], [순번^용역명^용역현장명^완수기한일자]"
+    },
+    {
+     "name": "ntceSpecDocUrl9",
+     "name_ko": "공고규격서URL9",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocNm5",
+     "name_ko": "공고규격서명5",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ntceSpecDocNm8",
+     "name_ko": "공고규격서명8",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "aptTotar",
+     "name_ko": "아파트연면적",
+     "description": "누리장터 입찰공고 공고기관 아파트 연면적(㎡)"
+    },
+    {
+     "name": "aptHeatMethdNm",
+     "name_ko": "아파트난방방식명",
+     "description": "누리장터 입찰공고 공고기관 아파트 난방방식"
+    },
+    {
+     "name": "aptSubactLrgeNdCmpnintFclty",
+     "name_ko": "아파트부대및복리시설",
+     "description": "누리장터 입찰공고 공고기관 아파트 부대 및 복리시설 등"
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "데이터 총 개수",
+     "description": "데이터 총 개수"
+    },
+    {
+     "name": "opengPlce",
+     "name_ko": "개찰장소",
+     "description": "누리장터 입찰공고의 개찰장소"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "ntceSpecDocUrl6",
+     "name_ko": "공고규격서URL6",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl8",
+     "name_ko": "공고규격서URL8",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocNm6",
+     "name_ko": "공고규격서명6",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ofclTelNo",
+     "name_ko": "담당자전화번호",
+     "description": "누리장터 입찰공고의 담당자 전화번호"
+    },
+    {
+     "name": "vatInclsnYnNm",
+     "name_ko": "부가가치세포함여부명",
+     "description": "누리장터 입찰공고의 부가가치세여부명"
+    },
+    {
+     "name": "dtchacBgnPrce",
+     "name_ko": "역경매시작가격",
+     "description": "낙찰방법이 복수견적(역경매)일 경우  누리장터 입찰공고의 시작가격을 보여줌"
+    },
+    {
+     "name": "dtchacRmrk",
+     "name_ko": "역경매비고",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 누리장터 입찰공고의 비고내용"
+    },
+    {
+     "name": "dtchacAutoEtTm",
+     "name_ko": "역경매자동연장시각",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 누리장터 입찰공고의 자동연장시간(분), 자동연장시각:입찰마감일시 10분 전에 투찰이 이루어질 경우 입찰서마감일시를 해당 분만큼 자동연장합니다. 자동연장시각이 0분 일 경우, 입찰서마감일시 연장이 없는 경우입니다. 자동연장기능은 개찰일시 30분이전까지만 유효합니다. 즉, 입찰서마감일시의 자동연장은 개찰일시 30분 전까지만 최대 연장됩니다"
+    },
+    {
+     "name": "dtchacBeforeBidDocClseDt",
+     "name_ko": "역경매이전입찰서마감일시",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 이전입찰문서마감일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "ntceSpecDocUrl7",
+     "name_ko": "공고규격서URL7",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocNm3",
+     "name_ko": "공고규격서명3",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ntceSpecDocNm9",
+     "name_ko": "공고규격서명9",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "aptHshldNum",
+     "name_ko": "아파트세대수",
+     "description": "누리장터 입찰공고 공고기관 아파트 세대수"
+    },
+    {
+     "name": "rgstDt",
+     "name_ko": "등록일시",
+     "description": "공고의 등록일시 “YYYY-MM-DD HH:MM:SS”"
+    },
+    {
+     "name": "bidNtceClsfc",
+     "name_ko": "입찰공고분류",
+     "description": "누리장터 입찰공고의 공고분류 (물품, 공사, 용역, 기타)"
+    },
+    {
+     "name": "ntceDivNm",
+     "name_ko": "공고구분명",
+     "description": "누리장터 입찰공고의 공고구분명[긴급공고,재공고,정정공고,취소공고]등으로 표기"
+    },
+    {
+     "name": "ntceInsttNm",
+     "name_ko": "공고기관명",
+     "description": "누리장터 입찰공고의 공고기관명으로 민간발주자기관명"
+    },
+    {
+     "name": "rbidDivNm",
+     "name_ko": "재입찰구분명",
+     "description": "누리장터 입찰공고의 재입찰 허용여부명"
+    },
+    {
+     "name": "bidQlfctNm",
+     "name_ko": "입찰자격명",
+     "description": "\"공고규격서 참조\"로 고정되어 있음"
+    },
+    {
+     "name": "ofclNm",
+     "name_ko": "담당자명",
+     "description": "누리장터 입찰공고의 담당자명"
+    },
+    {
+     "name": "asignBdgtAmt",
+     "name_ko": "배정예산금액",
+     "description": "누리장터 입찰공고의 배정예산금액(원화,원)"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "dtchacBidprcLmtNum",
+     "name_ko": "역경매투찰제한횟수",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 누리장터 입찰공고의 투찰제한횟수을 보여줌(회), 투찰제한회수가 0일 경우는 “제한없음”"
+    },
+    {
+     "name": "ntceSpecDocUrl4",
+     "name_ko": "공고규격서URL4",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "aptCmplNum",
+     "name_ko": "아파트동수",
+     "description": "누리장터 입찰공고 공고기관 아파트 동수"
+    },
+    {
+     "name": "bidNtceNo",
+     "name_ko": "입찰공고번호",
+     "description": "입찰공고번호"
+    },
+    {
+     "name": "sptDscrptDt",
+     "name_ko": "현장설명일시",
+     "description": "누리장터 입찰공고의 현장설명일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "sptDscrptPlce",
+     "name_ko": "현장설명장소",
+     "description": "누리장터 입찰공고의 현장설명장소"
+    },
+    {
+     "name": "ntceSpecDocUrl10",
+     "name_ko": "공고규격서URL10",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocNm10",
+     "name_ko": "공고규격서명10",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "aptHsmpNm",
+     "name_ko": "아파트단지명",
+     "description": "누리장터 입찰공고 공고기관 아파트 민간발주기관명 (누리장터 화면에는 단지명)"
+    },
+    {
+     "name": "aptCeoAdrs",
+     "name_ko": "아파트대표자주소",
+     "description": "누리장터 입찰공고 공고기관 아파트 주소"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/PrvtBidNtceService/getPrvtBidPblancListInfoServc?inqryDiv=1&inqryBgnDt=201606010000&inqryEndDt=201606052359&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  },
+  {
+   "seq": 2,
+   "operation": "getPrvtBidPblancListInfoThng",
+   "name_ko": "민간입찰공고정보에 대한 물품조회",
+   "description": "검색조건을 조회구분, 등록일범위, 공고일범위, 개찰일범위, 입찰공고번호를 입력하여 입찰공고번호, 입찰공고차수, 입찰공고분류, 게시일시, 참조번호, 공고명, 공고구분명, 공고기관명, 입찰방식명, 계약방법명, 낙찰방법명, 재입찰구분명, 입찰자격명, 담당자명, 담당자전화번호, 담당자이메일, 입찰개시일시, 입찰마감일시, 개찰일시, 개찰장소, 입찰보증서접수마감일시, 현장설명일시, 현장설명장소, 부가가치세포함여부명, 기준금액사용여부, 기준금액공개여부, 기준금액, 배정예산금액, 기준금액설명, 지역제한구분명, 물품목록상세, 공고서URL, 아파트정보, 등록일시 등의 누리장터시스템에 등록된 물품 입찰공고 정보 조회",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/ao/PrvtBidNtceService/getPrvtBidPblancListInfoThng",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "inqryDiv",
+     "name_ko": "조회구분",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 1,
+     "sample": "1",
+     "description": "검색하고자하는 조회구분\n1:등록일시 , 2.공고게시일시, 3. 개찰일시, 4.입찰공고번호"
+    },
+    {
+     "name": "inqryBgnDt",
+     "name_ko": "조회시작일시",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 12,
+     "sample": "201605010000",
+     "description": "검색하고자하는 조회시작일시 \"YYYYMMDDHHMM\"\n(조회구분 1,2,3 선택시 필수)"
+    },
+    {
+     "name": "inqryEndDt",
+     "name_ko": "조회종료일시",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 12,
+     "sample": "201605152359",
+     "description": "검색하고자하는 조회종료일시 \"YYYYMMDDHHMM\"\n(조회구분 1,2,3 선택시 필수)"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "bidNtceNo",
+     "name_ko": "입찰공고번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 40,
+     "sample": "20160506642",
+     "description": "검색하고자 하는 입찰공고번호\n(조회구분 '4' 선택시 필수)"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "rbidDivNm",
+     "name_ko": "재입찰구분명",
+     "description": "누리장터 입찰공고의 재입찰 허용여부명"
+    },
+    {
+     "name": "sptDscrptPlce",
+     "name_ko": "현장설명장소",
+     "description": "누리장터 입찰공고의 현장설명장소"
+    },
+    {
+     "name": "vatInclsnYnNm",
+     "name_ko": "부가가치세포함여부명",
+     "description": "누리장터 입찰공고의 부가가치세여부명"
+    },
+    {
+     "name": "dtchacBgnPrce",
+     "name_ko": "역경매시작가격",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 누리장터 입찰공고의 시작가격을 보여줌"
+    },
+    {
+     "name": "dtchacBidprcLmtNum",
+     "name_ko": "역경매투찰제한횟수",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 누리장터 입찰공고의 투찰제한횟수을 보여줌(회)\n투찰제한회수가 0일 경우는 “제한없음”"
+    },
+    {
+     "name": "dtchacBeforeBidDocClseDt",
+     "name_ko": "역경매이전입찰서마감일시",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 이전입찰문서마감일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "prdctDtlList",
+     "name_ko": "물품상세목록",
+     "description": "물품상세목록\n[순번^물품분류명(품명)^수량^납품기한일자^납품장소명^인도조건], [순번^물품분류명(품명)^수량^납품기한일자^납품장소명^인도조건]"
+    },
+    {
+     "name": "ntceDivNm",
+     "name_ko": "공고구분명",
+     "description": "누리장터 입찰공고의 공고구분명[긴급공고,재공고,정정공고,취소공고]등으로 표기"
+    },
+    {
+     "name": "opengPlce",
+     "name_ko": "개찰장소",
+     "description": "누리장터 입찰공고의 개찰장소"
+    },
+    {
+     "name": "refAmtOpenYn",
+     "name_ko": "기준금액공개여부",
+     "description": "누리장터 입찰공고의 기준가격공개여부[Y,N]"
+    },
+    {
+     "name": "dtchacEtBidDocClseDt",
+     "name_ko": "역경매연장입찰문서마감일시",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 연장입찰문서마감일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "ntceSpecDocUrl2",
+     "name_ko": "공고규격서URL2",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocNm3",
+     "name_ko": "공고규격서명3",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "sucsfbidMthdNm",
+     "name_ko": "낙찰방법명",
+     "description": "누리장터 입찰공고의 낙찰방식명 [최저가, 최고가, 일적격심사최저가, 적격심사최고가]"
+    },
+    {
+     "name": "ofclEmail",
+     "name_ko": "담당자이메일",
+     "description": "누리장터 입찰공고의 담당자 메일주소"
+    },
+    {
+     "name": "rgnLmtDivNm",
+     "name_ko": "지역제한구분명",
+     "description": "누리장터 입찰공고의 투찰제한내역으로 투찰제한이나 공고서 참조로 표기"
+    },
+    {
+     "name": "ntceSpecDocNm5",
+     "name_ko": "공고규격서명5",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "aptHmpgUrl",
+     "name_ko": "아파트홈페이지URL",
+     "description": "누리장터 입찰공고 공고기관 아파트 홈페이지URL"
+    },
+    {
+     "name": "ntceSpecDocUrl5",
+     "name_ko": "공고규격서URL5",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl9",
+     "name_ko": "공고규격서URL9",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocNm4",
+     "name_ko": "공고규격서명4",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "aptCeoAdrs",
+     "name_ko": "아파트대표자주소",
+     "description": "누리장터 입찰공고 공고기관 아파트 주소"
+    },
+    {
+     "name": "aptMngcstLevyArea",
+     "name_ko": "아파트관리비부과면적",
+     "description": "누리장터 입찰공고 공고기관 아파트 관리비부과면적 (㎡)"
+    },
+    {
+     "name": "aptHshldNum",
+     "name_ko": "아파트세대수",
+     "description": "누리장터 입찰공고 공고기관 아파트 세대수"
+    },
+    {
+     "name": "rgstDt",
+     "name_ko": "등록일시",
+     "description": "공고의 등록일시 “YYYY-MM-DD HH:MM:SS”"
+    },
+    {
+     "name": "nticeDt",
+     "name_ko": "게시일시",
+     "description": "입찰공고 게시일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "ntceInsttNm",
+     "name_ko": "공고기관명",
+     "description": "누리장터 입찰공고의 공고기관명으로 민간발주자기관명"
+    },
+    {
+     "name": "bidWgrnteeRcptClseDt",
+     "name_ko": "입찰보증서접수마감일시",
+     "description": "누리장터 입찰공고의 접수마감일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "refAmtUseYn",
+     "name_ko": "기준금액사용여부",
+     "description": "누리장터 입찰공고의 기준가격사용여부[Y,N]"
+    },
+    {
+     "name": "aptHsmpNm",
+     "name_ko": "아파트단지명",
+     "description": "누리장터 입찰공고 공고기관 아파트 민간발주기관명 (누리장터 화면에는 단지명)"
+    },
+    {
+     "name": "aptTotar",
+     "name_ko": "아파트연면적",
+     "description": "누리장터 입찰공고 공고기관 아파트 연면적(㎡)"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "refNo",
+     "name_ko": "참조번호",
+     "description": "입찰공고 등과 관련하여 참조가 되는 관리번호(사용자 문서번호)\n나라장터 중앙조달 물품/일반용역/외자 : 구매관리번호, 조달요청번호\n나라장터 중앙조달 공사/기술용역 : 관리번호\n나라장터 자체조달 : 사용자 문서번호(연계된 문서의 번호)\n자체전자조달시스템 : 해당기관에서 관리하는 사용자 문서번호"
+    },
+    {
+     "name": "ntceNm",
+     "name_ko": "공고명",
+     "description": "누리장터 입찰공고의 공고명"
+    },
+    {
+     "name": "cntrctMthdNm",
+     "name_ko": "계약방법명",
+     "description": "누리장터 입찰공고의 계약방식명 [일반경쟁, 제한경쟁, 지명경쟁]"
+    },
+    {
+     "name": "bidClseDt",
+     "name_ko": "입찰마감일시",
+     "description": "누리장터 입찰공고의 입찰마감일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "refAmt",
+     "name_ko": "기준금액",
+     "description": "투찰의 상한금액(원화,원)"
+    },
+    {
+     "name": "asignBdgtAmt",
+     "name_ko": "배정예산금액",
+     "description": "누리장터 입찰공고의 배정예산금액(원화,원)"
+    },
+    {
+     "name": "dtchacOpenDt",
+     "name_ko": "역경매공개일시",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 누리장터 입찰공고의 공개일시\n“YYYY-MM-DD HH:MM:SS”"
+    },
+    {
+     "name": "ntceSpecDocUrl4",
+     "name_ko": "공고규격서URL4",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl8",
+     "name_ko": "공고규격서URL8",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocNm8",
+     "name_ko": "공고규격서명8",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ntceSpecDocNm9",
+     "name_ko": "공고규격서명9",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "bidBeginDt",
+     "name_ko": "입찰개시일시",
+     "description": "누리장터 입찰공고의 입찰개시일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "sptDscrptDt",
+     "name_ko": "현장설명일시",
+     "description": "누리장터 입찰공고의 현장설명일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "bssAmtDtlScrnUrl",
+     "name_ko": "기초금액상세화면URL",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 기초금액상세화면URL"
+    },
+    {
+     "name": "dtchacMinRdctnRt",
+     "name_ko": "역경매최소인하비율",
+     "description": "낙찰방법이 복수견적(역경매)일 낙찰방법이 복수견적(역경매)일 경우 누리장터 입찰공고의 최소인하비율을 보여줌"
+    },
+    {
+     "name": "ntceSpecDocUrl3",
+     "name_ko": "공고규격서URL3",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl6",
+     "name_ko": "공고규격서URL6",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl7",
+     "name_ko": "공고규격서URL7",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocNm1",
+     "name_ko": "공고규격서명1",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ntceSpecDocNm7",
+     "name_ko": "공고규격서명7",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ntceSpecDocNm10",
+     "name_ko": "공고규격서명10",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "aptSubactLrgeNdCmpnintFclty",
+     "name_ko": "아파트부대및복리시설",
+     "description": "누리장터 입찰공고 공고기관 아파트 부대 및 복리시설 등"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "bidQlfctNm",
+     "name_ko": "입찰자격명",
+     "description": "\"공고규격서 참조\"로 고정되어 있음"
+    },
+    {
+     "name": "ofclNm",
+     "name_ko": "담당자명",
+     "description": "누리장터 입찰공고의 담당자명"
+    },
+    {
+     "name": "dtchacRmrk",
+     "name_ko": "역경매비고",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 누리장터 입찰공고의 비고내용"
+    },
+    {
+     "name": "dtchacAutoEtTm",
+     "name_ko": "역경매자동연장시각",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 누리장터 입찰공고의 자동연장시간(분)\n자동연장시각:입찰마감일시 10분 전에 투찰이 이루어질 경우 입찰서마감일시를 해당 분만큼 자동연장합니다.\n자동연장시각이 0 분 일 경우,입찰서마감일시 연장이 없는 경우입니다.\n자동연장기능은 개찰일시 30분이전까지만 유효합니다.즉, 입찰서마감일시의 자동연장은 개찰일시 30분 전까지만 최대 연장됩니다"
+    },
+    {
+     "name": "ntceSpecDocUrl1",
+     "name_ko": "공고규격서URL1",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl10",
+     "name_ko": "공고규격서URL10",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "aptCmplNum",
+     "name_ko": "아파트동수",
+     "description": "누리장터 입찰공고 공고기관 아파트 세대수"
+    },
+    {
+     "name": "aptHeatMethdNm",
+     "name_ko": "아파트난방방식명",
+     "description": "누리장터 입찰공고 공고기관 아파트 난방방식"
+    },
+    {
+     "name": "bidNtceClsfc",
+     "name_ko": "입찰공고분류",
+     "description": "누리장터 입찰공고의 공고분류 (물품,공사,용역,기타)"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 수",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "bidNtceNo",
+     "name_ko": "입찰공고번호",
+     "description": "입찰공고번호"
+    },
+    {
+     "name": "bidMethdNm",
+     "name_ko": "입찰방식명",
+     "description": "누리장터 입찰공고의 입찰방식명[수기입찰, 전자입찰, 역경매]"
+    },
+    {
+     "name": "ofclTelNo",
+     "name_ko": "담당자전화번호",
+     "description": "누리장터 입찰공고의 담당자 전화번호"
+    },
+    {
+     "name": "opengDt",
+     "name_ko": "개찰일시",
+     "description": "누리장터 입찰공고의 개찰(입찰)일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "refAmtDscrpt",
+     "name_ko": "기준금액설명",
+     "description": "고정된 안내 문구"
+    },
+    {
+     "name": "ntceSpecDocNm2",
+     "name_ko": "공고규격서명2",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ntceSpecDocNm6",
+     "name_ko": "공고규격서명6",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "aptMngOfficeTelNo",
+     "name_ko": "아파트관리사무소전화번호",
+     "description": "누리장터 입찰공고 공고기관 아파트 연락처"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "데이터 총 개수",
+     "description": "데이터 총 개수"
+    },
+    {
+     "name": "bidNtceOrd",
+     "name_ko": "입찰공고차수",
+     "description": "입찰공고차수"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/PrvtBidNtceService/getPrvtBidPblancListInfoThng?inqryDiv=1&inqryBgnDt=201606010000&inqryEndDt=201606052359&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  },
+  {
+   "seq": 3,
+   "operation": "getPrvtBidPblancListInfoCnstwk",
+   "name_ko": "민간입찰공고정보에 대한 공사조회",
+   "description": "검색조건을 조회구분, 등록일범위, 공고일범위, 개찰일범위, 입찰공고번호를 입력하여 입찰공고번호, 입찰공고차수, 입찰공고분류, 게시일시, 참조번호, 공고명, 공고구분명, 공고기관명, 입찰방식명, 계약방법명, 낙찰방법명, 재입찰구분명, 입찰자격명, 담당자명, 담당자전화번호, 담당자이메일, 입찰개시일시, 입찰마감일시, 개찰일시, 개찰장소, 입찰보증서접수마감일시, 현장설명일시, 현장설명장소, 부가가치세포함여부명, 기준금액사용여부, 기준금액공개여부, 기준금액, 배정예산금액, 기준금액설명, 지역제한구분명, 공사상세목록, 공고서URL, 아파트정보, 등록일시 등의 누리장터시스템에 등록된 공사 입찰공고 정보 조회",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/ao/PrvtBidNtceService/getPrvtBidPblancListInfoCnstwk",
+   "request_params": [
+    {
+     "name": "inqryEndDt",
+     "name_ko": "조회종료일시",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 12,
+     "sample": "202410302359",
+     "description": "검색하고자하는 조회종료일시 \"YYYYMMDDHHMM\"\n(조회구분 1,2,3 선택시 필수)"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "inqryDiv",
+     "name_ko": "조회구분",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 1,
+     "sample": "1",
+     "description": "검색하고자하는 조회구분\n1:등록일시 , 2.공고게시일시, 3. 개찰일시, 4.입찰공고번호"
+    },
+    {
+     "name": "inqryBgnDt",
+     "name_ko": "조회시작일시",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 12,
+     "sample": "202410010000",
+     "description": "검색하고자하는 조회시작일시 \"YYYYMMDDHHMM\"\n(조회구분 1,2,3 선택시 필수)"
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "bidNtceNo",
+     "name_ko": "입찰공고번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 40,
+     "sample": "20160430911",
+     "description": "검색하고자 하는 입찰공고번호\n(조회구분 '4' 선택시 필수)"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "rbidDivNm",
+     "name_ko": "재입찰구분명",
+     "description": "누리장터 입찰공고의 재입찰 허용여부명"
+    },
+    {
+     "name": "opengPlce",
+     "name_ko": "개찰장소",
+     "description": "누리장터 입찰공고의 개찰장소"
+    },
+    {
+     "name": "refAmtDscrpt",
+     "name_ko": "기준금액설명",
+     "description": "고정된 안내 문구"
+    },
+    {
+     "name": "dtchacRmrk",
+     "name_ko": "역경매비고",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 누리장터 입찰공고의 비고내용"
+    },
+    {
+     "name": "cnstwkDtlList",
+     "name_ko": "공사상세목록",
+     "description": "공사상세목록\n[순번^공사명^공사현장명^준공기한일자], [순번^공사명^공사현장명^준공기한일자]"
+    },
+    {
+     "name": "ntceSpecDocNm4",
+     "name_ko": "공고규격서명4",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "aptCmplNum",
+     "name_ko": "아파트동수",
+     "description": "누리장터 입찰공고 공고기관 아파트 동수"
+    },
+    {
+     "name": "refNo",
+     "name_ko": "참조번호",
+     "description": "입찰공고 등과 관련하여 참조가 되는 관리번호(사용자 문서번호)\n나라장터 중앙조달 물품/일반용역/외자 : 구매관리번호, 조달요청번호\n나라장터 중앙조달 공사/기술용역 : 관리번호\n나라장터 자체조달 : 사용자 문서번호(연계된 문서의 번호)\n자체전자조달시스템 : 해당기관에서 관리하는 사용자 문서번호"
+    },
+    {
+     "name": "ntceDivNm",
+     "name_ko": "공고구분명",
+     "description": "누리장터 입찰공고의 공고구분명[긴급공고,재공고,정정공고,취소공고]등으로 표기"
+    },
+    {
+     "name": "ntceInsttNm",
+     "name_ko": "공고기관명",
+     "description": "누리장터 입찰공고의 공고기관명으로 민간발주자기관명"
+    },
+    {
+     "name": "bidClseDt",
+     "name_ko": "입찰마감일시",
+     "description": "누리장터 입찰공고의 입찰마감일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "dtchacBgnPrce",
+     "name_ko": "역경매시작가격",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 누리장터 입찰공고의 시작가격을 보여줌"
+    },
+    {
+     "name": "ntceSpecDocUrl3",
+     "name_ko": "공고규격서URL3",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocNm1",
+     "name_ko": "공고규격서명1",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "aptHsmpNm",
+     "name_ko": "아파트단지명",
+     "description": "누리장터 입찰공고 공고기관 아파트 민간발주기관명 (누리장터 화면에는 단지명)"
+    },
+    {
+     "name": "aptMngOfficeTelNo",
+     "name_ko": "아파트관리사무소전화번호",
+     "description": "누리장터 입찰공고 공고기관 아파트 연락처"
+    },
+    {
+     "name": "aptHmpgUrl",
+     "name_ko": "아파트홈페이지URL",
+     "description": "누리장터 입찰공고 공고기관 아파트 홈페이지URL"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "asignBdgtAmt",
+     "name_ko": "배정예산금액",
+     "description": "누리장터 입찰공고의 배정예산금액 (원화,원)"
+    },
+    {
+     "name": "dtchacAutoEtTm",
+     "name_ko": "역경매자동연장시각",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 누리장터 입찰공고의 자동연장시간(분)\n자동연장시각:입찰마감일시 10분 전에 투찰이 이루어질 경우 입찰서마감일시를 해당 분만큼 자동연장합니다.\n자동연장시각이 0 분 일 경우,입찰서마감일시 연장이 없는 경우입니다.\n자동연장기능은 개찰일시 30분이전까지만 유효합니다.즉, 입찰서마감일시의 자동연장은 개찰일시 30분 전까지만 최대 연장됩니다"
+    },
+    {
+     "name": "ntceSpecDocNm8",
+     "name_ko": "공고규격서명8",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "aptMngcstLevyArea",
+     "name_ko": "아파트관리비부과면적",
+     "description": "누리장터 입찰공고 공고기관 아파트 관리비부과면적 (㎡)"
+    },
+    {
+     "name": "bidNtceOrd",
+     "name_ko": "입찰공고차수",
+     "description": "입찰공고차수"
+    },
+    {
+     "name": "ofclTelNo",
+     "name_ko": "담당자전화번호",
+     "description": "누리장터 입찰공고의 담당자 전화번호"
+    },
+    {
+     "name": "dtchacMinRdctnRt",
+     "name_ko": "역경매최소인하비율",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 누리장터 입찰공고의 최소인하비율을 보여줌"
+    },
+    {
+     "name": "ntceSpecDocUrl4",
+     "name_ko": "공고규격서URL4",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl10",
+     "name_ko": "공고규격서URL10",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocNm10",
+     "name_ko": "공고규격서명10",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "aptHeatMethdNm",
+     "name_ko": "아파트난방방식",
+     "description": "누리장터 입찰공고 공고기관 아파트 난방방식"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 수",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "bidMethdNm",
+     "name_ko": "입찰방식명",
+     "description": "누리장터 입찰공고의 입찰방식명[수기입찰, 전자입찰, 역경매]"
+    },
+    {
+     "name": "sucsfbidMthdNm",
+     "name_ko": "낙찰방법명",
+     "description": "누리장터 입찰공고의 낙찰방식명 [최저가, 최고가, 일적격심사최저가, 적격심사최고가]"
+    },
+    {
+     "name": "ofclNm",
+     "name_ko": "담당자명",
+     "description": "누리장터 입찰공고의 담당자명"
+    },
+    {
+     "name": "bidWgrnteeRcptClseDt",
+     "name_ko": "입찰보증서접수마감일시",
+     "description": "누리장터 입찰공고의 접수마감일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "rgnLmtDivNm",
+     "name_ko": "지역제한구분명",
+     "description": "누리장터 입찰공고의 투찰제한내역으로 투찰제한이나 공고서 참조로 표기"
+    },
+    {
+     "name": "bssAmtDtlScrnUrl",
+     "name_ko": "기초금액상세화면URL",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 기초금액상세화면URL"
+    },
+    {
+     "name": "ntceSpecDocUrl2",
+     "name_ko": "공고규격서URL2",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl7",
+     "name_ko": "공고규격서URL7",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "nticeDt",
+     "name_ko": "게시일시",
+     "description": "입찰공고 게시일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "ntceNm",
+     "name_ko": "공고명",
+     "description": "누리장터 입찰공고의 공고명"
+    },
+    {
+     "name": "ofclEmail",
+     "name_ko": "담당자이메일",
+     "description": "누리장터 입찰공고의 담당자 메일주소"
+    },
+    {
+     "name": "opengDt",
+     "name_ko": "개찰일시",
+     "description": "누리장터 입찰공고의 개찰(입찰)일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "sptDscrptDt",
+     "name_ko": "현장설명일시",
+     "description": "누리장터 입찰공고의 현장설명일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "vatInclsnYnNm",
+     "name_ko": "부가가치세포함여부명",
+     "description": "누리장터 입찰공고의 부가가치세여부명"
+    },
+    {
+     "name": "dtchacOpenDt",
+     "name_ko": "역경매공개일시",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 누리장터 입찰공고의 공개일시\n“YYYY-MM-DD HH:MM:SS”"
+    },
+    {
+     "name": "dtchacBidprcLmtNum",
+     "name_ko": "역경매투찰제한횟수",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 누리장터 입찰공고의 투찰제한횟수을 보여줌(회)\n투찰제한회수가 0일 경우는 “제한없음”"
+    },
+    {
+     "name": "dtchacBeforeBidDocClseDt",
+     "name_ko": "역경매이전입찰서마감일시",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 이전입찰문서마감일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "ntceSpecDocUrl8",
+     "name_ko": "공고규격서URL8",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocNm3",
+     "name_ko": "공고규격서명3",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ntceSpecDocNm9",
+     "name_ko": "공고규격서명9",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "aptCeoAdrs",
+     "name_ko": "아파트대표자주소",
+     "description": "누리장터 입찰공고 공고기관 아파트 주소"
+    },
+    {
+     "name": "aptSubactLrgeNdCmpnintFclty",
+     "name_ko": "아파트부대및복리시설",
+     "description": "누리장터 입찰공고 공고기관 아파트 부대 및 복리시설 등"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "데이터 총 개수",
+     "description": "데이터 총 개수"
+    },
+    {
+     "name": "bidNtceClsfc",
+     "name_ko": "입찰공고분류",
+     "description": "누리장터 입찰공고의 공고분류 (물품,공사,용역,기타)"
+    },
+    {
+     "name": "cntrctMthdNm",
+     "name_ko": "계약방법명",
+     "description": "누리장터 입찰공고의 계약방식명 [일반경쟁, 제한경쟁, 지명경쟁]"
+    },
+    {
+     "name": "bidQlfctNm",
+     "name_ko": "입찰자격명",
+     "description": "\"공고규격서 참조\"로 고정되어 있음"
+    },
+    {
+     "name": "bidBeginDt",
+     "name_ko": "입찰개시일시",
+     "description": "누리장터 입찰공고의 입찰개시일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "refAmtUseYn",
+     "name_ko": "기준금액사용여부",
+     "description": "누리장터 입찰공고의 기준가격사용여부[Y,N]"
+    },
+    {
+     "name": "refAmtOpenYn",
+     "name_ko": "기준금액공개여부",
+     "description": "누리장터 입찰공고의 기준가격공개여부[Y,N]"
+    },
+    {
+     "name": "refAmt",
+     "name_ko": "기준금액",
+     "description": "투찰의 상한금액 (원화,원)"
+    },
+    {
+     "name": "ntceSpecDocUrl5",
+     "name_ko": "공고규격서URL5",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "aptTotar",
+     "name_ko": "아파트연면적",
+     "description": "누리장터 입찰공고 공고기관 아파트 연면적(㎡)"
+    },
+    {
+     "name": "aptHshldNum",
+     "name_ko": "아파트세대수",
+     "description": "누리장터 입찰공고 공고기관 아파트 세대수"
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "bidNtceNo",
+     "name_ko": "입찰공고번호",
+     "description": "입찰공고번호"
+    },
+    {
+     "name": "sptDscrptPlce",
+     "name_ko": "현장설명장소",
+     "description": "누리장터 입찰공고의 현장설명장소"
+    },
+    {
+     "name": "dtchacEtBidDocClseDt",
+     "name_ko": "역경매연장입찰문서마감일시",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 연장입찰문서마감일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "ntceSpecDocUrl1",
+     "name_ko": "공고규격서URL1",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl6",
+     "name_ko": "공고규격서URL6",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl9",
+     "name_ko": "공고규격서URL9",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocNm2",
+     "name_ko": "공고규격서명2",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ntceSpecDocNm5",
+     "name_ko": "공고규격서명5",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ntceSpecDocNm6",
+     "name_ko": "공고규격서명6",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ntceSpecDocNm7",
+     "name_ko": "공고규격서명7",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "rgstDt",
+     "name_ko": "등록일시",
+     "description": "공고의 등록일시 “YYYY-MM-DD HH:MM:SS”"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/PrvtBidNtceService/getPrvtBidPblancListInfoCnstwk?inqryDiv=1&inqryBgnDt=201606010000&inqryEndDt=201606052359&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  },
+  {
+   "seq": 4,
+   "operation": "getPrvtBidPblancListInfoEtc",
+   "name_ko": "민간입찰공고정보에 대한 기타조회",
+   "description": "검색조건을 조회구분, 등록일범위, 공고일범위, 개찰일범위, 입찰공고번호를 입력하여 입찰공고번호, 입찰공고차수, 입찰공고분류, 게시일시, 참조번호, 공고명, 공고구분명, 공고기관명, 입찰방식명, 계약방법명, 낙찰방법명, 재입찰구분명, 입찰자격명, 담당자명, 담당자전화번호, 담당자이메일, 입찰개시일시, 입찰마감일시, 개찰일시, 개찰장소, 입찰보증서접수마감일시, 현장설명일시, 현장설명장소, 부가가치세포함여부명, 기준금액사용여부, 기준금액공개여부, 기준금액, 배정예산금액, 기준금액설명, 지역제한구분명, 공고서URL, 아파트정보, 등록일시 등의 누리장터시스템에 등록된 기타 입찰공고 정보 조회",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/ao/PrvtBidNtceService/getPrvtBidPblancListInfoEtc",
+   "request_params": [
+    {
+     "name": "inqryEndDt",
+     "name_ko": "조회종료일시",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 12,
+     "sample": "201605052359",
+     "description": "검색하고자하는 조회종료일시 \"YYYYMMDDHHMM\"\n(조회구분 1,2,3 선택시 필수)"
+    },
+    {
+     "name": "inqryDiv",
+     "name_ko": "조회구분",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 1,
+     "sample": "1",
+     "description": "검색하고자하는 조회구분\n1:등록일시 , 2.공고게시일시, 3. 개찰일시, 4.입찰공고번호"
+    },
+    {
+     "name": "inqryBgnDt",
+     "name_ko": "조회시작일시",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 12,
+     "sample": "201605010000",
+     "description": "검색하고자하는 조회시작일시 \"YYYYMMDDHHMM\"\n(조회구분 1,2,3 선택시 필수)"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "bidNtceNo",
+     "name_ko": "입찰공고번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 40,
+     "sample": "20160430911",
+     "description": "검색하고자 하는 입찰공고번호\n(조회구분 '4' 선택시 필수)"
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "bssAmtDtlScrnUrl",
+     "name_ko": "기초금액상세화면URL",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 기초금액상세화면URL"
+    },
+    {
+     "name": "dtchacBidprcLmtNum",
+     "name_ko": "역경매투찰제한횟수",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 누리장터 입찰공고의 투찰제한횟수을 보여줌(회)\n투찰제한회수가 0일 경우는 “제한없음”"
+    },
+    {
+     "name": "ntceSpecDocNm1",
+     "name_ko": "공고규격서명1",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ntceSpecDocNm5",
+     "name_ko": "공고규격서명5",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ntceSpecDocNm9",
+     "name_ko": "공고규격서명9",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "aptHshldNum",
+     "name_ko": "아파트세대수",
+     "description": "누리장터 입찰공고 공고기관 아파트 세대수"
+    },
+    {
+     "name": "nticeDt",
+     "name_ko": "게시일시",
+     "description": "입찰공고 게시일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "cntrctMthdNm",
+     "name_ko": "계약방법명",
+     "description": "누리장터 입찰공고의 계약방식명 [일반경쟁, 제한경쟁, 지명경쟁]"
+    },
+    {
+     "name": "opengDt",
+     "name_ko": "개찰일시",
+     "description": "누리장터 입찰공고의 개찰(입찰)일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "vatInclsnYnNm",
+     "name_ko": "부가가치세포함여부명",
+     "description": "누리장터 입찰공고의 부가가치세여부명"
+    },
+    {
+     "name": "refAmtOpenYn",
+     "name_ko": "기준금액공개여부",
+     "description": "누리장터 입찰공고의 기준가격공개여부[Y,N]"
+    },
+    {
+     "name": "asignBdgtAmt",
+     "name_ko": "배정예산금액",
+     "description": "누리장터 입찰공고의 배정예산금액"
+    },
+    {
+     "name": "dtchacRmrk",
+     "name_ko": "역경매비고",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 누리장터 입찰공고의 비고내용"
+    },
+    {
+     "name": "ntceSpecDocUrl9",
+     "name_ko": "공고규격서URL9",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "aptHsmpNm",
+     "name_ko": "아파트단지명",
+     "description": "누리장터 입찰공고 공고기관 아파트 민간발주기관명 (누리장터 화면에는 단지명)"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "ntceNm",
+     "name_ko": "공고명",
+     "description": "누리장터 입찰공고의 공고명"
+    },
+    {
+     "name": "sucsfbidMthdNm",
+     "name_ko": "낙찰방법명",
+     "description": "누리장터 입찰공고의 낙찰방식명 [최저가, 최고가, 일적격심사최저가, 적격심사최고가]"
+    },
+    {
+     "name": "ofclTelNo",
+     "name_ko": "담당자전화번호",
+     "description": "누리장터 입찰공고의 담당자 전화번호"
+    },
+    {
+     "name": "refAmt",
+     "name_ko": "기준금액",
+     "description": "투찰의 상한금액 (원화,원)"
+    },
+    {
+     "name": "dtchacMinRdctnRt",
+     "name_ko": "역경매최소인하비율",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 누리장터 입찰공고의 최소인하비율을 보여줌"
+    },
+    {
+     "name": "ntceSpecDocUrl3",
+     "name_ko": "공고규격서URL3",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl4",
+     "name_ko": "공고규격서URL4",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocNm10",
+     "name_ko": "공고규격서명10",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "aptHmpgUrl",
+     "name_ko": "아파트홈페이지URL",
+     "description": "누리장터 입찰공고 공고기관 아파트 홈페이지URL"
+    },
+    {
+     "name": "aptHeatMethdNm",
+     "name_ko": "아파트난방방식",
+     "description": "누리장터 입찰공고 공고기관 아파트 난방방식"
+    },
+    {
+     "name": "aptSubactLrgeNdCmpnintFclty",
+     "name_ko": "아파트부대및복리시설",
+     "description": "누리장터 입찰공고 공고기관 아파트 부대 및 복리시설 등"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "데이터 총 개수",
+     "description": "데이터 총 개수"
+    },
+    {
+     "name": "bidMethdNm",
+     "name_ko": "입찰방식명",
+     "description": "누리장터 입찰공고의 입찰방식명[수기입찰, 전자입찰, 역경매]"
+    },
+    {
+     "name": "bidClseDt",
+     "name_ko": "입찰마감일시",
+     "description": "누리장터 입찰공고의 입찰마감일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "bidWgrnteeRcptClseDt",
+     "name_ko": "입찰보증서접수마감일시",
+     "description": "누리장터 입찰공고의 접수마감일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "sptDscrptPlce",
+     "name_ko": "현장설명장소",
+     "description": "누리장터 입찰공고의 현장설명장소"
+    },
+    {
+     "name": "refAmtDscrpt",
+     "name_ko": "기준금액설명",
+     "description": "고정된 안내 문구"
+    },
+    {
+     "name": "dtchacOpenDt",
+     "name_ko": "역경매공개일시",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 누리장터 입찰공고의 공개일시\n“YYYY-MM-DD HH:MM:SS”"
+    },
+    {
+     "name": "dtchacAutoEtTm",
+     "name_ko": "역경매자동연장시각",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 누리장터 입찰공고의 자동연장시간(분)\n자동연장시각:입찰마감일시 10분 전에 투찰이 이루어질 경우 입찰서마감일시를 해당 분만큼 자동연장합니다.\n자동연장시각이 0 분 일 경우,입찰서마감일시 연장이 없는 경우입니다.\n자동연장기능은 개찰일시 30분이전까지만 유효합니다.즉, 입찰서마감일시의 자동연장은 개찰일시 30분 전까지만 최대 연장됩니다"
+    },
+    {
+     "name": "ntceSpecDocUrl5",
+     "name_ko": "공고규격서URL5",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl6",
+     "name_ko": "공고규격서URL6",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocNm7",
+     "name_ko": "공고규격서명7",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "aptTotar",
+     "name_ko": "아파트연면적",
+     "description": "누리장터 입찰공고 공고기관 아파트 연면적(㎡)"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 수",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "bidNtceOrd",
+     "name_ko": "입찰공고차수",
+     "description": "입찰공고차수"
+    },
+    {
+     "name": "rbidDivNm",
+     "name_ko": "재입찰구분명",
+     "description": "누리장터 입찰공고의 재입찰 허용여부명"
+    },
+    {
+     "name": "sptDscrptDt",
+     "name_ko": "현장설명일시",
+     "description": "누리장터 입찰공고의 현장설명일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "ntceSpecDocUrl2",
+     "name_ko": "공고규격서URL2",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl8",
+     "name_ko": "공고규격서URL8",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl10",
+     "name_ko": "공고규격서URL10",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocNm2",
+     "name_ko": "공고규격서명2",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ntceSpecDocNm4",
+     "name_ko": "공고규격서명4",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "aptMngcstLevyArea",
+     "name_ko": "아파트관리비부과면적",
+     "description": "누리장터 입찰공고 공고기관 아파트 관리비부과면적 (㎡)"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "ofclNm",
+     "name_ko": "담당자명",
+     "description": "누리장터 입찰공고의 담당자명"
+    },
+    {
+     "name": "dtchacBgnPrce",
+     "name_ko": "역경매시작가격",
+     "description": "낙찰방법이 복수견적(역경매)일 경우누리장터 입찰공고의 시작가격을 보여줌"
+    },
+    {
+     "name": "dtchacEtBidDocClseDt",
+     "name_ko": "역경매연장입찰문서마감일시",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 연장입찰문서마감일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "ntceSpecDocUrl1",
+     "name_ko": "공고규격서URL1",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl7",
+     "name_ko": "공고규격서URL7",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocNm6",
+     "name_ko": "공고규격서명6",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ntceSpecDocNm8",
+     "name_ko": "공고규격서명8",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "aptCeoAdrs",
+     "name_ko": "아파트대표자주소",
+     "description": "누리장터 입찰공고 공고기관 아파트 주소"
+    },
+    {
+     "name": "rgstDt",
+     "name_ko": "등록일시",
+     "description": "공고의 등록일시 “YYYY-MM-DD HH:MM:SS”"
+    },
+    {
+     "name": "refNo",
+     "name_ko": "참조번호",
+     "description": "입찰공고 등과 관련하여 참조가 되는 관리번호(사용자 문서번호)\n나라장터 중앙조달 물품/일반용역/외자 : 구매관리번호, 조달요청번호\n나라장터 중앙조달 공사/기술용역 : 관리번호\n나라장터 자체조달 : 사용자 문서번호(연계된 문서의 번호)\n자체전자조달시스템 : 해당기관에서 관리하는 사용자 문서번호"
+    },
+    {
+     "name": "ntceDivNm",
+     "name_ko": "공고구분명",
+     "description": "누리장터 입찰공고의 공고구분명[긴급공고,재공고,정정공고,취소공고]등으로 표기"
+    },
+    {
+     "name": "bidQlfctNm",
+     "name_ko": "입찰자격명",
+     "description": "\"공고규격서 참조\"로 고정되어 있음"
+    },
+    {
+     "name": "ofclEmail",
+     "name_ko": "담당자이메일",
+     "description": "누리장터 입찰공고의 담당자 메일주소"
+    },
+    {
+     "name": "opengPlce",
+     "name_ko": "개찰장소",
+     "description": "누리장터 입찰공고의 개찰장소"
+    },
+    {
+     "name": "dtchacBeforeBidDocClseDt",
+     "name_ko": "역경매이전입찰서마감일시",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 이전입찰문서마감일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "bidNtceNo",
+     "name_ko": "입찰공고번호",
+     "description": "입찰공고번호"
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "bidNtceClsfc",
+     "name_ko": "입찰공고분류",
+     "description": "누리장터 입찰공고의 공고분류 (물품,공사,용역,기타)"
+    },
+    {
+     "name": "ntceInsttNm",
+     "name_ko": "공고기관명",
+     "description": "누리장터 입찰공고의 공고기관명으로 민간발주자기관명"
+    },
+    {
+     "name": "bidBeginDt",
+     "name_ko": "입찰개시일시",
+     "description": "누리장터 입찰공고의 입찰개시일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "refAmtUseYn",
+     "name_ko": "기준금액사용여부",
+     "description": "누리장터 입찰공고의 기준가격사용여부[Y,N]"
+    },
+    {
+     "name": "rgnLmtDivNm",
+     "name_ko": "지역제한구분명",
+     "description": "누리장터 입찰공고의 투찰제한내역"
+    },
+    {
+     "name": "ntceSpecDocNm3",
+     "name_ko": "공고규격서명3",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "aptMngOfficeTelNo",
+     "name_ko": "아파트관리사무소전화번호",
+     "description": "누리장터 입찰공고 공고기관 아파트 연락처"
+    },
+    {
+     "name": "aptCmplNum",
+     "name_ko": "아파트동수",
+     "description": "누리장터 입찰공고 공고기관 아파트 동수"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/PrvtBidNtceService/getPrvtBidPblancListInfoEtc?inqryDiv=1&inqryBgnDt=201606010000&inqryEndDt=201606052359&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  },
+  {
+   "seq": 5,
+   "operation": "getPrvtBidPblancListInfoLicenseLimit",
+   "name_ko": "민간입찰공고정보에 대한 면허제한정보조회",
+   "description": "검색조건에 등록일시범위(통합입찰공고)와 입찰공고번호를 입력하여 입찰공고번호, 입찰공고차수, 제한그룹번호, 제한순번, 면허제한명, 허용업종목록, 등록일시를 포함한 면허제한정보 조회",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/ao/PrvtBidNtceService/getPrvtBidPblancListInfoLicenseLimit",
+   "request_params": [
+    {
+     "name": "inqryEndDt",
+     "name_ko": "조회종료일시",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 12,
+     "sample": "201605052359",
+     "description": "등록일시 조회종료일시 \"YYYYMMDDHHMM\" (조회구분 “1” 선택시 필수)"
+    },
+    {
+     "name": "inqryBgnDt",
+     "name_ko": "조회시작일시",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 12,
+     "sample": "201605010000",
+     "description": "등록일시 조회시작일시 \"YYYYMMDDHHMM\" (조회구분 “1” 선택시 필수)"
+    },
+    {
+     "name": "bidNtceNo",
+     "name_ko": "입찰공고번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 40,
+     "sample": "20160508820",
+     "description": "검색하고자 하는 입찰공고번호 (조회구분이 “2”인 경우 필수)"
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "inqryDiv",
+     "name_ko": "조회구분",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 1,
+     "sample": "1",
+     "description": "검색하고자하는 조회구분 1:등록일시 , 2.입찰공고번호"
+    },
+    {
+     "name": "bidNtceOrd",
+     "name_ko": "입찰공고차수",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 2,
+     "description": "검색하고자 하는 입찰공고차수 (조회구분이 \"2인 경우 필수)"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "lmtGrpNo",
+     "name_ko": "제한그룹번호",
+     "description": "제한면허의 제한그룹번호"
+    },
+    {
+     "name": "lmtSno",
+     "name_ko": "제한순번",
+     "description": "제한면허의 제한순번"
+    },
+    {
+     "name": "bidNtceNo",
+     "name_ko": "입찰공고번호",
+     "description": "민간입찰공고를 관리하기 위한 번호이며 조달청나라장터 공고건의 형식은 년도(4)+월(2)+순번(5)이며 자체전자조달시스템 보유기관은 각 기관별 형식 별도 사용"
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "데이터 총 개수",
+     "description": "데이터 총개수"
+    },
+    {
+     "name": "permsnIndstrytyList",
+     "name_ko": "허용업종목록",
+     "description": "공고의 제한되는 면허에서 허용되는 업종 전체 목록 [허용업종명1/허용업종코드1],[허용업종명2/허용업종코드2]"
+    },
+    {
+     "name": "lcnsLmtNm",
+     "name_ko": "면허제한명",
+     "description": "면허제한명"
+    },
+    {
+     "name": "bidNtceOrd",
+     "name_ko": "입찰공고차수",
+     "description": "입찰공고차수는 해당 입찰공고에 대한 재공고 및 재입찰 등이 발생되었을 경우 증가되는 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 수",
+     "description": "페이지 수"
+    },
+    {
+     "name": "rgstDt",
+     "name_ko": "등록일시",
+     "description": "등록일시(통합입찰공고의 등록일시) “YYYY-MM-DD HH:MM:SS”"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/PrvtBidNtceService/getPrvtBidPblancListInfoLicenseLimit?",
+   "capture_complete": true
+  },
+  {
+   "seq": 6,
+   "operation": "getPrvtBidPblancListInfoPrtcptPsblRgn",
+   "name_ko": "민간입찰공고정보에 대한 참가가능지역정보조회",
+   "description": "검색조건에 등록일시범위(통합입찰공고)와 입찰공고번호를 입력하여 입찰공고번호, 입찰공고차수, 제한그룹번호, 참가가능지역명, 등록일시 등 참가가능지역정보조회",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/ao/PrvtBidNtceService/getPrvtBidPblancListInfoPrtcptPsblRgn",
+   "request_params": [
+    {
+     "name": "bidNtceOrd",
+     "name_ko": "입찰공고차수",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 2,
+     "description": "검색하고자 하는 입찰공고차수\n(조회구분이 2인 경우 필수)"
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "inqryEndDt",
+     "name_ko": "조회종료일시",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 12,
+     "sample": "202407312359",
+     "description": "등록일시 조회종료일시 \"YYYYMMDDHHMM\"\n(조회구분 '1' 선택시 필수)"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "inqryDiv",
+     "name_ko": "조회구분",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 1,
+     "sample": "1",
+     "description": "검색하고자하는 조회구분\n1:등록일시 , 2.입찰공고번호"
+    },
+    {
+     "name": "inqryBgnDt",
+     "name_ko": "조회시작일시",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 12,
+     "sample": "202401010000",
+     "description": "등록일시 조회시작일시 \"YYYYMMDDHHMM\"\n(조회구분 '1' 선택시 필수)"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "bidNtceNo",
+     "name_ko": "입찰공고번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 40,
+     "sample": "20240100391",
+     "description": "검색하고자 하는 입찰공고번호\n(조회구분이 '2'인 경우 필수)"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "bidNtceOrd",
+     "name_ko": "입찰공고차수",
+     "description": "입찰공고차수는 해당 입찰공고에 대한 재공고 및 재입찰 등이 발생되었을 경우 증가되는 수"
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "permsnIndstrytyList",
+     "name_ko": "허용업종목록",
+     "description": "공고의 제한되는 면허에서 허용되는 업종 전체 목록 [허용업종명1/허용업종코드1],[허용업종명2/허용업종코드2]"
+    },
+    {
+     "name": "lmtSno",
+     "name_ko": "제한순번",
+     "description": "참가가능지역의 제한순번"
+    },
+    {
+     "name": "lcnsLmtNm",
+     "name_ko": "면허제한명",
+     "description": "면허제한명"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "데이터 총 개수",
+     "description": "데이터 총개수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 수",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "bidNtceNo",
+     "name_ko": "입찰공고번호",
+     "description": "입찰공고를 관리하기 위한 번호이며 조달청나라장터 공고건의 형식은 년도(4)+월(2)+순번(5)이며 자체전자조달시스템 보유기관은 각 기관별 형식 별도 사용"
+    },
+    {
+     "name": "rgstDt",
+     "name_ko": "등록일시",
+     "description": "등록일시(통합입찰공고의 등록일시)\n“YYYY-MM-DD HH:MM:SS”"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/PrvtBidNtceService/getPrvtBidPblancListInfoPrtcptPsblRgn",
+   "capture_complete": true
+  },
+  {
+   "seq": 7,
+   "operation": "getPrvtBidPblancListInfoServcPPSSrch",
+   "name_ko": "나라장터 검색조건에 의한 민간입찰공고정보에 대한 용역조회",
+   "description": "검색조건을 조회구분, 공고일시범위, 개찰일시범위를 입력하여 입찰공고번호, 입찰공고차수, 입찰공고분류, 게시일시, 참조번호, 공고명, 공고구분명, 공고기관명, 입찰방식명, 계약방법명, 낙찰방법명, 재입찰구분명, 입찰자격명, 담당자명, 담당자전화번호, 담당자이메일, 입찰개시일시, 입찰마감일시, 개찰일시, 개찰장소, 입찰보증서접수마감일시, 현장설명일시, 현장설명장소, 부가가치세포함여부명, 기준금액사용여부, 기준금액공개여부, 기준금액, 배정예산금액, 기준금액설명, 지역제한구분명, 용역상세목록, 공고서URL, 아파트정보, 등록일시 등의 누리장터시스템에 등록된 용역 입찰공고 정보 조회",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/ao/PrvtBidNtceService/getPrvtBidPblancListInfoServcPPSSrch",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정"
+    },
+    {
+     "name": "inqryDiv",
+     "name_ko": "조회구분",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 1,
+     "sample": "1",
+     "description": "검색하고자하는 조회구분\n1:공고게시일시, 2:개찰일시"
+    },
+    {
+     "name": "inqryBgnDt",
+     "name_ko": "조회시작일시",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 12,
+     "sample": "200201010000",
+     "description": "검색하고자 하는 조회시작일시 \"YYYYMMDDHHMM\"\n조회구분이 '1'인 경우 공고게시일시 필수, '2'인 경우 개찰일시 필수"
+    },
+    {
+     "name": "inqryEndDt",
+     "name_ko": "조회종료일시",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 12,
+     "sample": "200201012359",
+     "description": "검색하고자 하는 조회종료일시 \"YYYYMMDDHHMM\"\n조회구분이 '1'인 경우 공고게시일시 필수, '2'인 경우 개찰일시 필수"
+    },
+    {
+     "name": "bidNtceNm",
+     "name_ko": "입찰공고명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 100,
+     "description": "검색하고자하는 공고명\n※ 공고명 일부 입력시에도 조회 가능"
+    },
+    {
+     "name": "ntceInsttCd",
+     "name_ko": "공고기관코드",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 7,
+     "sample": "1230000",
+     "description": "검색하고자하는 공고기관코드"
+    },
+    {
+     "name": "ntceInsttNm",
+     "name_ko": "공고기관명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 200,
+     "description": "검색하고자하는 공고기관명\n※ 공고기관명 일부 입력시에도 조회 가능"
+    },
+    {
+     "name": "dminsttCd",
+     "name_ko": "수요기관코드",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 7,
+     "sample": "8620000",
+     "description": "검색하고자하는 수요기관코드\n행자부코드(행정자치부에서 부여한 기관코드)가 있는 경우 행자부코드 입력\n행자부코드가 없는 경우 조달청에서 부여한 수요기관 코드 입력"
+    },
+    {
+     "name": "dminsttNm",
+     "name_ko": "수요기관명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 200,
+     "description": "검색하고자하는 수요기관명\n※ 수요기관명 일부 입력시에도 조회 가능"
+    },
+    {
+     "name": "refNo",
+     "name_ko": "참조번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 105,
+     "sample": "200208",
+     "description": "검색하고자하는 참조번호\n(참조번호 : 입찰공고 등과 관련하여 참조가 되는 관리번호(사용자 문서번호)\n나라장터 중앙조달 물품/일반용역/외자 : 구매관리번호, 조달요청번호\n나라장터 중앙조달 공사/기술용역 : 관리번호\n나라장터 자체조달 : 사용자 문서번호(연계된 문서의 번호)\n자체전자조달시스템 : 해당기관에서 관리하는 사용자 문서번호)"
+    },
+    {
+     "name": "prtcptLmtRgnCd",
+     "name_ko": "참가제한지역코드",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 2,
+     "sample": "11",
+     "description": "검색하고자하는 참가제한지역코드\n11 : 서울특별시\n26 : 부산광역시\n27 : 대구광역시\n28 : 인천광역시\n29 : 광주광역시\n30 : 대전광역시\n31 : 울산광역시\n36 : 세종특별자치시\n41 : 경기도\n42 : 강원도\n43 : 충청북도\n44 : 충청남도\n45 : 전라북도\n46 : 전라남도\n47 : 경상북도\n48 : 경상남도\n50 : 제주도\n99 : 기타"
+    },
+    {
+     "name": "prtcptLmtRgnNm",
+     "name_ko": "참가제한지역명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 100,
+     "description": "검색하고자하는 참가제한지역명\n※ 참가제한지역명 일부 입력시에도 조회 가능"
+    },
+    {
+     "name": "indstrytyCd",
+     "name_ko": "업종코드",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 100,
+     "sample": "4119",
+     "description": "검색하고자하는 업종코드"
+    },
+    {
+     "name": "indstrytyNm",
+     "name_ko": "업종명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 100,
+     "description": "검색하고자하는 업종명\n※ 업종명 일부 입력시에도 조회 가능"
+    },
+    {
+     "name": "presmptPrceBgn",
+     "name_ko": "추정가격시작",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 25,
+     "sample": "120000",
+     "description": "검색하고자하는 추정가격범위시작금액이상"
+    },
+    {
+     "name": "presmptPrceEnd",
+     "name_ko": "추정가격종료",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 25,
+     "sample": "120000",
+     "description": "검색하고자하는 추정가격범위종료금액이하"
+    },
+    {
+     "name": "dtilPrdctClsfcNo",
+     "name_ko": "세부품명번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 10,
+     "sample": "1012159801",
+     "description": "검색하고자하는 세부품명번호"
+    },
+    {
+     "name": "masYn",
+     "name_ko": "다수공급경쟁자여부",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 1,
+     "sample": "Y",
+     "description": "검색하고자하는 다수공급경쟁자여부"
+    },
+    {
+     "name": "prcrmntReqNo",
+     "name_ko": "조달요청번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 13,
+     "sample": "800",
+     "description": "검색하고자하는 조달요청번호"
+    },
+    {
+     "name": "bidClseExcpYn",
+     "name_ko": "입찰마감제외여부",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 1,
+     "sample": "Y",
+     "description": "검색하고자하는 입찰마감제외여부"
+    },
+    {
+     "name": "intrntnlDivCd",
+     "name_ko": "국제구분코드",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 1,
+     "sample": "1",
+     "description": "검색하고자하는 국제구분코드\n국내:1, 국제:2"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "ntceInsttNm",
+     "name_ko": "공고기관명",
+     "description": "누리장터 입찰공고의 공고기관명으로 민간발주자기관명"
+    },
+    {
+     "name": "refNo",
+     "name_ko": "참조번호",
+     "description": "입찰공고 등과 관련하여 참조가 되는 관리번호(사용자 문서번호)\n나라장터 중앙조달 물품/일반용역/외자 : 구매관리번호, 조달요청번호\n나라장터 중앙조달 공사/기술용역 : 관리번호\n나라장터 자체조달 : 사용자 문서번호(연계된 문서의 번호)\n자체전자조달시스템 : 해당기관에서 관리하는 사용자 문서번호"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "데이터 총 개수",
+     "description": "데이터 총 개수"
+    },
+    {
+     "name": "bidNtceNo",
+     "name_ko": "입찰공고번호",
+     "description": "입찰공고번호"
+    },
+    {
+     "name": "bidNtceOrd",
+     "name_ko": "입찰공고차수",
+     "description": "입찰공고차수"
+    },
+    {
+     "name": "bidNtceClsfc",
+     "name_ko": "입찰공고분류",
+     "description": "누리장터 입찰공고의 공고분류 (물품, 공사, 용역, 기타)"
+    },
+    {
+     "name": "nticeDt",
+     "name_ko": "게시일시",
+     "description": "입찰공고 게시일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "ntceNm",
+     "name_ko": "공고명",
+     "description": "누리장터 입찰공고의 공고명"
+    },
+    {
+     "name": "ntceDivNm",
+     "name_ko": "공고구분명",
+     "description": "누리장터 입찰공고의 공고구분명[긴급공고,재공고,정정공고,취소공고]등으로 표기"
+    },
+    {
+     "name": "bidMethdNm",
+     "name_ko": "입찰방식명",
+     "description": "누리장터 입찰공고의 입찰방식명[수기입찰, 전자입찰, 역경매]"
+    },
+    {
+     "name": "cntrctMthdNm",
+     "name_ko": "계약방법명",
+     "description": "누리장터 입찰공고의 계약방식명 [일반경쟁, 제한경쟁,지명경쟁]"
+    },
+    {
+     "name": "sucsfbidMthdNm",
+     "name_ko": "낙찰방법명",
+     "description": "누리장터 입찰공고의 낙찰방식명 [최저가, 최고가, 일적격심사최저가, 적격심사최고가]"
+    },
+    {
+     "name": "rbidDivNm",
+     "name_ko": "재입찰구분명",
+     "description": "누리장터 입찰공고의 재입찰 허용여부명"
+    },
+    {
+     "name": "bidQlfctNm",
+     "name_ko": "입찰자격명",
+     "description": "\"공고규격서 참조\"로 고정되어 있음"
+    },
+    {
+     "name": "ofclNm",
+     "name_ko": "담당자명",
+     "description": "누리장터 입찰공고의 담당자명"
+    },
+    {
+     "name": "ofclTelNo",
+     "name_ko": "담당자전화번호",
+     "description": "누리장터 입찰공고의 담당자 전화번호"
+    },
+    {
+     "name": "ofclEmail",
+     "name_ko": "담당자이메일",
+     "description": "누리장터 입찰공고의 담당자 메일주소"
+    },
+    {
+     "name": "bidBeginDt",
+     "name_ko": "입찰개시일시",
+     "description": "누리장터 입찰공고의 입찰개시일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "bidClseDt",
+     "name_ko": "입찰마감일시",
+     "description": "누리장터 입찰공고의 입찰마감일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "opengDt",
+     "name_ko": "개찰일시",
+     "description": "누리장터 입찰공고의 개찰(입찰)일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "opengPlce",
+     "name_ko": "개찰장소",
+     "description": "누리장터 입찰공고의 개찰장소"
+    },
+    {
+     "name": "bidWgrnteeRcptClseDt",
+     "name_ko": "입찰보증서접수마감일시",
+     "description": "누리장터 입찰공고의 접수마감일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "sptDscrptDt",
+     "name_ko": "현장설명일시",
+     "description": "누리장터 입찰공고의 현장설명일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "sptDscrptPlce",
+     "name_ko": "현장설명장소",
+     "description": "누리장터 입찰공고의 현장설명장소"
+    },
+    {
+     "name": "vatInclsnYnNm",
+     "name_ko": "부가가치세포함여부명",
+     "description": "누리장터 입찰공고의 부가가치세여부명"
+    },
+    {
+     "name": "refAmtUseYn",
+     "name_ko": "기준금액사용여부",
+     "description": "누리장터 입찰공고의 기준가격사용여부[Y,N]"
+    },
+    {
+     "name": "refAmtOpenYn",
+     "name_ko": "기준금액공개여부",
+     "description": "누리장터 입찰공고의 기준가격공개여부[Y,N]"
+    },
+    {
+     "name": "refAmt",
+     "name_ko": "기준금액",
+     "description": "투찰의 상한금액(원화,원)"
+    },
+    {
+     "name": "asignBdgtAmt",
+     "name_ko": "배정예산금액",
+     "description": "누리장터 입찰공고의 배정예산금액(원화,원)"
+    },
+    {
+     "name": "refAmtDscrpt",
+     "name_ko": "기준금액설명",
+     "description": "고정된 안내 문구"
+    },
+    {
+     "name": "rgnLmtDivNm",
+     "name_ko": "지역제한구분명",
+     "description": "누리장터 입찰공고의 투찰제한내역으로 투찰제한이나 공고서 참조로 표기"
+    },
+    {
+     "name": "dtchacOpenDt",
+     "name_ko": "역경매공개일시",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 누리장터 입찰공고의 공개일시, “YYYY-MM-DD HH:MM:SS”"
+    },
+    {
+     "name": "dtchacBgnPrce",
+     "name_ko": "역경매시작가격",
+     "description": "낙찰방법이 복수견적(역경매)일 경우  누리장터 입찰공고의 시작가격을 보여줌"
+    },
+    {
+     "name": "dtchacRmrk",
+     "name_ko": "역경매비고",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 누리장터 입찰공고의 비고내용"
+    },
+    {
+     "name": "bssAmtDtlScrnUrl",
+     "name_ko": "기초금액상세화면URL",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 기초금액상세화면URL"
+    },
+    {
+     "name": "dtchacMinRdctnRt",
+     "name_ko": "역경매최소인하비율",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 누리장터 입찰공고의 최소인하비율을 보여줌"
+    },
+    {
+     "name": "dtchacBidprcLmtNum",
+     "name_ko": "역경매투찰제한횟수",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 누리장터 입찰공고의 투찰제한횟수을 보여줌(회), 투찰제한회수가 0일 경우는 “제한없음”"
+    },
+    {
+     "name": "dtchacAutoEtTm",
+     "name_ko": "역경매자동연장시각",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 누리장터 입찰공고의 자동연장시간(분), 자동연장시각:입찰마감일시 10분 전에 투찰이 이루어질 경우 입찰서마감일시를 해당 분만큼 자동연장합니다. 자동연장시각이 0분 일 경우, 입찰서마감일시 연장이 없는 경우입니다. 자동연장기능은 개찰일시 30분이전까지만 유효합니다. 즉, 입찰서마감일시의 자동연장은 개찰일시 30분 전까지만 최대 연장됩니다"
+    },
+    {
+     "name": "dtchacBeforeBidDocClseDt",
+     "name_ko": "역경매이전입찰서마감일시",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 이전입찰문서마감일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "dtchacEtBidDocClseDt",
+     "name_ko": "역경매연장입찰문서마감일시",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 연장입찰문서마감일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "servcDtlList",
+     "name_ko": "용역상세목록",
+     "description": "용역상세목록"
+    },
+    {
+     "name": "ntceSpecDocUrl1",
+     "name_ko": "공고규격서URL1",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl2",
+     "name_ko": "공고규격서URL2",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl3",
+     "name_ko": "공고규격서URL3",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl4",
+     "name_ko": "공고규격서URL4",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl5",
+     "name_ko": "공고규격서URL5",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl6",
+     "name_ko": "공고규격서URL6",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl7",
+     "name_ko": "공고규격서URL7",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl8",
+     "name_ko": "공고규격서URL8",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl9",
+     "name_ko": "공고규격서URL9",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl10",
+     "name_ko": "공고규격서URL10",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocNm1",
+     "name_ko": "공고규격서명1",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ntceSpecDocNm2",
+     "name_ko": "공고규격서명2",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ntceSpecDocNm3",
+     "name_ko": "공고규격서명3",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ntceSpecDocNm4",
+     "name_ko": "공고규격서명4",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ntceSpecDocNm5",
+     "name_ko": "공고규격서명5",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ntceSpecDocNm6",
+     "name_ko": "공고규격서명6",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ntceSpecDocNm7",
+     "name_ko": "공고규격서명7",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ntceSpecDocNm8",
+     "name_ko": "공고규격서명8",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ntceSpecDocNm9",
+     "name_ko": "공고규격서명9",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ntceSpecDocNm10",
+     "name_ko": "공고규격서명10",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "aptHsmpNm",
+     "name_ko": "아파트단지명",
+     "description": "누리장터 입찰공고 공고기관 아파트 민간발주기관명 (누리장터 화면에는 단지명)"
+    },
+    {
+     "name": "aptCeoAdrs",
+     "name_ko": "아파트대표자주소",
+     "description": "누리장터 입찰공고 공고기관 아파트 주소"
+    },
+    {
+     "name": "aptMngOfficeTelNo",
+     "name_ko": "아파트관리사무소전화번호",
+     "description": "누리장터 입찰공고 공고기관 아파트 전화번호"
+    },
+    {
+     "name": "aptHmpgUrl",
+     "name_ko": "아파트홈페이지URL",
+     "description": "누리장터 입찰공고 공고기관 아파트 홈페이지URL"
+    },
+    {
+     "name": "aptTotar",
+     "name_ko": "아파트연면적",
+     "description": "누리장터 입찰공고 공고기관 아파트 연면적(㎡)"
+    },
+    {
+     "name": "aptMngcstLevyArea",
+     "name_ko": "아파트관리비부과면적",
+     "description": "누리장터 입찰공고 공고기관 아파트 관리비부과면적 (㎡)"
+    },
+    {
+     "name": "aptHshldNum",
+     "name_ko": "아파트세대수",
+     "description": "누리장터 입찰공고 공고기관 아파트 세대수"
+    },
+    {
+     "name": "aptCmplNum",
+     "name_ko": "아파트동수",
+     "description": "누리장터 입찰공고 공고기관 아파트 동수"
+    },
+    {
+     "name": "aptHeatMethdNm",
+     "name_ko": "아파트난방방식명",
+     "description": "누리장터 입찰공고 공고기관 아파트 난방방식"
+    },
+    {
+     "name": "aptSubactLrgeNdCmpnintFclty",
+     "name_ko": "아파트부대및복리시설",
+     "description": "누리장터 입찰공고 공고기관 아파트 부대 및 복리시설 등"
+    },
+    {
+     "name": "rgstDt",
+     "name_ko": "등록일시",
+     "description": "공고의 등록일시 “YYYY-MM-DD HH:MM:SS”"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/PrvtBidNtceService/getPrvtBidPblancListInfoServcPPSSrch? inqryDiv=1&inqryBgnDt=201605010000&inqryEndDt=201605052359&bidNtceNm=[REDACTED] 안전점검업체 선정 공고&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  },
+  {
+   "seq": 8,
+   "operation": "getPrvtBidPblancListInfoThngPPSSrch",
+   "name_ko": "나라장터 검색조건에 의한 민간입찰공고정보에 대한 물품조회",
+   "description": "검색조건을 조회구분, 공고일시범위, 개찰일시범위를 입력하여 입찰공고번호, 입찰공고차수, 입찰공고분류, 게시일시, 참조번호, 공고명, 공고구분명, 공고기관명, 입찰방식명, 계약방법명, 낙찰방법명, 재입찰구분명, 입찰자격명, 담당자명, 담당자전화번호, 담당자이메일, 입찰개시일시, 입찰마감일시, 개찰일시, 개찰장소, 입찰보증서접수마감일시, 현장설명일시, 현장설명장소, 부가가치세포함여부명, 기준금액사용여부, 기준금액공개여부, 기준금액, 배정예산금액, 기준금액설명, 지역제한구분명, 물품목록상세, 공고서URL, 아파트정보, 등록일시 등의 누리장터시스템에 등록된 물품 입찰공고 정보 조회",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/ao/PrvtBidNtceService/getPrvtBidPblancListInfoThngPPSSrch",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정"
+    },
+    {
+     "name": "inqryDiv",
+     "name_ko": "조회구분",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 1,
+     "sample": "1",
+     "description": "검색하고자하는 조회구분\n1:공고게시일시, 2:개찰일시"
+    },
+    {
+     "name": "inqryBgnDt",
+     "name_ko": "조회시작일시",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 12,
+     "sample": "201605010000",
+     "description": "검색하고자 하는 조회시작일시 \"YYYYMMDDHHMM\"\n조회구분이 '1'인 경우 공고게시일시 필수, '2'인 경우 개찰일시 필수"
+    },
+    {
+     "name": "inqryEndDt",
+     "name_ko": "조회종료일시",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 12,
+     "sample": "201605152359",
+     "description": "검색하고자 하는 조회종료일시 \"YYYYMMDDHHMM\"\n조회구분이 '1'인 경우 공고게시일시 필수, '2'인 경우 개찰일시 필수"
+    },
+    {
+     "name": "bidNtceNm",
+     "name_ko": "입찰공고명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 100,
+     "description": "검색하고자하는 공고명\n※ 공고명 일부 입력시에도 조회 가능"
+    },
+    {
+     "name": "ntceInsttCd",
+     "name_ko": "공고기관코드",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 7,
+     "sample": "M006727",
+     "description": "검색하고자하는 공고기관코드"
+    },
+    {
+     "name": "ntceInsttNm",
+     "name_ko": "공고기관명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 200,
+     "description": "검색하고자하는 공고기관명\n※ 공고기관명 일부 입력시에도 조회 가능"
+    },
+    {
+     "name": "dminsttCd",
+     "name_ko": "수요기관코드",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 7,
+     "sample": "M006727",
+     "description": "검색하고자하는 수요기관코드\n행자부코드(행정자치부에서 부여한 기관코드)가 있는 경우 행자부코드 입력\n행자부코드가 없는 경우 조달청에서 부여한 수요기관 코드 입력"
+    },
+    {
+     "name": "dminsttNm",
+     "name_ko": "수요기관명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 200,
+     "description": "검색하고자하는 수요기관명\n※ 수요기관명 일부 입력시에도 조회 가능"
+    },
+    {
+     "name": "refNo",
+     "name_ko": "참조번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 105,
+     "sample": "여협정2016-01",
+     "description": "검색하고자하는 참조번호\n(참조번호 : 입찰공고 등과 관련하여 참조가 되는 관리번호(사용자 문서번호)\n나라장터 중앙조달 물품/일반용역/외자 : 구매관리번호, 조달요청번호\n나라장터 중앙조달 공사/기술용역 : 관리번호\n나라장터 자체조달 : 사용자 문서번호(연계된 문서의 번호)\n자체전자조달시스템 : 해당기관에서 관리하는 사용자 문서번호)"
+    },
+    {
+     "name": "prtcptLmtRgnCd",
+     "name_ko": "참가제한지역코드",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 2,
+     "sample": "11",
+     "description": "검색하고자하는 참가제한지역코드\n11 : 서울특별시\n26 : 부산광역시\n27 : 대구광역시\n28 : 인천광역시\n29 : 광주광역시\n30 : 대전광역시\n31 : 울산광역시\n36 : 세종특별자치시\n41 : 경기도\n42 : 강원도\n43 : 충청북도\n44 : 충청남도\n45 : 전라북도\n46 : 전라남도\n47 : 경상북도\n48 : 경상남도\n50 : 제주도\n99 : 기타"
+    },
+    {
+     "name": "prtcptLmtRgnNm",
+     "name_ko": "참가제한지역명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 100,
+     "description": "검색하고자하는 참가제한지역명\n※ 참가제한지역명 일부 입력시에도 조회 가능"
+    },
+    {
+     "name": "indstrytyCd",
+     "name_ko": "업종코드",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 100,
+     "sample": "4119",
+     "description": "검색하고자하는 업종코드"
+    },
+    {
+     "name": "indstrytyNm",
+     "name_ko": "업종명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 100,
+     "description": "검색하고자하는 업종명\n※ 업종명 일부 입력시에도 조회 가능"
+    },
+    {
+     "name": "presmptPrceBgn",
+     "name_ko": "추정가격시작",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 25,
+     "sample": "120000",
+     "description": "검색하고자하는 추정가격범위시작금액이상"
+    },
+    {
+     "name": "presmptPrceEnd",
+     "name_ko": "추정가격종료",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 25,
+     "sample": "120000",
+     "description": "검색하고자하는 추정가격범위종료금액이하"
+    },
+    {
+     "name": "dtilPrdctClsfcNo",
+     "name_ko": "세부품명번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 10,
+     "sample": "1012159801",
+     "description": "검색하고자하는 세부품명번호"
+    },
+    {
+     "name": "masYn",
+     "name_ko": "다수공급경쟁자여부",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 1,
+     "sample": "Y",
+     "description": "검색하고자하는 다수공급경쟁자여부"
+    },
+    {
+     "name": "prcrmntReqNo",
+     "name_ko": "조달요청번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 13,
+     "sample": "800",
+     "description": "검색하고자하는 조달요청번호"
+    },
+    {
+     "name": "bidClseExcpYn",
+     "name_ko": "입찰마감제외여부",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 1,
+     "sample": "Y",
+     "description": "검색하고자하는 입찰마감제외여부"
+    },
+    {
+     "name": "intrntnlDivCd",
+     "name_ko": "국제구분코드",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 1,
+     "sample": "1",
+     "description": "검색하고자하는 국제구분코드\n국내:1, 국제:2"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "ntceInsttNm",
+     "name_ko": "공고기관명",
+     "description": "누리장터 입찰공고의 공고기관명으로 민간발주자기관명"
+    },
+    {
+     "name": "refNo",
+     "name_ko": "참조번호",
+     "description": "입찰공고 등과 관련하여 참조가 되는 관리번호(사용자 문서번호)\n나라장터 중앙조달 물품/일반용역/외자 : 구매관리번호, 조달요청번호\n나라장터 중앙조달 공사/기술용역 : 관리번호\n나라장터 자체조달 : 사용자 문서번호(연계된 문서의 번호)\n자체전자조달시스템 : 해당기관에서 관리하는 사용자 문서번호"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "데이터 총 개수",
+     "description": "데이터 총 개수"
+    },
+    {
+     "name": "bidNtceNo",
+     "name_ko": "입찰공고번호",
+     "description": "입찰공고번호"
+    },
+    {
+     "name": "bidNtceOrd",
+     "name_ko": "입찰공고차수",
+     "description": "입찰공고차수"
+    },
+    {
+     "name": "bidNtceClsfc",
+     "name_ko": "입찰공고분류",
+     "description": "누리장터 입찰공고의 공고분류 (물품,공사,용역,기타)"
+    },
+    {
+     "name": "nticeDt",
+     "name_ko": "게시일시",
+     "description": "입찰공고 게시일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "ntceNm",
+     "name_ko": "공고명",
+     "description": "누리장터 입찰공고의 공고명"
+    },
+    {
+     "name": "ntceDivNm",
+     "name_ko": "공고구분명",
+     "description": "누리장터 입찰공고의 공고구분명[긴급공고,재공고,정정공고,취소공고]등으로 표기"
+    },
+    {
+     "name": "bidMethdNm",
+     "name_ko": "입찰방식명",
+     "description": "누리장터 입찰공고의 입찰방식명[수기입찰, 전자입찰, 역경매]"
+    },
+    {
+     "name": "cntrctMthdNm",
+     "name_ko": "계약방법명",
+     "description": "누리장터 입찰공고의 계약방식명 [일반경쟁, 제한경쟁, 지명경쟁]"
+    },
+    {
+     "name": "sucsfbidMthdNm",
+     "name_ko": "낙찰방법명",
+     "description": "누리장터 입찰공고의 낙찰방식명 [최저가, 최고가, 일적격심사최저가, 적격심사최고가]"
+    },
+    {
+     "name": "rbidDivNm",
+     "name_ko": "재입찰구분명",
+     "description": "누리장터 입찰공고의 재입찰 허용여부명"
+    },
+    {
+     "name": "bidQlfctNm",
+     "name_ko": "입찰자격명",
+     "description": "\"공고규격서 참조\"로 고정되어 있음"
+    },
+    {
+     "name": "ofclNm",
+     "name_ko": "담당자명",
+     "description": "누리장터 입찰공고의 담당자명"
+    },
+    {
+     "name": "ofclTelNo",
+     "name_ko": "담당자전화번호",
+     "description": "누리장터 입찰공고의 담당자 전화번호"
+    },
+    {
+     "name": "ofclEmail",
+     "name_ko": "담당자이메일",
+     "description": "누리장터 입찰공고의 담당자 메일주소"
+    },
+    {
+     "name": "bidBeginDt",
+     "name_ko": "입찰개시일시",
+     "description": "누리장터 입찰공고의 입찰개시일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "bidClseDt",
+     "name_ko": "입찰마감일시",
+     "description": "누리장터 입찰공고의 입찰마감일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "opengDt",
+     "name_ko": "개찰일시",
+     "description": "누리장터 입찰공고의 개찰(입찰)일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "opengPlce",
+     "name_ko": "개찰장소",
+     "description": "누리장터 입찰공고의 개찰장소"
+    },
+    {
+     "name": "bidWgrnteeRcptClseDt",
+     "name_ko": "입찰보증서접수마감일시",
+     "description": "누리장터 입찰공고의 접수마감일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "sptDscrptDt",
+     "name_ko": "현장설명일시",
+     "description": "누리장터 입찰공고의 현장설명일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "sptDscrptPlce",
+     "name_ko": "현장설명장소",
+     "description": "누리장터 입찰공고의 현장설명장소"
+    },
+    {
+     "name": "vatInclsnYnNm",
+     "name_ko": "부가가치세포함여부명",
+     "description": "누리장터 입찰공고의 부가가치세여부명"
+    },
+    {
+     "name": "refAmtUseYn",
+     "name_ko": "기준금액사용여부",
+     "description": "누리장터 입찰공고의 기준가격사용여부[Y,N]"
+    },
+    {
+     "name": "refAmtOpenYn",
+     "name_ko": "기준금액공개여부",
+     "description": "누리장터 입찰공고의 기준가격공개여부[Y,N]"
+    },
+    {
+     "name": "refAmt",
+     "name_ko": "기준금액",
+     "description": "투찰의 상한금액(원화,원)"
+    },
+    {
+     "name": "asignBdgtAmt",
+     "name_ko": "배정예산금액",
+     "description": "누리장터 입찰공고의 배정예산금액(원화,원)"
+    },
+    {
+     "name": "refAmtDscrpt",
+     "name_ko": "기준금액설명",
+     "description": "고정된 안내 문구"
+    },
+    {
+     "name": "rgnLmtDivNm",
+     "name_ko": "지역제한구분명",
+     "description": "누리장터 입찰공고의 투찰제한내역으로 투찰제한이나 공고서 참조로 표기"
+    },
+    {
+     "name": "dtchacOpenDt",
+     "name_ko": "역경매공개일시",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 누리장터 입찰공고의 공개일시, “YYYY-MM-DD HH:MM:SS”"
+    },
+    {
+     "name": "dtchacBgnPrce",
+     "name_ko": "역경매시작가격",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 누리장터 입찰공고의 시작가격을 보여줌"
+    },
+    {
+     "name": "dtchacRmrk",
+     "name_ko": "역경매비고",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 누리장터 입찰공고의 비고내용"
+    },
+    {
+     "name": "bssAmtDtlScrnUrl",
+     "name_ko": "기초금액상세화면URL",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 기초금액상세화면URL"
+    },
+    {
+     "name": "dtchacMinRdctnRt",
+     "name_ko": "역경매최소인하비율",
+     "description": "낙찰방법이 복수견적(역경매)일 낙찰방법이 복수견적(역경매)일 경우 누리장터 입찰공고의 최소인하비율을 보여줌"
+    },
+    {
+     "name": "dtchacBidprcLmtNum",
+     "name_ko": "역경매투찰제한횟수",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 누리장터 입찰공고의 투찰제한횟수을 보여줌(회)\n투찰제한회수가 0일 경우는 “제한없음”"
+    },
+    {
+     "name": "dtchacAutoEtTm",
+     "name_ko": "역경매자동연장시각",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 누리장터 입찰공고의 자동연장시간(분), 자동연장시각:입찰마감일시 10분 전에 투찰이 이루어질 경우 입찰서마감일시를 해당 분만큼 자동연장합니다. 자동연장시각이 0분 일 경우, 입찰서마감일시 연장이 없는 경우입니다. 자동연장기능은 개찰일시 30분이전까지만 유효합니다. 즉, 입찰서마감일시의 자동연장은 개찰일시 30분 전까지만 최대 연장됩니다"
+    },
+    {
+     "name": "dtchacBeforeBidDocClseDt",
+     "name_ko": "역경매이전입찰서마감일시",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 이전입찰문서마감일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "dtchacEtBidDocClseDt",
+     "name_ko": "역경매연장입찰문서마감일시",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 연장입찰문서마감일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "prdctDtlList",
+     "name_ko": "물품상세목록",
+     "description": "물품상세목록\n[순번^물품분류명(품명)^수량^납품기한일자^납품장소명^인도조건], [순번^물품분류명(품명)^수량^납품기한일자^납품장소명^인도조건]"
+    },
+    {
+     "name": "ntceSpecDocUrl1",
+     "name_ko": "공고규격서URL1",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl2",
+     "name_ko": "공고규격서URL2",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl3",
+     "name_ko": "공고규격서URL3",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl4",
+     "name_ko": "공고규격서URL4",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl5",
+     "name_ko": "공고규격서URL5",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl6",
+     "name_ko": "공고규격서URL6",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl7",
+     "name_ko": "공고규격서URL7",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl8",
+     "name_ko": "공고규격서URL8",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl9",
+     "name_ko": "공고규격서URL9",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl10",
+     "name_ko": "공고규격서URL10",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocNm1",
+     "name_ko": "공고규격서명1",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ntceSpecDocNm2",
+     "name_ko": "공고규격서명2",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ntceSpecDocNm3",
+     "name_ko": "공고규격서명3",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ntceSpecDocNm4",
+     "name_ko": "공고규격서명4",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ntceSpecDocNm5",
+     "name_ko": "공고규격서명5",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ntceSpecDocNm6",
+     "name_ko": "공고규격서명6",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ntceSpecDocNm7",
+     "name_ko": "공고규격서명7",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ntceSpecDocNm8",
+     "name_ko": "공고규격서명8",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ntceSpecDocNm9",
+     "name_ko": "공고규격서명9",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ntceSpecDocNm10",
+     "name_ko": "공고규격서명10",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "aptHsmpNm",
+     "name_ko": "아파트단지명",
+     "description": "누리장터 입찰공고 공고기관 아파트 민간발주기관명 (누리장터 화면에는 단지명)"
+    },
+    {
+     "name": "aptCeoAdrs",
+     "name_ko": "아파트대표자주소",
+     "description": "누리장터 입찰공고 공고기관 아파트 주소"
+    },
+    {
+     "name": "aptMngOfficeTelNo",
+     "name_ko": "아파트관리사무소전화번호",
+     "description": "누리장터 입찰공고 공고기관 아파트 연락처"
+    },
+    {
+     "name": "aptHmpgUrl",
+     "name_ko": "아파트홈페이지URL",
+     "description": "누리장터 입찰공고 공고기관 아파트 홈페이지URL"
+    },
+    {
+     "name": "aptTotar",
+     "name_ko": "아파트연면적",
+     "description": "누리장터 입찰공고 공고기관 아파트 연면적(㎡)"
+    },
+    {
+     "name": "aptMngcstLevyArea",
+     "name_ko": "아파트관리비부과면적",
+     "description": "누리장터 입찰공고 공고기관 아파트 관리비부과면적 (㎡)"
+    },
+    {
+     "name": "aptHshldNum",
+     "name_ko": "아파트세대수",
+     "description": "누리장터 입찰공고 공고기관 아파트 세대수"
+    },
+    {
+     "name": "aptCmplNum",
+     "name_ko": "아파트동수",
+     "description": "누리장터 입찰공고 공고기관 아파트 세대수"
+    },
+    {
+     "name": "aptHeatMethdNm",
+     "name_ko": "아파트난방방식명",
+     "description": "누리장터 입찰공고 공고기관 아파트 난방방식"
+    },
+    {
+     "name": "aptSubactLrgeNdCmpnintFclty",
+     "name_ko": "아파트부대및복리시설",
+     "description": "누리장터 입찰공고 공고기관 아파트 부대 및 복리시설 등"
+    },
+    {
+     "name": "rgstDt",
+     "name_ko": "등록일시",
+     "description": "공고의 등록일시 “YYYY-MM-DD HH:MM:SS”"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/PrvtBidNtceService/getPrvtBidPblancListInfoThngPPSSrch?inqryDiv=1&inqryBgnDt=201605010000&inqryEndDt=201605052359&ntceInsttCd=M002321&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  },
+  {
+   "seq": 9,
+   "operation": "getPrvtBidPblancListInfoCnstwkPPSSrch",
+   "name_ko": "나라장터 검색조건에 의한 민간입찰공고정보에 대한 공사조회",
+   "description": "검색조건을 조회구분, 공고일시범위, 개찰일시범위를 입력하여 입찰공고번호, 입찰공고차수, 입찰공고분류, 게시일시, 참조번호, 공고명, 공고구분명, 공고기관명, 입찰방식명, 계약방법명, 낙찰방법명, 재입찰구분명, 입찰자격명, 담당자명, 담당자전화번호, 담당자이메일, 입찰개시일시, 입찰마감일시, 개찰일시, 개찰장소, 입찰보증서접수마감일시, 현장설명일시, 현장설명장소, 부가가치세포함여부명, 기준금액사용여부, 기준금액공개여부, 기준금액, 배정예산금액, 기준금액설명, 지역제한구분명, 공사상세목록, 공고서URL, 아파트정보, 등록일시 등의 누리장터시스템에 등록된 공사 입찰공고 정보 조회",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/ao/PrvtBidNtceService/getPrvtBidPblancListInfoCnstwkPPSSrch",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정"
+    },
+    {
+     "name": "inqryDiv",
+     "name_ko": "조회구분",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 1,
+     "sample": "1",
+     "description": "검색하고자하는 조회구분\n1:공고게시일시, 2:개찰일시"
+    },
+    {
+     "name": "inqryBgnDt",
+     "name_ko": "조회시작일시",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 12,
+     "sample": "201605010000",
+     "description": "검색하고자 하는 조회시작일시 \"YYYYMMDDHHMM\"\n조회구분이 '1'인 경우 공고게시일시 필수, '2'인 경우 개찰일시 필수"
+    },
+    {
+     "name": "inqryEndDt",
+     "name_ko": "조회종료일시",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 12,
+     "sample": "201605052359",
+     "description": "검색하고자 하는 조회종료일시 \"YYYYMMDDHHMM\"\n조회구분이 '1'인 경우 공고게시일시 필수, '2'인 경우 개찰일시 필수"
+    },
+    {
+     "name": "bidNtceNm",
+     "name_ko": "입찰공고명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 100,
+     "description": "검색하고자하는 공고명\n※ 공고명 일부 입력시에도 조회 가능"
+    },
+    {
+     "name": "ntceInsttCd",
+     "name_ko": "공고기관코드",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 7,
+     "sample": "5680000",
+     "description": "검색하고자하는 공고기관코드"
+    },
+    {
+     "name": "ntceInsttNm",
+     "name_ko": "공고기관명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 200,
+     "description": "검색하고자하는 공고기관명\n※ 공고기관명 일부 입력시에도 조회 가능"
+    },
+    {
+     "name": "dminsttCd",
+     "name_ko": "수요기관코드",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 100,
+     "sample": "5680000",
+     "description": "검색하고자하는 수요기관코드\n행자부코드(행정자치부에서 부여한 기관코드)가 있는 경우 행자부코드 입력\n행자부코드가 없는 경우 조달청에서 부여한 수요기관 코드 입력"
+    },
+    {
+     "name": "dminsttNm",
+     "name_ko": "수요기관명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 200,
+     "description": "검색하고자하는 수요기관명\n※ 수요기관명 일부 입력시에도 조회 가능"
+    },
+    {
+     "name": "refNo",
+     "name_ko": "참조번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 105,
+     "sample": "당진시 공고 제2016-737호",
+     "description": "검색하고자하는 참조번호\n(참조번호 : 입찰공고 등과 관련하여 참조가 되는 관리번호(사용자 문서번호)\n나라장터 중앙조달 물품/일반용역/외자 : 구매관리번호, 조달요청번호\n나라장터 중앙조달 공사/기술용역 : 관리번호\n나라장터 자체조달 : 사용자 문서번호(연계된 문서의 번호)\n자체전자조달시스템 : 해당기관에서 관리하는 사용자 문서번호)"
+    },
+    {
+     "name": "prtcptLmtRgnCd",
+     "name_ko": "참가제한지역코드",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 2,
+     "sample": "44",
+     "description": "검색하고자하는 참가제한지역코드\n11 : 서울특별시\n26 : 부산광역시\n27 : 대구광역시\n28 : 인천광역시\n29 : 광주광역시\n30 : 대전광역시\n31 : 울산광역시\n36 : 세종특별자치시\n41 : 경기도\n42 : 강원도\n43 : 충청북도\n44 : 충청남도\n45 : 전라북도\n46 : 전라남도\n47 : 경상북도\n48 : 경상남도\n50 : 제주도\n99 : 기타"
+    },
+    {
+     "name": "prtcptLmtRgnNm",
+     "name_ko": "참가제한지역명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 100,
+     "description": "검색하고자하는 참가제한지역명\n※ 참가제한지역명 일부 입력시에도 조회 가능"
+    },
+    {
+     "name": "indstrytyCd",
+     "name_ko": "업종코드",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 100,
+     "sample": "4119",
+     "description": "검색하고자하는 업종코드"
+    },
+    {
+     "name": "indstrytyNm",
+     "name_ko": "업종명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 100,
+     "description": "검색하고자하는 업종명\n※ 업종명 일부 입력시에도 조회 가능"
+    },
+    {
+     "name": "presmptPrceBgn",
+     "name_ko": "추정가격시작",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 25,
+     "sample": "68773000",
+     "description": "검색하고자하는 추정가격범위시작금액이상"
+    },
+    {
+     "name": "presmptPrceEnd",
+     "name_ko": "추정가격종료",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 25,
+     "sample": "68773000",
+     "description": "검색하고자하는 추정가격범위종료금액이하"
+    },
+    {
+     "name": "dtilPrdctClsfcNo",
+     "name_ko": "세부품명번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 10,
+     "sample": "1012159801",
+     "description": "검색하고자하는 세부품명번호"
+    },
+    {
+     "name": "masYn",
+     "name_ko": "다수공급경쟁자여부",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 1,
+     "sample": "Y",
+     "description": "검색하고자하는 다수공급경쟁자여부"
+    },
+    {
+     "name": "prcrmntReqNo",
+     "name_ko": "조달요청번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 13,
+     "sample": "800",
+     "description": "검색하고자하는 조달요청번호"
+    },
+    {
+     "name": "bidClseExcpYn",
+     "name_ko": "입찰마감제외여부",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 1,
+     "sample": "Y",
+     "description": "검색하고자하는 입찰마감제외여부"
+    },
+    {
+     "name": "intrntnlDivCd",
+     "name_ko": "국제구분코드",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 1,
+     "sample": "1",
+     "description": "검색하고자하는 국제구분코드\n국내:1, 국제:2"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "ntceInsttNm",
+     "name_ko": "공고기관명",
+     "description": "누리장터 입찰공고의 공고기관명으로 민간발주자기관명"
+    },
+    {
+     "name": "refNo",
+     "name_ko": "참조번호",
+     "description": "입찰공고 등과 관련하여 참조가 되는 관리번호(사용자 문서번호)\n나라장터 중앙조달 물품/일반용역/외자 : 구매관리번호, 조달요청번호\n나라장터 중앙조달 공사/기술용역 : 관리번호\n나라장터 자체조달 : 사용자 문서번호(연계된 문서의 번호)\n자체전자조달시스템 : 해당기관에서 관리하는 사용자 문서번호"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "데이터 총 개수",
+     "description": "데이터 총 개수"
+    },
+    {
+     "name": "bidNtceNo",
+     "name_ko": "입찰공고번호",
+     "description": "입찰공고번호"
+    },
+    {
+     "name": "bidNtceOrd",
+     "name_ko": "입찰공고차수",
+     "description": "입찰공고차수"
+    },
+    {
+     "name": "bidNtceClsfc",
+     "name_ko": "입찰공고분류",
+     "description": "누리장터 입찰공고의 공고분류 (물품,공사,용역,기타)"
+    },
+    {
+     "name": "nticeDt",
+     "name_ko": "게시일시",
+     "description": "입찰공고 게시일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "ntceNm",
+     "name_ko": "공고명",
+     "description": "누리장터 입찰공고의 공고명"
+    },
+    {
+     "name": "ntceDivNm",
+     "name_ko": "공고구분명",
+     "description": "누리장터 입찰공고의 공고구분명[긴급공고,재공고,정정공고,취소공고]등으로 표기"
+    },
+    {
+     "name": "bidMethdNm",
+     "name_ko": "입찰방식명",
+     "description": "누리장터 입찰공고의 입찰방식명[수기입찰, 전자입찰, 역경매]"
+    },
+    {
+     "name": "cntrctMthdNm",
+     "name_ko": "계약방법명",
+     "description": "누리장터 입찰공고의 계약방식명 [일반경쟁, 제한경쟁, 지명경쟁]"
+    },
+    {
+     "name": "sucsfbidMthdNm",
+     "name_ko": "낙찰방법명",
+     "description": "누리장터 입찰공고의 낙찰방식명 [최저가, 최고가, 일적격심사최저가, 적격심사최고가]"
+    },
+    {
+     "name": "rbidDivNm",
+     "name_ko": "재입찰구분명",
+     "description": "누리장터 입찰공고의 재입찰 허용여부명"
+    },
+    {
+     "name": "bidQlfctNm",
+     "name_ko": "입찰자격명",
+     "description": "\"공고규격서 참조\"로 고정되어 있음"
+    },
+    {
+     "name": "ofclNm",
+     "name_ko": "담당자명",
+     "description": "누리장터 입찰공고의 담당자명"
+    },
+    {
+     "name": "ofclTelNo",
+     "name_ko": "담당자전화번호",
+     "description": "누리장터 입찰공고의 담당자 전화번호"
+    },
+    {
+     "name": "ofclEmail",
+     "name_ko": "담당자이메일",
+     "description": "누리장터 입찰공고의 담당자 메일주소"
+    },
+    {
+     "name": "bidBeginDt",
+     "name_ko": "입찰개시일시",
+     "description": "누리장터 입찰공고의 입찰개시일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "bidClseDt",
+     "name_ko": "입찰마감일시",
+     "description": "누리장터 입찰공고의 입찰마감일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "opengDt",
+     "name_ko": "개찰일시",
+     "description": "누리장터 입찰공고의 개찰(입찰)일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "opengPlce",
+     "name_ko": "개찰장소",
+     "description": "누리장터 입찰공고의 개찰장소"
+    },
+    {
+     "name": "bidWgrnteeRcptClseDt",
+     "name_ko": "입찰보증서접수마감일시",
+     "description": "누리장터 입찰공고의 접수마감일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "sptDscrptDt",
+     "name_ko": "현장설명일시",
+     "description": "누리장터 입찰공고의 현장설명일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "sptDscrptPlce",
+     "name_ko": "현장설명장소",
+     "description": "누리장터 입찰공고의 현장설명장소"
+    },
+    {
+     "name": "vatInclsnYnNm",
+     "name_ko": "부가가치세포함여부명",
+     "description": "누리장터 입찰공고의 부가가치세여부명"
+    },
+    {
+     "name": "refAmtUseYn",
+     "name_ko": "기준금액사용여부",
+     "description": "누리장터 입찰공고의 기준가격사용여부[Y,N]"
+    },
+    {
+     "name": "refAmtOpenYn",
+     "name_ko": "기준금액공개여부",
+     "description": "누리장터 입찰공고의 기준가격공개여부[Y,N]"
+    },
+    {
+     "name": "refAmt",
+     "name_ko": "기준금액",
+     "description": "투찰의 상한금액 (원화,원)"
+    },
+    {
+     "name": "asignBdgtAmt",
+     "name_ko": "배정예산금액",
+     "description": "누리장터 입찰공고의 배정예산금액 (원화,원)"
+    },
+    {
+     "name": "refAmtDscrpt",
+     "name_ko": "기준금액설명",
+     "description": "고정된 안내 문구"
+    },
+    {
+     "name": "rgnLmtDivNm",
+     "name_ko": "지역제한구분명",
+     "description": "누리장터 입찰공고의 투찰제한내역으로 투찰제한이나 공고서 참조로 표기"
+    },
+    {
+     "name": "dtchacOpenDt",
+     "name_ko": "역경매공개일시",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 누리장터 입찰공고의 공개일시, “YYYY-MM-DD HH:MM:SS”"
+    },
+    {
+     "name": "dtchacBgnPrce",
+     "name_ko": "역경매시작가격",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 누리장터 입찰공고의 시작가격을 보여줌"
+    },
+    {
+     "name": "dtchacRmrk",
+     "name_ko": "역경매비고",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 누리장터 입찰공고의 비고내용"
+    },
+    {
+     "name": "bssAmtDtlScrnUrl",
+     "name_ko": "기초금액상세화면URL",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 기초금액상세화면URL"
+    },
+    {
+     "name": "dtchacMinRdctnRt",
+     "name_ko": "역경매최소인하비율",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 누리장터 입찰공고의 최소인하비율을 보여줌"
+    },
+    {
+     "name": "dtchacBidprcLmtNum",
+     "name_ko": "역경매투찰제한횟수",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 누리장터 입찰공고의 투찰제한횟수을 보여줌(회)\n투찰제한회수가 0일 경우는 “제한없음”"
+    },
+    {
+     "name": "dtchacAutoEtTm",
+     "name_ko": "역경매자동연장시각",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 누리장터 입찰공고의 자동연장시간(분), 자동연장시각:입찰마감일시 10분 전에 투찰이 이루어질 경우 입찰서마감일시를 해당 분만큼 자동연장합니다. 자동연장시각이 0분 일 경우, 입찰서마감일시 연장이 없는 경우입니다. 자동연장기능은 개찰일시 30분이전까지만 유효합니다. 즉, 입찰서마감일시의 자동연장은 개찰일시 30분 전까지만 최대 연장됩니다"
+    },
+    {
+     "name": "dtchacBeforeBidDocClseDt",
+     "name_ko": "역경매이전입찰서마감일시",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 이전입찰문서마감일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "dtchacEtBidDocClseDt",
+     "name_ko": "역경매연장입찰문서마감일시",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 연장입찰문서마감일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "cnstwkDtlList",
+     "name_ko": "공사상세목록",
+     "description": "공사상세목록\n[순번^공사명^공사현장명^준공기한일자], [순번^공사명^공사현장명^준공기한일자]"
+    },
+    {
+     "name": "ntceSpecDocUrl1",
+     "name_ko": "공고규격서URL1",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl2",
+     "name_ko": "공고규격서URL2",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl3",
+     "name_ko": "공고규격서URL3",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl4",
+     "name_ko": "공고규격서URL4",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl5",
+     "name_ko": "공고규격서URL5",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl6",
+     "name_ko": "공고규격서URL6",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl7",
+     "name_ko": "공고규격서URL7",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl8",
+     "name_ko": "공고규격서URL8",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl9",
+     "name_ko": "공고규격서URL9",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl10",
+     "name_ko": "공고규격서URL10",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocNm1",
+     "name_ko": "공고규격서명1",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ntceSpecDocNm2",
+     "name_ko": "공고규격서명2",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ntceSpecDocNm3",
+     "name_ko": "공고규격서명3",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ntceSpecDocNm4",
+     "name_ko": "공고규격서명4",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ntceSpecDocNm5",
+     "name_ko": "공고규격서명5",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ntceSpecDocNm6",
+     "name_ko": "공고규격서명6",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ntceSpecDocNm7",
+     "name_ko": "공고규격서명7",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ntceSpecDocNm8",
+     "name_ko": "공고규격서명8",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ntceSpecDocNm9",
+     "name_ko": "공고규격서명9",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ntceSpecDocNm10",
+     "name_ko": "공고규격서명10",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "aptHsmpNm",
+     "name_ko": "아파트단지명",
+     "description": "누리장터 입찰공고 공고기관 아파트 민간발주기관명 (누리장터 화면에는 단지명)"
+    },
+    {
+     "name": "aptCeoAdrs",
+     "name_ko": "아파트대표자주소",
+     "description": "누리장터 입찰공고 공고기관 아파트 주소"
+    },
+    {
+     "name": "aptMngOfficeTelNo",
+     "name_ko": "아파트관리사무소전화번호",
+     "description": "누리장터 입찰공고 공고기관 아파트 연락처"
+    },
+    {
+     "name": "aptHmpgUrl",
+     "name_ko": "아파트홈페이지URL",
+     "description": "누리장터 입찰공고 공고기관 아파트 홈페이지URL"
+    },
+    {
+     "name": "aptTotar",
+     "name_ko": "아파트연면적",
+     "description": "누리장터 입찰공고 공고기관 아파트 연면적(㎡)"
+    },
+    {
+     "name": "aptMngcstLevyArea",
+     "name_ko": "아파트관리비부과면적",
+     "description": "누리장터 입찰공고 공고기관 아파트 관리비부과면적 (㎡)"
+    },
+    {
+     "name": "aptHshldNum",
+     "name_ko": "아파트세대수",
+     "description": "누리장터 입찰공고 공고기관 아파트 세대수"
+    },
+    {
+     "name": "aptCmplNum",
+     "name_ko": "아파트동수",
+     "description": "누리장터 입찰공고 공고기관 아파트 동수"
+    },
+    {
+     "name": "aptHeatMethdNm",
+     "name_ko": "아파트난방방식",
+     "description": "누리장터 입찰공고 공고기관 아파트 난방방식"
+    },
+    {
+     "name": "aptSubactLrgeNdCmpnintFclty",
+     "name_ko": "아파트부대및복리시설",
+     "description": "누리장터 입찰공고 공고기관 아파트 부대 및 복리시설 등"
+    },
+    {
+     "name": "rgstDt",
+     "name_ko": "등록일시",
+     "description": "공고의 등록일시 “YYYY-MM-DD HH:MM:SS”"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/PrvtBidNtceService/getPrvtBidPblancListInfoCnstwkPPSSrch?inqryBgnDt=201605010000&inqryEndDt=201605052359&refNo=공고 2016-21&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  },
+  {
+   "seq": 10,
+   "operation": "getPrvtBidPblancListInfoEtcPPSSrch",
+   "name_ko": "나라장터 검색조건에 의한 민간입찰공고정보에 대한 기타조회",
+   "description": "검색조건을 조회구분, 공고일시범위, 개찰일시범위를 입력하여 입찰공고번호, 입찰공고차수, 입찰공고분류, 게시일시, 참조번호, 공고명, 공고구분명, 공고기관명, 입찰방식명, 계약방법명, 낙찰방법명, 재입찰구분명, 입찰자격명, 담당자명, 담당자전화번호, 담당자이메일, 입찰개시일시, 입찰마감일시, 개찰일시, 개찰장소, 입찰보증서접수마감일시, 현장설명일시, 현장설명장소, 부가가치세포함여부명, 기준금액사용여부, 기준금액공개여부, 기준금액, 배정예산금액, 기준금액설명, 지역제한구분명, 공사상세목록, 공고서URL, 아파트정보, 등록일시 등의 누리장터시스템에 등록된 기타 입찰공고 정보 조회",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/ao/PrvtBidNtceService/getPrvtBidPblancListInfoEtcPPSSrch",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정"
+    },
+    {
+     "name": "inqryDiv",
+     "name_ko": "조회구분",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 1,
+     "sample": "1",
+     "description": "검색하고자하는 조회구분\n1:공고게시일시, 2:개찰일시"
+    },
+    {
+     "name": "inqryBgnDt",
+     "name_ko": "조회시작일시",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 12,
+     "sample": "200201010000",
+     "description": "검색하고자 하는 조회시작일시 \"YYYYMMDDHHMM\"\n조회구분이 '1'인 경우 공고게시일시 필수, '2'인 경우 개찰일시 필수"
+    },
+    {
+     "name": "inqryEndDt",
+     "name_ko": "조회종료일시",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 12,
+     "sample": "200201012359",
+     "description": "검색하고자 하는 조회종료일시 \"YYYYMMDDHHMM\"\n조회구분이 '1'인 경우 공고게시일시 필수, '2'인 경우 개찰일시 필수"
+    },
+    {
+     "name": "bidNtceNm",
+     "name_ko": "입찰공고명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 100,
+     "description": "검색하고자하는 공고명\n※ 공고명 일부 입력시에도 조회 가능"
+    },
+    {
+     "name": "ntceInsttCd",
+     "name_ko": "공고기관코드",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 7,
+     "sample": "1230000",
+     "description": "검색하고자하는 공고기관코드"
+    },
+    {
+     "name": "ntceInsttNm",
+     "name_ko": "공고기관명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 200,
+     "description": "검색하고자하는 공고기관명\n※ 공고기관명 일부 입력시에도 조회 가능"
+    },
+    {
+     "name": "dminsttCd",
+     "name_ko": "수요기관코드",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 7,
+     "sample": "8620000",
+     "description": "검색하고자하는 수요기관코드\n행자부코드(행정자치부에서 부여한 기관코드)가 있는 경우 행자부코드 입력\n행자부코드가 없는 경우 조달청에서 부여한 수요기관 코드 입력"
+    },
+    {
+     "name": "dminsttNm",
+     "name_ko": "수요기관명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 200,
+     "description": "검색하고자하는 수요기관명\n※ 수요기관명 일부 입력시에도 조회 가능"
+    },
+    {
+     "name": "refNo",
+     "name_ko": "참조번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 105,
+     "sample": "200208",
+     "description": "검색하고자하는 참조번호\n(참조번호 : 입찰공고 등과 관련하여 참조가 되는 관리번호(사용자 문서번호)\n나라장터 중앙조달 물품/일반용역/외자 : 구매관리번호, 조달요청번호\n나라장터 중앙조달 공사/기술용역 : 관리번호\n나라장터 자체조달 : 사용자 문서번호(연계된 문서의 번호)\n자체전자조달시스템 : 해당기관에서 관리하는 사용자 문서번호)"
+    },
+    {
+     "name": "prtcptLmtRgnCd",
+     "name_ko": "참가제한지역코드",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 2,
+     "sample": "11",
+     "description": "검색하고자하는 참가제한지역코드\n11 : 서울특별시\n26 : 부산광역시\n27 : 대구광역시\n28 : 인천광역시\n29 : 광주광역시\n30 : 대전광역시\n31 : 울산광역시\n36 : 세종특별자치시\n41 : 경기도\n42 : 강원도\n43 : 충청북도\n44 : 충청남도\n45 : 전라북도\n46 : 전라남도\n47 : 경상북도\n48 : 경상남도\n50 : 제주도\n99 : 기타"
+    },
+    {
+     "name": "prtcptLmtRgnNm",
+     "name_ko": "참가제한지역명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 100,
+     "description": "검색하고자하는 참가제한지역명\n※ 참가제한지역명 일부 입력시에도 조회 가능"
+    },
+    {
+     "name": "indstrytyCd",
+     "name_ko": "업종코드",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 100,
+     "sample": "4119",
+     "description": "검색하고자하는 업종코드"
+    },
+    {
+     "name": "indstrytyNm",
+     "name_ko": "업종명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 100,
+     "description": "검색하고자하는 업종명\n※ 업종명 일부 입력시에도 조회 가능"
+    },
+    {
+     "name": "presmptPrceBgn",
+     "name_ko": "추정가격시작",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 25,
+     "sample": "120000",
+     "description": "검색하고자하는 추정가격범위시작금액이상"
+    },
+    {
+     "name": "presmptPrceEnd",
+     "name_ko": "추정가격종료",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 25,
+     "sample": "120000",
+     "description": "검색하고자하는 추정가격범위종료금액이하"
+    },
+    {
+     "name": "dtilPrdctClsfcNo",
+     "name_ko": "세부품명번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 10,
+     "sample": "1012159801",
+     "description": "검색하고자하는 세부품명번호"
+    },
+    {
+     "name": "masYn",
+     "name_ko": "다수공급경쟁자여부",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 1,
+     "sample": "Y",
+     "description": "검색하고자하는 다수공급경쟁자여부"
+    },
+    {
+     "name": "prcrmntReqNo",
+     "name_ko": "조달요청번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 13,
+     "sample": "800",
+     "description": "검색하고자하는 조달요청번호"
+    },
+    {
+     "name": "bidClseExcpYn",
+     "name_ko": "입찰마감제외여부",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 1,
+     "sample": "Y",
+     "description": "검색하고자하는 입찰마감제외여부"
+    },
+    {
+     "name": "intrntnlDivCd",
+     "name_ko": "국제구분코드",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 1,
+     "sample": "1",
+     "description": "검색하고자하는 국제구분코드\n국내:1, 국제:2"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "ntceInsttNm",
+     "name_ko": "공고기관명",
+     "description": "누리장터 입찰공고의 공고기관명으로 민간발주자기관명"
+    },
+    {
+     "name": "refNo",
+     "name_ko": "참조번호",
+     "description": "입찰공고 등과 관련하여 참조가 되는 관리번호(사용자 문서번호)\n나라장터 중앙조달 물품/일반용역/외자 : 구매관리번호, 조달요청번호\n나라장터 중앙조달 공사/기술용역 : 관리번호\n나라장터 자체조달 : 사용자 문서번호(연계된 문서의 번호)\n자체전자조달시스템 : 해당기관에서 관리하는 사용자 문서번호"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "데이터 총 개수",
+     "description": "데이터 총 개수"
+    },
+    {
+     "name": "bidNtceNo",
+     "name_ko": "입찰공고번호",
+     "description": "입찰공고번호"
+    },
+    {
+     "name": "bidNtceOrd",
+     "name_ko": "입찰공고차수",
+     "description": "입찰공고차수"
+    },
+    {
+     "name": "bidNtceClsfc",
+     "name_ko": "입찰공고분류",
+     "description": "누리장터 입찰공고의 공고분류 (물품,공사,용역,기타)"
+    },
+    {
+     "name": "nticeDt",
+     "name_ko": "게시일시",
+     "description": "입찰공고 게시일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "ntceNm",
+     "name_ko": "공고명",
+     "description": "누리장터 입찰공고의 공고명"
+    },
+    {
+     "name": "ntceDivNm",
+     "name_ko": "공고구분명",
+     "description": "누리장터 입찰공고의 공고구분명[긴급공고,재공고,정정공고,취소공고]등으로 표기"
+    },
+    {
+     "name": "bidMethdNm",
+     "name_ko": "입찰방식명",
+     "description": "누리장터 입찰공고의 입찰방식명[수기입찰, 전자입찰, 역경매]"
+    },
+    {
+     "name": "cntrctMthdNm",
+     "name_ko": "계약방법명",
+     "description": "누리장터 입찰공고의 계약방식명 [일반경쟁, 제한경쟁, 지명경쟁]"
+    },
+    {
+     "name": "sucsfbidMthdNm",
+     "name_ko": "낙찰방법명",
+     "description": "누리장터 입찰공고의 낙찰방식명 [최저가, 최고가, 일적격심사최저가, 적격심사최고가]"
+    },
+    {
+     "name": "rbidDivNm",
+     "name_ko": "재입찰구분명",
+     "description": "누리장터 입찰공고의 재입찰 허용여부명"
+    },
+    {
+     "name": "bidQlfctNm",
+     "name_ko": "입찰자격명",
+     "description": "\"공고규격서 참조\"로 고정되어 있음"
+    },
+    {
+     "name": "ofclNm",
+     "name_ko": "담당자명",
+     "description": "누리장터 입찰공고의 담당자명"
+    },
+    {
+     "name": "ofclTelNo",
+     "name_ko": "담당자전화번호",
+     "description": "누리장터 입찰공고의 담당자 전화번호"
+    },
+    {
+     "name": "ofclEmail",
+     "name_ko": "담당자이메일",
+     "description": "누리장터 입찰공고의 담당자 메일주소"
+    },
+    {
+     "name": "bidBeginDt",
+     "name_ko": "입찰개시일시",
+     "description": "누리장터 입찰공고의 입찰개시일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "bidClseDt",
+     "name_ko": "입찰마감일시",
+     "description": "누리장터 입찰공고의 입찰마감일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "opengDt",
+     "name_ko": "개찰일시",
+     "description": "누리장터 입찰공고의 개찰(입찰)일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "opengPlce",
+     "name_ko": "개찰장소",
+     "description": "누리장터 입찰공고의 개찰장소"
+    },
+    {
+     "name": "bidWgrnteeRcptClseDt",
+     "name_ko": "입찰보증서접수마감일시",
+     "description": "누리장터 입찰공고의 접수마감일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "sptDscrptDt",
+     "name_ko": "현장설명일시",
+     "description": "누리장터 입찰공고의 현장설명일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "sptDscrptPlce",
+     "name_ko": "현장설명장소",
+     "description": "누리장터 입찰공고의 현장설명장소"
+    },
+    {
+     "name": "vatInclsnYnNm",
+     "name_ko": "부가가치세포함여부명",
+     "description": "누리장터 입찰공고의 부가가치세여부명"
+    },
+    {
+     "name": "refAmtUseYn",
+     "name_ko": "기준금액사용여부",
+     "description": "누리장터 입찰공고의 기준가격사용여부[Y,N]"
+    },
+    {
+     "name": "refAmtOpenYn",
+     "name_ko": "기준금액공개여부",
+     "description": "누리장터 입찰공고의 기준가격공개여부[Y,N]"
+    },
+    {
+     "name": "refAmt",
+     "name_ko": "기준금액",
+     "description": "투찰의 상한금액 (원화,원)"
+    },
+    {
+     "name": "asignBdgtAmt",
+     "name_ko": "배정예산금액",
+     "description": "누리장터 입찰공고의 배정예산금액"
+    },
+    {
+     "name": "refAmtDscrpt",
+     "name_ko": "기준금액설명",
+     "description": "고정된 안내 문구"
+    },
+    {
+     "name": "rgnLmtDivNm",
+     "name_ko": "지역제한구분명",
+     "description": "누리장터 입찰공고의 투찰제한내역"
+    },
+    {
+     "name": "dtchacOpenDt",
+     "name_ko": "역경매공개일시",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 누리장터 입찰공고의 공개일시, “YYYY-MM-DD HH:MM:SS”"
+    },
+    {
+     "name": "dtchacBgnPrce",
+     "name_ko": "역경매시작가격",
+     "description": "낙찰방법이 복수견적(역경매)일 경우누리장터 입찰공고의 시작가격을 보여줌"
+    },
+    {
+     "name": "dtchacRmrk",
+     "name_ko": "역경매비고",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 누리장터 입찰공고의 비고내용"
+    },
+    {
+     "name": "bssAmtDtlScrnUrl",
+     "name_ko": "기초금액상세화면URL",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 기초금액상세화면URL"
+    },
+    {
+     "name": "dtchacMinRdctnRt",
+     "name_ko": "역경매최소인하비율",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 누리장터 입찰공고의 최소인하비율을 보여줌"
+    },
+    {
+     "name": "dtchacBidprcLmtNum",
+     "name_ko": "역경매투찰제한횟수",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 누리장터 입찰공고의 투찰제한횟수을 보여줌(회)\n투찰제한회수가 0일 경우는 “제한없음”"
+    },
+    {
+     "name": "dtchacAutoEtTm",
+     "name_ko": "역경매자동연장시각",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 누리장터 입찰공고의 자동연장시간(분), 자동연장시각:입찰마감일시 10분 전에 투찰이 이루어질 경우 입찰서마감일시를 해당 분만큼 자동연장합니다. 자동연장시각이 0분 일 경우, 입찰서마감일시 연장이 없는 경우입니다. 자동연장기능은 개찰일시 30분이전까지만 유효합니다. 즉, 입찰서마감일시의 자동연장은 개찰일시 30분 전까지만 최대 연장됩니다"
+    },
+    {
+     "name": "dtchacBeforeBidDocClseDt",
+     "name_ko": "역경매이전입찰서마감일시",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 이전입찰문서마감일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "dtchacEtBidDocClseDt",
+     "name_ko": "역경매연장입찰문서마감일시",
+     "description": "낙찰방법이 복수견적(역경매)일 경우 연장입찰문서마감일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "ntceSpecDocUrl1",
+     "name_ko": "공고규격서URL1",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl2",
+     "name_ko": "공고규격서URL2",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl3",
+     "name_ko": "공고규격서URL3",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl4",
+     "name_ko": "공고규격서URL4",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl5",
+     "name_ko": "공고규격서URL5",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl6",
+     "name_ko": "공고규격서URL6",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl7",
+     "name_ko": "공고규격서URL7",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl8",
+     "name_ko": "공고규격서URL8",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl9",
+     "name_ko": "공고규격서URL9",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocUrl10",
+     "name_ko": "공고규격서URL10",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표  파일URL"
+    },
+    {
+     "name": "ntceSpecDocNm1",
+     "name_ko": "공고규격서명1",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ntceSpecDocNm2",
+     "name_ko": "공고규격서명2",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ntceSpecDocNm3",
+     "name_ko": "공고규격서명3",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ntceSpecDocNm4",
+     "name_ko": "공고규격서명4",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ntceSpecDocNm5",
+     "name_ko": "공고규격서명5",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ntceSpecDocNm6",
+     "name_ko": "공고규격서명6",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ntceSpecDocNm7",
+     "name_ko": "공고규격서명7",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ntceSpecDocNm8",
+     "name_ko": "공고규격서명8",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ntceSpecDocNm9",
+     "name_ko": "공고규격서명9",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "ntceSpecDocNm10",
+     "name_ko": "공고규격서명10",
+     "description": "누리장터 입찰공고에 점부되는 공고규격서, 규격서, 적격심사표"
+    },
+    {
+     "name": "aptHsmpNm",
+     "name_ko": "아파트단지명",
+     "description": "누리장터 입찰공고 공고기관 아파트 민간발주기관명 (누리장터 화면에는 단지명)"
+    },
+    {
+     "name": "aptCeoAdrs",
+     "name_ko": "아파트대표자주소",
+     "description": "누리장터 입찰공고 공고기관 아파트 주소"
+    },
+    {
+     "name": "aptMngOfficeTelNo",
+     "name_ko": "아파트관리사무소전화번호",
+     "description": "누리장터 입찰공고 공고기관 아파트 연락처"
+    },
+    {
+     "name": "aptHmpgUrl",
+     "name_ko": "아파트홈페이지URL",
+     "description": "누리장터 입찰공고 공고기관 아파트 홈페이지URL"
+    },
+    {
+     "name": "aptTotar",
+     "name_ko": "아파트연면적",
+     "description": "누리장터 입찰공고 공고기관 아파트 연면적(㎡)"
+    },
+    {
+     "name": "aptMngcstLevyArea",
+     "name_ko": "아파트관리비부과면적",
+     "description": "누리장터 입찰공고 공고기관 아파트 관리비부과면적 (㎡)"
+    },
+    {
+     "name": "aptHshldNum",
+     "name_ko": "아파트세대수",
+     "description": "누리장터 입찰공고 공고기관 아파트 세대수"
+    },
+    {
+     "name": "aptCmplNum",
+     "name_ko": "아파트동수",
+     "description": "누리장터 입찰공고 공고기관 아파트 동수"
+    },
+    {
+     "name": "aptHeatMethdNm",
+     "name_ko": "아파트난방방식",
+     "description": "누리장터 입찰공고 공고기관 아파트 난방방식"
+    },
+    {
+     "name": "aptSubactLrgeNdCmpnintFclty",
+     "name_ko": "아파트부대및복리시설",
+     "description": "누리장터 입찰공고 공고기관 아파트 부대 및 복리시설 등"
+    },
+    {
+     "name": "rgstDt",
+     "name_ko": "등록일시",
+     "description": "공고의 등록일시 “YYYY-MM-DD HH:MM:SS”"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/PrvtBidNtceService/getPrvtBidPblancListInfoEtcPPSSrch?inqryDiv=1&inqryBgnDt=201605010000&inqryEndDt=201605052359&dminsttCd=M004953&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  }
+ ]
+}

@@ -1,0 +1,1633 @@
+{
+ "source": "data.go.kr 참고문서 (조달청 OpenAPI참고자료)",
+ "public_data_pk": "15129458",
+ "file_name": "조달청_OpenAPI참고자료_누리장터_민간낙찰정보서비스_1.0_261111.docx",
+ "revision_history": [
+  {
+   "version": "1.0",
+   "date": "2025",
+   "change_type": "최초 개정",
+   "reason": "최초 개정"
+  },
+  {
+   "version": "1.0",
+   "date": "2026.06.24",
+   "change_type": "기타변경",
+   "reason": "*전남광주통합특별시 지역코드 추가\n- 목록정보(일반검색) 소재지 목록 조회"
+  },
+  {
+   "version": "1.0",
+   "date": "2026.11.11.",
+   "change_type": "조회 조건 변경",
+   "reason": "- 전체 오퍼레이션의 요청파라미터 조회기간 조정\n(기존) 1년 -> (변경) 7일"
+  }
+ ],
+ "service": {
+  "서비스 정보 / 서비스 ID": "PrvtScsbidInfoService",
+  "서비스 정보 / 서비스명(국문)": "누리장터 민간낙찰정보서비스",
+  "서비스 정보 / 서비스명(영문)": "PrvtScsbidInfoService",
+  "서비스 정보 / 서비스 설명": "누리장터에 등록된 민간낙찰정보를 제공하는 서비스로 낙찰, 개찰, 유찰, 재입찰 업무로 구분하여 입찰공고번호, 최종낙찰금액, 최종낙찰업체명, 실개찰일시 등의 정보를 제공",
+  "서비스 보안 / 서비스 인증/권한": "[O] 서비스 Key[ ] 인증서 (GPKI)\n[] Basic (ID/PW) [ ] 없음 | [ ]WS-Security",
+  "서비스 보안 / 메시지 레벨 암호화": "[ ] 전자서명 [ ] 암호화 [O] 없음 | [ ]WS-Security",
+  "서비스 보안 / 전송 레벨 암호화": "[ ] SSL [ O] 없음",
+  "적용 기술 수준 / 인터페이스 표준": "[ ] SOAP 1.2\n(RPC-Encoded, Document Literal, Document Literal Wrapped)\n[ O ] REST (GET)\n[ ] RSS 1.0 [ ] RSS 2.0 [ ] Atom 1.0 [ ] 기타",
+  "적용 기술 수준 / 교환 데이터 표준": "[ O ] XML [ O ] JSON [ ] MIME [ ] MTOM",
+  "서비스 URL / 개발환경": "http://apis.data.go.kr/1230000/ao/PrvtScsbidInfoService",
+  "서비스 URL / 운영환경": "http://apis.data.go.kr/1230000/ao/PrvtScsbidInfoService",
+  "서비스 WADL / 개발환경": "N/A",
+  "서비스 WADL / 운영환경": "N/A",
+  "서비스 배포 정보 / 서비스 버전": "1.0",
+  "서비스 배포 정보 / 서비스 시작일": "2025-01-06 | 배포 일자 | 2025-01-06",
+  "서비스 배포 정보 / 서비스 이력": "N/A",
+  "메시지 로깅 수준 / 성공": "[O] Header [ ] Body | 실패 | [O] Header [O] Body"
+ },
+ "operation_list": [
+  {
+   "no": "1",
+   "operation": "getPrvtScsbidListSttus",
+   "name_ko": "민간 낙찰된 목록 현황 조회"
+  },
+  {
+   "no": "2",
+   "operation": "getPrvtOpengResultListInfo",
+   "name_ko": "민간 개찰결과 목록 조회"
+  },
+  {
+   "no": "3",
+   "operation": "getPrvtScsbidListSttusPPSSrch",
+   "name_ko": "나라장터 검색조건에 의한 민간 낙찰된 목록 현황 조회"
+  },
+  {
+   "no": "4",
+   "operation": "getPrvtOpengResultListInfoPPSSrch",
+   "name_ko": "나라장터 검색조건에 의한 민간 개찰결과 목록 조회"
+  },
+  {
+   "no": "5",
+   "operation": "getPrvtOpengResultListInfoOpengCompt",
+   "name_ko": "민간 개찰결과 개찰완료 목록 조회"
+  },
+  {
+   "no": "6",
+   "operation": "getPrvtOpengResultListInfoFailing",
+   "name_ko": "민간 개찰결과 유찰 목록 조회"
+  },
+  {
+   "no": "7",
+   "operation": "getPrvtOpengResultListInfoRebid",
+   "name_ko": "민간 개찰결과 재입찰 목록 조회"
+  }
+ ],
+ "operations": [
+  {
+   "no": "1",
+   "operation": "getPrvtScsbidListSttus",
+   "name_ko": "민간 낙찰된 목록 현황 조회",
+   "type": "조회(목록)",
+   "description": "검색조건에 조회구분, 조회시작일시, 조회종료일시, 입찰공고번호를 입력하여 업무구분코드 입찰공고번호, 입찰공고차수, 재입찰번호, 입찰공고명, 수요기관코드, 수요기관명, 실개찰일시, 참가업체수, 최종낙찰금액, 최종낙찰률, 최종낙찰업체명, 최종낙찰업체대표자명, 최종낙찰업체주소, 최종낙찰업체전화번호 등의 누리장터시스템에 등록된 낙찰 정보 조회",
+   "max_message_size": "4000bytes",
+   "avg_response_time": "500 ms",
+   "max_tps": "30 tps",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "size": "4",
+     "required": true,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "size": "4",
+     "required": true,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "size": "400",
+     "required": true,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "size": "4",
+     "required": false,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정"
+    },
+    {
+     "name": "inqryDiv",
+     "name_ko": "조회구분",
+     "size": "1",
+     "required": true,
+     "sample": "1",
+     "description": "검색하고자하는 조회구분\n1.등록일시, 2.공고일시,3.개찰일시, 4.입찰공고번호"
+    },
+    {
+     "name": "inqryBgnDt",
+     "name_ko": "조회시작일시",
+     "size": "12",
+     "required": false,
+     "sample": "201605010000",
+     "description": "검색하고자하는 시작일시\n'YYYYMMDDHHMM' \n조회구분 '1', '2', '3'일 경우 필수"
+    },
+    {
+     "name": "inqryEndDt",
+     "name_ko": "조회종료일시",
+     "size": "12",
+     "required": false,
+     "sample": "201605052359",
+     "description": "검색하고자하는 종료일시\n'YYYYMMDDHHMM' \n조회구분 '1', '2', '3'일 경우 필수"
+    },
+    {
+     "name": "bidNtceNo",
+     "name_ko": "입찰공고번호",
+     "size": "11",
+     "required": false,
+     "sample": "20160431855",
+     "description": "검색하고자하는 입찰공고번호\n조회구분 '4'인 경우 필수"
+    },
+    {
+     "name": "bsnsDivCd",
+     "name_ko": "업무구분코드",
+     "size": "2",
+     "required": false,
+     "sample": "1",
+     "description": "누리장터 업무구분\n1 : 물품\n2 : 공사\n3 : 용역\n4 : 기타"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "size": "2",
+     "required": true,
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "size": "50",
+     "required": true,
+     "description": "결과메세지"
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "size": "4",
+     "required": true,
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "size": "4",
+     "required": true,
+     "description": "페이지 번호"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "데이터 총 개수",
+     "size": "4",
+     "required": true,
+     "description": "데이터 총 개수"
+    },
+    {
+     "name": "bsnsDivNm",
+     "name_ko": "업무구분명",
+     "size": "20",
+     "required": true,
+     "description": "누리장터 업무구분명"
+    },
+    {
+     "name": "bidNtceNo",
+     "name_ko": "입찰공고번호",
+     "size": "11",
+     "required": true,
+     "description": "입찰공고 관리번호이며 조달청나라장터 공고건의 형식은 년도(4)+월(2)+순번(5)이며 자체전자조달시스템 보유기관은 각 기관별 형식 별도 사용\n*차세대나라장터 번호체계 개편 : 테스트여부(1)+년도(2)+번호구분(2)+순번(8) 총 13자리 구성\n(테스트여부 : T(모의)/R(실제), 번호구분 : BK(입찰공고번호)/TA(계약번호) 예시 : R24TA00000001 ☞ `24년 실제 계약번호이며 순번은 00000001)"
+    },
+    {
+     "name": "bidNtceOrd",
+     "name_ko": "입찰공고차수",
+     "size": "3",
+     "required": true,
+     "description": "입찰공고차수는 해당 입찰공고에 대한 재공고 및 재입찰 등이 발생되었을 경우 증가되는 수"
+    },
+    {
+     "name": "rbidNo",
+     "name_ko": "재입찰번호",
+     "size": "2",
+     "required": true,
+     "description": "재입찰번호"
+    },
+    {
+     "name": "bidNtceNm",
+     "name_ko": "입찰공고명",
+     "size": "100",
+     "required": true,
+     "description": "공사명 또는 사업명이라고도 하며 입찰공고 내용을 요약한 이름"
+    },
+    {
+     "name": "dminsttCd",
+     "name_ko": "수요기관코드",
+     "size": "7",
+     "required": false,
+     "description": "실제 수요기관의 코드로 행자부코드(행정자치부에서 부여한 기관코드)가 있는 경우 행자부코드가 행자부코드가 없는 경우 조달청에서 부여한 수요기관 코드가 표기됨"
+    },
+    {
+     "name": "dminsttNm",
+     "name_ko": "수요기관명",
+     "size": "200",
+     "required": false,
+     "description": "중앙조달인 경우 조달사업에 관한 법률 제2조(정의)에 따라 수요물자의 구매 공급 또는 시설공사 계약의 체결을 조달청장에게 요청할 수 있도록 조달청장이 인정하여 등록한 기관 또는 자체전자조달시스템을 이용하는 기관인 경우 계약을 의뢰한 기관의 명으로 공고기관과 수요기관이 동일할 수 있음"
+    },
+    {
+     "name": "rlOpengDt",
+     "name_ko": "실개찰일시",
+     "size": "19",
+     "required": false,
+     "description": "실제 개찰일시 “YYYY-MM-DD HH:MM:SS”"
+    },
+    {
+     "name": "prtcptCnum",
+     "name_ko": "참가업체수",
+     "size": "6",
+     "required": false,
+     "description": "참가업체수"
+    },
+    {
+     "name": "sucsfbidAmt",
+     "name_ko": "최종낙찰금액",
+     "size": "21",
+     "required": false,
+     "description": "최종낙찰은 개찰순위 순서대로 협상등을 통해 최종 낙찰된정보를 의미하며 최종낙찰금액은 최종낙찰된 금액 (원화,원)으로 개찰완료된건에 대하여 제공"
+    },
+    {
+     "name": "sucsfbidRate",
+     "name_ko": "최종낙찰률",
+     "size": "18",
+     "required": false,
+     "description": "예정가격대비 최종낙찰금액으로 최종낙찰금액/예정가격 * 100 으로 계산되며 개찰완료된 건에 대하여 제공 (%)"
+    },
+    {
+     "name": "bidwinnrNm",
+     "name_ko": "최종낙찰업체명",
+     "size": "100",
+     "required": true,
+     "description": "최종낙찰된 업체의 명으로 개찰완료된 건에 대하여 제공"
+    },
+    {
+     "name": "bidwinnrCeoNm",
+     "name_ko": "최종낙찰업체대표자명",
+     "size": "35",
+     "required": false,
+     "description": "최종낙찰된 업체의 대표자명으로 개찰완료된 건에 대하여 제공"
+    },
+    {
+     "name": "bidwinnrAdrs",
+     "name_ko": "최종낙찰업체주소",
+     "size": "200",
+     "required": false,
+     "description": "협상이 완료 후 최종낙찰된 업체의 주소임"
+    },
+    {
+     "name": "bidwinnrTelNo",
+     "name_ko": "최종낙찰업체전화번호",
+     "size": "25",
+     "required": false,
+     "description": "협상이 완료 후 최종낙찰된 업체의 연락 전화번호임\n핸드폰번호는 “*”로 표기"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/PrvtScsbidInfoService/getPrvtScsbidListSttus?inqryDiv=1&inqryBgnDt=201605010000&inqryEndDt=201605052359&pageNo=1&numOfRows=10&ServiceKey=인증키"
+  },
+  {
+   "no": "2",
+   "operation": "getPrvtOpengResultListInfo",
+   "name_ko": "민간 개찰결과 목록 조회",
+   "type": "조회(목록)",
+   "description": "검색조건에 조회구분, 조회시작일시, 조회종료일시, 입찰공고번호를 입력하여 입찰공고번호, 입찰공고차수, 입찰분류번호, 재입찰번호, 입찰공고명, 수요기관코드, 수요기관명, 개찰일시, 참가업체수, 진행구분코드명, 개찰업체정보, 결과코드, 결과메세지, 한 페이지 결과 수, 페이지 번호, 데이터 총 개수, 입찰공고차수, 입찰분류번호, 재입찰번호, 입찰공고명, 수요기관코드, 수요기관명, 개찰일시, 참가업체수, 진행구분코드명, 개찰업체정보 등의 누리장터시스템에 등록된 개찰결과 정보 조회",
+   "max_message_size": "4000bytes",
+   "avg_response_time": "500 ms",
+   "max_tps": "30 tps",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "size": "4",
+     "required": true,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "size": "4",
+     "required": true,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "size": "400",
+     "required": true,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "size": "4",
+     "required": false,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정"
+    },
+    {
+     "name": "inqryDiv",
+     "name_ko": "조회구분",
+     "size": "1",
+     "required": true,
+     "sample": "1",
+     "description": "검색하고자하는 조회구분\n1.입력일시, 2.공고일시, 3.개찰일시, 4.입찰공고번호"
+    },
+    {
+     "name": "inqryBgnDt",
+     "name_ko": "조회시작일시",
+     "size": "12",
+     "required": false,
+     "sample": "201605010000",
+     "description": "검색하고자하는 시작일시\n'YYYYMMDDHHMM' \n조회구분 '1', '2', '3'일 경우 필수"
+    },
+    {
+     "name": "inqryEndDt",
+     "name_ko": "조회종료일시",
+     "size": "12",
+     "required": false,
+     "sample": "201605052359",
+     "description": "검색하고자하는 종료일시\n'YYYYMMDDHHMM' \n조회구분 '1', '2', '3'일 경우 필수"
+    },
+    {
+     "name": "bidNtceNo",
+     "name_ko": "입찰공고번호",
+     "size": "11",
+     "required": false,
+     "sample": "20160425449",
+     "description": "검색하고자하는 입찰공고번호\n조회구분 '4'인 경우 필수"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "size": "2",
+     "required": true,
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "size": "50",
+     "required": true,
+     "description": "결과메세지"
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "size": "4",
+     "required": true,
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "size": "4",
+     "required": true,
+     "description": "페이지 번호"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "데이터 총 개수",
+     "size": "4",
+     "required": true,
+     "description": "데이터 총 개수"
+    },
+    {
+     "name": "bidNtceNo",
+     "name_ko": "입찰공고번호",
+     "size": "11",
+     "required": true,
+     "description": "입찰공고 관리번호이며 조달청나라장터 공고건의 형식은 년도(4)+월(2)+순번(5)이며 자체전자조달시스템 보유기관은 각 기관별 형식 별도 사용\n*차세대나라장터 번호체계 개편 : 테스트여부(1)+년도(2)+번호구분(2)+순번(8) 총 13자리 구성\n(테스트여부 : T(모의)/R(실제), 번호구분 : BK(입찰공고번호)/TA(계약번호) 예시 : R24TA00000001 ☞ `24년 실제 계약번호이며 순번은 00000001)"
+    },
+    {
+     "name": "bidNtceOrd",
+     "name_ko": "입찰공고차수",
+     "size": "2",
+     "required": true,
+     "description": "입찰공고차수는 해당 입찰공고에 대한 재공고 및 재입찰 등이 발생되었을 경우 증가되는 수"
+    },
+    {
+     "name": "bidClsfcNo",
+     "name_ko": "입찰분류번호",
+     "size": "5",
+     "required": true,
+     "description": "동일한 입찰공고번호에 대한 집행일련번호"
+    },
+    {
+     "name": "rbidNo",
+     "name_ko": "재입찰번호",
+     "size": "2",
+     "required": true,
+     "description": "재입찰번호"
+    },
+    {
+     "name": "bidNtceNm",
+     "name_ko": "입찰공고명",
+     "size": "100",
+     "required": true,
+     "description": "공사명 또는 사업명이라고도 하며 입찰공고 내용을 요약한 이름"
+    },
+    {
+     "name": "dminsttCd",
+     "name_ko": "수요기관코드",
+     "size": "7",
+     "required": false,
+     "description": "실제 수요기관의 코드로 행자부코드(행정자치부에서 부여한 기관코드)가 있는 경우 행자부코드가 행자부코드가 없는 경우 조달청에서 부여한 수요기관 코드가 표기됨"
+    },
+    {
+     "name": "dminsttNm",
+     "name_ko": "수요기관명",
+     "size": "200",
+     "required": false,
+     "description": "중앙조달인 경우 조달사업에 관한 법률 제2조(정의)에 따라 수요물자의 구매 공급 또는 시설공사 계약의 체결을 조달청장에게 요청할 수 있도록 조달청장이 인정하여 등록한 기관 또는 자체전자조달시스템을 이용하는 기관인 경우 계약을 의뢰한 기관의 명으로 공고기관과 수요기관이 동일할 수 있음"
+    },
+    {
+     "name": "opengDt",
+     "name_ko": "개찰일시",
+     "size": "19",
+     "required": true,
+     "description": "조달업체가 제출한 입찰서를 개찰하는 일시 “YYYY-MM-DD HH:MM:SS”"
+    },
+    {
+     "name": "prtcptCnum",
+     "name_ko": "참가업체수",
+     "size": "6",
+     "required": false,
+     "description": "참가업체수"
+    },
+    {
+     "name": "progrsDivCdNm",
+     "name_ko": "진행구분코드명",
+     "size": "4",
+     "required": true,
+     "description": "진행구분이 \n유찰, 개찰완료, 재입찰로 구분 됨"
+    },
+    {
+     "name": "opengCorpInfo",
+     "name_ko": "개찰업체정보",
+     "size": "500",
+     "required": true,
+     "description": "개찰업체정보\n다수 낙찰자의 경우 ”낙찰예정자 다수”와 개찰순위 1위의 투찰금액과 투찰율\n단일 낙찰자 의 경우 업체명과 사업자번호, 대표자명, 투찰금액, 투찰율을 보여줌\n단, 협상에 의한 계약일 경우는 투찰금액,투찰율 안나옴"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/PrvtScsbidInfoService/getPrvtOpengResultListInfo?inqryDiv=1&inqryBgnDt=201605010000&inqryEndDt=201605052359&pageNo=1&numOfRows=10&ServiceKey=인증키"
+  },
+  {
+   "no": "2",
+   "operation": "getPrvtScsbidListSttusPPSSrch",
+   "name_ko": "나라장터 검색조건에 의한 민간 낙찰된 목록 현황 조회",
+   "type": "조회(목록)",
+   "description": "나라장터 검색조건으로 업무구분코드 입찰공고번호, 입찰공고차수, 재입찰번호, 입찰공고명, 수요기관코드, 수요기관명, 실개찰일시, 참가업체수, 최종낙찰금액, 최종낙찰률, 최종낙찰업체명, 최종낙찰업체대표자명, 최종낙찰업체주소, 최종낙찰업체전화번호 등의 누리장터시스템에 등록된 낙찰 정보 조회",
+   "max_message_size": "4000bytes",
+   "avg_response_time": "500 ms",
+   "max_tps": "30 tps",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "size": "4",
+     "required": true,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "size": "4",
+     "required": true,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "size": "400",
+     "required": true,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "size": "4",
+     "required": false,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정"
+    },
+    {
+     "name": "inqryDiv",
+     "name_ko": "조회구분",
+     "size": "1",
+     "required": true,
+     "sample": "1",
+     "description": "검색하고자하는 조회구분\n1:공고게시일시, 2:개찰일시, 3:입찰공고번호"
+    },
+    {
+     "name": "inqryBgnDt",
+     "name_ko": "조회시작일시",
+     "size": "12",
+     "required": false,
+     "sample": "201310010000",
+     "description": "검색하고자 하는 조회시작일시 \"YYYYMMDDHHMM\"\n조회구분이 '1'인 경우 공고게시일시 필수, '2'인 경우 개찰일시 필수"
+    },
+    {
+     "name": "inqryEndDt",
+     "name_ko": "조회종료일시",
+     "size": "12",
+     "required": false,
+     "sample": "201311302359",
+     "description": "검색하고자 하는 조회종료일시 \"YYYYMMDDHHMM\"\n조회구분이 '1'인 경우 공고게시일시 필수, '2'인 경우 개찰일시 필수"
+    },
+    {
+     "name": "bidNtceNo",
+     "name_ko": "입찰공고번호",
+     "size": "11",
+     "required": true,
+     "sample": "20131015459",
+     "description": "검색하고자 하는 입찰공고번호\n조회구분이 '3'인 경우 필수"
+    },
+    {
+     "name": "bidNtceNm",
+     "name_ko": "입찰공고명",
+     "size": "100",
+     "required": false,
+     "description": "검색하고자하는 공고명\n※ 공고명 일부 입력시에도 조회 가능"
+    },
+    {
+     "name": "ntceInsttCd",
+     "name_ko": "공고기관코드",
+     "size": "7",
+     "required": false,
+     "sample": "M000073",
+     "description": "검색하고자하는 공고기관코드"
+    },
+    {
+     "name": "ntceInsttNm",
+     "name_ko": "공고기관명",
+     "size": "200",
+     "required": false,
+     "description": "검색하고자하는 공고기관명\n※ 공고기관명 일부 입력시에도 조회 가능"
+    },
+    {
+     "name": "dminsttCd",
+     "name_ko": "수요기관코드",
+     "size": "7",
+     "required": false,
+     "sample": "M000073",
+     "description": "검색하고자하는 수요기관코드\n행자부코드(행정자치부에서 부여한 기관코드)가 있는 경우 행자부코드 입력\n행자부코드가 없는 경우 조달청에서 부여한 수요기관 코드 입력"
+    },
+    {
+     "name": "dminsttNm",
+     "name_ko": "수요기관명",
+     "size": "200",
+     "required": false,
+     "description": "검색하고자하는 수요기관명\n※ 수요기관명 일부 입력시에도 조회 가능"
+    },
+    {
+     "name": "refNo",
+     "name_ko": "참조번호",
+     "size": "105",
+     "required": false,
+     "sample": "3148000406",
+     "description": "검색하고자하는 참조번호\n(참조번호 : 입찰공고 등과 관련하여 참조가 되는 관리번호(사용자 문서번호)\n나라장터 중앙조달 물품/일반용역/외자 : 구매관리번호, 조달요청번호\n나라장터 중앙조달 공사/기술용역 : 관리번호\n나라장터 자체조달 : 사용자 문서번호(연계된 문서의 번호)\n자체전자조달시스템 : 해당기관에서 관리하는 사용자 문서번호)"
+    },
+    {
+     "name": "prtcptLmtRgnCd",
+     "name_ko": "참가제한지역코드",
+     "size": "2",
+     "required": false,
+     "sample": "11",
+     "description": "검색하고자하는 참가제한지역코드\n11 : 서울특별시\n26 : 부산광역시\n27 : 대구광역시\n28 : 인천광역시\n29 : 광주광역시\n30 : 대전광역시\n31 : 울산광역시\n36 : 세종특별자치시\n41 : 경기도\n42 : 강원도\n43 : 충청북도\n44 : 충청남도\n45 : 전라북도\n46 : 전라남도\n47 : 경상북도\n48 : 경상남도\n50 : 제주도\n51 : 강원특별자치도\n52 : 전북특별자치도\n12 : 전남광주통합특별시\n99 : 기타"
+    },
+    {
+     "name": "prtcptLmtRgnNm",
+     "name_ko": "참가제한지역명",
+     "size": "100",
+     "required": false,
+     "description": "검색하고자하는 참가제한지역명\n※ 참가제한지역명 일부 입력시에도 조회 가능"
+    },
+    {
+     "name": "indstrytyCd",
+     "name_ko": "업종코드",
+     "size": "100",
+     "required": false,
+     "sample": "4119",
+     "description": "검색하고자하는 업종코드"
+    },
+    {
+     "name": "indstrytyNm",
+     "name_ko": "업종명",
+     "size": "100",
+     "required": false,
+     "description": "검색하고자하는 업종명\n※ 업종명 일부 입력시에도 조회 가능"
+    },
+    {
+     "name": "presmptPrceBgn",
+     "name_ko": "추정가격시작",
+     "size": "25",
+     "required": false,
+     "sample": "120000",
+     "description": "검색하고자하는 추정가격범위시작금액이상"
+    },
+    {
+     "name": "presmptPrceEnd",
+     "name_ko": "추정가격종료",
+     "size": "25",
+     "required": false,
+     "sample": "120000",
+     "description": "검색하고자하는 추정가격범위종료금액이하"
+    },
+    {
+     "name": "dtilPrdctClsfcNo",
+     "name_ko": "세부품명번호",
+     "size": "10",
+     "required": false,
+     "sample": "1012159801",
+     "description": "검색하고자하는 세부품명번호"
+    },
+    {
+     "name": "masYn",
+     "name_ko": "다수공급경쟁자여부",
+     "size": "1",
+     "required": false,
+     "sample": "N",
+     "description": "검색하고자하는 다수공급경쟁자여부"
+    },
+    {
+     "name": "prcrmntReqNo",
+     "name_ko": "조달요청번호",
+     "size": "13",
+     "required": false,
+     "sample": "800",
+     "description": "검색하고자하는 조달요청번호"
+    },
+    {
+     "name": "intrntnlDivCd",
+     "name_ko": "국제구분코드",
+     "size": "1",
+     "required": false,
+     "sample": "1",
+     "description": "검색하고자하는 국제구분코드\n국내:1, 국제:2"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "size": "2",
+     "required": true,
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "size": "50",
+     "required": true,
+     "description": "결과메세지"
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "size": "4",
+     "required": true,
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "size": "4",
+     "required": true,
+     "description": "페이지 번호"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "데이터 총 개수",
+     "size": "4",
+     "required": true,
+     "description": "데이터 총 개수"
+    },
+    {
+     "name": "bsnsDivNm",
+     "name_ko": "업무구분명",
+     "size": "20",
+     "required": true,
+     "description": "누리장터 업무구분명"
+    },
+    {
+     "name": "bidNtceNo",
+     "name_ko": "입찰공고번호",
+     "size": "11",
+     "required": true,
+     "description": "입찰공고 관리번호이며 조달청나라장터 공고건의 형식은 년도(4)+월(2)+순번(5)이며 자체전자조달시스템 보유기관은 각 기관별 형식 별도 사용\n*차세대나라장터 번호체계 개편 : 테스트여부(1)+년도(2)+번호구분(2)+순번(8) 총 13자리 구성\n(테스트여부 : T(모의)/R(실제), 번호구분 : BK(입찰공고번호)/TA(계약번호) 예시 : R24TA00000001 ☞ `24년 실제 계약번호이며 순번은 00000001)"
+    },
+    {
+     "name": "bidNtceOrd",
+     "name_ko": "입찰공고차수",
+     "size": "2",
+     "required": true,
+     "description": "입찰공고차수는 해당 입찰공고에 대한 재공고 및 재입찰 등이 발생되었을 경우 증가되는 수"
+    },
+    {
+     "name": "rbidNo",
+     "name_ko": "재입찰번호",
+     "size": "2",
+     "required": true,
+     "description": "재입찰번호"
+    },
+    {
+     "name": "bidNtceNm",
+     "name_ko": "입찰공고명",
+     "size": "100",
+     "required": true,
+     "description": "공사명 또는 사업명이라고도 하며 입찰공고 내용을 요약한 이름"
+    },
+    {
+     "name": "dminsttCd",
+     "name_ko": "수요기관코드",
+     "size": "7",
+     "required": false,
+     "description": "실제 수요기관의 코드로 행자부코드(행정자치부에서 부여한 기관코드)가 있는 경우 행자부코드가 행자부코드가 없는 경우 조달청에서 부여한 수요기관 코드가 표기됨"
+    },
+    {
+     "name": "dminsttNm",
+     "name_ko": "수요기관명",
+     "size": "200",
+     "required": false,
+     "description": "중앙조달인 경우 조달사업에 관한 법률 제2조(정의)에 따라 수요물자의 구매 공급 또는 시설공사 계약의 체결을 조달청장에게 요청할 수 있도록 조달청장이 인정하여 등록한 기관 또는 자체전자조달시스템을 이용하는 기관인 경우 계약을 의뢰한 기관의 명으로 공고기관과 수요기관이 동일할 수 있음"
+    },
+    {
+     "name": "rlOpengDt",
+     "name_ko": "실개찰일시",
+     "size": "19",
+     "required": false,
+     "description": "실제 개찰일시 “YYYY-MM-DD HH:MM:SS”"
+    },
+    {
+     "name": "prtcptCnum",
+     "name_ko": "참가업체수",
+     "size": "6",
+     "required": false,
+     "description": "참가업체수"
+    },
+    {
+     "name": "sucsfbidAmt",
+     "name_ko": "최종낙찰금액",
+     "size": "21",
+     "required": false,
+     "description": "최종낙찰은 개찰순위 순서대로 협상등을 통해 최종 낙찰된정보를 의미하며 최종낙찰금액은 최종낙찰된 금액 (원화,원)으로 개찰완료된건에 대하여 제공"
+    },
+    {
+     "name": "sucsfbidRate",
+     "name_ko": "최종낙찰률",
+     "size": "18",
+     "required": false,
+     "description": "예정가격대비 최종낙찰금액으로 최종낙찰금액/예정가격 * 100 으로 계산되며 개찰완료된 건에 대하여 제공 (%)"
+    },
+    {
+     "name": "bidwinnrNm",
+     "name_ko": "최종낙찰업체명",
+     "size": "100",
+     "required": true,
+     "description": "최종낙찰된 업체의 명으로 개찰완료된 건에 대하여 제공"
+    },
+    {
+     "name": "bidwinnrCeoNm",
+     "name_ko": "최종낙찰업체대표자명",
+     "size": "35",
+     "required": false,
+     "description": "최종낙찰된 업체의 대표자명으로 개찰완료된 건에 대하여 제공"
+    },
+    {
+     "name": "bidwinnrAdrs",
+     "name_ko": "최종낙찰업체주소",
+     "size": "200",
+     "required": false,
+     "description": "협상이 완료 후 최종낙찰된 업체의 주소임"
+    },
+    {
+     "name": "bidwinnrTelNo",
+     "name_ko": "최종낙찰업체전화번호",
+     "size": "25",
+     "required": false,
+     "description": "협상이 완료 후 최종낙찰된 업체의 연락 전화번호임\n핸드폰번호는 “*”로 표기"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/PrvtScsbidInfoService/getPrvtScsbidListSttusPPSSrch?inqryDiv=1&inqryBgnDt=201705010000&inqryEndDt=201705052359&pageNo=1&numOfRows=10&ServiceKey=인증키"
+  },
+  {
+   "no": "4",
+   "operation": "getPrvtOpengResultListInfoPPSSrch",
+   "name_ko": "나라장터 검색조건에 의한 민간 개찰결과 목록 조회",
+   "type": "조회(목록)",
+   "description": "나라장터 검색조건을 입력하여 입찰공고번호, 입찰공고차수, 입찰분류번호, 재입찰번호, 입찰공고명, 수요기관코드, 수요기관명, 개찰일시, 참가업체수, 진행구분코드명, 개찰업체정보, 결과코드, 결과메세지, 한 페이지 결과 수, 페이지 번호, 데이터 총 개수, 입찰공고차수, 입찰분류번호, 재입찰번호, 입찰공고명, 수요기관코드, 수요기관명, 개찰일시, 참가업체수, 진행구분코드명, 개찰업체정보 등의 누리장터시스템에 등록된 개찰결과 정보 조회",
+   "max_message_size": "4000bytes",
+   "avg_response_time": "500 ms",
+   "max_tps": "30 tps",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "size": "4",
+     "required": true,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "size": "4",
+     "required": true,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "size": "400",
+     "required": true,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "size": "4",
+     "required": false,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정"
+    },
+    {
+     "name": "inqryDiv",
+     "name_ko": "조회구분",
+     "size": "1",
+     "required": true,
+     "sample": "1",
+     "description": "검색하고자하는 조회구분\n1:공고게시일시, 2:개찰일시, 3:입찰공고번호"
+    },
+    {
+     "name": "inqryBgnDt",
+     "name_ko": "조회시작일시",
+     "size": "12",
+     "required": false,
+     "sample": "201312030000",
+     "description": "검색하고자 하는 조회시작일시 \"YYYYMMDDHHMM\"\n조회구분이 '1'인 경우 공고게시일시 필수, '2'인 경우 개찰일시 필수"
+    },
+    {
+     "name": "inqryEndDt",
+     "name_ko": "조회종료일시",
+     "size": "12",
+     "required": false,
+     "sample": "201312102359",
+     "description": "검색하고자 하는 조회종료일시 \"YYYYMMDDHHMM\"\n조회구분이 '1'인 경우 공고게시일시 필수, '2'인 경우 개찰일시 필수"
+    },
+    {
+     "name": "bidNtceNo",
+     "name_ko": "입찰공고번호",
+     "size": "11",
+     "required": true,
+     "sample": "20131202821",
+     "description": "검색하고자 하는 입찰공고번호\n조회구분이 '3'인 경우 필수"
+    },
+    {
+     "name": "bidNtceNm",
+     "name_ko": "입찰공고명",
+     "size": "100",
+     "required": false,
+     "description": "검색하고자하는 공고명\n※ 공고명 일부 입력시에도 조회 가능"
+    },
+    {
+     "name": "ntceInsttCd",
+     "name_ko": "공고기관코드",
+     "size": "7",
+     "required": false,
+     "sample": "M000393",
+     "description": "검색하고자하는 공고기관코드"
+    },
+    {
+     "name": "ntceInsttNm",
+     "name_ko": "공고기관명",
+     "size": "200",
+     "required": false,
+     "description": "검색하고자하는 공고기관명\n※ 공고기관명 일부 입력시에도 조회 가능"
+    },
+    {
+     "name": "dminsttCd",
+     "name_ko": "수요기관코드",
+     "size": "7",
+     "required": false,
+     "sample": "M000393",
+     "description": "검색하고자하는 수요기관코드\n행자부코드(행정자치부에서 부여한 기관코드)가 있는 경우 행자부코드 입력\n행자부코드가 없는 경우 조달청에서 부여한 수요기관 코드 입력"
+    },
+    {
+     "name": "dminsttNm",
+     "name_ko": "수요기관명",
+     "size": "200",
+     "required": false,
+     "description": "검색하고자하는 수요기관명\n※ 수요기관명 일부 입력시에도 조회 가능"
+    },
+    {
+     "name": "refNo",
+     "name_ko": "참조번호",
+     "size": "105",
+     "required": false,
+     "sample": "3518632",
+     "description": "검색하고자하는 참조번호\n(참조번호 : 입찰공고 등과 관련하여 참조가 되는 관리번호(사용자 문서번호)\n나라장터 중앙조달 물품/일반용역/외자 : 구매관리번호, 조달요청번호 \n나라장터 중앙조달 공사/기술용역 : 관리번호\n나라장터 자체조달 : 사용자 문서번호(연계된 문서의 번호)\n자체전자조달시스템 : 해당기관에서 관리하는 사용자 문서번호)"
+    },
+    {
+     "name": "prtcptLmtRgnCd",
+     "name_ko": "참가제한지역코드",
+     "size": "2",
+     "required": false,
+     "sample": "45",
+     "description": "검색하고자하는 참가제한지역코드\n11 : 서울특별시\n26 : 부산광역시\n27 : 대구광역시\n28 : 인천광역시\n29 : 광주광역시\n30 : 대전광역시\n31 : 울산광역시\n36 : 세종특별자치시\n41 : 경기도\n42 : 강원도\n43 : 충청북도\n44 : 충청남도\n45 : 전라북도\n46 : 전라남도\n47 : 경상북도\n48 : 경상남도\n50 : 제주도\n51 : 강원특별자치도\n52 : 전북특별자치도\n12 : 전남광주통합특별시\n99 : 기타"
+    },
+    {
+     "name": "prtcptLmtRgnNm",
+     "name_ko": "참가제한지역명",
+     "size": "100",
+     "required": false,
+     "description": "검색하고자하는 참가제한지역명\n※ 참가제한지역명 일부 입력시에도 조회 가능"
+    },
+    {
+     "name": "indstrytyCd",
+     "name_ko": "업종코드",
+     "size": "100",
+     "required": false,
+     "sample": "4119",
+     "description": "검색하고자하는 업종코드"
+    },
+    {
+     "name": "indstrytyNm",
+     "name_ko": "업종명",
+     "size": "100",
+     "required": false,
+     "description": "검색하고자하는 업종명\n※ 업종명 일부 입력시에도 조회 가능"
+    },
+    {
+     "name": "presmptPrceBgn",
+     "name_ko": "추정가격시작",
+     "size": "25",
+     "required": false,
+     "sample": "120000",
+     "description": "검색하고자하는 추정가격범위시작금액이상"
+    },
+    {
+     "name": "presmptPrceEnd",
+     "name_ko": "추정가격종료",
+     "size": "25",
+     "required": false,
+     "sample": "120000",
+     "description": "검색하고자하는 추정가격범위종료금액이하"
+    },
+    {
+     "name": "dtilPrdctClsfcNo",
+     "name_ko": "세부품명번호",
+     "size": "10",
+     "required": false,
+     "sample": "1012159801",
+     "description": "검색하고자하는 세부품명번호"
+    },
+    {
+     "name": "masYn",
+     "name_ko": "다수공급경쟁자여부",
+     "size": "1",
+     "required": false,
+     "sample": "N",
+     "description": "검색하고자하는 다수공급경쟁자여부"
+    },
+    {
+     "name": "prcrmntReqNo",
+     "name_ko": "조달요청번호",
+     "size": "13",
+     "required": false,
+     "sample": "800",
+     "description": "검색하고자하는 조달요청번호"
+    },
+    {
+     "name": "intrntnlDivCd",
+     "name_ko": "국제구분코드",
+     "size": "1",
+     "required": false,
+     "sample": "1",
+     "description": "검색하고자하는 국제구분코드\n국내:1, 국제:2"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "size": "2",
+     "required": true,
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "size": "50",
+     "required": true,
+     "description": "결과메세지"
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "size": "4",
+     "required": true,
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "size": "4",
+     "required": true,
+     "description": "페이지 번호"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "데이터 총 개수",
+     "size": "4",
+     "required": true,
+     "description": "데이터 총 개수"
+    },
+    {
+     "name": "bidNtceNo",
+     "name_ko": "입찰공고번호",
+     "size": "11",
+     "required": true,
+     "description": "입찰공고 관리번호이며 조달청나라장터 공고건의 형식은 년도(4)+월(2)+순번(5)이며 자체전자조달시스템 보유기관은 각 기관별 형식 별도 사용\n*차세대나라장터 번호체계 개편 : 테스트여부(1)+년도(2)+번호구분(2)+순번(8) 총 13자리 구성\n(테스트여부 : T(모의)/R(실제), 번호구분 : BK(입찰공고번호)/TA(계약번호) 예시 : R24TA00000001 ☞ `24년 실제 계약번호이며 순번은 00000001)"
+    },
+    {
+     "name": "bidNtceOrd",
+     "name_ko": "입찰공고차수",
+     "size": "2",
+     "required": true,
+     "description": "입찰공고차수는 해당 입찰공고에 대한 재공고 및 재입찰 등이 발생되었을 경우 증가되는 수"
+    },
+    {
+     "name": "bidClsfcNo",
+     "name_ko": "입찰분류번호",
+     "size": "5",
+     "required": true,
+     "description": "동일한 입찰공고번호에 대한 집행일련번호"
+    },
+    {
+     "name": "rbidNo",
+     "name_ko": "재입찰번호",
+     "size": "2",
+     "required": true,
+     "description": "재입찰번호"
+    },
+    {
+     "name": "bidNtceNm",
+     "name_ko": "입찰공고명",
+     "size": "100",
+     "required": true,
+     "description": "공사명 또는 사업명이라고도 하며 입찰공고 내용을 요약한 이름"
+    },
+    {
+     "name": "dminsttCd",
+     "name_ko": "수요기관코드",
+     "size": "7",
+     "required": false,
+     "description": "실제 수요기관의 코드로 행자부코드(행정자치부에서 부여한 기관코드)가 있는 경우 행자부코드가 행자부코드가 없는 경우 조달청에서 부여한 수요기관 코드가 표기됨"
+    },
+    {
+     "name": "dminsttNm",
+     "name_ko": "수요기관명",
+     "size": "200",
+     "required": false,
+     "description": "중앙조달인 경우 조달사업에 관한 법률 제2조(정의)에 따라 수요물자의 구매 공급 또는 시설공사 계약의 체결을 조달청장에게 요청할 수 있도록 조달청장이 인정하여 등록한 기관 또는 자체전자조달시스템을 이용하는 기관인 경우 계약을 의뢰한 기관의 명으로 공고기관과 수요기관이 동일할 수 있음"
+    },
+    {
+     "name": "opengDt",
+     "name_ko": "개찰일시",
+     "size": "19",
+     "required": true,
+     "description": "조달업체가 제출한 입찰서를 개찰하는 일시 “YYYY-MM-DD HH:MM:SS”"
+    },
+    {
+     "name": "prtcptCnum",
+     "name_ko": "참가업체수",
+     "size": "6",
+     "required": false,
+     "description": "참가업체수"
+    },
+    {
+     "name": "progrsDivCdNm",
+     "name_ko": "진행구분코드명",
+     "size": "4",
+     "required": true,
+     "description": "진행구분이 \n유찰, 개찰완료, 재입찰로 구분 됨"
+    },
+    {
+     "name": "opengCorpInfo",
+     "name_ko": "개찰업체정보",
+     "size": "500",
+     "required": true,
+     "description": "개찰업체정보\n다수 낙찰자의 경우 ”낙찰예정자 다수”와 개찰순위 1위의 투찰금액과 투찰율\n단일 낙찰자 의 경우 업체명과 사업자번호, 대표자명, 투찰금액, 투찰율을 보여줌\n단, 협상에 의한 계약일 경우는 투찰금액,투찰율 안나옴"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/PrvtScsbidInfoService/getPrvtOpengResultListInfoPPSSrch?inqryDiv=1&inqryBgnDt=201605010000&inqryEndDt=201605052359&pageNo=1&numOfRows=10&ServiceKey=인증키"
+  },
+  {
+   "no": "5",
+   "operation": "getPrvtOpengResultListInfoOpengCompt",
+   "name_ko": "민간 개찰결과 개찰완료 목록 조회",
+   "type": "조회(목록)",
+   "description": "검색조건에 입찰공고번호, 입찰공고차수, 재입찰번호를 입력하여 개찰결과구분명, 입찰공고번호, 입찰공고차수, 재입찰번호, 개찰순위, 투찰업체사업자등록번호, 투찰업체명, 투찰업체대표자명, 투찰금액, 투찰률, 비고, 투찰일시등 개찰완료 정보를 조회",
+   "max_message_size": "4000bytes",
+   "avg_response_time": "500 ms",
+   "max_tps": "30 tps",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "size": "4",
+     "required": true,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "size": "4",
+     "required": true,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "size": "400",
+     "required": true,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "size": "4",
+     "required": false,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정"
+    },
+    {
+     "name": "bidNtceNo",
+     "name_ko": "입찰공고번호",
+     "size": "11",
+     "required": true,
+     "sample": "20131014446",
+     "description": "검색하고자하는 입찰공고번호"
+    },
+    {
+     "name": "bidNtceOrd",
+     "name_ko": "입찰공고차수",
+     "size": "2",
+     "required": false,
+     "description": "검색하고자하는 입찰공고차수"
+    },
+    {
+     "name": "rbidNo",
+     "name_ko": "재입찰번호",
+     "size": "2",
+     "required": false,
+     "sample": "000",
+     "description": "검색하고자하는 재입찰번호"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "size": "2",
+     "required": true,
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "size": "50",
+     "required": true,
+     "description": "결과메세지"
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "size": "4",
+     "required": true,
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "size": "4",
+     "required": true,
+     "description": "페이지 번호"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "데이터 총 개수",
+     "size": "4",
+     "required": true,
+     "description": "데이터 총 개수"
+    },
+    {
+     "name": "opengRsltDivNm",
+     "name_ko": "개찰결과구분명",
+     "size": "30",
+     "required": true,
+     "description": "해당 공고건에 대한 개찰결과를 구분하는 것으로 개찰이 완료되었는지, 유찰되었는지, 재입찰 할것인지 등을 구분하는 명으로 이 오퍼레이션은 개찰완료인 정보 조회"
+    },
+    {
+     "name": "bidNtceNo",
+     "name_ko": "입찰공고번호",
+     "size": "11",
+     "required": true,
+     "description": "입찰공고 관리번호이며 조달청나라장터 공고건의 형식은 년도(4)+월(2)+순번(5)이며 자체전자조달시스템 보유기관은 각 기관별 형식 별도 사용\n*차세대나라장터 번호체계 개편 : 테스트여부(1)+년도(2)+번호구분(2)+순번(8) 총 13자리 구성\n(테스트여부 : T(모의)/R(실제), 번호구분 : BK(입찰공고번호)/TA(계약번호) 예시 : R24TA00000001 ☞ `24년 실제 계약번호이며 순번은 00000001)"
+    },
+    {
+     "name": "bidNtceOrd",
+     "name_ko": "입찰공고차수",
+     "size": "2",
+     "required": true,
+     "description": "입찰공고차수는 해당 입찰공고에 대한 재공고 및 재입찰 등이 발생되었을 경우 증가되는 수"
+    },
+    {
+     "name": "rbidNo",
+     "name_ko": "재입찰번호",
+     "size": "2",
+     "required": true,
+     "description": "재입찰번호"
+    },
+    {
+     "name": "opengRank",
+     "name_ko": "개찰순위",
+     "size": "7",
+     "required": false,
+     "description": "개찰순위는 협상기술능력 평가점수와 입찰가격 평가점수의 합산하여 고득점 순에 따라 결정되는 순위로 협상에 의한 계약일 경우, 협상순위를 의미함"
+    },
+    {
+     "name": "prcbdrBizno",
+     "name_ko": "투찰업체사업자등록번호",
+     "size": "10",
+     "required": true,
+     "description": "협상이 완료 후 투찰업체의 사업자등록번호임"
+    },
+    {
+     "name": "prcbdrNm",
+     "name_ko": "투찰업체명",
+     "size": "100",
+     "required": false,
+     "description": "투찰업체의 명으로 개찰결과구분명이 “개찰완료”일 경우 필수 입력 항목임"
+    },
+    {
+     "name": "prcbdrCeoNm",
+     "name_ko": "투찰업체대표자명",
+     "size": "35",
+     "required": false,
+     "description": "투찰업체의 대표자명으로 개찰결과구분명이 “개찰완료”일 경우 필수 입력 항목임"
+    },
+    {
+     "name": "bidprcAmt",
+     "name_ko": "투찰금액",
+     "size": "21",
+     "required": false,
+     "description": "투찰한 금액(원화,원)"
+    },
+    {
+     "name": "bidprcrt",
+     "name_ko": "투찰률",
+     "size": "18",
+     "required": false,
+     "description": "예정가격에 대한 투찰금액의 비율로 투찰금액/예정가격 *100 임(%)"
+    },
+    {
+     "name": "rmrk",
+     "name_ko": "비고",
+     "size": "200",
+     "required": false,
+     "description": "개찰완료내역의 비고"
+    },
+    {
+     "name": "bidprcDt",
+     "name_ko": "투찰일시",
+     "size": "19",
+     "required": false,
+     "description": "투찰일시 \"YYYY-MM-DD HH:MM:SS\""
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/PrvtScsbidInfoService/getPrvtOpengResultListInfoOpengCompt?bidNtceNo=20161100143&bidNtceOdr=00&pageNo=1&numOfRows=10&ServiceKey=인증키"
+  },
+  {
+   "no": "6",
+   "operation": "getPrvtOpengResultListInfoFailing",
+   "name_ko": "민간 개찰결과 유찰 목록 조회",
+   "type": "조회(목록)",
+   "description": "검색조건에 입찰공고번호, 입찰공고차수, 재입찰번호를 입력하여 개찰결과구분명, 입찰공고번호, 입찰공고차수, 재입찰번호, 유찰사유 등 유찰 정보를 조회",
+   "max_message_size": "4000bytes",
+   "avg_response_time": "500 ms",
+   "max_tps": "30 tps",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "size": "4",
+     "required": true,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "size": "4",
+     "required": true,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "size": "400",
+     "required": true,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "size": "4",
+     "required": false,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정"
+    },
+    {
+     "name": "bidNtceNo",
+     "name_ko": "입찰공고번호",
+     "size": "11",
+     "required": true,
+     "sample": "20131202821",
+     "description": "검색하고자하는 입찰공고번호"
+    },
+    {
+     "name": "bidNtceOrd",
+     "name_ko": "입찰공고차수",
+     "size": "2",
+     "required": false,
+     "description": "검색하고자하는 입찰공고차수"
+    },
+    {
+     "name": "rbidNo",
+     "name_ko": "재입찰번호",
+     "size": "2",
+     "required": false,
+     "sample": "000",
+     "description": "검색하고자하는 재입찰번호"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "size": "2",
+     "required": true,
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "size": "50",
+     "required": true,
+     "description": "결과메세지"
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "size": "4",
+     "required": true,
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "size": "4",
+     "required": true,
+     "description": "페이지 번호"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "데이터 총 개수",
+     "size": "4",
+     "required": true,
+     "description": "데이터 총 개수"
+    },
+    {
+     "name": "opengRsltDivNm",
+     "name_ko": "개찰결과구분명",
+     "size": "30",
+     "required": true,
+     "description": "해당 공고건에 대한 개찰결과를 구분하는 것으로 개찰이 완료되었는지, 유찰되었는지, 재입찰 할것인지 등을 구분하는 명으로 이 오퍼레이션은 개찰완료인 정보 조회"
+    },
+    {
+     "name": "bidNtceNo",
+     "name_ko": "입찰공고번호",
+     "size": "11",
+     "required": true,
+     "description": "입찰공고 관리번호이며 조달청나라장터 공고건의 형식은 년도(4)+월(2)+순번(5)이며 자체전자조달시스템 보유기관은 각 기관별 형식 별도 사용\n*차세대나라장터 번호체계 개편 : 테스트여부(1)+년도(2)+번호구분(2)+순번(8) 총 13자리 구성\n(테스트여부 : T(모의)/R(실제), 번호구분 : BK(입찰공고번호)/TA(계약번호) 예시 : R24TA00000001 ☞ `24년 실제 계약번호이며 순번은 00000001)"
+    },
+    {
+     "name": "bidNtceOrd",
+     "name_ko": "입찰공고차수",
+     "size": "2",
+     "required": true,
+     "description": "입찰공고차수는 해당 입찰공고에 대한 재공고 및 재입찰 등이 발생되었을 경우 증가되는 수"
+    },
+    {
+     "name": "rbidNo",
+     "name_ko": "재입찰번호",
+     "size": "2",
+     "required": true,
+     "description": "재입찰번호"
+    },
+    {
+     "name": "nobidRsn",
+     "name_ko": "유찰사유",
+     "size": "200",
+     "required": false,
+     "description": "유찰사유"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/PrvtScsbidInfoService/getPrvtOpengResultListInfoFailing?bidNtceNo=20170612527&bidNtceOrd=00&pageNo=1&numOfRows=10&ServiceKey=인증키"
+  },
+  {
+   "no": "7",
+   "operation": "getPrvtOpengResultListInfoRebid",
+   "name_ko": "민간 개찰결과 재입찰 목록 조회",
+   "type": "조회(목록)",
+   "description": "검색조건에 입찰공고번호, 입찰공고차수, 재입찰번호를 입력하여 개찰결과구분명, 입찰공고번호, 입찰공고차수, 재입찰번호, 유찰사유 등 재입찰 정보를 조회",
+   "max_message_size": "4000bytes",
+   "avg_response_time": "500 ms",
+   "max_tps": "30 tps",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "size": "4",
+     "required": true,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "size": "4",
+     "required": true,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "size": "400",
+     "required": true,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "size": "4",
+     "required": false,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정"
+    },
+    {
+     "name": "bidNtceNo",
+     "name_ko": "입찰공고번호",
+     "size": "11",
+     "required": true,
+     "sample": "20150121234",
+     "description": "검색하고자하는 입찰공고번호"
+    },
+    {
+     "name": "bidNtceOrd",
+     "name_ko": "입찰공고차수",
+     "size": "2",
+     "required": false,
+     "description": "검색하고자하는 입찰공고차수"
+    },
+    {
+     "name": "rbidNo",
+     "name_ko": "재입찰번호",
+     "size": "2",
+     "required": false,
+     "sample": "001",
+     "description": "검색하고자하는 재입찰번호"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "size": "2",
+     "required": true,
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "size": "50",
+     "required": true,
+     "description": "결과메세지"
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "size": "4",
+     "required": true,
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "size": "4",
+     "required": true,
+     "description": "페이지 번호"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "데이터 총 개수",
+     "size": "4",
+     "required": true,
+     "description": "데이터 총 개수"
+    },
+    {
+     "name": "opengRsltDivNm",
+     "name_ko": "개찰결과구분명",
+     "size": "30",
+     "required": true,
+     "description": "해당 공고건에 대한 개찰결과를 구분하는 것으로 개찰이 완료되었는지, 유찰되었는지, 재입찰 할것인지 등을 구분하는 명으로 이 오퍼레이션은 개찰완료인 정보 조회"
+    },
+    {
+     "name": "bidNtceNo",
+     "name_ko": "입찰공고번호",
+     "size": "11",
+     "required": true,
+     "description": "입찰공고 관리번호이며 조달청나라장터 공고건의 형식은 년도(4)+월(2)+순번(5)이며 자체전자조달시스템 보유기관은 각 기관별 형식 별도 사용\n*차세대나라장터 번호체계 개편 : 테스트여부(1)+년도(2)+번호구분(2)+순번(8) 총 13자리 구성\n(테스트여부 : T(모의)/R(실제), 번호구분 : BK(입찰공고번호)/TA(계약번호) 예시 : R24TA00000001 ☞ `24년 실제 계약번호이며 순번은 00000001)"
+    },
+    {
+     "name": "bidNtceOrd",
+     "name_ko": "입찰공고차수",
+     "size": "2",
+     "required": true,
+     "description": "입찰공고차수는 해당 입찰공고에 대한 재공고 및 재입찰 등이 발생되었을 경우 증가되는 수"
+    },
+    {
+     "name": "rbidNo",
+     "name_ko": "재입찰번호",
+     "size": "2",
+     "required": true,
+     "description": "재입찰번호"
+    },
+    {
+     "name": "opengDt",
+     "name_ko": "개찰일시",
+     "size": "19",
+     "required": true,
+     "description": "조달업체가 제출한 입찰서를 개찰하는 일시 “YYYY-MM-DD HH:MM:SS”"
+    },
+    {
+     "name": "rbidRsn",
+     "name_ko": "재입찰사유",
+     "size": "200",
+     "required": false,
+     "description": "재입찰사유"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/PrvtScsbidInfoService/getPrvtOpengResultListInfoRebid?bidNtceNo=20160100227&pageNo=1&numOfRows=10&ServiceKey=인증키"
+  }
+ ]
+}

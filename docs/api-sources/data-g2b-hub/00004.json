@@ -1,0 +1,281 @@
+{
+ "source": "data.g2b.go.kr 조달데이터허브 > 데이터이용안내 > 오픈API 목록/상세",
+ "source_url": "https://data.g2b.go.kr/",
+ "oapi_srvc_no": "00004",
+ "service": {
+  "name": "조달청 물품관리정보서비스(PrdctMngInfoService)",
+  "name_en": "PrdctMngInfoService",
+  "formats": "XML,JSON",
+  "service_type": "REST",
+  "registered": "20161026",
+  "updated": "20240805",
+  "approval": {
+   "development": "자동승인",
+   "production": "자동승인"
+  },
+  "business_area": "물품",
+  "stage": "이행",
+  "description": "조달청에서 고시하는 물품에 대한 내용연수 정보(물품분류번호, 품명, 내용연수)를 제공하는 조달청물품관리서비스",
+  "reference_docs": [
+   {
+    "file_name": "조달청_OpenAPI참고자료_조달청_물품관리정보서비스_1.0.docx",
+    "uploaded": "2026/10/23 15:34:18"
+   }
+  ]
+ },
+ "messages": [
+  {
+   "code": "01",
+   "name": "Application Error",
+   "category": "제공자시스템에러",
+   "description": "제공기관 서비스 제공 상태가 원할하지 않습니다.",
+   "action": "서비스 제공기관의 관리자에게 문의하시기 바랍니다."
+  },
+  {
+   "code": "02",
+   "name": "DB Error",
+   "category": "제공자시스템에러",
+   "description": "제공기관 서비스 제공 상태가 원할하지 않습니다.",
+   "action": "서비스 제공기관의 관리자에게 문의하시기 바랍니다."
+  },
+  {
+   "code": "03",
+   "name": "No Data",
+   "category": "제공자시스템에러",
+   "description": "데이터없음 에러",
+   "action": ""
+  },
+  {
+   "code": "04",
+   "name": "HTTP Error",
+   "category": "제공자시스템에러",
+   "description": "제공기관 서비스 제공 상태가 원할하지 않습니다.",
+   "action": "서비스 제공기관의 관리자에게 문의하시기 바랍니다."
+  },
+  {
+   "code": "05",
+   "name": "service time out",
+   "category": "제공자시스템에러",
+   "description": "제공기관 서비스 제공 상태가 원할하지 않습니다.",
+   "action": "서비스 제공기관의 관리자에게 문의하시기 바랍니다."
+  },
+  {
+   "code": "06",
+   "name": "날짜Format 에러",
+   "category": "제공자시스템에러",
+   "description": "날짜 Default, Format Error",
+   "action": "날짜형식을 확인 하시기 바랍니다."
+  },
+  {
+   "code": "07",
+   "name": "입력범위값 초과 에러",
+   "category": "제공자시스템에러",
+   "description": "요청하신 OpenAPI의 파라미터 입력값 범위가 초과 되었습니다.",
+   "action": "기술문서를 다시 한번 확인하여 주시기 바랍니다."
+  },
+  {
+   "code": "08",
+   "name": "필수값 입력 에러",
+   "category": "제공자시스템에러",
+   "description": "요청하신 OpenAPI의 필수 파라미터가 누락되었습니다.",
+   "action": "기술문서를 다시 한번 확인하여 주시기 바랍니다."
+  },
+  {
+   "code": "10",
+   "name": "잘못된 요청 파라메터 에러",
+   "category": "요청메세지에러",
+   "description": "OpenAPI 요청시 ServiceKey 파라미터가 없음",
+   "action": "OpenAPI 요청 URL을 확인하시기 바랍니다."
+  },
+  {
+   "code": "11",
+   "name": "필수요청 파라메터가 없음",
+   "category": "요청메세지에러",
+   "description": "요청하신 OpenAPI의 필수 파라미터가 누락되었습니다.",
+   "action": "기술문서를 다시 한번 확인하시어 주시기 바랍니다."
+  },
+  {
+   "code": "12",
+   "name": "해당 오픈API서비스가 없거나 폐기됨",
+   "category": "요청메세지에러",
+   "description": "OpenAPI 호출시 URL이 잘못됨",
+   "action": "제공기관 관리자에게 폐기된 서비스인지 확인바랍니다.\n폐기된 서비스가 아니면 개발가이드에서 OpenAPI요청 URL을 다시 확인하시기 바랍니다."
+  },
+  {
+   "code": "20",
+   "name": "서비스 접근거부",
+   "category": "서비스정책위반에러",
+   "description": "활용승인이 되지 않은 OpenAPI호출",
+   "action": "OpenAPI활용신청정보의 승인상태를 확인하시기 바랍니다."
+  },
+  {
+   "code": "21",
+   "name": "일시적으로 사용할 수 없는 서비스 키",
+   "category": "서비스정책위반에러",
+   "description": "일시적으로 사용할 수 없는 서비스 키",
+   "action": "일시적으로 사용할 수 없는 서비스 키"
+  },
+  {
+   "code": "22",
+   "name": "서비스 요청제한횟수 초과에러(일별 요청한도 등)",
+   "category": "서비스정책위반에러",
+   "description": "일일 활용건수가 초과함(활용건수 증가 필요)",
+   "action": "OpenAPI활용신청정보의 서비스 상세기능별 일일 트래픽량을 확인하시기 바랍니다."
+  },
+  {
+   "code": "30",
+   "name": "등록되지 않는 서비스 키",
+   "category": "유효하지않은서비스키",
+   "description": "잘못된 서비스키를 사용하였거나 서비스키를 URL인코딩하지 않음",
+   "action": "OpenAPI활용신청정보의 발급받은 서비스키를 다시 확인하시기 바랍니다."
+  },
+  {
+   "code": "31",
+   "name": "기한만료된 서비스 키",
+   "category": "유효하지않은서비스키",
+   "description": "OpenAPI 사용기간이 만료됨",
+   "action": "OpenAPI 활용신청정보의 활용기간을 확인합니다."
+  },
+  {
+   "code": "32",
+   "name": "등록되지 않은 IP주소",
+   "category": "유효하지않은서비스키",
+   "description": "활용신청한 서버의 IP와 실제 OpenAPI호출한 서버가 다를 경우",
+   "action": "OpenAPI 활용신청정보의 등록된 도메인명이나 IP주소를 다시 확인합니다."
+  }
+ ],
+ "operation_count": 1,
+ "operations": [
+  {
+   "seq": 1,
+   "operation": "getPrdctClsfcNoUslfsvc",
+   "name_ko": "물품분류번호별 내용연수조회",
+   "description": "조달청에서 고시하는 물품분류번호별 내용연수(service life, 견적된 가능 연수)를 제공하는 오퍼레이션으로 검색조건<br/>\n(물품분류번호시작번호, 물품분류번호종료번호, 품명)을 입력하면 물품분류번호, 품명, 내용년수, 등록일자 등이 조회된다<br/>\n▶ 조건 입력을 하지 않을 경우 전체 조회",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/ao/PrdctMngInfoService/getPrdctClsfcNoUslfsvc",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "prdctClsfcNoBgnNo",
+     "name_ko": "물품분류번호시작번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 8,
+     "sample": "27112703",
+     "description": "조회하고자 하는 물품분류번호 시작번호"
+    },
+    {
+     "name": "prdctClsfcNoEndNo",
+     "name_ko": "물품분류번호종료번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 8,
+     "sample": "27112703",
+     "description": "조회하고자 하는 물품분류번호 종료번호"
+    },
+    {
+     "name": "prdctClsfcNoNm",
+     "name_ko": "품명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 200,
+     "description": "조회하고자 하는 물품분류명으로 Like 검색\r\n예)전기시스템"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "prdctClsfcNoNm",
+     "name_ko": "품명",
+     "description": "물품분류번호 8자리에 해당하는 물품의 한글이름"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "전체 결과 수",
+     "description": "전체 결과 수"
+    },
+    {
+     "name": "prdctClsfcNo",
+     "name_ko": "물품분류번호",
+     "description": "품명에 대한 분류번호로서 8자리로 표시"
+    },
+    {
+     "name": "uslfsvc",
+     "name_ko": "내용년수",
+     "description": "물품정보에 대한 내용 연수"
+    },
+    {
+     "name": "rgstDate",
+     "name_ko": "등록일자",
+     "description": "물품정보 사용 시작일자 \"YYYY-MM-DD\""
+    },
+    {
+     "name": "endDate",
+     "name_ko": "종료일자",
+     "description": "물품정보 사용 종료일자 \"YYYY-MM-DD\""
+    },
+    {
+     "name": "chgRsn",
+     "name_ko": "변경사유",
+     "description": "물품목록정보에 대한 변경사유"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/PrdctMngInfoService/getPrdctClsfcNoUslfsvc?prdctClsfcNoBgnNo=27112703&prdctClsfcNoEndNo=27112703&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  }
+ ]
+}

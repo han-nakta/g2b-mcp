@@ -1,0 +1,2676 @@
+{
+ "source": "data.g2b.go.kr 조달데이터허브 > 데이터이용안내 > 오픈API 목록/상세",
+ "source_url": "https://data.g2b.go.kr/",
+ "oapi_srvc_no": "00013",
+ "service": {
+  "name": "공공조달통계정보서비스(PubPrcrmntStatInfoService)",
+  "name_en": "PubPrcrmntStatInfoService",
+  "formats": "XML,JSON",
+  "service_type": "REST",
+  "registered": "20161226",
+  "updated": "20211203",
+  "approval": {
+   "development": "자동승인",
+   "production": "자동승인"
+  },
+  "business_area": "기타",
+  "stage": "계약",
+  "description": "나라장터를 포함 24개 전자조달시스템에서 체결한 전자계약정보와 비전자계약정보를 수집하여 전체 공공조달 규모를 파악할 수 있도록 공공조달통계 정보를 제공하는 서비스로<br />\n검색조건을 기준년도, 기준년월 범위로 전체 조달실적, 계약방법별 현황, 지역제한 현황, 기관구분별 조달현황, 기업구분별 조달현황, 계약방법별 조달현황, 수요기관별 기업구분별 실적, 수요기관별 업무대상별 실적, 수요기관별 시스템유형별 실적, 조달기업별 계약방법별 실적, 조달기업별 업무대상별 실적, 품목 및 서비스별 실적을 각 유형별로 조회할 수 있음",
+  "reference_docs": []
+ },
+ "messages": [
+  {
+   "code": "01",
+   "name": "Application Error",
+   "category": "제공자시스템에러",
+   "description": "제공기관 서비스 제공 상태가 원할하지 않습니다.",
+   "action": "서비스 제공기관의 관리자에게 문의하시기 바랍니다."
+  },
+  {
+   "code": "02",
+   "name": "DB Error",
+   "category": "제공자시스템에러",
+   "description": "제공기관 서비스 제공 상태가 원할하지 않습니다.",
+   "action": "서비스 제공기관의 관리자에게 문의하시기 바랍니다."
+  },
+  {
+   "code": "03",
+   "name": "No Data",
+   "category": "제공자시스템에러",
+   "description": "데이터없음 에러",
+   "action": ""
+  },
+  {
+   "code": "04",
+   "name": "HTTP Error",
+   "category": "제공자시스템에러",
+   "description": "제공기관 서비스 제공 상태가 원할하지 않습니다.",
+   "action": "서비스 제공기관의 관리자에게 문의하시기 바랍니다."
+  },
+  {
+   "code": "05",
+   "name": "service time out",
+   "category": "제공자시스템에러",
+   "description": "제공기관 서비스 제공 상태가 원할하지 않습니다.",
+   "action": "서비스 제공기관의 관리자에게 문의하시기 바랍니다."
+  },
+  {
+   "code": "06",
+   "name": "날짜Format 에러",
+   "category": "제공자시스템에러",
+   "description": "날짜 Default, Format Error",
+   "action": "날짜형식을 확인 하시기 바랍니다."
+  },
+  {
+   "code": "07",
+   "name": "입력범위값 초과 에러",
+   "category": "제공자시스템에러",
+   "description": "요청하신 OpenAPI의 파라미터 입력값 범위가 초과 되었습니다.",
+   "action": "기술문서를 다시 한번 확인하여 주시기 바랍니다."
+  },
+  {
+   "code": "08",
+   "name": "필수값 입력 에러",
+   "category": "제공자시스템에러",
+   "description": "요청하신 OpenAPI의 필수 파라미터가 누락되었습니다.",
+   "action": "기술문서를 다시 한번 확인하여 주시기 바랍니다."
+  },
+  {
+   "code": "10",
+   "name": "잘못된 요청 파라메터 에러",
+   "category": "요청메세지에러",
+   "description": "OpenAPI 요청시 ServiceKey 파라미터가 없음",
+   "action": "OpenAPI 요청 URL을 확인하시기 바랍니다."
+  },
+  {
+   "code": "11",
+   "name": "필수요청 파라메터가 없음",
+   "category": "요청메세지에러",
+   "description": "요청하신 OpenAPI의 필수 파라미터가 누락되었습니다.",
+   "action": "기술문서를 다시 한번 확인하시어 주시기 바랍니다."
+  },
+  {
+   "code": "12",
+   "name": "해당 오픈API서비스가 없거나 폐기됨",
+   "category": "요청메세지에러",
+   "description": "OpenAPI 호출시 URL이 잘못됨",
+   "action": "제공기관 관리자에게 폐기된 서비스인지 확인바랍니다.\n폐기된 서비스가 아니면 개발가이드에서 OpenAPI요청 URL을 다시 확인하시기 바랍니다."
+  },
+  {
+   "code": "20",
+   "name": "서비스 접근거부",
+   "category": "서비스정책위반에러",
+   "description": "활용승인이 되지 않은 OpenAPI호출",
+   "action": "OpenAPI활용신청정보의 승인상태를 확인하시기 바랍니다."
+  },
+  {
+   "code": "21",
+   "name": "일시적으로 사용할 수 없는 서비스 키",
+   "category": "서비스정책위반에러",
+   "description": "일시적으로 사용할 수 없는 서비스 키",
+   "action": "일시적으로 사용할 수 없는 서비스 키"
+  },
+  {
+   "code": "22",
+   "name": "서비스 요청제한횟수 초과에러(일별 요청한도 등)",
+   "category": "서비스정책위반에러",
+   "description": "일일 활용건수가 초과함(활용건수 증가 필요)",
+   "action": "OpenAPI활용신청정보의 서비스 상세기능별 일일 트래픽량을 확인하시기 바랍니다."
+  },
+  {
+   "code": "30",
+   "name": "등록되지 않는 서비스 키",
+   "category": "유효하지않은서비스키",
+   "description": "잘못된 서비스키를 사용하였거나 서비스키를 URL인코딩하지 않음",
+   "action": "OpenAPI활용신청정보의 발급받은 서비스키를 다시 확인하시기 바랍니다."
+  },
+  {
+   "code": "31",
+   "name": "기한만료된 서비스 키",
+   "category": "유효하지않은서비스키",
+   "description": "OpenAPI 사용기간이 만료됨",
+   "action": "OpenAPI 활용신청정보의 활용기간을 확인합니다."
+  },
+  {
+   "code": "32",
+   "name": "등록되지 않은 IP주소",
+   "category": "유효하지않은서비스키",
+   "description": "활용신청한 서버의 IP와 실제 OpenAPI호출한 서버가 다를 경우",
+   "action": "OpenAPI 활용신청정보의 등록된 도메인명이나 IP주소를 다시 확인합니다."
+  }
+ ],
+ "operation_count": 14,
+ "operations": [
+  {
+   "seq": 1,
+   "operation": "getTotlPubPrcrmntSttus",
+   "name_ko": "전체 공공조달 현황",
+   "description": "검색조건에 기준년도를 입력하여 기준년월, 공급집계금액 등 전체 공공조달 현황을 조회",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/at/PubPrcrmntStatInfoService/getTotlPubPrcrmntSttus",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "srchBssYear",
+     "name_ko": "검색기준년도",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "2016",
+     "description": "검색하고자하는 기준년도 \"YYYY\""
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "bssYear3Amt",
+     "name_ko": "기준년도+3금액",
+     "description": "기준년도+3 금액(원,원화)"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "데이터 총 개수",
+     "description": "데이터 총 개수"
+    },
+    {
+     "name": "bssYear4Amt",
+     "name_ko": "기준년도+4금액",
+     "description": "기준년도+4 금액(원,원화)"
+    },
+    {
+     "name": "bssYearAmt",
+     "name_ko": "기준년도금액",
+     "description": "기준년도 금액(원,원화)"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 수",
+     "description": "페이지 수"
+    },
+    {
+     "name": "bssYear2Amt",
+     "name_ko": "기준년도+2금액",
+     "description": "기준년도+2 금액(원,원화)"
+    },
+    {
+     "name": "bssMnth",
+     "name_ko": "기준월",
+     "description": "기준월 \"MM\""
+    },
+    {
+     "name": "bssYear1Amt",
+     "name_ko": "기준년도+1금액",
+     "description": "기준년도+1 금액(원,원화)"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "statDivNm",
+     "name_ko": "통계구분명",
+     "description": "“월별”,”누적”"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/at/PubPrcrmntStatInfoService/getTotlPubPrcrmntSttus?srchBssYear=2016&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  },
+  {
+   "seq": 2,
+   "operation": "getInsttDivAccotPrcrmntSttus",
+   "name_ko": "기관구분별 조달 현황",
+   "description": "검색조건에 기준년도범위를 입력하여 기준년도, 기준월, 통계구분명, 실적합계건수, 실적합계금액, 국가기관실적건수, 국가기관실적금액, 지방자치단체실적건수, 지방자치단체실적금액, 교육행정기관실적건수, 교육행정기관실적금액, 공기업실적건수, 공기업실적금액 등 기관구분별 조달 현황(을)를 조회",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/at/PubPrcrmntStatInfoService/getInsttDivAccotPrcrmntSttus",
+   "request_params": [
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "srchBssYmEnd",
+     "name_ko": "검색기준년월종료",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 6,
+     "sample": "201603",
+     "description": "검색하고자하는 기준년월종료 \"YYYYMM\""
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "srchBssYmBgn",
+     "name_ko": "검색기준년월시작",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 6,
+     "sample": "201603",
+     "description": "검색하고자하는 기준년월시작 \"YYYYMM\""
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 수",
+     "description": "페이지 수"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "cntryInsttArsltNum",
+     "name_ko": "국가기관실적건수",
+     "description": "국가기관실적건수"
+    },
+    {
+     "name": "lcltyAutnGrpArsltAmt",
+     "name_ko": "지방자치단체실적금액",
+     "description": "지방자치단체실적금액 (원,원화)"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "bssYear",
+     "name_ko": "기준년도",
+     "description": "기준년도 \"YYYY\" 전체, 누계 일 경우 값 없음"
+    },
+    {
+     "name": "statDivNm",
+     "name_ko": "통계구분명",
+     "description": "“월별”,”누계”,”전체”"
+    },
+    {
+     "name": "arsltSumAmt",
+     "name_ko": "실적합계금액",
+     "description": "실적합계금액  (전체합계금액) (원,원화)"
+    },
+    {
+     "name": "pblcorpArsltAmt",
+     "name_ko": "공기업실적금액",
+     "description": "공기업실적금액 (원,원화)"
+    },
+    {
+     "name": "etcPubInsttArsltAmt",
+     "name_ko": "기타공공기관실적금액",
+     "description": "기타공공기관실적금액 (원,원화)"
+    },
+    {
+     "name": "lcltyMdlcInsttArsltNum",
+     "name_ko": "지방의료기관실적건수",
+     "description": "지방의료원실적건수"
+    },
+    {
+     "name": "lcltyMdlcInsttArsltAmt",
+     "name_ko": "지방의료기관실적금액",
+     "description": "지방의료원실적금액 (원,원화)"
+    },
+    {
+     "name": "eduAdministInsttArsltAmt",
+     "name_ko": "교육행정기관실적금액",
+     "description": "교육행정기관실적금액 (원,원화)"
+    },
+    {
+     "name": "quasiGovInsttArsltNum",
+     "name_ko": "준정부기관실적건수",
+     "description": "준정부기관실적건수"
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "quasiGovInsttArsltAmt",
+     "name_ko": "준정부기관실적금액",
+     "description": "준정부기관실적금액 (원,원화)"
+    },
+    {
+     "name": "lcltyAutnGrpDntRsrchArsltNum",
+     "name_ko": "지방자치단체출연연구실적건수",
+     "description": "지자체출연연구실적건수"
+    },
+    {
+     "name": "lcltyAutnGrpDntRsrchArsltAmt",
+     "name_ko": "지방자치단체출연연구실적금액",
+     "description": "지자체출연연구실적금액 (원,원화)"
+    },
+    {
+     "name": "arsltSumNum",
+     "name_ko": "실적합계건수",
+     "description": "실적합계건수 (전체건수)"
+    },
+    {
+     "name": "eduAdministInsttArsltNum",
+     "name_ko": "교육행정기관실적건수",
+     "description": "교육행정기관실적건수"
+    },
+    {
+     "name": "lcltyPblcorpArsltNum",
+     "name_ko": "지방공기업실적건수",
+     "description": "지방공기업실적건수"
+    },
+    {
+     "name": "lcltyPblcorpArsltAmt",
+     "name_ko": "지방공기업실적금액",
+     "description": "지방공기업실적금액 (원,원화)"
+    },
+    {
+     "name": "spclCorprtArsltNum",
+     "name_ko": "특수법인실적건수",
+     "description": "특수법인실적건수"
+    },
+    {
+     "name": "bssMnth",
+     "name_ko": "기준월",
+     "description": "기준월 \"\"MM\"\"\r\n전체, 누계 일 경우 값 없음"
+    },
+    {
+     "name": "etcPubInsttArsltNum",
+     "name_ko": "기타공공기관실적건수",
+     "description": "기타공공기관실적건수"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "데이터 총 개수",
+     "description": "데이터 총 개수"
+    },
+    {
+     "name": "cntryInsttArsltAmt",
+     "name_ko": "국가기관실적금액",
+     "description": "국가기관실적금액 (원,원화)"
+    },
+    {
+     "name": "lcltyAutnGrpArsltNum",
+     "name_ko": "지방자치단체실적건수",
+     "description": "지방자치단체실적건수"
+    },
+    {
+     "name": "pblcorpArsltNum",
+     "name_ko": "공기업실적건수",
+     "description": "공기업실적건수"
+    },
+    {
+     "name": "spclCorprtArsltAmt",
+     "name_ko": "특수법인실적금액",
+     "description": "특수법인실적금액 (원,원화)"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/at/PubPrcrmntStatInfoService/getInsttDivAccotPrcrmntSttus?srchBssYmBgn=201601&srchBssYmEnd=201603&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  },
+  {
+   "seq": 3,
+   "operation": "getEntrprsDivAccotPrcrmntSttus",
+   "name_ko": "기업구분별 조달 현황",
+   "description": "검색조건에 기준년월 범위를 입력하여 기준년도, 기준월, 통계구분명, 실적합계건수, 실적합계금액, 대기업실적건수, 대기업실적금액, 중견기업실적건수, 중견기업실적금액, 중소기업실적건수, 중소기업실적금액, 외국기업실적건수, 외국기업실적금액, 기타실적건수, 기타실적금액, 미분류실적건, 미분류실적금액 등 기업구분별 조달 현황(을)를 조회",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/at/PubPrcrmntStatInfoService/getEntrprsDivAccotPrcrmntSttus",
+   "request_params": [
+    {
+     "name": "srchBssYmEnd",
+     "name_ko": "검색기준년월종료",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 6,
+     "sample": "201603",
+     "description": "검색하고자하는 기준년월종료 \"YYYYMM\""
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "srchBssYmBgn",
+     "name_ko": "검색기준년월시작",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 6,
+     "sample": "201603",
+     "description": "검색하고자하는 기준년월시작 \"YYYYMM\""
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "arsltSumAmt",
+     "name_ko": "실적합계금액",
+     "description": "실적합계금액 (원,원화) (합계금액)"
+    },
+    {
+     "name": "etcArsltAmt",
+     "name_ko": "기타실적금액",
+     "description": "기타실적금액 (원,원화)"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "statDivNm",
+     "name_ko": "통계구분명",
+     "description": "“월별”,”누계”,”전체”"
+    },
+    {
+     "name": "entrprsOfMidStdArsltNum",
+     "name_ko": "중견기업실적건수",
+     "description": "중견기업실적건수"
+    },
+    {
+     "name": "smetprArsltNum",
+     "name_ko": "중소기업실적건수",
+     "description": "중소기업실적건수"
+    },
+    {
+     "name": "bssMnth",
+     "name_ko": "기준월",
+     "description": "기준월 \"MM\" 전체, 누계 일 경우 값 없음"
+    },
+    {
+     "name": "smetprArsltAmt",
+     "name_ko": "중소기업실적금액",
+     "description": "중소기업실적금액 (원,원화)"
+    },
+    {
+     "name": "frgncntryEntrprsArsltAmt",
+     "name_ko": "외국기업실적금액",
+     "description": "외국기업실적금액 (원,원화)"
+    },
+    {
+     "name": "etcArsltNum",
+     "name_ko": "기타실적건수",
+     "description": "기타실적건수"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "데이터 총 개수",
+     "description": "데이터 총 개수"
+    },
+    {
+     "name": "arsltSumNum",
+     "name_ko": "실적합계건수",
+     "description": "실적합계건수 (합계건수)"
+    },
+    {
+     "name": "lrgeEntrprsArsltAmt",
+     "name_ko": "대기업실적금액",
+     "description": "대기업실적금액 (원,원화)"
+    },
+    {
+     "name": "unClsfcArsltAmt",
+     "name_ko": "미분류실적금액",
+     "description": "미분류실적금액 (원,원화)"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 수",
+     "description": "페이지 수"
+    },
+    {
+     "name": "unClsfcArsltNum",
+     "name_ko": "미분류실적건수",
+     "description": "미분류실적건수"
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "bssYear",
+     "name_ko": "기준년도",
+     "description": "기준년도 \"YYYY\" 전체, 누계 일 경우 값 없음"
+    },
+    {
+     "name": "lrgeEntrprsArsltNum",
+     "name_ko": "대기업실적건수",
+     "description": "대기업실적건수"
+    },
+    {
+     "name": "entrprsOfMidStdArsltAmt",
+     "name_ko": "중견기업실적금액",
+     "description": "중견기업실적금액 (원,원화)"
+    },
+    {
+     "name": "frgncntryEntrprsArsltNum",
+     "name_ko": "외국기업실적건수",
+     "description": "외국기업실적건수"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/at/PubPrcrmntStatInfoService/getEntrprsDivAccotPrcrmntSttus?srchBssYmBgn=201601&srchBssYmEnd=201603 &pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  },
+  {
+   "seq": 4,
+   "operation": "getCntrctMthdAccotSttus",
+   "name_ko": "계약방법별 현황",
+   "description": "검색조건에 기준년월범위를 입력하여 기준년도, 기준월, 통계구분명, 실적합계건수, 실적합계금액, 일반경쟁실적건수, 일반경쟁실적금액, 제한경쟁실적건수, 제한경쟁실적금액, 지명경쟁실적건수, 지명경쟁실적금액, 수의계약실적건수, 수의계약실적금액, 미분류실적건수, 미분류실적금액 등 계약방법별 현황(을)를 조회",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/at/PubPrcrmntStatInfoService/getCntrctMthdAccotSttus",
+   "request_params": [
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "srchBssYmEnd",
+     "name_ko": "검색기준년월종료",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 6,
+     "sample": "201603",
+     "description": "검색하고자하는 기준년월종료 \"YYYYMM\""
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "srchBssYmBgn",
+     "name_ko": "검색기준년월시작",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 6,
+     "sample": "201601",
+     "description": "검색하고자하는 기준년월시작 \"YYYYMM\""
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 수",
+     "description": "페이지 수"
+    },
+    {
+     "name": "bssMnth",
+     "name_ko": "기준월",
+     "description": "기준월 \"MM\" 전체, 누계 일 경우 값 없음"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "데이터 총 개수",
+     "description": "데이터 총 개수"
+    },
+    {
+     "name": "bssYear",
+     "name_ko": "기준년도",
+     "description": "기준년도 \"YYYY\" 전체, 누계 일 경우 값 없음"
+    },
+    {
+     "name": "statDivNm",
+     "name_ko": "통계구분명",
+     "description": "“월별”,”누계”,”전체”"
+    },
+    {
+     "name": "arsltSumAmt",
+     "name_ko": "실적합계금액",
+     "description": "실적합계금액 (원,원화)(합계금액)"
+    },
+    {
+     "name": "gnrlCmptArsltNum",
+     "name_ko": "일반경쟁실적건수",
+     "description": "일반경쟁실적건수"
+    },
+    {
+     "name": "dsgntCmptArsltNum",
+     "name_ko": "지명경쟁실적건수",
+     "description": "지명경쟁실적건수"
+    },
+    {
+     "name": "dsgntCmptArsltAmt",
+     "name_ko": "지명경쟁실적금액",
+     "description": "지명경쟁실적금액 (원,원화)"
+    },
+    {
+     "name": "prvtcntrctArsltNum",
+     "name_ko": "수의계약실적건수",
+     "description": "수의계약실적건수"
+    },
+    {
+     "name": "prvtcntrctArsltAmt",
+     "name_ko": "수의계약실적금액",
+     "description": "수의계약실적금액 (원,원화)"
+    },
+    {
+     "name": "unClsfcArsltAmt",
+     "name_ko": "미분류실적금액",
+     "description": "미분류실적금액 (원,원화)"
+    },
+    {
+     "name": "arsltSumNum",
+     "name_ko": "실적합계건수",
+     "description": "실적합계건수(합계건수)"
+    },
+    {
+     "name": "unClsfcArsltNum",
+     "name_ko": "미분류실적건수",
+     "description": "미분류실적건수"
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "lmtCmptArsltNum",
+     "name_ko": "제한경쟁실적건수",
+     "description": "제한경쟁실적건수"
+    },
+    {
+     "name": "lmtCmptArsltAmt",
+     "name_ko": "제한경쟁실적금액",
+     "description": "제한경쟁실적금액 (원,원화)"
+    },
+    {
+     "name": "gnrlCmptArsltAmt",
+     "name_ko": "일반경쟁실적금액",
+     "description": "일반경쟁실적금액 (원,원화)"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/at/PubPrcrmntStatInfoService/getCntrctMthdAccotSttus?srchBssYmBgn=201603&srchBssYmEnd=201603&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  },
+  {
+   "seq": 5,
+   "operation": "getRgnLmtSttus",
+   "name_ko": "지역제한 현황",
+   "description": "검색조건에 기준년월범위를 입력하여 기준년도, 기준월, 통계구분명, 계약총액,입찰계약총액, 미입찰계약총액, 지역제한총액, 지역제한총액비율 등 지역제한 현황을 조회",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/at/PubPrcrmntStatInfoService/getRgnLmtSttus",
+   "request_params": [
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "srchBssYmBgn",
+     "name_ko": "검색기준년월시작",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 6,
+     "sample": "201601",
+     "description": "검색하고자하는 기준년월시작 \"YYYYMM\""
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "srchBssYmEnd",
+     "name_ko": "검색기준년월종료",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 6,
+     "sample": "201603",
+     "description": "검색하고자하는 기준년월종료 \"YYYYMM\""
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "bssYear",
+     "name_ko": "기준년도",
+     "description": "기준년도 \"YYYY\" 전체, 누계 일 경우 값 없음"
+    },
+    {
+     "name": "statDivNm",
+     "name_ko": "통계구분명",
+     "description": "“월별”,”누계”,”전체”"
+    },
+    {
+     "name": "rgnLmtTotamtRt",
+     "name_ko": "지역제한총액비율",
+     "description": "지역제한합계비율 (C/A) (%)"
+    },
+    {
+     "name": "bssMnth",
+     "name_ko": "기준월",
+     "description": "기준월 \"MM\" 전체, 누계 일 경우 값 없음"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 수",
+     "description": "페이지 수"
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "unBidCntrctTotamt",
+     "name_ko": "미입찰계약총액",
+     "description": "미입찰계약총액 화면에서 계약총액(입찰X) (B) (원,원화)"
+    },
+    {
+     "name": "rgnLmtTotamt",
+     "name_ko": "지역제한총액",
+     "description": "지역제한총액(C) (원,원화)"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "cntrctTotamt",
+     "name_ko": "계약총액",
+     "description": "계약총액(A+B) (원,원화)"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "데이터 총 개수",
+     "description": "데이터 총 개수"
+    },
+    {
+     "name": "bidCntrctTotamt",
+     "name_ko": "입찰계약총액",
+     "description": "입찰계약총액 화면에서 계약총액(입찰O) (A) (원,원화)"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/at/PubPrcrmntStatInfoService/getRgnLmtSttus?srchBssYmBgn=201601&srchBssYmEnd=201603&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  },
+  {
+   "seq": 6,
+   "operation": "getRgnDutyCmmnCntrctSttus",
+   "name_ko": "지역의무공동계약 현황",
+   "description": "검색조건에 기준년월범위를 입력하여 기준년도, 기준월, 통계구분명, 계약총액,입찰계약총액, 미입찰계약총액, 지역의무공동계약총액, 지역의무공동계약총액비율 등 지역의무공동계약 현황(을)를 조회",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/at/PubPrcrmntStatInfoService/getRgnDutyCmmnCntrctSttus",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "srchBssYmBgn",
+     "name_ko": "검색기준년월시작",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 6,
+     "sample": "201601",
+     "description": "검색하고자하는 기준년월시작 \"YYYYMM\""
+    },
+    {
+     "name": "srchBssYmEnd",
+     "name_ko": "검색기준년월종료",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 6,
+     "sample": "201603",
+     "description": "검색하고자하는 기준년월종료 \"YYYYMM\""
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "bssYear",
+     "name_ko": "기준년도",
+     "description": "기준년도 \"YYYY\" 전체, 누계 일 경우 값 없음"
+    },
+    {
+     "name": "statDivNm",
+     "name_ko": "통계구분명",
+     "description": "“월별”,”누계”,”전체”"
+    },
+    {
+     "name": "rgnDutyCmmnCntrctTotamtRt",
+     "name_ko": "지역의무공동계약총액비율",
+     "description": "지역의무공동계약총액비율(C/A) (%)"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "unBidCntrctTotamt",
+     "name_ko": "미입찰계약총액",
+     "description": "미입찰계약총액(B) (원,원화)"
+    },
+    {
+     "name": "rgnDutyCmmnCntrctTotamt",
+     "name_ko": "지역의무공동계약총액",
+     "description": "지역의무공동계약총액(C) (원,원화)"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "데이터 총 개수",
+     "description": "데이터 총 개수"
+    },
+    {
+     "name": "bidCntrctTotamt",
+     "name_ko": "입찰계약총액",
+     "description": "계약총액 (입찰O)(A) (원,원화)"
+    },
+    {
+     "name": "cnstwkCntrctTotamt",
+     "name_ko": "공사계약총액",
+     "description": "공사계약총액(A+B) (원,원화)"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "bssMnth",
+     "name_ko": "기준월",
+     "description": "기준월 \"MM\" 전체, 누계 일 경우 값 없음"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 수",
+     "description": "페이지 수"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/at/PubPrcrmntStatInfoService/getRgnDutyCmmnCntrctSttus?srchBssYmBgn=201601&srchBssYmEnd=201603&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  },
+  {
+   "seq": 7,
+   "operation": "getPrcrmntObjectBsnsObjAccotSttus",
+   "name_ko": "조달목적물(업무대상)별 현황",
+   "description": "검색조건에 기준년월범위를 입력하여 기준년도, 기준월, 통계구분명, 실적합계건수, 실적합계금액, 물품실적건수, 물품실적금액, 공사실적건수, 공사실적금액, 일반용역실적건수, 일반용역실적금액, 기술용역실적건수, 기술용역실적금액, 미분류실적건수, 미분류실적금액 등 조달목적물(업무대상)별 현황(을)를 조회",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/at/PubPrcrmntStatInfoService/getPrcrmntObjectBsnsObjAccotSttus",
+   "request_params": [
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "srchBssYmBgn",
+     "name_ko": "검색기준년월시작",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 6,
+     "sample": "201601",
+     "description": "검색하고자하는 기준년월시작 \"YYYYMM\""
+    },
+    {
+     "name": "srchBssYmEnd",
+     "name_ko": "검색기준년월종료",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 6,
+     "sample": "201603",
+     "description": "검색하고자하는 기준년월종료 \"YYYYMM\""
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "bssYear",
+     "name_ko": "기준년도",
+     "description": "기준년도 \"YYYY\" 전체, 누계 일 경우 값 없음"
+    },
+    {
+     "name": "techSrvceArsltAmt",
+     "name_ko": "기술용역실적금액",
+     "description": "기술용역실적금액 (원,원화)"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "데이터 총 개수",
+     "description": "데이터 총 개수"
+    },
+    {
+     "name": "cnstwkArsltNum",
+     "name_ko": "공사실적건수",
+     "description": "공사실적건수"
+    },
+    {
+     "name": "techSrvceArsltNum",
+     "name_ko": "기술용역실적건수",
+     "description": "기술용역실적건수"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "prdctArsltNum",
+     "name_ko": "물품실적건수",
+     "description": "물품실적건수"
+    },
+    {
+     "name": "bssMnth",
+     "name_ko": "기준월",
+     "description": "기준월 \"MM\" 전체, 누계 일 경우 값 없음"
+    },
+    {
+     "name": "arsltSumAmt",
+     "name_ko": "실적합계금액",
+     "description": "실적합계금액 (원,원화) 화면의 합계금액"
+    },
+    {
+     "name": "gnrlSrvceArsltNum",
+     "name_ko": "일반용역실적건수",
+     "description": "일반용역실적건수"
+    },
+    {
+     "name": "cnstwkArsltAmt",
+     "name_ko": "공사실적금액",
+     "description": "공사실적금액 (원,원화)"
+    },
+    {
+     "name": "gnrlSrvceArsltAmt",
+     "name_ko": "일반용역실적금액",
+     "description": "일반용역실적금액 (원,원화)"
+    },
+    {
+     "name": "unClsfcArsltNum",
+     "name_ko": "미분류실적건수",
+     "description": "미분류실적건수"
+    },
+    {
+     "name": "unClsfcArsltAmt",
+     "name_ko": "미분류실적금액",
+     "description": "미분류실적금액 (원,원화)"
+    },
+    {
+     "name": "statDivNm",
+     "name_ko": "통계구분명",
+     "description": "“월별”,”누계”,”전체”"
+    },
+    {
+     "name": "arsltSumNum",
+     "name_ko": "실적합계건수",
+     "description": "실적합계건수 화면의 합계건수"
+    },
+    {
+     "name": "prdctArsltAmt",
+     "name_ko": "물품실적금액",
+     "description": "물품실적금액 (원,원화)"
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 수",
+     "description": "페이지 수"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/at/PubPrcrmntStatInfoService/getPrcrmntObjectBsnsObjAccotSttus?srchBssYmBgn=201601&srchBssYmEnd=201603&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  },
+  {
+   "seq": 8,
+   "operation": "getDminsttAccotEntrprsDivAccotArslt",
+   "name_ko": "수요기관별 기업구분별 실적",
+   "description": "검색조건에 기준년월범위, 수요기관코드, 수요기관명, 하위기관실적포함여부, 연계시스템코드을 입력하여 수요기관코드, 수요기관명, 실적합계건수, 실적합계금액, 대기업실적건수, 대기업실적금액, 중견기업실적건수, 중견기업실적금액, 중소기업실적건수, 중소기업실적금액, 외국기업실적건수, 외국기업실적금액, 기타실적건수, 기타실적금액, 미분류실적건수, 미분류실적금액 등 수요기관별 기업구분별 실적 (을)를 조회",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/at/PubPrcrmntStatInfoService/getDminsttAccotEntrprsDivAccotArslt",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "srchBssYmBgn",
+     "name_ko": "검색기준년월시작",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 6,
+     "sample": "201603",
+     "description": "검색하고자하는 기준년월시작 \"YYYYMM\""
+    },
+    {
+     "name": "lwrInsttArsltInclsnYn",
+     "name_ko": "하위기관실적포함여부",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 1,
+     "sample": "Y",
+     "description": "검색하고자하는 하위기관실적포함여부"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "srchBssYmEnd",
+     "name_ko": "검색기준년월종료",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 6,
+     "sample": "201603",
+     "description": "검색하고자하는 기준년월종료 \"YYYYMM\""
+    },
+    {
+     "name": "dminsttNm",
+     "name_ko": "수요기관명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 200,
+     "description": "검색하고자 하는 수요기관명"
+    },
+    {
+     "name": "dminsttCd",
+     "name_ko": "수요기관코드",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 7,
+     "sample": "1210000",
+     "description": "검색하고자하는 수요기관코드"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "linkSystmCd",
+     "name_ko": "연계시스템코드",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "1000",
+     "description": "검색하고자하는 연계시스템코드 1000:나라장터(중앙조달), 1100:나라장터(자체조달), 2100:강원랜드,  2200:농수산물사이버거래소(학교급식), 2300:한국국토정보공사, 2400: 2500:인천국제공항공사, 2600:학교장터, 2700:한국가스공사, 2800:한국과학기술연구원, 2900:한국국제협력단, 3000:한국도로공사,  3100:한국마사회, 3200:한국석유공사, 3300:한국수력원자력, 3400:한국수자원공사, 3500:한국전기연구원, 3600:한국전력공사, 3700:한국전자통신연구원, 3800:한국조폐공사, 3900:한국지역난방공사, 4000:한국철도공사, 4100:한국철도시설공단, 4200:한국토지주택공사, 4300:한전KDN, 4400:디브레인, 9000:수기 * 연계시스템코드를 입력하지 않을 경우는 전체시스템으로부터 수집된 실적이 보임"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "데이터 총 개수",
+     "description": "데이터 총 개수"
+    },
+    {
+     "name": "lrgeEntrprsArsltNum",
+     "name_ko": "대기업실적건수",
+     "description": "대기업실적건수"
+    },
+    {
+     "name": "frgncntryEntrprsArsltAmt",
+     "name_ko": "외국기업실적금액",
+     "description": "외국기업실적금액 (원,원화)"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "arsltSumNum",
+     "name_ko": "실적합계건수",
+     "description": "합계건수"
+    },
+    {
+     "name": "arsltSumAmt",
+     "name_ko": "실적합계금액",
+     "description": "합계금액 (원,원화)"
+    },
+    {
+     "name": "lrgeEntrprsArsltAmt",
+     "name_ko": "대기업실적금액",
+     "description": "대기업실적금액 (원,원화)"
+    },
+    {
+     "name": "smetprArsltNum",
+     "name_ko": "중소기업실적건수",
+     "description": "중소기업실적건수"
+    },
+    {
+     "name": "frgncntryEntrprsArsltNum",
+     "name_ko": "외국기업실적건수",
+     "description": "외국기업실적건수"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "entrprsOfMidStdArsltNum",
+     "name_ko": "중견기업실적건수",
+     "description": "중견기업실적건수"
+    },
+    {
+     "name": "unClsfcArsltAmt",
+     "name_ko": "미분류실적금액",
+     "description": "미분류실적금액 (원,원화)"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 수",
+     "description": "페이지 수"
+    },
+    {
+     "name": "dminsttNm",
+     "name_ko": "수요기관명",
+     "description": "중앙조달인 경우 조달사업에 관한 법률 제2조(정의)에 따라 수요물자의 구매 공급 또는 시설공사 계약의 체결을 조달청장에게 요청할 수 있도록 조달청장이 인정하여 등록한 기관 또는 자체전자조달시스템을 이용하는 기관인 경우 계약을 의뢰한 기관의 명으로 공고기관과 수요기관이 동일할 수 있음"
+    },
+    {
+     "name": "entrprsOfMidStdArsltAmt",
+     "name_ko": "중견기업실적금액",
+     "description": "중견기업실적금액 (원,원화)"
+    },
+    {
+     "name": "nonPrftmkCorprtArsltAmt",
+     "name_ko": "기타실적금액",
+     "description": "기타실적금액 (원,원화)"
+    },
+    {
+     "name": "unClsfcArsltNum",
+     "name_ko": "미분류실적건수",
+     "description": "미분류실적건수"
+    },
+    {
+     "name": "dminsttCd",
+     "name_ko": "수요기관코드",
+     "description": "수요기관코드로 행자부코드(행정자치부에서 부여한 기관코드)가 있는 경우 행자부코드가 행자부코드가 없는 경우 조달청에서 부여한 수요기관 코드가 표기됨"
+    },
+    {
+     "name": "smetprArsltAmt",
+     "name_ko": "중소기업실적금액",
+     "description": "중소기업실적금액 (원,원화)"
+    },
+    {
+     "name": "nonPrftmkCorprtArsltNum",
+     "name_ko": "기타실적건수",
+     "description": "기타실적건수"
+    },
+    {
+     "name": "linkSystmNm",
+     "name_ko": "연계시스템명",
+     "description": "전체로 조회시에는 “전체” 연계시스템 코드로 검색시에는 연계시스템명"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/at/PubPrcrmntStatInfoService/getDminsttAccotEntrprsDivAccotArslt?srchBssYmBgn=201601&srchBssYmEnd=201603&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  },
+  {
+   "seq": 9,
+   "operation": "getDminsttAccotCntrctMthdAccotArslt",
+   "name_ko": "수요기관별 계약방법별 실적",
+   "description": "검색조건에 기준년월범위, 수요기관코드, 수요기관명, 하위기관실적포함여부, 연계시스템코드을 입력하여 수요기관코드, 수요기관명, 실적합계건수, 실적합계금액, 일반경쟁실적건수, 일반경쟁실적금액, 제한경쟁실적건수, 제한경쟁실적금액, 지명경쟁실적건수, 지명경쟁실적금액, 수의계약실적건수, 수의계약실적금액, 미분류실적건수, 미분류실적금액, 수기등록실적건수, 수기등록실적금액 등 수요기관별 계약방법별 실적을 조회",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/at/PubPrcrmntStatInfoService/getDminsttAccotCntrctMthdAccotArslt",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "dminsttCd",
+     "name_ko": "수요기관코드",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 7,
+     "sample": "1210000",
+     "description": "검색하고자하는 수요기관코드"
+    },
+    {
+     "name": "srchBssYmEnd",
+     "name_ko": "검색기준년월종료",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 6,
+     "sample": "201603",
+     "description": "검색하고자하는 기준년월종료 \"YYYYMM\""
+    },
+    {
+     "name": "dminsttNm",
+     "name_ko": "수요기관명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 200,
+     "description": "검색하고자하는 수요기관명"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "srchBssYmBgn",
+     "name_ko": "검색기준년월시작",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 6,
+     "sample": "201603",
+     "description": "검색하고자하는 기준년월시작 \"YYYYMM\""
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "lwrInsttArsltInclsnYn",
+     "name_ko": "하위기관실적포함여부",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 1,
+     "sample": "Y",
+     "description": "검색하고자하는 하위기관실적포함여부"
+    },
+    {
+     "name": "linkSystmCd",
+     "name_ko": "연계시스템코드",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "1000",
+     "description": "검색하고자하는 연계시스템코드 1000:나라장터(중앙조달), 1100:나라장터(자체조달), 2100:강원랜드,  2200:농수산물사이버거래소(학교급식), 2300:한국국토정보공사, 2400: 2500:인천국제공항공사, 2600:학교장터, 2700:한국가스공사, 2800:한국과학기술연구원, 2900:한국국제협력단, 3000:한국도로공사,  3100:한국마사회, 3200:한국석유공사, 3300:한국수력원자력, 3400:한국수자원공사, 3500:한국전기연구원, 3600:한국전력공사, 3700:한국전자통신연구원, 3800:한국조폐공사, 3900:한국지역난방공사, 4000:한국철도공사, 4100:한국철도시설공단, 4200:한국토지주택공사, 4300:한전KDN, 4400:디브레인, 9000:수기 * 연계시스템코드를 입력하지 않을 경우는 전체시스템으로부터 수집된 실적이 보임"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "lmtCmptArsltNum",
+     "name_ko": "제한경쟁실적건수",
+     "description": "제한경쟁실적건수"
+    },
+    {
+     "name": "dminsttCd",
+     "name_ko": "수요기관코드",
+     "description": "수요기관코드로 행자부코드(행정자치부에서 부여한 기관코드)가 있는 경우 행자부코드가 행자부코드가 없는 경우 조달청에서 부여한 수요기관 코드가 표기됨"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "데이터 총 개수",
+     "description": "데이터 총 개수"
+    },
+    {
+     "name": "dminsttNm",
+     "name_ko": "수요기관명",
+     "description": "중앙조달인 경우 조달사업에 관한 법률 제2조(정의)에 따라 수요물자의 구매 공급 또는 시설공사 계약의 체결을 조달청장에게 요청할 수 있도록 조달청장이 인정하여 등록한 기관 또는 자체전자조달시스템을 이용하는 기관인 경우 계약을 의뢰한 기관의 명으로 공고기관과 수요기관이 동일할 수 있음"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "dsgntCmptArsltAmt",
+     "name_ko": "지명경쟁실적금액",
+     "description": "지명경쟁실적금액 (원,원화)"
+    },
+    {
+     "name": "unClsfcArsltAmt",
+     "name_ko": "미분류실적금액",
+     "description": "미분류실적금액 (원,원화)"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "prvtcntrctArsltAmt",
+     "name_ko": "수의계약실적금액",
+     "description": "수의계약실적금액 (원,원화)"
+    },
+    {
+     "name": "mnllbrRgstArsltNum",
+     "name_ko": "수기등록실적건수",
+     "description": "수기등록실적건수 비전자계약실적건수"
+    },
+    {
+     "name": "dsgntCmptArsltNum",
+     "name_ko": "지명경쟁실적건수",
+     "description": "지명경쟁실적건수"
+    },
+    {
+     "name": "unClsfcArsltNum",
+     "name_ko": "미분류실적건수",
+     "description": "미분류실적건수"
+    },
+    {
+     "name": "mnllbrRgstArsltAmt",
+     "name_ko": "수기등록실적금액",
+     "description": "수기등록실적금액 (원,원화) 비전자계약실적금액"
+    },
+    {
+     "name": "linkSystmNm",
+     "name_ko": "연계시스템명",
+     "description": "전체로 조회시에는 “전체” 연계시스템 코드로 검색시에는 연계시스템명"
+    },
+    {
+     "name": "gnrlCmptArsltNum",
+     "name_ko": "일반경쟁실적건수",
+     "description": "일반경쟁실적건수"
+    },
+    {
+     "name": "lmtCmptArsltAmt",
+     "name_ko": "제한경쟁실적금액",
+     "description": "제한경쟁실적금액 (원,원화)"
+    },
+    {
+     "name": "prvtcntrctArsltNum",
+     "name_ko": "수의계약실적건수",
+     "description": "수의계약실적건수"
+    },
+    {
+     "name": "arsltSumAmt",
+     "name_ko": "실적합계금액",
+     "description": "합계금액 (원,원화)"
+    },
+    {
+     "name": "gnrlCmptArsltAmt",
+     "name_ko": "일반경쟁실적금액",
+     "description": "일반경쟁실적금액 (원,원화)"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 수",
+     "description": "페이지 수"
+    },
+    {
+     "name": "arsltSumNum",
+     "name_ko": "실적합계건수",
+     "description": "합계건수"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/at/PubPrcrmntStatInfoService/getDminsttAccotCntrctMthdAccotArslt?srchBssYmBgn=201601&srchBssYmEnd=201603&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  },
+  {
+   "seq": 10,
+   "operation": "getDminsttAccotBsnsObjAccotArslt",
+   "name_ko": "수요기관별 업무대상별 실적",
+   "description": "검색조건에 기준년월범위, 수요기관코드, 수요기관명, 하위기관실적포함여부, 연계시스템코드을 입력하여 수요기관코드, 수요기관명, 실적합계건수, 실적합계금액, 물품실적건수, 물품실적금액, 공사실적건수, 공사실적금액, 일반용역실적건수, 일반용역실적금액, 기술용역실적건수, 기술용역실적금액, 미분류실적건수, 미분류실적금액 등 수요기관별 업무대상별 실적을 조회",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/at/PubPrcrmntStatInfoService/getDminsttAccotBsnsObjAccotArslt",
+   "request_params": [
+    {
+     "name": "srchBssYmEnd",
+     "name_ko": "검색기준년월종료",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 6,
+     "sample": "201603",
+     "description": "검색하고자하는 기준년월종료 \"YYYYMM\""
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "srchBssYmBgn",
+     "name_ko": "검색기준년월시작",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 6,
+     "sample": "201601",
+     "description": "검색하고자하는 기준년월시작 \"YYYYMM\""
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "dminsttCd",
+     "name_ko": "수요기관코드",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 7,
+     "sample": "1230000",
+     "description": "검색하고자하는 수요기관코드"
+    },
+    {
+     "name": "linkSystmCd",
+     "name_ko": "연계시스템코드",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "1000",
+     "description": "검색하고자하는 연계시스템코드 1000:나라장터(중앙조달), 1100:나라장터(자체조달), 2100:강원랜드,  2200:농수산물사이버거래소(학교급식), 2300:한국국토정보공사, 2400: 2500:인천국제공항공사, 2600:학교장터, 2700:한국가스공사, 2800:한국과학기술연구원, 2900:한국국제협력단, 3000:한국도로공사,  3100:한국마사회, 3200:한국석유공사, 3300:한국수력원자력, 3400:한국수자원공사, 3500:한국전기연구원, 3600:한국전력공사, 3700:한국전자통신연구원, 3800:한국조폐공사, 3900:한국지역난방공사, 4000:한국철도공사, 4100:한국철도시설공단, 4200:한국토지주택공사, 4300:한전KDN, 4400:디브레인, 9000:수기 * 연계시스템코드를 입력하지 않을 경우는 전체시스템으로부터 수집된 실적이 보임"
+    },
+    {
+     "name": "dminsttNm",
+     "name_ko": "수요기관명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 200,
+     "description": "검색하고자하는 수요기관명"
+    },
+    {
+     "name": "lwrInsttArsltInclsnYn",
+     "name_ko": "하위기관실적포함여부",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 1,
+     "sample": "Y",
+     "description": "검색하고자하는 하위기관실적포함여부"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "cnstwkArsltAmt",
+     "name_ko": "공사실적금액",
+     "description": "공사실적금액 (원,원화)"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "linkSystmNm",
+     "name_ko": "연계시스템명",
+     "description": "전체로 조회시에는 “전체” 연계시스템코드로 검색시에는 연계시스템명"
+    },
+    {
+     "name": "prdctArsltNum",
+     "name_ko": "물품실적건수",
+     "description": "물품실적건수"
+    },
+    {
+     "name": "gnrlSrvceArsltAmt",
+     "name_ko": "일반용역실적금액",
+     "description": "일반용역실적금액 (원,원화)"
+    },
+    {
+     "name": "techSrvceArsltNum",
+     "name_ko": "기술용역실적건수",
+     "description": "기술용역실적건수"
+    },
+    {
+     "name": "arsltSumNum",
+     "name_ko": "실적합계건수",
+     "description": "실적합계건수"
+    },
+    {
+     "name": "arsltSumAmt",
+     "name_ko": "실적합계금액",
+     "description": "실적합계금액 (원,원화)"
+    },
+    {
+     "name": "techSrvceArsltAmt",
+     "name_ko": "기술용역실적금액",
+     "description": "기술용역실적금액 (원,원화)"
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 수",
+     "description": "페이지 수"
+    },
+    {
+     "name": "dminsttCd",
+     "name_ko": "수요기관코드",
+     "description": "수요기관코드로 행자부코드(행정자치부에서 부여한 기관코드)가 있는 경우 행자부코드가 행자부코드가 없는 경우 조달청에서 부여한 수요기관 코드가 표기됨"
+    },
+    {
+     "name": "cnstwkArsltNum",
+     "name_ko": "공사실적건수",
+     "description": "공사실적건수"
+    },
+    {
+     "name": "gnrlSrvceArsltNum",
+     "name_ko": "일반용역실적건수",
+     "description": "일반용역실적건수"
+    },
+    {
+     "name": "unClsfcArsltAmt",
+     "name_ko": "미분류실적금액",
+     "description": "미분류실적금액 (원,원화)"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "데이터 총 개수",
+     "description": "데이터 총 개수"
+    },
+    {
+     "name": "dminsttNm",
+     "name_ko": "수요기관명",
+     "description": "중앙조달인 경우 조달사업에 관한 법률 제2조(정의)에 따라 수요물자의 구매 공급 또는 시설공사 계약의 체결을 조달청장에게 요청할 수 있도록 조달청장이 인정하여 등록한 기관 또는 자체전자조달시스템을 이용하는 기관인 경우 계약을 의뢰한 기관의 명으로 공고기관과 수요기관이 동일할 수 있음"
+    },
+    {
+     "name": "prdctArsltAmt",
+     "name_ko": "물품실적금액",
+     "description": "물품실적금액 (원,원화)"
+    },
+    {
+     "name": "unClsfcArsltNum",
+     "name_ko": "미분류실적건수",
+     "description": "미분류실적건수"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/at/PubPrcrmntStatInfoService/getDminsttAccotBsnsObjAccotArslt?srchBssYmBgn=201603&srchBssYmEnd=201603&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  },
+  {
+   "seq": 11,
+   "operation": "getDminsttAccotSystmTyAccotArslt",
+   "name_ko": "수요기관별 시스템유형별 실적",
+   "description": "검색조건에 기준년월범위, 수요기관코드, 수요기관명, 하위기관실적포함여부, 연계시스템코드을 입력하여 수요기관코드, 수요기관명, 실적합계건수, 실적합계금액, 중앙조달실적건수, 중앙조달실적금액, 자체조달실적건수, 자체조달실적금액, 자체조달시스템실적건수, 자체조달시스템실적금액, 수기조달실적건수, 수기조달실적금액 등 수요기관별 시스템유형별 실적을 조회",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/at/PubPrcrmntStatInfoService/getDminsttAccotSystmTyAccotArslt",
+   "request_params": [
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "dminsttCd",
+     "name_ko": "수요기관코드",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 7,
+     "sample": "1210000",
+     "description": "검색하고자하는 수요기관코드"
+    },
+    {
+     "name": "dminsttNm",
+     "name_ko": "수요기관명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 200,
+     "description": "검색하고자하는 수요기관명"
+    },
+    {
+     "name": "lwrInsttArsltInclsnYn",
+     "name_ko": "하위기관실적포함여부",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 1,
+     "sample": "Y",
+     "description": "하위기관실적포함여부"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "srchBssYmBgn",
+     "name_ko": "검색기준년월시작",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 6,
+     "sample": "201601",
+     "description": "검색하고자하는 기준년월시작 \"YYYYMM\""
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "srchBssYmEnd",
+     "name_ko": "검색기준년월종료",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 6,
+     "sample": "201603",
+     "description": "검색하고자하는 기준년월종료 \"YYYYMM\""
+    },
+    {
+     "name": "linkSystmCd",
+     "name_ko": "연계시스템코드",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "1000",
+     "description": "검색하고자하는 연계시스템코드 1000:나라장터(중앙조달), 1100:나라장터(자체조달), 2100:강원랜드,  2200:농수산물사이버거래소(학교급식), 2300:한국국토정보공사, 2400: 2500:인천국제공항공사, 2600:학교장터, 2700:한국가스공사, 2800:한국과학기술연구원, 2900:한국국제협력단, 3000:한국도로공사,  3100:한국마사회, 3200:한국석유공사, 3300:한국수력원자력, 3400:한국수자원공사, 3500:한국전기연구원, 3600:한국전력공사, 3700:한국전자통신연구원, 3800:한국조폐공사, 3900:한국지역난방공사, 4000:한국철도공사, 4100:한국철도시설공단, 4200:한국토지주택공사, 4300:한전KDN, 4400:디브레인, 9000:수기 * 연계시스템코드를 입력하지 않을 경우는 전체시스템으로부터 수집된 실적이 보임"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 수",
+     "description": "페이지 수"
+    },
+    {
+     "name": "mnllbrPrcrmntArsltNum",
+     "name_ko": "수기조달실적건수",
+     "description": "수기등록실적건수 전자조달시스템을 이용하지 않은 비전자계약실적건수"
+    },
+    {
+     "name": "dminsttCd",
+     "name_ko": "수요기관코드",
+     "description": "수요기관코드로 행자부코드(행정자치부에서 부여한 기관코드)가 있는 경우 행자부코드가 행자부코드가 없는 경우 조달청에서 부여한 수요기관 코드가 표기됨"
+    },
+    {
+     "name": "dminsttNm",
+     "name_ko": "수요기관명",
+     "description": "중앙조달인 경우 조달사업에 관한 법률 제2조(정의)에 따라 수요물자의 구매 공급 또는 시설공사 계약의 체결을 조달청장에게 요청할 수 있도록 조달청장이 인정하여 등록한 기관 또는 자체전자조달시스템을 이용하는 기관인 경우 계약을 의뢰한 기관의 명으로 공고기관과 수요기관이 동일할 수 있음"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "mnllbrPrcrmntArsltAmt",
+     "name_ko": "수기조달실적금액",
+     "description": "수기등록실적금액 전자조달시스템을 이용하지 않은 비전자계약실적금액(원,원화)"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "데이터 총 개수",
+     "description": "데이터 총 개수"
+    },
+    {
+     "name": "centrPrcrmntArsltNum",
+     "name_ko": "중앙조달실적건수",
+     "description": "나라장터중앙조달공급건수"
+    },
+    {
+     "name": "selfPrcrmntArsltAmt",
+     "name_ko": "자체조달실적금액",
+     "description": "나라장터(자체) 나라장터를 통하여 공공기관들이 자체 발주(공고)하여 조달한 금액 (원,원화)"
+    },
+    {
+     "name": "systmPrcrmntArsltNum",
+     "name_ko": "자체조달시스템실적건수",
+     "description": "자체조달시스템실적건수, 공공기관이 운영하고 있는 전자조달시스템으로, 나라장터 외 23개 자체조달시스템으로 조달한 건수"
+    },
+    {
+     "name": "linkSystmNm",
+     "name_ko": "연계시스템명",
+     "description": "전체로 조회시에는 “전체” 연계시스템코드로 검색시에는 연계시스템명"
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "arsltSumNum",
+     "name_ko": "실적합계건수",
+     "description": "실적합계건수"
+    },
+    {
+     "name": "arsltSumAmt",
+     "name_ko": "실적합계금액",
+     "description": "실적합계금액 (원,원화)"
+    },
+    {
+     "name": "centrPrcrmntArsltAmt",
+     "name_ko": "중앙조달실적금액",
+     "description": "나라장터중앙조달공급금액 (원,원화)"
+    },
+    {
+     "name": "selfPrcrmntArsltNum",
+     "name_ko": "자체조달실적건수",
+     "description": "나라장터(자체)  나라장터를 통하여 공공기관들이 자체 발주(공고)하여 조달한 건수"
+    },
+    {
+     "name": "systmPrcrmntArsltAmt",
+     "name_ko": "자체조달시스템실적금액",
+     "description": "자체조달시스템실적금액, 공공기관이 운영하고 있는 전자조달시스템으로, 나라장터 외 23개 자체조달시스템으로 조달한 금액(원,원화)"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/at/PubPrcrmntStatInfoService/getDminsttAccotSystmTyAccotArslt?srchBssYmBgn=201601&srchBssYmEnd=201603&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  },
+  {
+   "seq": 12,
+   "operation": "getPrcrmntEntrprsAccotCntrctMthdAccotArslt",
+   "name_ko": "조달기업별 계약방법별 실적",
+   "description": "검색조건에 기준년월범위, 업체통합번호, 업체명, 연계시스템코드을 입력하여 업체통합번호, 업체명, 실적합계건수, 실적합계금액, 일반경쟁실적건수, 일반경쟁실적금액, 제한경쟁실적건수, 제한경쟁실적금액, 지명경쟁실적건수, 지명경쟁실적금액, 수의계약실적건수, 수의계약실적금액, 미분류실적건수, 미분류실적금액, 수기등록실적건수, 수기등록실적금액 등 조달기업별 계약방법별 실적을 조회",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/at/PubPrcrmntStatInfoService/getPrcrmntEntrprsAccotCntrctMthdAccotArslt",
+   "request_params": [
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "srchBssYmEnd",
+     "name_ko": "검색기준년월종료",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 6,
+     "sample": "201603",
+     "description": "검색하고자하는 기준년월종료 \"YYYYMM\""
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "linkSystmCd",
+     "name_ko": "연계시스템코드",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "1000",
+     "description": "검색하고자하는 연계시스템코드\n1000:나라장터(중앙조달)\n1100:나라장터(자체조달)\n2100:강원랜드\n2200:농수산물사이버거래소(학교급식)\n2300:한국국토정보공사\n\n2500:인천국제공항공사\n2600:학교장터\n2700:한국가스공사\n2800:한국과학기술연구원\n2900:한국국제협력단\n3000:한국도로공사\n3100:한국마사회\n3200:한국석유공사\n3300:한국수력원자력\n3400:한국수자원공사\n3500:한국전기연구원\n3600:한국전력공사\n3700:한국전자통신연구원\n3800:한국조폐공사\n3900:한국지역난방공사\n4000:한국철도공사\n4100:한국철도시설공단\n4200:한국토지주택공사\n4300:한전KDN\n4400:디브레인\n9000:수기\n* 연계시스템코드를 입력하지 않을 경우는 전체시스템으로부터 수집된 실적이 보임"
+    },
+    {
+     "name": "srchBssYmBgn",
+     "name_ko": "검색기준년월시작",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 6,
+     "sample": "201601",
+     "description": "검색하고자하는 기준년월시작 \"YYYYMM\""
+    },
+    {
+     "name": "corpUntyNo",
+     "name_ko": "업체통합번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 10,
+     "sample": "2118620691",
+     "description": "검색하고자하는 업체통합번호가 없으면 기준년월기준 전체조회"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "corpNm",
+     "name_ko": "업체명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 100,
+     "description": "검색하고자하는 업체명"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "gnrlCmptArsltNum",
+     "name_ko": "일반경쟁실적건수",
+     "description": "일반경쟁실적건수"
+    },
+    {
+     "name": "dsgntCmptArsltNum",
+     "name_ko": "지명경쟁실적건수",
+     "description": "지명경쟁실적건수"
+    },
+    {
+     "name": "mnllbrRgstArsltNum",
+     "name_ko": "수기등록실적건수",
+     "description": "수기등록실적건수\n전자조달시스템을 이용하지 않은 비전자계약실적건수"
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "gnrlCmptArsltAmt",
+     "name_ko": "일반경쟁실적금액",
+     "description": "일반경쟁실적금액 (원,원화)"
+    },
+    {
+     "name": "unClsfcArsltNum",
+     "name_ko": "미분류실적건수",
+     "description": "미분류실적건수"
+    },
+    {
+     "name": "lmtCmptArsltNum",
+     "name_ko": "제한경쟁실적건수",
+     "description": "제한경쟁실적건수"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "linkSystmNm",
+     "name_ko": "연계시스템명",
+     "description": "전체로 조회시에는 “전체” 연계시스템코드로 검색시에는 연계시스템명"
+    },
+    {
+     "name": "mnllbrRgstArsltAmt",
+     "name_ko": "수기등록실적금액",
+     "description": "수기등록실적금액\n전자조달시스템을이용하지 않은 비전자계약실적금액(원,원화)"
+    },
+    {
+     "name": "arsltSumNum",
+     "name_ko": "실적합계건수",
+     "description": "실적합계건수"
+    },
+    {
+     "name": "arsltSumAmt",
+     "name_ko": "실적합계금액",
+     "description": "실적합계금액 (원,원화)"
+    },
+    {
+     "name": "dsgntCmptArsltAmt",
+     "name_ko": "지명경쟁실적금액",
+     "description": "지명경쟁실적금액 (원,원화)"
+    },
+    {
+     "name": "prvtcntrctArsltAmt",
+     "name_ko": "수의계약실적금액",
+     "description": "수의계약실적금액 (원,원화)"
+    },
+    {
+     "name": "corpUntyNo",
+     "name_ko": "업체통합번호",
+     "description": "업체통합번호"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 수",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "corpNm",
+     "name_ko": "업체명",
+     "description": "업체명"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "데이터 총 개수",
+     "description": "데이터 총 개수"
+    },
+    {
+     "name": "lmtCmptArsltAmt",
+     "name_ko": "제한경쟁실적금액",
+     "description": "제한경쟁실적금액 (원,원화)"
+    },
+    {
+     "name": "prvtcntrctArsltNum",
+     "name_ko": "수의계약실적건수",
+     "description": "수의계약실적건수"
+    },
+    {
+     "name": "unClsfcArsltAmt",
+     "name_ko": "미분류실적금액",
+     "description": "미분류실적금액 (원,원화)"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/at/PubPrcrmntStatInfoService/getPrcrmntEntrprsAccotCntrctMthdAccotArslt?srchBssYmBgn=201601&srchBssYmEnd=201603&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  },
+  {
+   "seq": 13,
+   "operation": "getPrcrmntEntrprsAccotBsnsObjAccotArslt",
+   "name_ko": "조달기업별 업무대상별 실적",
+   "description": "검색조건에 기준년월범위, 업체통합번호, 업체명, 연계시스템코드을 입력하여 업체통합번호, 업체명, 실적합계건수, 실적합계금액, 물품실적건수, 물품실적금액, 공사실적건수, 공사실적금액, 일반용역실적건수, 일반용역실적금액, 기술용역실적건수, 기술용역실적금액, 미분류실적건수, 미분류실적금액 등 조달기업별 업무대상별 실적을 조회",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/at/PubPrcrmntStatInfoService/getPrcrmntEntrprsAccotBsnsObjAccotArslt",
+   "request_params": [
+    {
+     "name": "corpUntyNo",
+     "name_ko": "업체통합번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 10,
+     "sample": "1398119223",
+     "description": "검색하고자하는 업체통합번호가 없으면 기준년월기준 전체조회"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "srchBssYmEnd",
+     "name_ko": "검색기준년월종료",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 6,
+     "sample": "201603",
+     "description": "검색하고자하는 기준년월종료 \"YYYYMM\""
+    },
+    {
+     "name": "linkSystmCd",
+     "name_ko": "연계시스템코드",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "1000",
+     "description": "검색하고자하는 연계시스템코드 1000:나라장터(중앙조달), 1100:나라장터(자체조달), 2100:강원랜드,  2200:농수산물사이버거래소(학교급식), 2300:한국국토정보공사, 2400: 2500:인천국제공항공사, 2600:학교장터, 2700:한국가스공사, 2800:한국과학기술연구원, 2900:한국국제협력단, 3000:한국도로공사,  3100:한국마사회, 3200:한국석유공사, 3300:한국수력원자력, 3400:한국수자원공사, 3500:한국전기연구원, 3600:한국전력공사, 3700:한국전자통신연구원, 3800:한국조폐공사, 3900:한국지역난방공사, 4000:한국철도공사, 4100:한국철도시설공단, 4200:한국토지주택공사, 4300:한전KDN, 4400:디브레인, 9000:수기 * 연계시스템코드를 입력하지 않을 경우는 전체시스템으로부터 수집된 실적이 보임"
+    },
+    {
+     "name": "corpNm",
+     "name_ko": "업체명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 100,
+     "description": "검색하고자하는 업체명"
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "srchBssYmBgn",
+     "name_ko": "검색기준년월시작",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 6,
+     "sample": "201601",
+     "description": "검색하고자하는 기준년월시작 \"YYYYMM\""
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "corpUntyNo",
+     "name_ko": "업체통합번호",
+     "description": "업체통합번호"
+    },
+    {
+     "name": "unClsfcArsltNum",
+     "name_ko": "미분류실적건수",
+     "description": "미분류실적건수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 수",
+     "description": "페이지 수"
+    },
+    {
+     "name": "arsltSumNum",
+     "name_ko": "실적합계건수",
+     "description": "합계건수"
+    },
+    {
+     "name": "arsltSumAmt",
+     "name_ko": "실적합계금액",
+     "description": "합계금액 (원,원화)"
+    },
+    {
+     "name": "prdctArsltAmt",
+     "name_ko": "물품실적금액",
+     "description": "물품실적금액 (원,원화)"
+    },
+    {
+     "name": "cnstwkArsltAmt",
+     "name_ko": "공사실적금액",
+     "description": "공사실적금액 (원,원화)"
+    },
+    {
+     "name": "techSrvceArsltAmt",
+     "name_ko": "기술용역실적금액",
+     "description": "기술용역실적금액 (원,원화)"
+    },
+    {
+     "name": "linkSystmNm",
+     "name_ko": "연계시스템명",
+     "description": "전체로 조회시에는 “전체” 연계시스템코드로 검색시에는 연계시스템명"
+    },
+    {
+     "name": "techSrvceArsltNum",
+     "name_ko": "기술용역실적건수",
+     "description": "기술용역실적건수"
+    },
+    {
+     "name": "prdctArsltNum",
+     "name_ko": "물품실적건수",
+     "description": "물품실적건수"
+    },
+    {
+     "name": "unClsfcArsltAmt",
+     "name_ko": "미분류실적금액",
+     "description": "미분류실적금액 (원,원화)"
+    },
+    {
+     "name": "corpNm",
+     "name_ko": "업체명",
+     "description": "업체명"
+    },
+    {
+     "name": "cnstwkArsltNum",
+     "name_ko": "공사실적건수",
+     "description": "공사실적건수"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "gnrlSrvceArsltNum",
+     "name_ko": "일반용역실적건수",
+     "description": "일반용역실적건수"
+    },
+    {
+     "name": "gnrlSrvceArsltAmt",
+     "name_ko": "일반용역실적금액",
+     "description": "일반용역실적금액 (원,원화)"
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "데이터 총 개수",
+     "description": "데이터 총 개수"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/at/PubPrcrmntStatInfoService/getPrcrmntEntrprsAccotBsnsObjAccotArslt?srchBssYmBgn=201601&srchBssYmEnd=201603&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  },
+  {
+   "seq": 14,
+   "operation": "getPrdctIdntNoServcAccotArslt",
+   "name_ko": "품목 및 서비스별 실적",
+   "description": "검색조건에 기준년월범위, 물품분류번호, 품명을 입력하여 물품분류번호, 품명,실적합계건수, 실적합계금액, 일반경쟁실적건수, 일반경쟁실적금액, 제한경쟁실적건수, 제한경쟁실적금액, 지명경쟁실적건수, 지명경쟁실적금액, 수의계약실적건수, 수의계약실적금액, 미분류실적건수, 미분류실적금액 등 품목 및 서비스별 실적을 조회",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/at/PubPrcrmntStatInfoService/getPrdctIdntNoServcAccotArslt",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "srchBssYmEnd",
+     "name_ko": "검색기준년월종료",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 6,
+     "sample": "201603",
+     "description": "검색하고자하는 기준년월종료 \"YYYYMM\""
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "prdctClsfcNm",
+     "name_ko": "품명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 100,
+     "description": "검색하고자하는 품명"
+    },
+    {
+     "name": "linkSystmCd",
+     "name_ko": "연계시스템코드",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "1000",
+     "description": "검색하고자하는 연계시스템코드 1000:나라장터(중앙조달), 1100:나라장터(자체조달), 2100:강원랜드,  2200:농수산물사이버거래소(학교급식), 2300:한국국토정보공사, 2400: 2500:인천국제공항공사, 2600:학교장터, 2700:한국가스공사, 2800:한국과학기술연구원, 2900:한국국제협력단, 3000:한국도로공사,  3100:한국마사회, 3200:한국석유공사, 3300:한국수력원자력, 3400:한국수자원공사, 3500:한국전기연구원, 3600:한국전력공사, 3700:한국전자통신연구원, 3800:한국조폐공사, 3900:한국지역난방공사, 4000:한국철도공사, 4100:한국철도시설공단, 4200:한국토지주택공사, 4300:한전KDN, 4400:디브레인, 9000:수기 * 연계시스템코드를 입력하지 않을 경우는 전체시스템으로부터 수집된 실적이 보임"
+    },
+    {
+     "name": "srchBssYmBgn",
+     "name_ko": "검색기준년월시작",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 6,
+     "sample": "201601",
+     "description": "검색하고자하는 기준년월시작 \"YYYYMM\""
+    },
+    {
+     "name": "prdctClsfcNo",
+     "name_ko": "물품분류번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 10,
+     "sample": "72151299",
+     "description": "검색하고자하는 물품분류번호가 없으면 검색기준년월기준 전체조회"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 수",
+     "description": "페이지 수"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "arsltSumAmt",
+     "name_ko": "실적합계금액",
+     "description": "합계금액 (원,원화)"
+    },
+    {
+     "name": "dsgntCmptArsltAmt",
+     "name_ko": "지명경쟁실적금액",
+     "description": "지명경쟁실적금액 (원,원화)"
+    },
+    {
+     "name": "lmtCmptArsltNum",
+     "name_ko": "제한경쟁실적건수",
+     "description": "제한경쟁실적건수"
+    },
+    {
+     "name": "prvtcntrctArsltAmt",
+     "name_ko": "수의계약실적금액",
+     "description": "수의계약실적금액 (원,원화)"
+    },
+    {
+     "name": "linkSystmNm",
+     "name_ko": "연계시스템명",
+     "description": "전체로 조회시에는 “전체” 연계시스템코드로 검색시에는 연계시스템명"
+    },
+    {
+     "name": "prvtcntrctArsltNum",
+     "name_ko": "수의계약실적건수",
+     "description": "수의계약실적건수"
+    },
+    {
+     "name": "unClsfcArsltAmt",
+     "name_ko": "미분류실적금액",
+     "description": "미분류실적금액 (원,원화)"
+    },
+    {
+     "name": "prdctClsfcNm",
+     "name_ko": "품명",
+     "description": "물품분류번호 8자리에 해당하는 물품의 한글이름"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "데이터 총 개수",
+     "description": "데이터 총 개수"
+    },
+    {
+     "name": "unClsfcArsltNum",
+     "name_ko": "미분류실적건수",
+     "description": "미분류실적건수"
+    },
+    {
+     "name": "arsltSumNum",
+     "name_ko": "실적합계건수",
+     "description": "합계건수"
+    },
+    {
+     "name": "gnrlCmptArsltNum",
+     "name_ko": "일반경쟁실적건수",
+     "description": "일반경쟁실적건수"
+    },
+    {
+     "name": "gnrlCmptArsltAmt",
+     "name_ko": "일반경쟁실적금액",
+     "description": "일반경쟁실적금액 (원,원화)"
+    },
+    {
+     "name": "dsgntCmptArsltNum",
+     "name_ko": "지명경쟁실적건수",
+     "description": "지명경쟁실적건수"
+    },
+    {
+     "name": "prdctClsfcNo",
+     "name_ko": "물품분류번호",
+     "description": "품명에 대한 분류번호로서 8자리로 표시"
+    },
+    {
+     "name": "lmtCmptArsltAmt",
+     "name_ko": "제한경쟁실적금액",
+     "description": "제한경쟁실적금액 (원,원화)"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/at/PubPrcrmntStatInfoService/getPrdctIdntNoServcAccotArslt?srchBssYmBgn=201601&srchBssYmEnd=201603&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  }
+ ]
+}

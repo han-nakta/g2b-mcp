@@ -68,7 +68,7 @@ g2b_search_contracts(keyword="노트북", start_date="20260606", end_date="20260
 g2b_procurement_research(task="market scan", query="노트북", start_date="20260606", end_date="20260612", category="goods", limit=5)
 ```
 
-Each search window may span at most 7 calendar days (start and end inclusive); the G2B search APIs reject longer windows, so the tools return `[FAILED] INVALID_DATE_RANGE` locally without calling the API. Split longer periods into several calls. A `keyword` filters by notice/award title (`bidNtceNm`) or by the contract name/product-class parameter the operation supports; bid notice searches with a keyword use the `...PPSSrch02` search operation.
+Each search window may span at most 7 calendar days (start and end inclusive); the G2B search APIs reject longer windows, so the tools return `[FAILED] INVALID_DATE_RANGE` locally without calling the API. `g2b_call_operation_summary` applies the same check to every operation whose provider documents state a maximum range (`query_windows` in the catalog, e.g. 1 day for 개방표준 계약정보, 1 month for 발주계획 검색조건 조회). Split longer periods into several calls. A `keyword` filters by notice/award title (`bidNtceNm`) or by the contract name/product-class parameter the operation supports; bid notice searches with a keyword use the `...PPSSrch02` search operation.
 
 `g2b_procurement_research` is the consolidated user-facing router. It accepts natural-ish Korean/English task phrases for bid notices, successful bids, contracts, and market scans; unknown tasks return a `[NOT_FOUND]` marker with suggestions instead of raising. Market scan runs the notice → award → contract summary workflow and returns `workflow_steps`, compact `results`, `next_queries`, and the privacy notice. These tools return counts, field coverage, next-query hints, and sanitized item previews only. They do not return raw rows, key values, authenticated URLs, contacts, business identifiers, or full request URLs.
 
@@ -242,6 +242,13 @@ Hermes Agent profile config follows the same stdio command/args shape:
 
 For keyless/catalog-only use, omit `--enable-live-fetch` and `--api-key-env-file`; live tools will return failure markers without network access.
 
+## Provider documentation sources
+
+`docs/api-sources/` keeps the provider documentation the catalog is built from: the data.go.kr OpenAPI pages
+(Swagger specs, notices), the 조달청 OpenAPI reference documents (parsed), and the data.g2b.go.kr 오픈API 상세 screens.
+`scripts/apply_api_sources_to_catalog.py` derives per-operation query windows, service notices/availability and result-code
+descriptions from them. See [docs/api-sources/README.md](docs/api-sources/README.md).
+
 ## Public MCP tools
 
 Artifact/catalog tools:
@@ -287,6 +294,7 @@ python3 -m py_compile \
   tests/test_artifacts.py \
   tests/test_live_mcp_tools.py \
   tests/test_live_smoke.py \
+  tests/test_provider_docs.py \
   tests/test_mcp_transport.py \
   tests/test_privacy_scan.py \
   tests/test_public_mcp_tools.py

@@ -231,6 +231,24 @@ def _safe_service_summary(svc: dict[str, Any]) -> dict[str, Any]:
         "catalog_status": svc.get("catalog_status", ""),
         "formats": svc.get("formats", []),
         "api_key_env": svc.get("api_key_env", ""),
+        "availability": svc.get("availability", "available"),
+        "provider_notices": svc.get("provider_notices", []),
+        "provider_docs": _provider_docs_summary(svc),
+    }
+
+
+def _provider_docs_summary(svc: dict[str, Any]) -> dict[str, Any]:
+    docs = svc.get("provider_docs") or {}
+    portal = docs.get("data_go_kr") or {}
+    reference = docs.get("reference_doc") or {}
+    if not portal and not reference:
+        return {}
+    return {
+        "data_go_kr_url": portal.get("url", ""),
+        "data_go_kr_updated": portal.get("updated", ""),
+        "reference_doc": reference.get("file_name", ""),
+        "reference_doc_latest_revision": reference.get("latest_revision", {}),
+        "documented_operations_not_in_catalog": svc.get("documented_operations_not_in_catalog", []),
     }
 
 
@@ -249,6 +267,7 @@ def _safe_operation_summary(op: dict[str, Any], include_fields: bool = False) ->
         "sensitive_field_count": sum(sensitive.values()),
         "sensitive_field_categories": sensitive,
         "daily_traffic_limit": op.get("daily_traffic_limit", ""),
+        "query_windows": op.get("query_windows", []),
         "notes": op.get("notes", ""),
     }
     if include_fields:
@@ -588,6 +607,86 @@ def _summarize_payload(payload: dict[str, Any], request_preview: dict[str, Any])
     }
 
 
+def _window_date(value: Any, unit: str) -> dt.date | None:
+    digits = re.sub(r"\D", "", str(value or ""))
+    try:
+        if unit == "month":
+            return dt.date(int(digits[:4]), int(digits[4:6]), 1) if len(digits) >= 6 else None
+        return dt.datetime.strptime(digits[:8], "%Y%m%d").date() if len(digits) >= 8 else None
+    except ValueError:
+        return None
+
+
+def _add_months(day: dt.date, months: int) -> dt.date:
+    month_index = day.month - 1 + months
+    year, month = day.year + month_index // 12, month_index % 12 + 1
+    for last_day in (31, 30, 29, 28):
+        try:
+            return dt.date(year, month, min(day.day, last_day))
+        except ValueError:
+            continue
+    return day
+
+
+def _window_limit_text(window: dict[str, Any]) -> str:
+    if window.get("max_days"):
+        return f"{window['max_days']} calendar day(s)"
+    return f"{window.get('max_months')} month(s)"
+
+
+def _query_window_violation(op: dict[str, Any], params: dict[str, Any]) -> dict[str, Any] | None:
+    """Check the provider's documented maximum date range (catalog ``query_windows``)."""
+    for window in op.get("query_windows", []) or []:
+        begin_name, end_name = window.get("params", ["", ""])
+        unit = window.get("unit", "day")
+        start = _window_date(params.get(begin_name), unit)
+        end = _window_date(params.get(end_name), unit)
+        if start is None or end is None:
+            continue  # absent or malformed values are left to the API's own validation
+        if end < start:
+            reason = f"{end_name} must not be earlier than {begin_name}."
+        elif unit == "month":
+            span = (end.year - start.year) * 12 + end.month - start.month + 1
+            if span <= int(window.get("max_months") or 0):
+                continue
+            reason = f"{begin_name}-{end_name} spans {span} months."
+        elif window.get("max_days"):
+            span = (end - start).days + 1
+            if span <= int(window["max_days"]):
+                continue
+            reason = f"{begin_name}-{end_name} spans {span} calendar days (start and end inclusive)."
+        else:
+            if end <= _add_months(start, int(window.get("max_months") or 0)):
+                continue
+            reason = f"{begin_name}-{end_name} is longer than {window.get('max_months')} month(s)."
+        return {
+            "code": "INVALID_DATE_RANGE",
+            "message": f"{reason} This operation accepts at most {_window_limit_text(window)} per request; split longer ranges into several calls.",
+            "params": [begin_name, end_name],
+            "max_days": window.get("max_days"),
+            "max_months": window.get("max_months"),
+            "limit_source": window.get("source", ""),
+        }
+    return None
+
+
+def _result_code_info(code: str) -> dict[str, Any]:
+    """Describe an upstream result code using the provider's published code tables."""
+    rows = [r for r in load_artifact("catalog.json").get("result_codes", []) or [] if str(r.get("code")) == code]
+    rows.sort(key=lambda r: 0 if "data.g2b.go.kr" in str(r.get("source")) else 1)
+    if not rows:
+        return {}
+    row = rows[0]
+    return {k: row.get(k, "") for k in ("name", "category", "description", "action", "source")}
+
+
+def _attach_service_notice(result: dict[str, Any], svc: dict[str, Any]) -> dict[str, Any]:
+    if svc.get("availability") == "suspended":
+        result["service_availability"] = "suspended"
+        result["service_notice"] = (svc.get("provider_notices") or [""])[0]
+    return result
+
+
 def _fetch_live_payload(req: urllib.request.Request) -> dict[str, Any]:
     with urllib.request.urlopen(req, timeout=20) as response:
         body = response.read(MAX_LIVE_RESPONSE_BYTES + 1)
@@ -628,6 +727,17 @@ def g2b_call_operation_summary(service: str, operation: str, params: dict[str, A
         }
     cleaned = _clean_params_for_operation(op, params or {}, num_rows=num_rows)
     preview = g2b_build_safe_request_preview(service, operation, cleaned)
+    violation = _query_window_violation(op, cleaned)
+    if violation is not None:
+        return _attach_service_notice({
+            "marker": _failure_marker("INVALID_DATE_RANGE"),
+            "error": violation,
+            "request": preview,
+            "service": svc.get("slug", service),
+            "operation": op.get("operation", operation),
+            "privacy": _live_privacy(),
+            "next_queries": _next_queries("market_scan"),
+        }, svc)
     url = _build_live_url(str(op.get("endpoint", "")), cleaned, _auth_param_name(op), api_key)
     req = urllib.request.Request(url, method="GET", headers={"User-Agent": "g2b-mcp/0.3-live-alpha"})
     max_attempts = 1 + len(LIVE_FETCH_RETRY_DELAYS)
@@ -641,7 +751,7 @@ def g2b_call_operation_summary(service: str, operation: str, params: dict[str, A
             if attempts < max_attempts and _is_retryable_fetch_error(exc):
                 time.sleep(LIVE_FETCH_RETRY_DELAYS[attempts - 1])
                 continue
-            return {
+            return _attach_service_notice({
                 "marker": _failure_marker("LIVE_FETCH_FAILED"),
                 "error": {
                     "code": "LIVE_FETCH_FAILED",
@@ -651,7 +761,7 @@ def g2b_call_operation_summary(service: str, operation: str, params: dict[str, A
                 "request": preview,
                 "privacy": _live_privacy(),
                 "next_queries": _next_queries("market_scan"),
-            }
+            }, svc)
     summary = _summarize_payload(payload, preview)
     summary.update({"service": svc.get("slug", service), "operation": op.get("operation", operation)})
     if attempts > 1:
@@ -665,6 +775,13 @@ def g2b_call_operation_summary(service: str, operation: str, params: dict[str, A
             "upstream_result_code": _safe_value(result_code),
             "upstream_result_msg": summary.get("result_msg", ""),
         }
+        info = _result_code_info(result_code)
+        if info:
+            summary["error"]["upstream_error_info"] = info
+        if result_code == "07" and op.get("query_windows"):
+            summary["error"]["hint"] = "Documented maximum range: " + "; ".join(
+                f"{'-'.join(w.get('params', []))} {_window_limit_text(w)}" for w in op["query_windows"]
+            )
     elif not result_code and not summary.get("item_count"):
         summary["marker"] = _failure_marker("UNEXPECTED_RESPONSE")
         summary["error"] = {
@@ -680,7 +797,7 @@ def g2b_call_operation_summary(service: str, operation: str, params: dict[str, A
     if env_name:
         summary["credential_source"] = env_name
     summary.setdefault("next_queries", _next_queries("market_scan"))
-    return summary
+    return _attach_service_notice(summary, svc)
 
 
 def _date_yyyymmddhhmm(value: str, end: bool = False) -> str:
@@ -727,7 +844,7 @@ def _add_first_supported_keyword(params: dict[str, Any], allowed: set[str], keyw
     return False
 
 
-def _search_window_error(start_date: str, end_date: str) -> dict[str, Any] | None:
+def _search_window_error(start_date: str, end_date: str, max_days: int = MAX_SEARCH_WINDOW_DAYS) -> dict[str, Any] | None:
     """Validate a search window locally so invalid ranges never reach the API."""
     try:
         start = dt.datetime.strptime(_date_yyyymmdd(start_date), "%Y%m%d").date()
@@ -737,16 +854,16 @@ def _search_window_error(start_date: str, end_date: str) -> dict[str, Any] | Non
     else:
         if end < start:
             message = "end_date must be on or after start_date."
-        elif (end - start).days + 1 > MAX_SEARCH_WINDOW_DAYS:
+        elif (end - start).days + 1 > max_days:
             message = (
-                f"G2B search APIs accept at most {MAX_SEARCH_WINDOW_DAYS} calendar days per request "
+                f"This G2B search API accepts at most {max_days} calendar days per request "
                 "(start and end inclusive, e.g. 20261126-20261202); split longer ranges into several calls."
             )
         else:
             return None
     return {
         "marker": _failure_marker("INVALID_DATE_RANGE"),
-        "error": {"code": "INVALID_DATE_RANGE", "message": message, "max_window_days": MAX_SEARCH_WINDOW_DAYS},
+        "error": {"code": "INVALID_DATE_RANGE", "message": message, "max_window_days": max_days},
         "start_date": _safe_value(start_date),
         "end_date": _safe_value(end_date),
         "privacy": _live_privacy(),
@@ -771,12 +888,14 @@ def _run_search(
     keyword_operation = keyword_operation.format(suffix=suffix)
     if keyword:
         operation = keyword_operation
-    window_error = _search_window_error(start_date, end_date)
+    op = _find_operation(_find_service(service), operation)
+    day_windows = [w for w in op.get("query_windows", []) or [] if w.get("max_days")]
+    max_days = min([int(w["max_days"]) for w in day_windows] or [MAX_SEARCH_WINDOW_DAYS])
+    window_error = _search_window_error(start_date, end_date, max_days)
     if window_error is not None:
         result = window_error
         result.update({"service": service, "operation": operation})
     else:
-        op = _find_operation(_find_service(service), operation)
         allowed = _operation_param_names(op)
         params: dict[str, Any] = {"inqryDiv": "1", "numOfRows": _coerce_num_rows(limit), "pageNo": 1, "type": "json"}
         params.update(_date_window_params_for_allowed(allowed, start_date, end_date))

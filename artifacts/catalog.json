@@ -2659,7 +2659,18 @@
             "fields_added_from_live": [
               "corpEntrprsDivNm"
             ]
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDate",
+                "inqryEndDate"
+              ],
+              "unit": "day",
+              "max_months": 1,
+              "source": "reference doc 조달청_OpenAPI참고자료_조달청_나라장터쇼핑몰품목정보서비스_1.3.docx: inqryBgnDate description"
+            }
+          ]
         },
         {
           "operation": "getDlvrReqDtlInfoList",
@@ -3065,7 +3076,18 @@
             "items_sampled": 1,
             "live_field_count": 39,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDate",
+                "inqryEndDate"
+              ],
+              "unit": "day",
+              "max_months": 1,
+              "source": "reference doc 조달청_OpenAPI참고자료_조달청_나라장터쇼핑몰품목정보서비스_1.3.docx: inqryBgnDate description"
+            }
+          ]
         },
         {
           "operation": "getShoppingMallPrdctInfoList",
@@ -3456,7 +3478,18 @@
             "items_sampled": 1,
             "live_field_count": 33,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDate",
+                "inqryEndDate"
+              ],
+              "unit": "day",
+              "max_months": 12,
+              "source": "reference doc 조달청_OpenAPI참고자료_조달청_나라장터쇼핑몰품목정보서비스_1.3.docx: inqryBgnDate description"
+            }
+          ]
         },
         {
           "operation": "getVntrPrdctOrderDealDtlsInfoList",
@@ -3687,7 +3720,18 @@
             "items_sampled": 1,
             "live_field_count": 14,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDate",
+                "inqryEndDate"
+              ],
+              "unit": "day",
+              "max_months": 36,
+              "source": "reference doc 조달청_OpenAPI참고자료_조달청_나라장터쇼핑몰품목정보서비스_1.3.docx: inqryBgnDate description"
+            }
+          ]
         },
         {
           "operation": "getSpcifyPrdlstPrcureInfoList",
@@ -4192,7 +4236,18 @@
               "prdctSno"
             ],
             "required_input_note": "needed chained identifiers or an operation-specific filter/window"
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDate",
+                "inqryEndDate"
+              ],
+              "unit": "day",
+              "max_months": 12,
+              "source": "reference doc 조달청_OpenAPI참고자료_조달청_나라장터쇼핑몰품목정보서비스_1.3.docx: inqryBgnDate description"
+            }
+          ]
         },
         {
           "operation": "getSpcifyPrdlstPrcureTotList",
@@ -4613,10 +4668,57 @@
             "live_field_count": 22,
             "fields_added_from_live": [],
             "required_input_note": "needed chained identifiers or an operation-specific filter/window"
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDate",
+                "inqryEndDate"
+              ],
+              "unit": "day",
+              "max_months": 12,
+              "source": "reference doc 조달청_OpenAPI참고자료_조달청_나라장터쇼핑몰품목정보서비스_1.3.docx: inqryBgnDate description"
+            }
+          ]
         }
       ],
-      "catalog_status": "mvp-ready"
+      "catalog_status": "mvp-ready",
+      "provider_docs": {
+        "data_go_kr": {
+          "public_data_pk": "15129471",
+          "url": "https://www.data.go.kr/data/15129471/openapi.do",
+          "title": "조달청_나라장터쇼핑몰 품목정보 서비스",
+          "updated": "2026-08-10",
+          "traffic": "개발계정 : 1,000 / 운영계정 : 활용사례 등록시 신청하면 트래픽 증가 가능",
+          "fetched_at": "2026-12-02T07:17:07+00:00"
+        },
+        "reference_doc": {
+          "file_name": "조달청_OpenAPI참고자료_조달청_나라장터쇼핑몰품목정보서비스_1.3.docx",
+          "latest_revision": {
+            "version": "",
+            "date": "2026.08.04",
+            "change_type": "항목설명 추가",
+            "reason": "물품원산지명(prdctOrgplceNm]\n기존 : 물품의 원산지명\n변경 :국가명[원산지 또는 조립국]"
+          }
+        },
+        "local_copies": {
+          "data_go_kr": "docs/api-sources/data-go-kr/15129471.json",
+          "reference_doc": "docs/api-sources/reference-docs/15129471.json",
+          "data_g2b_hub": "docs/api-sources/data-g2b-hub/00001.json"
+        },
+        "data_g2b_hub": {
+          "oapi_srvc_no": "00001",
+          "name": "나라장터 쇼핑몰 품목정보 서비스(ShoppingMallPrdctInfoService)",
+          "updated": "20160928",
+          "operation_count": 9,
+          "reference_docs": []
+        }
+      },
+      "provider_notices": [
+        "※ 다수공급자계약이란? 각 공공기관의 다양한 수요를 충족하기 위하여 동등, 유사한 종류의 물품을 수요기관이 선택할 수 있도록 2인 이상을 계약상대자로 하는 계약방법"
+      ],
+      "availability": "available",
+      "documented_operations_not_in_catalog": []
     },
     {
       "service_no": "00002",
@@ -7798,7 +7900,41 @@
           }
         }
       ],
-      "catalog_status": "mvp-ready"
+      "catalog_status": "mvp-ready",
+      "provider_docs": {
+        "data_go_kr": {
+          "public_data_pk": "15129415",
+          "url": "https://www.data.go.kr/data/15129415/openapi.do",
+          "title": "조달청_나라장터 가격정보현황서비스",
+          "updated": "2026-03-25",
+          "traffic": "개발계정 : 1,000 / 운영계정 : 활용사례 등록시 신청하면 트래픽 증가 가능",
+          "fetched_at": "2026-12-02T07:17:07+00:00"
+        },
+        "reference_doc": {
+          "file_name": "조달청_OpenAPI참고자료_나라장터_가격정보현황서비스_1.1.docx",
+          "latest_revision": {
+            "version": "1.1",
+            "date": "2026.03",
+            "change_type": "항목추가",
+            "reason": "- 공공데이터 개방신청 노무비(lbrcst) 항목추가\n* 자원분류및순수자원"
+          }
+        },
+        "local_copies": {
+          "data_go_kr": "docs/api-sources/data-go-kr/15129415.json",
+          "reference_doc": "docs/api-sources/reference-docs/15129415.json",
+          "data_g2b_hub": "docs/api-sources/data-g2b-hub/00002.json"
+        },
+        "data_g2b_hub": {
+          "oapi_srvc_no": "00002",
+          "name": "나라장터 가격정보현황서비스(PriceInfoService)",
+          "updated": "20240612",
+          "operation_count": 11,
+          "reference_docs": []
+        }
+      },
+      "provider_notices": [],
+      "availability": "available",
+      "documented_operations_not_in_catalog": []
     },
     {
       "service_no": "00003",
@@ -8855,7 +8991,44 @@
           }
         }
       ],
-      "catalog_status": "mvp-ready"
+      "catalog_status": "mvp-ready",
+      "provider_docs": {
+        "data_go_kr": {
+          "public_data_pk": "15129459",
+          "url": "https://www.data.go.kr/data/15129459/openapi.do",
+          "title": "조달청_나라장터 계약과정통합공개서비스",
+          "updated": "2026-05-15",
+          "traffic": "개발계정 : 1,000 / 운영계정 : 활용사례 등록시 신청하면 트래픽 증가 가능",
+          "fetched_at": "2026-12-02T07:17:07+00:00"
+        },
+        "reference_doc": {
+          "file_name": "조달청_OpenAPI참고자료_나라장터_계약과정통합공개서비스_1.0.docx",
+          "latest_revision": {
+            "version": "1.0",
+            "date": "2025",
+            "change_type": "최초 개정",
+            "reason": "최초 개정"
+          }
+        },
+        "local_copies": {
+          "data_go_kr": "docs/api-sources/data-go-kr/15129459.json",
+          "reference_doc": "docs/api-sources/reference-docs/15129459.json",
+          "data_g2b_hub": "docs/api-sources/data-g2b-hub/00003.json"
+        },
+        "data_g2b_hub": {
+          "oapi_srvc_no": "00003",
+          "name": "나라장터 계약과정통합공개서비스(CntrctProcssIntgOpenService)",
+          "updated": "20240830",
+          "operation_count": 4,
+          "reference_docs": []
+        }
+      },
+      "provider_notices": [
+        "※ 관련 법령에 따라 사전규격정보 또는 발주계획정보가 존재하지 않아 발주계획번호가 없거나 사전규격등록번호가 존재하지 않는 입찰 또는 계약건이 존재할 수 있습니다.",
+        "※ 기관담당자가 전자조달시스템(나라장터)에서 조달 업무 전체를 모두 처리하지 않은 경우가 존재할 수 있으므로 입찰공고가 없는 계약건이 존재하거나 낙찰정보, 개찰정보가 존재하지 않는 입찰공고가 존재할 수 있습니다."
+      ],
+      "availability": "available",
+      "documented_operations_not_in_catalog": []
     },
     {
       "service_no": "00004",
@@ -9008,7 +9181,46 @@
           }
         }
       ],
-      "catalog_status": "mvp-ready"
+      "catalog_status": "mvp-ready",
+      "provider_docs": {
+        "data_go_kr": {
+          "public_data_pk": "15129470",
+          "url": "https://www.data.go.kr/data/15129470/openapi.do",
+          "title": "조달청_물품관리정보서비스",
+          "updated": "2026-05-15",
+          "traffic": "개발계정 : 1,000 / 운영계정 : 활용사례 등록시 신청하면 트래픽 증가 가능",
+          "fetched_at": "2026-12-02T07:17:07+00:00"
+        },
+        "reference_doc": {
+          "file_name": "조달청_OpenAPI참고자료_조달청_물품관리정보서비스_1.0.docx",
+          "latest_revision": {
+            "version": "1.0",
+            "date": "2025",
+            "change_type": "최초 개정",
+            "reason": "최초 개정"
+          }
+        },
+        "local_copies": {
+          "data_go_kr": "docs/api-sources/data-go-kr/15129470.json",
+          "reference_doc": "docs/api-sources/reference-docs/15129470.json",
+          "data_g2b_hub": "docs/api-sources/data-g2b-hub/00004.json"
+        },
+        "data_g2b_hub": {
+          "oapi_srvc_no": "00004",
+          "name": "조달청 물품관리정보서비스(PrdctMngInfoService)",
+          "updated": "20240805",
+          "operation_count": 1,
+          "reference_docs": [
+            "조달청_OpenAPI참고자료_조달청_물품관리정보서비스_1.0.docx"
+          ]
+        }
+      },
+      "provider_notices": [
+        "※ 별도 조건을 설정하지 않는 경우 전체 데이터가 제공됩니다.",
+        "※ 모든 물품분류번호에 내용연수 정보가 반드시 존재하는 것은 아니며 조달청 고시 내용연수 규정을 참고하여 주시기 바랍니다."
+      ],
+      "availability": "available",
+      "documented_operations_not_in_catalog": []
     },
     {
       "service_no": "00005",
@@ -10046,7 +10258,18 @@
             "live_field_count": 10,
             "fields_added_from_live": [],
             "required_input_note": "needed chained identifiers or an operation-specific filter/window"
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_months": 12,
+              "source": "reference doc 조달청_OpenAPI참고자료_물품목록정보서비스_1.2.docx: inqryBgnDt description"
+            }
+          ]
         },
         {
           "operation": "getLsfgdNdPrdlstChghstlnfoSttus02",
@@ -10193,7 +10416,18 @@
             "live_field_count": 7,
             "fields_added_from_live": [],
             "required_input_note": "needed chained identifiers or an operation-specific filter/window"
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_months": 1,
+              "source": "reference doc 조달청_OpenAPI참고자료_물품목록정보서비스_1.2.docx: inqryBgnDt description"
+            }
+          ]
         },
         {
           "operation": "getPrdctClsfcNoUnit2Info02",
@@ -11052,7 +11286,43 @@
       "previous_version": {
         "base_url": "https://apis.data.go.kr/1230000/ao/ThngListInfoService",
         "note": "The unsuffixed service still answered at the gateway on 2026-11-09 (keyless check); key approval for it was not verified. Operation names carried over with a 02 suffix."
-      }
+      },
+      "provider_docs": {
+        "data_go_kr": {
+          "public_data_pk": "15129417",
+          "url": "https://www.data.go.kr/data/15129417/openapi.do",
+          "title": "조달청_물품목록정보서비스",
+          "updated": "2026-07-07",
+          "traffic": "개발계정 : 1,000 / 운영계정 : 활용사례 등록시 신청하면 트래픽 증가 가능",
+          "fetched_at": "2026-12-02T07:17:07+00:00"
+        },
+        "reference_doc": {
+          "file_name": "조달청_OpenAPI참고자료_물품목록정보서비스_1.2.docx",
+          "latest_revision": {
+            "version": "1.2",
+            "date": "2026.05",
+            "change_type": "항목추가",
+            "reason": "*공공데이터 개방신청으로 인한 지역명, 등록일시, 변경일시 항목 추가\n*전남광주통합특별시 지역코드 추가\n- 목록정보(일반검색) 소재지 목록 조회"
+          }
+        },
+        "local_copies": {
+          "data_go_kr": "docs/api-sources/data-go-kr/15129417.json",
+          "reference_doc": "docs/api-sources/reference-docs/15129417.json",
+          "data_g2b_hub": "docs/api-sources/data-g2b-hub/00005.json"
+        },
+        "data_g2b_hub": {
+          "oapi_srvc_no": "00005",
+          "name": "조달청 물품목록정보서비스(ThngListInfoService)",
+          "updated": "20240805",
+          "operation_count": 12,
+          "reference_docs": [
+            "조달청_OpenAPI참고자료_물품목록정보서비스_1.2.docx"
+          ]
+        }
+      },
+      "provider_notices": [],
+      "availability": "available",
+      "documented_operations_not_in_catalog": []
     },
     {
       "service_no": "00006",
@@ -11277,7 +11547,43 @@
           }
         }
       ],
-      "catalog_status": "mvp-ready"
+      "catalog_status": "mvp-ready",
+      "provider_docs": {
+        "data_go_kr": {
+          "public_data_pk": "15129467",
+          "url": "https://www.data.go.kr/data/15129467/openapi.do",
+          "title": "조달청_나라장터 업종 및 근거법규서비스",
+          "updated": "2026-05-15",
+          "traffic": "개발계정 : 1,000 / 운영계정 : 활용사례 등록시 신청하면 트래픽 증가 가능",
+          "fetched_at": "2026-12-02T07:17:07+00:00"
+        },
+        "reference_doc": {
+          "file_name": "조달청_OpenAPI참고자료_나라장터_업종및근거법규서비스_1.1.docx",
+          "latest_revision": {
+            "version": "1.1",
+            "date": "2026.3.17",
+            "change_type": "수정",
+            "reason": "오퍼레이션명칭 수정"
+          }
+        },
+        "local_copies": {
+          "data_go_kr": "docs/api-sources/data-go-kr/15129467.json",
+          "reference_doc": "docs/api-sources/reference-docs/15129467.json",
+          "data_g2b_hub": "docs/api-sources/data-g2b-hub/00006.json"
+        },
+        "data_g2b_hub": {
+          "oapi_srvc_no": "00006",
+          "name": "나라장터 업종 및 근거법규서비스(IndstrytyBaseLawrgltInfoService)",
+          "updated": "20240805",
+          "operation_count": 1,
+          "reference_docs": [
+            "조달청_OpenAPI참고자료_나라장터_업종및근거법규서비스_1.1.docx"
+          ]
+        }
+      },
+      "provider_notices": [],
+      "availability": "available",
+      "documented_operations_not_in_catalog": []
     },
     {
       "service_no": "00007",
@@ -11537,7 +11843,18 @@
             "items_sampled": 1,
             "live_field_count": 20,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getScsbidListSttusCnstwk",
@@ -11764,7 +12081,18 @@
             "items_sampled": 1,
             "live_field_count": 20,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getScsbidListSttusServc",
@@ -11991,7 +12319,18 @@
             "items_sampled": 1,
             "live_field_count": 20,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getScsbidListSttusFrgcpt",
@@ -12223,7 +12562,18 @@
             "items_sampled": 1,
             "live_field_count": 20,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getOpengResultListInfoThng",
@@ -12427,7 +12777,18 @@
             "items_sampled": 1,
             "live_field_count": 16,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getOpengResultListInfoCnstwk",
@@ -12631,7 +12992,18 @@
             "items_sampled": 1,
             "live_field_count": 16,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getOpengResultListInfoServc",
@@ -12835,7 +13207,18 @@
             "items_sampled": 1,
             "live_field_count": 16,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getOpengResultListInfoFrgcpt",
@@ -13039,7 +13422,18 @@
             "items_sampled": 1,
             "live_field_count": 16,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getOpengResultListInfoThngPreparPcDetail",
@@ -13264,7 +13658,18 @@
             "items_sampled": 1,
             "live_field_count": 19,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getOpengResultListInfoCnstwkPreparPcDetail",
@@ -13494,7 +13899,18 @@
             "items_sampled": 1,
             "live_field_count": 19,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getOpengResultListInfoServcPreparPcDetail",
@@ -13724,7 +14140,18 @@
             "items_sampled": 1,
             "live_field_count": 19,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getOpengResultListInfoFrgcptPreparPcDetail",
@@ -13954,7 +14381,18 @@
             "items_sampled": 1,
             "live_field_count": 19,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getOpengResultListInfoOpengCompt",
@@ -14772,7 +15210,18 @@
             "items_sampled": 1,
             "live_field_count": 20,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getScsbidListSttusCnstwkPPSSrch",
@@ -15094,7 +15543,18 @@
             "items_sampled": 1,
             "live_field_count": 20,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getScsbidListSttusServcPPSSrch",
@@ -15416,7 +15876,18 @@
             "items_sampled": 1,
             "live_field_count": 20,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getScsbidListSttusFrgcptPPSSrch",
@@ -15744,7 +16215,18 @@
             "live_field_count": 20,
             "fields_added_from_live": [],
             "required_input_note": "needed chained identifiers or an operation-specific filter/window"
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getOpengResultListInfoThngPPSSrch",
@@ -16038,7 +16520,18 @@
             "items_sampled": 1,
             "live_field_count": 16,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getOpengResultListInfoCnstwkPPSSrch",
@@ -16332,7 +16825,18 @@
             "items_sampled": 1,
             "live_field_count": 16,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getOpengResultListInfoServcPPSSrch",
@@ -16626,7 +17130,18 @@
             "items_sampled": 1,
             "live_field_count": 16,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getOpengResultListInfoFrgcptPPSSrch",
@@ -16920,12 +17435,61 @@
             "items_sampled": 1,
             "live_field_count": 16,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         }
       ],
       "catalog_status": "mvp-ready",
       "status": "mvp-ready",
-      "notes": "MVP 2 완료: 23개 상세기능, 요청변수, 제공자료 컬럼 정리 및 대표 호출 검증 대상."
+      "notes": "MVP 2 완료: 23개 상세기능, 요청변수, 제공자료 컬럼 정리 및 대표 호출 검증 대상.",
+      "provider_docs": {
+        "data_go_kr": {
+          "public_data_pk": "15129397",
+          "url": "https://www.data.go.kr/data/15129397/openapi.do",
+          "title": "조달청_나라장터 낙찰정보서비스",
+          "updated": "2026-11-10",
+          "traffic": "개발계정 : 1,000 / 운영계정 : 활용사례 등록시 신청하면 트래픽 증가 가능",
+          "fetched_at": "2026-12-02T07:17:07+00:00"
+        },
+        "reference_doc": {
+          "file_name": "조달청_OpenAPI참고자료_나라장터_낙찰정보서비스_1.2_261110.docx",
+          "latest_revision": {
+            "version": "1.2",
+            "date": "2026.11.10",
+            "change_type": "조회조건변경",
+            "reason": "- 전체 오퍼레이션의 요청파라미터 조회기간 조정\n(기존) 1개월 -> (변경) 7일"
+          }
+        },
+        "local_copies": {
+          "data_go_kr": "docs/api-sources/data-go-kr/15129397.json",
+          "reference_doc": "docs/api-sources/reference-docs/15129397.json",
+          "data_g2b_hub": "docs/api-sources/data-g2b-hub/00007.json"
+        },
+        "data_g2b_hub": {
+          "oapi_srvc_no": "00007",
+          "name": "나라장터 낙찰정보서비스(ScsbidInfoService)",
+          "updated": "20240805",
+          "operation_count": 23,
+          "reference_docs": [
+            "조달청_OpenAPI참고자료_나라장터_낙찰정보서비스_1.2.docx"
+          ]
+        }
+      },
+      "provider_notices": [
+        "※ (26.11.10) 서비스 사용량 증가로 인한 부하 절감을 위하여 전체 오퍼레이션에 대한 요청파라미터 조회기간을 아래와 같이 조정하였음을 알려드립니다. (기존) 1개월 (변경) 7일"
+      ],
+      "availability": "available",
+      "documented_operations_not_in_catalog": []
     },
     {
       "service_no": "00008",
@@ -17324,7 +17888,18 @@
             "items_sampled": 1,
             "live_field_count": 39,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getCntrctInfoListThngDetail",
@@ -17550,7 +18125,18 @@
             "items_sampled": 1,
             "live_field_count": 19,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getCntrctInfoListThngPPSSrch",
@@ -18006,7 +18592,18 @@
             "items_sampled": 1,
             "live_field_count": 39,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDate",
+                "inqryEndDate"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getCntrctInfoListThngChgHstry",
@@ -18374,7 +18971,18 @@
               "cntrctDate"
             ],
             "required_input_note": "needed chained identifiers or an operation-specific filter/window"
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getCntrctInfoListThngDltHstry",
@@ -18514,7 +19122,18 @@
             "date": "2026-11-10",
             "result": "not_verified",
             "reason": "empty_result_after_retries (service returned no rows for the windows and identifiers tried)"
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getCntrctInfoListCnstwk",
@@ -18922,7 +19541,18 @@
             "fields_added_from_live": [
               "pubPrcrmntLrgClsfcNm"
             ]
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getCntrctInfoListCnstwkServcInfo",
@@ -19533,7 +20163,18 @@
             "fields_added_from_live": [
               "pubPrcrmntLrgClsfcNm"
             ]
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDate",
+                "inqryEndDate"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getCntrctInfoListCnstwkChgHstry",
@@ -19890,7 +20531,18 @@
             "date": "2026-11-10",
             "result": "not_verified",
             "reason": "empty_result_after_retries (service returned no rows for the windows and identifiers tried)"
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getCntrctInfoListCnstwkDltHstry",
@@ -20030,7 +20682,18 @@
             "date": "2026-11-10",
             "result": "not_verified",
             "reason": "empty_result_after_retries (service returned no rows for the windows and identifiers tried)"
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getCntrctInfoListServc",
@@ -20431,7 +21094,18 @@
             "fields_added_from_live": [
               "pubPrcrmntLrgClsfcNm"
             ]
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getCntrctInfoListGnrlServcServcInfo",
@@ -21151,7 +21825,18 @@
             "items_sampled": 1,
             "live_field_count": 42,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDate",
+                "inqryEndDate"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getCntrctInfoListServcChgHstry",
@@ -21501,7 +22186,18 @@
             "date": "2026-11-10",
             "result": "not_verified",
             "reason": "empty_result_after_retries (service returned no rows for the windows and identifiers tried)"
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getCntrctInfoListServcDltHstry",
@@ -21641,7 +22337,18 @@
             "date": "2026-11-10",
             "result": "not_verified",
             "reason": "empty_result_after_retries (service returned no rows for the windows and identifiers tried)"
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getCntrctInfoListFrgcpt",
@@ -21979,7 +22686,18 @@
             "items_sampled": 1,
             "live_field_count": 35,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getCntrctInfoListFrgcptDetail",
@@ -22219,7 +22937,18 @@
             "items_sampled": 1,
             "live_field_count": 21,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getCntrctInfoListFrgcptPPSSrch",
@@ -22637,7 +23366,18 @@
             "items_sampled": 1,
             "live_field_count": 35,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDate",
+                "inqryEndDate"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getCntrctInfoListFrgcptChgHstry",
@@ -22966,7 +23706,18 @@
             "date": "2026-11-10",
             "result": "not_verified",
             "reason": "empty_result_after_retries (service returned no rows for the windows and identifiers tried)"
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getCntrctInfoListFrgcptDltHstry",
@@ -23106,7 +23857,18 @@
             "date": "2026-11-10",
             "result": "not_verified",
             "reason": "empty_result_after_retries (service returned no rows for the windows and identifiers tried)"
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         }
       ],
       "catalog_status": "mvp-ready",
@@ -23114,7 +23876,44 @@
       "status": "mvp-ready",
       "notes": [
         "MVP 3 verified against data.g2b.go.kr detail metadata; request params and sample output fields differ by operation."
-      ]
+      ],
+      "provider_docs": {
+        "data_go_kr": {
+          "public_data_pk": "15129427",
+          "url": "https://www.data.go.kr/data/15129427/openapi.do",
+          "title": "조달청_나라장터 계약정보서비스",
+          "updated": "2026-11-10",
+          "traffic": "개발계정 : 1,000 / 운영계정 : 활용사례 등록시 신청하면 트래픽 증가 가능",
+          "fetched_at": "2026-12-02T07:17:07+00:00"
+        },
+        "reference_doc": {
+          "file_name": "조달청_OpenAPI참고자료_나라장터_계약정보서비스_1.0_261110.docx",
+          "latest_revision": {
+            "version": "1.0",
+            "date": "2026.11.10",
+            "change_type": "조회조건변경",
+            "reason": "- 전체 오퍼레이션의 요청파라미터 조회기간 조정\n(기존) 1개월 -> (변경) 7일"
+          }
+        },
+        "local_copies": {
+          "data_go_kr": "docs/api-sources/data-go-kr/15129427.json",
+          "reference_doc": "docs/api-sources/reference-docs/15129427.json",
+          "data_g2b_hub": "docs/api-sources/data-g2b-hub/00008.json"
+        },
+        "data_g2b_hub": {
+          "oapi_srvc_no": "00008",
+          "name": "나라장터 계약정보서비스(CntrctInfoService)",
+          "updated": "20240805",
+          "operation_count": 21,
+          "reference_docs": []
+        }
+      },
+      "provider_notices": [
+        "※ (26.11.10) 서비스 사용량 증가로 인한 부하 절감을 위하여 전체 오퍼레이션에 대한 요청파라미터 조회기간을 아래와 같이 조정하였음을 알려드립니다. (기존) 1개월 (변경) 7일",
+        "※ 업무구분별(물품,외자,공사,용역)로 기본조회와 상세조회가 오퍼레이션별로 구분되어 있으므로 계약 정보 조회 및 처리 시 유의하여 주시기 바랍니다."
+      ],
+      "availability": "available",
+      "documented_operations_not_in_catalog": []
     },
     {
       "service_no": "00009",
@@ -23686,7 +24485,27 @@
             "live_field_count": 59,
             "fields_added_from_live": [],
             "required_input_note": "needed chained identifiers or an operation-specific filter/window"
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_months": 1,
+              "source": "reference doc 조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx: inqryBgnDt description"
+            },
+            {
+              "params": [
+                "orderBgnYm",
+                "orderEndYm"
+              ],
+              "unit": "month",
+              "max_months": 12,
+              "source": "reference doc 조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx: orderBgnYm description"
+            }
+          ]
         },
         {
           "operation": "getOrderPlanSttusListCnstwk",
@@ -24235,7 +25054,27 @@
             "live_field_count": 59,
             "fields_added_from_live": [],
             "required_input_note": "needed chained identifiers or an operation-specific filter/window"
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_months": 1,
+              "source": "reference doc 조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx: inqryBgnDt description"
+            },
+            {
+              "params": [
+                "orderBgnYm",
+                "orderEndYm"
+              ],
+              "unit": "month",
+              "max_months": 12,
+              "source": "reference doc 조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx: orderBgnYm description"
+            }
+          ]
         },
         {
           "operation": "getOrderPlanSttusListServc",
@@ -24784,7 +25623,27 @@
             "live_field_count": 59,
             "fields_added_from_live": [],
             "required_input_note": "needed chained identifiers or an operation-specific filter/window"
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_months": 1,
+              "source": "reference doc 조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx: inqryBgnDt description"
+            },
+            {
+              "params": [
+                "orderBgnYm",
+                "orderEndYm"
+              ],
+              "unit": "month",
+              "max_months": 12,
+              "source": "reference doc 조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx: orderBgnYm description"
+            }
+          ]
         },
         {
           "operation": "getOrderPlanSttusListFrgcpt",
@@ -25333,7 +26192,27 @@
             "live_field_count": 59,
             "fields_added_from_live": [],
             "required_input_note": "needed chained identifiers or an operation-specific filter/window"
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_months": 1,
+              "source": "reference doc 조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx: inqryBgnDt description"
+            },
+            {
+              "params": [
+                "orderBgnYm",
+                "orderEndYm"
+              ],
+              "unit": "month",
+              "max_months": 12,
+              "source": "reference doc 조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx: orderBgnYm description"
+            }
+          ]
         },
         {
           "operation": "getOrderPlanSttusListThngPPSSrch",
@@ -25902,7 +26781,27 @@
             "items_sampled": 1,
             "live_field_count": 59,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_months": 1,
+              "source": "reference doc 조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx: inqryBgnDt description"
+            },
+            {
+              "params": [
+                "orderBgnYm",
+                "orderEndYm"
+              ],
+              "unit": "month",
+              "max_months": 1,
+              "source": "reference doc 조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx: orderBgnYm description"
+            }
+          ]
         },
         {
           "operation": "getOrderPlanSttusListCnstwkPPSSrch",
@@ -26477,7 +27376,27 @@
             "date": "2026-11-10",
             "result": "not_verified",
             "reason": "empty_result_after_retries (service returned no rows for the windows and identifiers tried)"
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_months": 1,
+              "source": "reference doc 조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx: inqryBgnDt description"
+            },
+            {
+              "params": [
+                "orderBgnYm",
+                "orderEndYm"
+              ],
+              "unit": "month",
+              "max_months": 1,
+              "source": "reference doc 조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx: orderBgnYm description"
+            }
+          ]
         },
         {
           "operation": "getOrderPlanSttusListServcPPSSrch",
@@ -27052,7 +27971,27 @@
             "date": "2026-11-10",
             "result": "not_verified",
             "reason": "empty_result_after_retries (service returned no rows for the windows and identifiers tried)"
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_months": 1,
+              "source": "reference doc 조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx: inqryBgnDt description"
+            },
+            {
+              "params": [
+                "orderBgnYm",
+                "orderEndYm"
+              ],
+              "unit": "month",
+              "max_months": 1,
+              "source": "reference doc 조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx: orderBgnYm description"
+            }
+          ]
         },
         {
           "operation": "getOrderPlanSttusListFrgcptPPSSrch",
@@ -27619,7 +28558,18 @@
             "date": "2026-11-10",
             "result": "not_verified",
             "reason": "empty_result_after_retries (service returned no rows for the windows and identifiers tried)"
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "orderBgnYm",
+                "orderEndYm"
+              ],
+              "unit": "month",
+              "max_months": 1,
+              "source": "reference doc 조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx: orderBgnYm description"
+            }
+          ]
         }
       ],
       "catalog_status": "mvp-ready",
@@ -27627,6 +28577,48 @@
       "status": "mvp-ready",
       "notes": [
         "MVP 4 verified against data.g2b.go.kr detail metadata; request params and sample output fields differ by operation."
+      ],
+      "provider_docs": {
+        "data_go_kr": {
+          "public_data_pk": "15129462",
+          "url": "https://www.data.go.kr/data/15129462/openapi.do",
+          "title": "조달청_나라장터 발주계획현황서비스",
+          "updated": "2026-11-20",
+          "traffic": "개발계정 : 1,000 / 운영계정 : 활용사례 등록시 신청하면 트래픽 증가 가능",
+          "fetched_at": "2026-12-02T07:17:07+00:00"
+        },
+        "reference_doc": {
+          "file_name": "조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx",
+          "latest_revision": {
+            "version": "1.1",
+            "date": "2026.11",
+            "change_type": "기능변경",
+            "reason": "검색기간 제한 설정 변경"
+          }
+        },
+        "local_copies": {
+          "data_go_kr": "docs/api-sources/data-go-kr/15129462.json",
+          "reference_doc": "docs/api-sources/reference-docs/15129462.json",
+          "data_g2b_hub": "docs/api-sources/data-g2b-hub/00009.json"
+        },
+        "data_g2b_hub": {
+          "oapi_srvc_no": "00009",
+          "name": "나라장터 발주계획현황서비스(OrderPlanSttusService)",
+          "updated": "20240805",
+          "operation_count": 8,
+          "reference_docs": [
+            "조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx"
+          ]
+        }
+      },
+      "provider_notices": [
+        "※ (26.11.20.) 서비스 사용량 증가로 인한 부하 절감을 위하여 요청파라미터 조회기간이 조정되었음을 알려드립니다. 상세한 사항은 첨부된 API가이드 문서를 참고하여 주시기 바랍니다.",
+        "※ 발주년월범위, 발주기관코드 등의 조건으로 검색하여 응답받으실 수 있습니다.",
+        "※ 반드시 발주계획정보가 존재하여야만 사전규격공개를 하거나 입찰공고를 등록할 수 있는 것은 아니며, 발주계획정보에 존재하지 않는 규격의 공개나 입찰공고 및 계약정보가 존재할 수 있습니다."
+      ],
+      "availability": "available",
+      "documented_operations_not_in_catalog": [
+        "getOrderPlanSttusAtchFileList"
       ]
     },
     {
@@ -32832,7 +33824,41 @@
       "default_params": {
         "type": "json"
       },
-      "notes": "MVP 5 완료: data.g2b.go.kr 직접 메타데이터 endpoint 기준 20개 상세기능의 요청변수와 제공자료 컬럼을 반영. 목록/기관별/품목별/검색조건형/규격서 의견 조회로 나뉜다."
+      "notes": "MVP 5 완료: data.g2b.go.kr 직접 메타데이터 endpoint 기준 20개 상세기능의 요청변수와 제공자료 컬럼을 반영. 목록/기관별/품목별/검색조건형/규격서 의견 조회로 나뉜다.",
+      "provider_docs": {
+        "data_go_kr": {
+          "public_data_pk": "15129437",
+          "url": "https://www.data.go.kr/data/15129437/openapi.do",
+          "title": "조달청_나라장터 사전규격정보서비스",
+          "updated": "2026-08-10",
+          "traffic": "개발계정 : 1,000 / 운영계정 : 활용사례 등록시 신청하면 트래픽 증가 가능",
+          "fetched_at": "2026-12-02T07:17:07+00:00"
+        },
+        "reference_doc": {
+          "file_name": "조달청_OpenAPI참고자료_나라장터_사전규격정보서비스_1.0.docx",
+          "latest_revision": {
+            "version": "1.0",
+            "date": "2026.08",
+            "change_type": "현행화",
+            "reason": "샘플데이터, 항목설명 등 나라장터 차세대정보로 현행화"
+          }
+        },
+        "local_copies": {
+          "data_go_kr": "docs/api-sources/data-go-kr/15129437.json",
+          "reference_doc": "docs/api-sources/reference-docs/15129437.json",
+          "data_g2b_hub": "docs/api-sources/data-g2b-hub/00010.json"
+        },
+        "data_g2b_hub": {
+          "oapi_srvc_no": "00010",
+          "name": "나라장터 사전규격정보서비스(HrcspSsstndrdInfoService)",
+          "updated": "20240805",
+          "operation_count": 20,
+          "reference_docs": []
+        }
+      },
+      "provider_notices": [],
+      "availability": "available",
+      "documented_operations_not_in_catalog": []
     },
     {
       "service_no": "00011",
@@ -33004,7 +34030,18 @@
             "items_sampled": 1,
             "live_field_count": 5,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getBidPblancListInfoAtchFileInfo02",
@@ -33183,7 +34220,18 @@
             "items_sampled": 1,
             "live_field_count": 7,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getBidPblancListInfoServcPPSSrch02",
@@ -34238,7 +35286,18 @@
               "pubPrcrmntMidClsfcNm",
               "pubPrcrmntClsfcNm"
             ]
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getBidPblancListInfoCnstwkPPSSrch02",
@@ -35470,7 +36529,18 @@
             "items_sampled": 1,
             "live_field_count": 143,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getBidPblancSubsiCnsttyIndstrytyListInfo02",
@@ -35633,7 +36703,18 @@
             "items_sampled": 1,
             "live_field_count": 7,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getBidPblancListInfoServc02",
@@ -36553,7 +37634,18 @@
               "pubPrcrmntLrgClsfcNm",
               "pubPrcrmntMidClsfcNm"
             ]
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getBidPblancListInfoFrgcpt02",
@@ -37337,7 +38429,18 @@
             "items_sampled": 1,
             "live_field_count": 97,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getBidPblancListInfoThng02",
@@ -38149,7 +39252,18 @@
             "items_sampled": 1,
             "live_field_count": 101,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getBidPblancListInfoCnstwkBsisAmount02",
@@ -38484,7 +39598,18 @@
             "items_sampled": 1,
             "live_field_count": 32,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getBidPblancListBidPrceCalclAInfo02",
@@ -38706,7 +39831,18 @@
               "smkpAmt",
               "smkpAmtYn"
             ]
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getBidPblancListInfoFrgcptPPSSrch02",
@@ -39634,7 +40770,18 @@
             "items_sampled": 1,
             "live_field_count": 97,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getBidPblancListInfoThngPPSSrch02",
@@ -40590,7 +41737,18 @@
             "items_sampled": 1,
             "live_field_count": 101,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getBidPblancListInfoThngBsisAmount02",
@@ -40863,7 +42021,18 @@
             "items_sampled": 1,
             "live_field_count": 24,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getBidPblancListInfoServcBsisAmount02",
@@ -41150,7 +42319,18 @@
             "items_sampled": 1,
             "live_field_count": 26,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getBidPblancListInfoChgHstryThng02",
@@ -41332,7 +42512,18 @@
             "items_sampled": 1,
             "live_field_count": 11,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getBidPblancListInfoChgHstryCnstwk02",
@@ -41526,7 +42717,18 @@
             "items_sampled": 1,
             "live_field_count": 11,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getBidPblancListInfoChgHstryServc02",
@@ -41708,7 +42910,18 @@
             "items_sampled": 1,
             "live_field_count": 11,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getBidPblancListInfoLicenseLimit02",
@@ -41885,7 +43098,18 @@
             "items_sampled": 1,
             "live_field_count": 9,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getBidPblancListInfoPrtcptPsblRgn02",
@@ -42041,7 +43265,18 @@
             "items_sampled": 1,
             "live_field_count": 6,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getBidPblancListInfoThngPurchsObjPrdct02",
@@ -42288,7 +43523,18 @@
             "items_sampled": 1,
             "live_field_count": 19,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getBidPblancListInfoServcPurchsObjPrdct02",
@@ -42535,7 +43781,18 @@
             "items_sampled": 1,
             "live_field_count": 19,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getBidPblancListInfoFrgcptPurchsObjPrdct02",
@@ -42795,7 +44052,18 @@
             "items_sampled": 1,
             "live_field_count": 14,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getBidPblancListInfoEorderAtchFileInfo02",
@@ -42942,7 +44210,18 @@
             "items_sampled": 1,
             "live_field_count": 6,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getBidPblancListInfoEtc02",
@@ -43319,7 +44598,18 @@
             "items_sampled": 1,
             "live_field_count": 38,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getBidPblancListInfoEtcPPSSrch02",
@@ -43741,7 +45031,18 @@
             "items_sampled": 1,
             "live_field_count": 38,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getBidPblancListPPIFnlRfpIssAtchFileInfo02",
@@ -43900,7 +45201,18 @@
             "date": "2026-11-10",
             "result": "not_verified",
             "reason": "empty_result_after_retries (service returned no rows for the windows and identifiers tried)"
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getBidPblancListEvaluationIndstrytyMfrcInfo02",
@@ -44167,7 +45479,18 @@
               "presmptAmt",
               "evlRt"
             ]
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getBidPblancJntcontrctDutyRgnListInfo02",
@@ -44324,7 +45647,18 @@
               "JntcontrctDutyRgnNm"
             ]
           },
-          "output_field_count": 6
+          "output_field_count": 6,
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         },
         {
           "operation": "getBidPblancListInfoCnstwk02",
@@ -45430,7 +46764,18 @@
             "items_sampled": 1,
             "live_field_count": 143,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10: all operations"
+            }
+          ]
         }
       ],
       "catalog_status": "mvp-ready",
@@ -45443,7 +46788,46 @@
       "previous_version": {
         "base_url": "https://apis.data.go.kr/1230000/ad/BidPublicInfoService",
         "note": "The unsuffixed service still answered at the gateway on 2026-11-09 (keyless check); key approval for it was not verified. Operation names carried over with a 02 suffix."
-      }
+      },
+      "provider_docs": {
+        "data_go_kr": {
+          "public_data_pk": "15129394",
+          "url": "https://www.data.go.kr/data/15129394/openapi.do",
+          "title": "조달청_나라장터 입찰공고정보서비스",
+          "updated": "2026-11-10",
+          "traffic": "개발계정 : 1,000 / 운영계정 : 활용사례 등록시 신청하면 트래픽 증가 가능",
+          "fetched_at": "2026-12-02T07:17:07+00:00"
+        },
+        "reference_doc": {
+          "file_name": "조달청_OpenAPI참고자료_나라장터_입찰공고정보서비스_1.3_261110.docx",
+          "latest_revision": {
+            "version": "1.3",
+            "date": "2026.11.10",
+            "change_type": "조회조건변경",
+            "reason": "- 전체 오퍼레이션의 요청파라미터 조회기간 조정\n(기존) 1개월 -> (변경) 7일"
+          }
+        },
+        "local_copies": {
+          "data_go_kr": "docs/api-sources/data-go-kr/15129394.json",
+          "reference_doc": "docs/api-sources/reference-docs/15129394.json",
+          "data_g2b_hub": "docs/api-sources/data-g2b-hub/00011.json"
+        },
+        "data_g2b_hub": {
+          "oapi_srvc_no": "00011",
+          "name": "나라장터 입찰공고정보서비스(BidPublicInfoService)",
+          "updated": "20240805",
+          "operation_count": 25,
+          "reference_docs": [
+            "조달청_OpenAPI참고자료_나라장터_입찰공고정보서비스_1.3.docx"
+          ]
+        }
+      },
+      "provider_notices": [
+        "※ (26.11.10) 서비스 사용량 증가로 인한 부하 절감을 위하여 전체 오퍼레이션에 대한 요청파라미터 조회기간을 아래와 같이 조정하였음을 알려드립니다. (기존) 1개월 (변경) 7일",
+        "※ 각 오퍼레이션은 업무구분별(물품, 용역, 공사, 외자 등)로 구분되어 있으며 입찰공고정보의 업무구분에 맞는 오퍼레이션을 이용하여야 정상 응답받으실 수 있습니다."
+      ],
+      "availability": "available",
+      "documented_operations_not_in_catalog": []
     },
     {
       "service_no": "00012",
@@ -48734,7 +50118,43 @@
       "default_params": {
         "type": "json"
       },
-      "notes": "MVP 6 완료: data.g2b.go.kr 직접 메타데이터 endpoint 기준 12개 상세기능의 요청변수와 제공자료 컬럼을 반영. 물품/공사/일반용역/기술용역/외자, 세부조회, 검색조건형 조회로 나뉜다."
+      "notes": "MVP 6 완료: data.g2b.go.kr 직접 메타데이터 endpoint 기준 12개 상세기능의 요청변수와 제공자료 컬럼을 반영. 물품/공사/일반용역/기술용역/외자, 세부조회, 검색조건형 조회로 나뉜다.",
+      "provider_docs": {
+        "data_go_kr": {
+          "public_data_pk": "15129468",
+          "url": "https://www.data.go.kr/data/15129468/openapi.do",
+          "title": "조달청_나라장터 조달요청서비스",
+          "updated": "2026-04-10",
+          "traffic": "개발계정 : 1,000 / 운영계정 : 활용사례 등록시 신청하면 트래픽 증가 가능",
+          "fetched_at": "2026-12-02T07:17:07+00:00"
+        },
+        "reference_doc": {
+          "file_name": "조달청_OpenAPI참고자료_나라장터_조달요청서비스_1.2.docx",
+          "latest_revision": {
+            "version": "1.2",
+            "date": "2026.04.09",
+            "change_type": "항목추가",
+            "reason": "-응답메시지 추정가격(presmptPrce) 공공데이터 제공신청으로 인한 추가\n-대상오퍼레이션\n조달요청에 대한 공사조회 \n나라장터 검색조건에 의한 조달요청에 대한 공사조회"
+          }
+        },
+        "local_copies": {
+          "data_go_kr": "docs/api-sources/data-go-kr/15129468.json",
+          "reference_doc": "docs/api-sources/reference-docs/15129468.json",
+          "data_g2b_hub": "docs/api-sources/data-g2b-hub/00012.json"
+        },
+        "data_g2b_hub": {
+          "oapi_srvc_no": "00012",
+          "name": "나라장터 조달요청서비스(PrcrmntReqInfoService)",
+          "updated": "20240805",
+          "operation_count": 12,
+          "reference_docs": [
+            "조달청_OpenAPI참고자료_나라장터_조달요청서비스_1.2.docx"
+          ]
+        }
+      },
+      "provider_notices": [],
+      "availability": "available",
+      "documented_operations_not_in_catalog": []
     },
     {
       "service_no": "00013",
@@ -51489,7 +52909,43 @@
       "default_params": {
         "type": "json"
       },
-      "notes": "MVP 7 완료: data.g2b.go.kr 직접 메타데이터 endpoint 기준 14개 상세기능의 요청변수와 제공자료 컬럼을 반영. 기준년도/기준년월 기반 통계 조회 서비스다."
+      "notes": "MVP 7 완료: data.g2b.go.kr 직접 메타데이터 endpoint 기준 14개 상세기능의 요청변수와 제공자료 컬럼을 반영. 기준년도/기준년월 기반 통계 조회 서비스다.",
+      "provider_docs": {
+        "data_go_kr": {
+          "public_data_pk": "15129412",
+          "url": "https://www.data.go.kr/data/15129412/openapi.do",
+          "title": "조달청_공공조달통계정보서비스",
+          "updated": "2026-11-11",
+          "traffic": "개발계정 : 1,000 / 운영계정 : 활용사례 등록시 신청하면 트래픽 증가 가능",
+          "fetched_at": "2026-12-02T07:17:07+00:00"
+        },
+        "reference_doc": {
+          "file_name": "조달청_OpenAPI참고자료_공공조달통계정보서비스_1.0.docx",
+          "latest_revision": {
+            "version": "1.0",
+            "date": "2025",
+            "change_type": "최초 개정",
+            "reason": "최초 개정"
+          }
+        },
+        "local_copies": {
+          "data_go_kr": "docs/api-sources/data-go-kr/15129412.json",
+          "reference_doc": "docs/api-sources/reference-docs/15129412.json",
+          "data_g2b_hub": "docs/api-sources/data-g2b-hub/00013.json"
+        },
+        "data_g2b_hub": {
+          "oapi_srvc_no": "00013",
+          "name": "공공조달통계정보서비스(PubPrcrmntStatInfoService)",
+          "updated": "20211203",
+          "operation_count": 14,
+          "reference_docs": []
+        }
+      },
+      "provider_notices": [
+        "※ 현재 공공조달통계정보서비스는 성능 문제로 일시 중단되어 있음을 알려드립니다."
+      ],
+      "availability": "suspended",
+      "documented_operations_not_in_catalog": []
     },
     {
       "service_no": "00014",
@@ -52107,7 +53563,18 @@
             "items_sampled": 1,
             "live_field_count": 71,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-11: all operations"
+            }
+          ]
         },
         {
           "operation": "getPrvtBidPblancListInfoThng",
@@ -52702,7 +54169,18 @@
             "items_sampled": 1,
             "live_field_count": 71,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-11: all operations"
+            }
+          ]
         },
         {
           "operation": "getPrvtBidPblancListInfoCnstwk",
@@ -53297,7 +54775,18 @@
             "items_sampled": 1,
             "live_field_count": 71,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-11: all operations"
+            }
+          ]
         },
         {
           "operation": "getPrvtBidPblancListInfoEtc",
@@ -53883,7 +55372,18 @@
             "date": "2026-11-10",
             "result": "not_verified",
             "reason": "empty_result_after_retries (service returned no rows for the windows and identifiers tried)"
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-11: all operations"
+            }
+          ]
         },
         {
           "operation": "getPrvtBidPblancListInfoLicenseLimit",
@@ -54039,7 +55539,18 @@
             "items_sampled": 1,
             "live_field_count": 7,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-11: all operations"
+            }
+          ]
         },
         {
           "operation": "getPrvtBidPblancListInfoPrtcptPsblRgn",
@@ -54195,7 +55706,18 @@
             "items_sampled": 1,
             "live_field_count": 5,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-11: all operations"
+            }
+          ]
         },
         {
           "operation": "getPrvtBidPblancListInfoServcPPSSrch",
@@ -54934,7 +56456,18 @@
             "items_sampled": 1,
             "live_field_count": 71,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-11: all operations"
+            }
+          ]
         },
         {
           "operation": "getPrvtBidPblancListInfoThngPPSSrch",
@@ -55673,7 +57206,18 @@
             "items_sampled": 1,
             "live_field_count": 71,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-11: all operations"
+            }
+          ]
         },
         {
           "operation": "getPrvtBidPblancListInfoCnstwkPPSSrch",
@@ -56412,7 +57956,18 @@
             "items_sampled": 1,
             "live_field_count": 71,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-11: all operations"
+            }
+          ]
         },
         {
           "operation": "getPrvtBidPblancListInfoEtcPPSSrch",
@@ -57142,12 +58697,62 @@
             "date": "2026-11-10",
             "result": "not_verified",
             "reason": "empty_result_after_retries (service returned no rows for the windows and identifiers tried)"
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-11: all operations"
+            }
+          ]
         }
       ],
       "catalog_status": "mvp-ready",
       "service_name": "PrvtBidNtceService",
-      "status": "mvp-ready"
+      "status": "mvp-ready",
+      "provider_docs": {
+        "data_go_kr": {
+          "public_data_pk": "15129456",
+          "url": "https://www.data.go.kr/data/15129456/openapi.do",
+          "title": "조달청_누리장터 민간입찰공고서비스",
+          "updated": "2026-11-11",
+          "traffic": "개발계정 : 1,000 / 운영계정 : 활용사례 등록시 신청하면 트래픽 증가 가능",
+          "fetched_at": "2026-12-02T07:17:07+00:00"
+        },
+        "reference_doc": {
+          "file_name": "조달청_OpenAPI참고자료_누리장터_민간입찰공고서비스_1.0_261111.docx",
+          "latest_revision": {
+            "version": "1.0",
+            "date": "2026.11.11",
+            "change_type": "조회 조건 변경",
+            "reason": "전체 오퍼레이션의 요청파라미터 조회기간 조정\n(기존) 1년 -> (변경) 7일"
+          }
+        },
+        "local_copies": {
+          "data_go_kr": "docs/api-sources/data-go-kr/15129456.json",
+          "reference_doc": "docs/api-sources/reference-docs/15129456.json",
+          "data_g2b_hub": "docs/api-sources/data-g2b-hub/00014.json"
+        },
+        "data_g2b_hub": {
+          "oapi_srvc_no": "00014",
+          "name": "누리장터 민간입찰공고서비스(PrvtBidNtceService)",
+          "updated": "20240805",
+          "operation_count": 10,
+          "reference_docs": [
+            "조달청_OpenAPI참고자료_누리장터_민간입찰공고서비스_1.0.docx"
+          ]
+        }
+      },
+      "provider_notices": [
+        "※ (26.11.11) 서비스 사용량 증가로 인한 부하 절감을 위하여 전체 오퍼레이션에 대한 요청파라미터 조회기간을 아래와 같이 조정하였음을 알려드립니다. (기존) 1년 (변경) 7일",
+        "※ 나라장터에 수요기관으로 등록할 수 없는 '수요기관 외의 자'가 전자조달시스템을 이용하여 전자입찰을 실시하고자 하는 경우 '누리장터'를 이용할 수 있습니다. 민간입찰공고정보는 '수요기관 외의 자'(예 : 아파트관리사무소, 영리법인 등) 누리장터에 등록된 민간입찰공고 관련 정보를 제공합니다."
+      ],
+      "availability": "available",
+      "documented_operations_not_in_catalog": []
     },
     {
       "service_no": "00015",
@@ -58231,7 +59836,45 @@
       "service_name": "UsrInfoService02",
       "metadata_source": "data.go.kr swagger 15129466 fallback plus data.g2b service identity",
       "notes": "data.g2b.go.kr metadata lists UsrInfoService v1 4 operations, but public endpoints return 404. data.go.kr current dataset exposes UsrInfoService02 v2 with 5 operations including 부정당제재업체정보조회.",
-      "verification_note": "data.g2b.go.kr documents 4 unsuffixed operations (e.g. getDminsttInfo); the live gateway serves the five *02 operations listed here and rejects the unsuffixed names, so the *02 names are kept."
+      "verification_note": "data.g2b.go.kr documents 4 unsuffixed operations (e.g. getDminsttInfo); the live gateway serves the five *02 operations listed here and rejects the unsuffixed names, so the *02 names are kept.",
+      "provider_docs": {
+        "data_go_kr": {
+          "public_data_pk": "15129466",
+          "url": "https://www.data.go.kr/data/15129466/openapi.do",
+          "title": "조달청_나라장터 사용자정보 서비스",
+          "updated": "2026-05-15",
+          "traffic": "개발계정 : 10,000 / 운영계정 : 활용사례 등록시 신청하면 트래픽 증가 가능",
+          "fetched_at": "2026-12-02T07:17:07+00:00"
+        },
+        "reference_doc": {
+          "file_name": "조달청_OpenAPI참고자료_나라장터_사용자정보서비스_1.1.docx",
+          "latest_revision": {
+            "version": "1.1",
+            "date": "2025.12.19",
+            "change_type": "기능 추가",
+            "reason": "[공공데이터 제공신청서_127896]에 의한 기능 추가\n추가 오퍼레이션 : 부정당재제업체정보조회"
+          }
+        },
+        "local_copies": {
+          "data_go_kr": "docs/api-sources/data-go-kr/15129466.json",
+          "reference_doc": "docs/api-sources/reference-docs/15129466.json",
+          "data_g2b_hub": "docs/api-sources/data-g2b-hub/00015.json"
+        },
+        "data_g2b_hub": {
+          "oapi_srvc_no": "00015",
+          "name": "나라장터 사용자정보서비스(UsrInfoService)",
+          "updated": "20240805",
+          "operation_count": 4,
+          "reference_docs": [
+            "조달청_OpenAPI참고자료_나라장터_사용자정보서비스_1.1.docx"
+          ]
+        }
+      },
+      "provider_notices": [
+        "※ 코드정보시스템(code.go.kr)에 등록되지 않은 수요기관이 나라장터에 수요기관으로 등록하는 경우 나라장터 자체 수요기관코드가 채번됩니다."
+      ],
+      "availability": "available",
+      "documented_operations_not_in_catalog": []
     },
     {
       "service_no": "00016",
@@ -58473,7 +60116,18 @@
             "live_field_count": 15,
             "fields_added_from_live": [],
             "required_input_note": "needed chained identifiers or an operation-specific filter/window"
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-11: all operations"
+            }
+          ]
         },
         {
           "operation": "getPrvtOpengResultListInfo",
@@ -58654,7 +60308,18 @@
             "items_sampled": 1,
             "live_field_count": 11,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-11: all operations"
+            }
+          ]
         },
         {
           "operation": "getPrvtScsbidListSttusPPSSrch",
@@ -59008,7 +60673,18 @@
             "live_field_count": 15,
             "fields_added_from_live": [],
             "required_input_note": "needed chained identifiers or an operation-specific filter/window"
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-11: all operations"
+            }
+          ]
         },
         {
           "operation": "getPrvtOpengResultListInfoPPSSrch",
@@ -59333,7 +61009,18 @@
             "items_sampled": 1,
             "live_field_count": 11,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-11: all operations"
+            }
+          ]
         },
         {
           "operation": "getPrvtOpengResultListInfoOpengCompt",
@@ -59779,7 +61466,46 @@
           }
         }
       ],
-      "catalog_status": "mvp-ready"
+      "catalog_status": "mvp-ready",
+      "provider_docs": {
+        "data_go_kr": {
+          "public_data_pk": "15129458",
+          "url": "https://www.data.go.kr/data/15129458/openapi.do",
+          "title": "조달청_누리장터 민간낙찰정보_서비스",
+          "updated": "2026-11-11",
+          "traffic": "개발계정 : 1,000 / 운영계정 : 활용사례 등록시 신청하면 트래픽 증가 가능",
+          "fetched_at": "2026-12-02T07:17:07+00:00"
+        },
+        "reference_doc": {
+          "file_name": "조달청_OpenAPI참고자료_누리장터_민간낙찰정보서비스_1.0_261111.docx",
+          "latest_revision": {
+            "version": "1.0",
+            "date": "2026.11.11.",
+            "change_type": "조회 조건 변경",
+            "reason": "- 전체 오퍼레이션의 요청파라미터 조회기간 조정\n(기존) 1년 -> (변경) 7일"
+          }
+        },
+        "local_copies": {
+          "data_go_kr": "docs/api-sources/data-go-kr/15129458.json",
+          "reference_doc": "docs/api-sources/reference-docs/15129458.json",
+          "data_g2b_hub": "docs/api-sources/data-g2b-hub/00016.json"
+        },
+        "data_g2b_hub": {
+          "oapi_srvc_no": "00016",
+          "name": "누리장터 민간낙찰정보서비스(PrvtScsbidInfoService)",
+          "updated": "20240805",
+          "operation_count": 7,
+          "reference_docs": [
+            "조달청_OpenAPI참고자료_누리장터_민간낙찰정보서비스_1.0.docx"
+          ]
+        }
+      },
+      "provider_notices": [
+        "※ (26.11.11) 서비스 사용량 증가로 인한 부하 절감을 위하여 전체 오퍼레이션에 대한 요청파라미터 조회기간을 아래와 같이 조정하였음을 알려드립니다. (기존) 1개월 (변경) 7일",
+        "※ 나라장터에 수요기관으로 등록할 수 없는 '수요기관 외의 자'가 전자조달시스템을 이용하여 전자입찰을 실시하고자 하는 경우 '누리장터'를 이용할 수 있습니다. 민간낙찰정보는 누리장터에 등록된 민간입찰공고의 낙찰 관련 정보를 제공합니다."
+      ],
+      "availability": "available",
+      "documented_operations_not_in_catalog": []
     },
     {
       "service_no": "00017",
@@ -60088,7 +61814,18 @@
             "items_sampled": 1,
             "live_field_count": 26,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-11: all operations"
+            }
+          ]
         },
         {
           "operation": "getPrvtCntrctInfoListPPSSrch",
@@ -60419,7 +62156,18 @@
             "items_sampled": 1,
             "live_field_count": 26,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDate",
+                "inqryEndDate"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-11: all operations"
+            }
+          ]
         },
         {
           "operation": "getPrvtCntrctInfoListChgHstry",
@@ -60706,7 +62454,18 @@
             "live_field_count": 26,
             "fields_added_from_live": [],
             "required_input_note": "needed chained identifiers or an operation-specific filter/window"
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-11: all operations"
+            }
+          ]
         },
         {
           "operation": "getPrvtCntrctInfoListDltHstry",
@@ -60846,10 +62605,60 @@
             "live_field_count": 5,
             "fields_added_from_live": [],
             "required_input_note": "needed chained identifiers or an operation-specific filter/window"
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-11: all operations"
+            }
+          ]
         }
       ],
-      "catalog_status": "mvp-ready"
+      "catalog_status": "mvp-ready",
+      "provider_docs": {
+        "data_go_kr": {
+          "public_data_pk": "15129469",
+          "url": "https://www.data.go.kr/data/15129469/openapi.do",
+          "title": "조달청_누리장터 민간계약정보 서비스",
+          "updated": "2026-11-11",
+          "traffic": "개발계정 : 1,000 / 운영계정 : 활용사례 등록시 신청하면 트래픽 증가 가능",
+          "fetched_at": "2026-12-02T07:17:07+00:00"
+        },
+        "reference_doc": {
+          "file_name": "조달청_OpenAPI참고자료_누리장터_민간계약정보서비스_1.0_261111.docx",
+          "latest_revision": {
+            "version": "1.0",
+            "date": "2026.11.11",
+            "change_type": "조회 조건 변경",
+            "reason": "전체 오퍼레이션의 요청파라미터 조회기간 조정\n(기존) 1년 -> (변경) 7일"
+          }
+        },
+        "local_copies": {
+          "data_go_kr": "docs/api-sources/data-go-kr/15129469.json",
+          "reference_doc": "docs/api-sources/reference-docs/15129469.json",
+          "data_g2b_hub": "docs/api-sources/data-g2b-hub/00017.json"
+        },
+        "data_g2b_hub": {
+          "oapi_srvc_no": "00017",
+          "name": "누리장터 민간계약정보서비스(PrvtCntrctInfoService)",
+          "updated": "20240805",
+          "operation_count": 4,
+          "reference_docs": [
+            "조달청_OpenAPI참고자료_누리장터_민간계약정보서비스_1.0.docx"
+          ]
+        }
+      },
+      "provider_notices": [
+        "※ (26.11.11) 서비스 사용량 증가로 인한 부하 절감을 위하여 전체 오퍼레이션에 대한 요청파라미터 조회기간을 아래와 같이 조정하였음을 알려드립니다. (기존) 1년 (변경) 7일",
+        "※ 나라장터에 수요기관으로 등록할 수 없는 '수요기관 외의 자'가 전자조달시스템을 이용하여 전자입찰을 실시하고자 하는 경우 '누리장터'를 이용할 수 있습니다. 민간계약정보는 누리장터에 등록된 민간계약건의 계약 관련 정보를 제공합니다."
+      ],
+      "availability": "available",
+      "documented_operations_not_in_catalog": []
     },
     {
       "service_no": "00018",
@@ -61322,7 +63131,18 @@
             "items_sampled": 1,
             "live_field_count": 53,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "bidNtceBgnDt",
+                "bidNtceEndDt"
+              ],
+              "unit": "day",
+              "max_days": 7,
+              "source": "data.go.kr notice 2026-11-10 (입찰공고정보: 1개월 -> 7일)"
+            }
+          ]
         },
         {
           "operation": "getDataSetOpnStdScsbidInfo",
@@ -61677,7 +63497,18 @@
             "live_field_count": 38,
             "fields_added_from_live": [],
             "required_input_note": "needed chained identifiers or an operation-specific filter/window"
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "opengBgnDt",
+                "opengEndDt"
+              ],
+              "unit": "day",
+              "max_days": 1,
+              "source": "live check 2026-11-10: a ~7-day opening window returned 07, a 1-day window worked (exact maximum not probed)"
+            }
+          ]
         },
         {
           "operation": "getDataSetOpnStdCntrctInfo",
@@ -62064,11 +63895,60 @@
             "items_sampled": 1,
             "live_field_count": 44,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "cntrctCnclsBgnDate",
+                "cntrctCnclsEndDate"
+              ],
+              "unit": "day",
+              "max_days": 1,
+              "source": "data.go.kr notice 2026-11-10 (계약정보: 7일 -> 1일)"
+            }
+          ]
         }
       ],
       "catalog_status": "mvp-ready",
-      "verification_note": "data.g2b.go.kr listed 4 features including 계약현황민간조회 (getPrvtCntrctInfoList, already cataloged under prvt_cntrct_info); the 활용신청 현황 for this service lists 3, so the duplicate was removed."
+      "verification_note": "data.g2b.go.kr listed 4 features including 계약현황민간조회 (getPrvtCntrctInfoList, already cataloged under prvt_cntrct_info); the 활용신청 현황 for this service lists 3, so the duplicate was removed.",
+      "provider_docs": {
+        "data_go_kr": {
+          "public_data_pk": "15058815",
+          "url": "https://www.data.go.kr/data/15058815/openapi.do",
+          "title": "조달청_나라장터 공공데이터개방표준서비스",
+          "updated": "2026-11-10",
+          "traffic": "개발계정 : 10,000 / 운영계정 : 활용사례 등록시 신청하면 트래픽 증가 가능",
+          "fetched_at": "2026-12-02T07:17:07+00:00"
+        },
+        "reference_doc": {
+          "file_name": "조달청_OpenAPI참고자료_나라장터_공공데이터개방표준서비스_1.2_261110.docx",
+          "latest_revision": {
+            "version": "1.2",
+            "date": "2026.11.10",
+            "change_type": "조회조건변경",
+            "reason": "- 전체 오퍼레이션의 요청파라미터 조회기간 조정\n데이터셋 개방표준에 따른 입찰공고정보\n(기존) 1개월 -> (변경) 7일\n데이터셋 개방표준에 따른 계약정보\n(기존) 7일 -> (변경) 1일"
+          }
+        },
+        "local_copies": {
+          "data_go_kr": "docs/api-sources/data-go-kr/15058815.json",
+          "reference_doc": "docs/api-sources/reference-docs/15058815.json",
+          "data_g2b_hub": "docs/api-sources/data-g2b-hub/00018.json"
+        },
+        "data_g2b_hub": {
+          "oapi_srvc_no": "00018",
+          "name": "나라장터 공공데이터개방표준서비스(PubDataOpnStdService)",
+          "updated": "20240805",
+          "operation_count": 4,
+          "reference_docs": [
+            "조달청_OpenAPI참고자료_나라장터_공공데이터개방표준서비스_1.2.docx"
+          ]
+        }
+      },
+      "provider_notices": [
+        "※ (26.11.10) 서비스 사용량 증가로 인한 부하 절감을 위하여 전체 오퍼레이션에 대한 요청파라미터 조회기간을 아래와 같이 조정하였음을 알려드립니다. 1. 데이터셋 개방표준에 따른 입찰공고정보 (기존) 1개월 (변경) 7일 2. 데이터셋 개방표준에 따른 계약정보 (기존) 7일 (변경) 1일"
+      ],
+      "availability": "available",
+      "documented_operations_not_in_catalog": []
     }
   ],
   "verification": {
@@ -62093,5 +63973,255 @@
       "not_verified": 34,
       "not_verified_note": "Remaining operations returned 00/normal with zero rows (statistics, change/delete history, private-market and some open-result operations) for every window and identifier tried, or need inputs not available here."
     }
+  },
+  "result_codes": [
+    {
+      "source": "data.g2b.go.kr 오픈API 상세 > 메세지",
+      "code": "01",
+      "name": "Application Error",
+      "category": "제공자시스템에러",
+      "description": "제공기관 서비스 제공 상태가 원할하지 않습니다.",
+      "action": "서비스 제공기관의 관리자에게 문의하시기 바랍니다."
+    },
+    {
+      "source": "data.g2b.go.kr 오픈API 상세 > 메세지",
+      "code": "02",
+      "name": "DB Error",
+      "category": "제공자시스템에러",
+      "description": "제공기관 서비스 제공 상태가 원할하지 않습니다.",
+      "action": "서비스 제공기관의 관리자에게 문의하시기 바랍니다."
+    },
+    {
+      "source": "data.g2b.go.kr 오픈API 상세 > 메세지",
+      "code": "03",
+      "name": "No Data",
+      "category": "제공자시스템에러",
+      "description": "데이터없음 에러",
+      "action": ""
+    },
+    {
+      "source": "data.g2b.go.kr 오픈API 상세 > 메세지",
+      "code": "04",
+      "name": "HTTP Error",
+      "category": "제공자시스템에러",
+      "description": "제공기관 서비스 제공 상태가 원할하지 않습니다.",
+      "action": "서비스 제공기관의 관리자에게 문의하시기 바랍니다."
+    },
+    {
+      "source": "data.g2b.go.kr 오픈API 상세 > 메세지",
+      "code": "05",
+      "name": "service time out",
+      "category": "제공자시스템에러",
+      "description": "제공기관 서비스 제공 상태가 원할하지 않습니다.",
+      "action": "서비스 제공기관의 관리자에게 문의하시기 바랍니다."
+    },
+    {
+      "source": "data.g2b.go.kr 오픈API 상세 > 메세지",
+      "code": "06",
+      "name": "날짜Format 에러",
+      "category": "제공자시스템에러",
+      "description": "날짜 Default, Format Error",
+      "action": "날짜형식을 확인 하시기 바랍니다."
+    },
+    {
+      "source": "data.g2b.go.kr 오픈API 상세 > 메세지",
+      "code": "07",
+      "name": "입력범위값 초과 에러",
+      "category": "제공자시스템에러",
+      "description": "요청하신 OpenAPI의 파라미터 입력값 범위가 초과 되었습니다.",
+      "action": "기술문서를 다시 한번 확인하여 주시기 바랍니다."
+    },
+    {
+      "source": "data.g2b.go.kr 오픈API 상세 > 메세지",
+      "code": "08",
+      "name": "필수값 입력 에러",
+      "category": "제공자시스템에러",
+      "description": "요청하신 OpenAPI의 필수 파라미터가 누락되었습니다.",
+      "action": "기술문서를 다시 한번 확인하여 주시기 바랍니다."
+    },
+    {
+      "source": "data.g2b.go.kr 오픈API 상세 > 메세지",
+      "code": "10",
+      "name": "잘못된 요청 파라메터 에러",
+      "category": "요청메세지에러",
+      "description": "OpenAPI 요청시 ServiceKey 파라미터가 없음",
+      "action": "OpenAPI 요청 URL을 확인하시기 바랍니다."
+    },
+    {
+      "source": "data.g2b.go.kr 오픈API 상세 > 메세지",
+      "code": "11",
+      "name": "필수요청 파라메터가 없음",
+      "category": "요청메세지에러",
+      "description": "요청하신 OpenAPI의 필수 파라미터가 누락되었습니다.",
+      "action": "기술문서를 다시 한번 확인하시어 주시기 바랍니다."
+    },
+    {
+      "source": "data.g2b.go.kr 오픈API 상세 > 메세지",
+      "code": "12",
+      "name": "해당 오픈API서비스가 없거나 폐기됨",
+      "category": "요청메세지에러",
+      "description": "OpenAPI 호출시 URL이 잘못됨",
+      "action": "제공기관 관리자에게 폐기된 서비스인지 확인바랍니다.\n폐기된 서비스가 아니면 개발가이드에서 OpenAPI요청 URL을 다시 확인하시기 바랍니다."
+    },
+    {
+      "source": "data.g2b.go.kr 오픈API 상세 > 메세지",
+      "code": "20",
+      "name": "서비스 접근거부",
+      "category": "서비스정책위반에러",
+      "description": "활용승인이 되지 않은 OpenAPI호출",
+      "action": "OpenAPI활용신청정보의 승인상태를 확인하시기 바랍니다."
+    },
+    {
+      "source": "data.g2b.go.kr 오픈API 상세 > 메세지",
+      "code": "21",
+      "name": "일시적으로 사용할 수 없는 서비스 키",
+      "category": "서비스정책위반에러",
+      "description": "일시적으로 사용할 수 없는 서비스 키",
+      "action": "일시적으로 사용할 수 없는 서비스 키"
+    },
+    {
+      "source": "data.g2b.go.kr 오픈API 상세 > 메세지",
+      "code": "22",
+      "name": "서비스 요청제한횟수 초과에러(일별 요청한도 등)",
+      "category": "서비스정책위반에러",
+      "description": "일일 활용건수가 초과함(활용건수 증가 필요)",
+      "action": "OpenAPI활용신청정보의 서비스 상세기능별 일일 트래픽량을 확인하시기 바랍니다."
+    },
+    {
+      "source": "data.g2b.go.kr 오픈API 상세 > 메세지",
+      "code": "30",
+      "name": "등록되지 않는 서비스 키",
+      "category": "유효하지않은서비스키",
+      "description": "잘못된 서비스키를 사용하였거나 서비스키를 URL인코딩하지 않음",
+      "action": "OpenAPI활용신청정보의 발급받은 서비스키를 다시 확인하시기 바랍니다."
+    },
+    {
+      "source": "data.g2b.go.kr 오픈API 상세 > 메세지",
+      "code": "31",
+      "name": "기한만료된 서비스 키",
+      "category": "유효하지않은서비스키",
+      "description": "OpenAPI 사용기간이 만료됨",
+      "action": "OpenAPI 활용신청정보의 활용기간을 확인합니다."
+    },
+    {
+      "source": "data.g2b.go.kr 오픈API 상세 > 메세지",
+      "code": "32",
+      "name": "등록되지 않은 IP주소",
+      "category": "유효하지않은서비스키",
+      "description": "활용신청한 서버의 IP와 실제 OpenAPI호출한 서버가 다를 경우",
+      "action": "OpenAPI 활용신청정보의 등록된 도메인명이나 IP주소를 다시 확인합니다."
+    },
+    {
+      "source": "data.go.kr 오픈API 에러코드 안내",
+      "code": "01",
+      "name": "APPLICATION_ERROR",
+      "category": "오픈 API에 대한 에러코드를 에러메시지, 에러코드, 설명 순으로 안내하는 표입니다.",
+      "description": "GW 내부 처리 중 예기치 않은 오류가 발생했습니다. 잠시 후 다시 호출하고, 문제가 반복되면 활용지원센터로 문의해 주세요.",
+      "action": ""
+    },
+    {
+      "source": "data.go.kr 오픈API 에러코드 안내",
+      "code": "04",
+      "name": "HTTP_ERROR",
+      "category": "오픈 API에 대한 에러코드를 에러메시지, 에러코드, 설명 순으로 안내하는 표입니다.",
+      "description": "허용되지 않은 HTTP 요청이거나 기관 API 응답 처리에 실패했습니다. 요청 방식과 호출 URL을 확인해 주세요.",
+      "action": ""
+    },
+    {
+      "source": "data.go.kr 오픈API 에러코드 안내",
+      "code": "05",
+      "name": "SERVICETIMEOUT_ERROR",
+      "category": "오픈 API에 대한 에러코드를 에러메시지, 에러코드, 설명 순으로 안내하는 표입니다.",
+      "description": "기관 API 또는 GW 연계 서비스와의 연결에 실패했거나 응답 대기시간을 초과했습니다. 잠시 후 다시 호출해 주세요.",
+      "action": ""
+    },
+    {
+      "source": "data.go.kr 오픈API 에러코드 안내",
+      "code": "10",
+      "name": "INVALID_REQUEST_PARAMETER_ERROR",
+      "category": "오픈 API에 대한 에러코드를 에러메시지, 에러코드, 설명 순으로 안내하는 표입니다.",
+      "description": "요청 파라미터의 값이나 형식이 올바르지 않습니다. API 명세에서 파라미터 이름, 형식 및 허용값을 확인해 주세요.",
+      "action": ""
+    },
+    {
+      "source": "data.go.kr 오픈API 에러코드 안내",
+      "code": "12",
+      "name": "NO_OPENAPI_SERVICE_ERROR",
+      "category": "오픈 API에 대한 에러코드를 에러메시지, 에러코드, 설명 순으로 안내하는 표입니다.",
+      "description": "요청한 오픈API 서비스가 존재하지 않거나 폐기되었습니다. 호출 URL에 오타가 없는지 확인해 주세요.",
+      "action": ""
+    },
+    {
+      "source": "data.go.kr 오픈API 에러코드 안내",
+      "code": "20",
+      "name": "PERMISSION_DENIED",
+      "category": "오픈 API에 대한 에러코드를 에러메시지, 에러코드, 설명 순으로 안내하는 표입니다.",
+      "description": "GW 접근 권한 검사에서 요청이 거부되었습니다. 해당 API의 활용신청 및 접근 권한을 확인해 주세요.",
+      "action": ""
+    },
+    {
+      "source": "data.go.kr 오픈API 에러코드 안내",
+      "code": "20",
+      "name": "SERVICE_ACCESS_DENIED_ERROR",
+      "category": "오픈 API에 대한 인증 에러코드를 에러메시지, 에러코드, 설명 순으로 안내하는 표입니다.",
+      "description": "해당 API 서비스에 대한 이용 권한이 확인되지 않습니다. 활용신청 여부와 승인 또는 일시중지 상태를 확인해 주세요.",
+      "action": ""
+    },
+    {
+      "source": "data.go.kr 오픈API 에러코드 안내",
+      "code": "20",
+      "name": "SERVICE_KEY_IS_NULL",
+      "category": "오픈 API에 대한 에러코드를 에러메시지, 에러코드, 설명 순으로 안내하는 표입니다.",
+      "description": "요청에 API 인증키가 포함되지 않았습니다. 공공데이터포털에서 발급받은 인증키를 요청 파라미터에 포함해 주세요.",
+      "action": ""
+    },
+    {
+      "source": "data.go.kr 오픈API 에러코드 안내",
+      "code": "22",
+      "name": "LIMITED_NUMBER_OF_SERVICE_REQUESTS_EXCEEDS_ERROR",
+      "category": "오픈 API에 대한 에러코드를 에러메시지, 에러코드, 설명 순으로 안내하는 표입니다.",
+      "description": "API 서비스의 일일 호출 허용량을 초과했습니다. 호출량이 초기화된 이후 다시 이용하거나 트래픽 증설을 신청해 주세요.",
+      "action": ""
+    },
+    {
+      "source": "data.go.kr 오픈API 에러코드 안내",
+      "code": "23",
+      "name": "LIMITED_NUMBER_OF_SERVICE_REQUESTS_PER_SECOND_EXCEEDS_ERROR",
+      "category": "오픈 API에 대한 에러코드를 에러메시지, 에러코드, 설명 순으로 안내하는 표입니다.",
+      "description": "짧은 시간에 많은 요청이 발생하여 초당 호출 허용량을 초과했습니다. 잠시 후 다시 호출해 주세요.",
+      "action": ""
+    },
+    {
+      "source": "data.go.kr 오픈API 에러코드 안내",
+      "code": "29",
+      "name": "BLACKLIST_IP_ACCESS_ERROR",
+      "category": "오픈 API에 대한 에러코드를 에러메시지, 에러코드, 설명 순으로 안내하는 표입니다.",
+      "description": "차단된 IP에서 호출한 요청입니다. 호출 서버의 IP를 확인하고, 차단 해제가 필요한 경우 활용지원센터로 문의해 주세요.",
+      "action": ""
+    },
+    {
+      "source": "data.go.kr 오픈API 에러코드 안내",
+      "code": "30",
+      "name": "SERVICE_KEY_IS_NOT_REGISTERED_ERROR",
+      "category": "오픈 API에 대한 인증 에러코드를 에러메시지, 에러코드, 설명 순으로 안내하는 표입니다.",
+      "description": "등록되지 않은 API 인증키입니다. 인증키가 정확한지와 해당 서비스의 활용신청이 정상적으로 완료되었는지 확인해 주세요.",
+      "action": ""
+    },
+    {
+      "source": "data.go.kr 오픈API 에러코드 안내",
+      "code": "31",
+      "name": "DEADLINE_HAS_EXPIRED_ERROR",
+      "category": "오픈 API에 대한 인증 에러코드를 에러메시지, 에러코드, 설명 순으로 안내하는 표입니다.",
+      "description": "API 인증키의 사용 기한이 만료되었습니다. 공공데이터포털에서 이용 기간을 확인하거나 갱신해 주세요.",
+      "action": ""
+    }
+  ],
+  "provider_docs_applied": {
+    "sources": [
+      "docs/api-sources/data-go-kr",
+      "docs/api-sources/reference-docs",
+      "docs/api-sources/data-g2b-hub"
+    ],
+    "script": "scripts/apply_api_sources_to_catalog.py"
   }
 }

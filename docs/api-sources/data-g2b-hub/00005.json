@@ -1,0 +1,1943 @@
+{
+ "source": "data.g2b.go.kr 조달데이터허브 > 데이터이용안내 > 오픈API 목록/상세",
+ "source_url": "https://data.g2b.go.kr/",
+ "oapi_srvc_no": "00005",
+ "service": {
+  "name": "조달청 물품목록정보서비스(ThngListInfoService)",
+  "name_en": "ThngListInfoService",
+  "formats": "XML,JSON",
+  "service_type": "REST",
+  "registered": "20161026",
+  "updated": "20240805",
+  "approval": {
+   "development": "자동승인",
+   "production": "자동승인"
+  },
+  "business_area": "물품",
+  "stage": "이행",
+  "description": "조달청 목록정보시스템(http://www.g2b.go.kr:8100/index.jsp)에서 제공하는 물품분류정보를 제공하는 서비스\n조달청 물품분류번호는 대분류(Segment) - 중분류(Family) - 소분류(Class) - 세분류(Commodity) 4단계의 계층구조로 구성되며, 각 단계별 2자리의 코드를 가지고 있는 총 8자리의 번호로 되어 있으며 다음과 같은 용어로 정의됨\n▶ 물품분류번호 : 품명에 대한 분류번호로서 8자리로 표시\n▶ 물품식별번호 : 품목에 대한 고유번호로서 8자리로 표시\n▶ 세부품명번호 : 세분류(Commodity)의 품명보다 세분화가 필요한 품명은 세부품명으로 분류하며, 이에 대응하는 세부품명번호는 물품분류번호 다음에 2자리를 추가하여 10자리 숫자로 이루어짐\n▶ 품명 : 물품분류번호 8자리에 해당하는 물품의 한글이름\n▶ 품목 : 물품식별번호 8자리에 대한 한글명\n▶ 한글품목명 : 세부품명, 제조업체명, 제작국/모델명, 특성값 등 기본적인 규격사항 등이 기록된 품목의 명칭\n▶ 세부품명 : 세부품명번호 10자리에 대한 한글명",
+  "reference_docs": [
+   {
+    "file_name": "조달청_OpenAPI참고자료_물품목록정보서비스_1.2.docx",
+    "uploaded": "2026/10/23 15:42:48"
+   }
+  ]
+ },
+ "messages": [
+  {
+   "code": "01",
+   "name": "Application Error",
+   "category": "제공자시스템에러",
+   "description": "제공기관 서비스 제공 상태가 원할하지 않습니다.",
+   "action": "서비스 제공기관의 관리자에게 문의하시기 바랍니다."
+  },
+  {
+   "code": "02",
+   "name": "DB Error",
+   "category": "제공자시스템에러",
+   "description": "제공기관 서비스 제공 상태가 원할하지 않습니다.",
+   "action": "서비스 제공기관의 관리자에게 문의하시기 바랍니다."
+  },
+  {
+   "code": "03",
+   "name": "No Data",
+   "category": "제공자시스템에러",
+   "description": "데이터없음 에러",
+   "action": ""
+  },
+  {
+   "code": "04",
+   "name": "HTTP Error",
+   "category": "제공자시스템에러",
+   "description": "제공기관 서비스 제공 상태가 원할하지 않습니다.",
+   "action": "서비스 제공기관의 관리자에게 문의하시기 바랍니다."
+  },
+  {
+   "code": "05",
+   "name": "service time out",
+   "category": "제공자시스템에러",
+   "description": "제공기관 서비스 제공 상태가 원할하지 않습니다.",
+   "action": "서비스 제공기관의 관리자에게 문의하시기 바랍니다."
+  },
+  {
+   "code": "06",
+   "name": "날짜Format 에러",
+   "category": "제공자시스템에러",
+   "description": "날짜 Default, Format Error",
+   "action": "날짜형식을 확인 하시기 바랍니다."
+  },
+  {
+   "code": "07",
+   "name": "입력범위값 초과 에러",
+   "category": "제공자시스템에러",
+   "description": "요청하신 OpenAPI의 파라미터 입력값 범위가 초과 되었습니다.",
+   "action": "기술문서를 다시 한번 확인하여 주시기 바랍니다."
+  },
+  {
+   "code": "08",
+   "name": "필수값 입력 에러",
+   "category": "제공자시스템에러",
+   "description": "요청하신 OpenAPI의 필수 파라미터가 누락되었습니다.",
+   "action": "기술문서를 다시 한번 확인하여 주시기 바랍니다."
+  },
+  {
+   "code": "10",
+   "name": "잘못된 요청 파라메터 에러",
+   "category": "요청메세지에러",
+   "description": "OpenAPI 요청시 ServiceKey 파라미터가 없음",
+   "action": "OpenAPI 요청 URL을 확인하시기 바랍니다."
+  },
+  {
+   "code": "11",
+   "name": "필수요청 파라메터가 없음",
+   "category": "요청메세지에러",
+   "description": "요청하신 OpenAPI의 필수 파라미터가 누락되었습니다.",
+   "action": "기술문서를 다시 한번 확인하시어 주시기 바랍니다."
+  },
+  {
+   "code": "12",
+   "name": "해당 오픈API서비스가 없거나 폐기됨",
+   "category": "요청메세지에러",
+   "description": "OpenAPI 호출시 URL이 잘못됨",
+   "action": "제공기관 관리자에게 폐기된 서비스인지 확인바랍니다.\n폐기된 서비스가 아니면 개발가이드에서 OpenAPI요청 URL을 다시 확인하시기 바랍니다."
+  },
+  {
+   "code": "20",
+   "name": "서비스 접근거부",
+   "category": "서비스정책위반에러",
+   "description": "활용승인이 되지 않은 OpenAPI호출",
+   "action": "OpenAPI활용신청정보의 승인상태를 확인하시기 바랍니다."
+  },
+  {
+   "code": "21",
+   "name": "일시적으로 사용할 수 없는 서비스 키",
+   "category": "서비스정책위반에러",
+   "description": "일시적으로 사용할 수 없는 서비스 키",
+   "action": "일시적으로 사용할 수 없는 서비스 키"
+  },
+  {
+   "code": "22",
+   "name": "서비스 요청제한횟수 초과에러(일별 요청한도 등)",
+   "category": "서비스정책위반에러",
+   "description": "일일 활용건수가 초과함(활용건수 증가 필요)",
+   "action": "OpenAPI활용신청정보의 서비스 상세기능별 일일 트래픽량을 확인하시기 바랍니다."
+  },
+  {
+   "code": "30",
+   "name": "등록되지 않는 서비스 키",
+   "category": "유효하지않은서비스키",
+   "description": "잘못된 서비스키를 사용하였거나 서비스키를 URL인코딩하지 않음",
+   "action": "OpenAPI활용신청정보의 발급받은 서비스키를 다시 확인하시기 바랍니다."
+  },
+  {
+   "code": "31",
+   "name": "기한만료된 서비스 키",
+   "category": "유효하지않은서비스키",
+   "description": "OpenAPI 사용기간이 만료됨",
+   "action": "OpenAPI 활용신청정보의 활용기간을 확인합니다."
+  },
+  {
+   "code": "32",
+   "name": "등록되지 않은 IP주소",
+   "category": "유효하지않은서비스키",
+   "description": "활용신청한 서버의 IP와 실제 OpenAPI호출한 서버가 다를 경우",
+   "action": "OpenAPI 활용신청정보의 등록된 도메인명이나 IP주소를 다시 확인합니다."
+  }
+ ],
+ "operation_count": 12,
+ "operations": [
+  {
+   "seq": 1,
+   "operation": "getThngGuidanceMapInfo",
+   "name_ko": "목록정보(일반검색) 물품안내지도 조회",
+   "description": "상위 물품분류번호로 검색을 하면 목록정보시스템(일반검색)에서 상위 물품분류번호에 속하는 하위 물품분류번호, 품명, 물품분류관련 설명 등이 조회된다.<br/>\n▶최상위물품분류ID(upPrdctClsfcNo)가 \"root\"이며 이 조건으로 조회시 2단위 물품분류번호가 조회됩니다.  2단위의 물품분류ID가 4단위 물품분류번호의 상위 물품분류번호가 됩니다.<br/>\nex) [1010 : 산동물]의 상위물품번호는 [10: 산동식물및동식물성생산품]<br/>\n▶검색조건이 없을 경우 최상위 상위물품분류ID=root 데이터가 조회",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/ao/ThngListInfoService/getThngGuidanceMapInfo",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    },
+    {
+     "name": "upPrdctClsfcNo",
+     "name_ko": "상위 물품분류번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 11,
+     "sample": "1111",
+     "description": "상위 물품분류ID\nEx) [1111 : 토사석] 입력시 물품분류 토사석의 하위분류인 [111115 : 흙 및 토양] 등에 대한 물품분류정보 제공"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "물품분류번호에 해당하는 물품의 한글이름"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "전체 결과 수",
+     "description": "결과코드"
+    },
+    {
+     "name": "prdctClsfcNo",
+     "name_ko": "물품분류번호",
+     "description": "결과메세지"
+    },
+    {
+     "name": "prdctClsfcNoNm",
+     "name_ko": "품명",
+     "description": "전체 결과 수"
+    },
+    {
+     "name": "prdctClsfcRltnDscrpt",
+     "name_ko": "물품분류관련설명",
+     "description": "품명에 대한 분류번호"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/ThngListInfoService/getThngGuidanceMapInfo?upPrdctClsfcNo=1111&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  },
+  {
+   "seq": 2,
+   "operation": "getThngPrdnmLocplcAccotListInfoInfoPrdlstSearch",
+   "name_ko": "목록정보(일반검색) 품목 목록 조회",
+   "description": "목록정보(일반검색) 품목 목록 조회의 검색조건(세부품명번호,물품식별번호,품명 등)을 입력하면 물품이미지(대),물품분류번호,물품식별번호,세부품명번호,품명,영문품명,한글품목명,삭제유무,사용여부,조달업체등록번호,제조업체명 등 조회된다<br/>\n▶ 입력변수가 하나라도 있어야 데이터 조회 됨",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/ao/ThngListInfoService/getThngPrdnmLocplcAccotListInfoInfoPrdlstSearch",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "dtilPrdctClsfcNo",
+     "name_ko": "세부품명번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 10,
+     "sample": "3015159901",
+     "description": "조회하고자 하는 세부품명번호"
+    },
+    {
+     "name": "prdctIdntNo",
+     "name_ko": "물품식별번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 8,
+     "sample": "23060722",
+     "description": "조회하고자 하는 물품식별번호"
+    },
+    {
+     "name": "prdctClsfcNoEngNm",
+     "name_ko": "영문품명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 200,
+     "description": "조회하고자 하는 영문품명"
+    },
+    {
+     "name": "prdctClsfcNoNm",
+     "name_ko": "품명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 200,
+     "description": "조회하고자 하는 품명"
+    },
+    {
+     "name": "krnPrdctNm",
+     "name_ko": "한글품목명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 200,
+     "description": "조회하고자 하는 한글품목명"
+    },
+    {
+     "name": "inqryBgnDt",
+     "name_ko": "조회시작일시",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 12,
+     "sample": "201607100000",
+     "description": "검색하고자 하는 조회시작일시로 조회일시는 물품식별번호 등록일시. 조회종료일시와 같이 입력해야 결과값이 추출됨\r\n\"YYYYMMDDHHMM\""
+    },
+    {
+     "name": "inqryEndDt",
+     "name_ko": "조회종료일시",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 12,
+     "sample": "201607202359",
+     "description": "검색하고자 하는 조회종료일시로 조회일시는 물품식별번호 등록일시.\r\n조회시작일시와 같이 입력해야 결과값이 추출됨 \"YYYYMMDDHHMM\""
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    },
+    {
+     "name": "chgPrdBgnDt",
+     "name_ko": "변경기간시작일시",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 12,
+     "sample": "201607100000",
+     "description": "변경일시 범위 (시작일시) 'YYYYMMDDHHMM'"
+    },
+    {
+     "name": "chgPrdEndDt",
+     "name_ko": "변경기간종료일시",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 12,
+     "sample": "201607202359",
+     "description": "변경일시 범위 (종료일시) 'YYYYMMDDHHMM'"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "dtilPrdctClsfcNo",
+     "name_ko": "세부품명번호",
+     "description": "품명에 대한 분류번호로서 10자리로 표시"
+    },
+    {
+     "name": "prdctIdntNo",
+     "name_ko": "물품식별번호",
+     "description": "품목에 대한 고유번호로서 8자리로 표시"
+    },
+    {
+     "name": "prdctClsfcNoEngNm",
+     "name_ko": "영문품명",
+     "description": "한글품명에 대한 영문이름"
+    },
+    {
+     "name": "prdctClsfcNoNm",
+     "name_ko": "품명",
+     "description": "물품분류번호 8자리에 해당하는 물품의 한글이름"
+    },
+    {
+     "name": "krnPrdctNm",
+     "name_ko": "한글품목명",
+     "description": "세부품명, 제조업체명, 제작국/모델명, 특성값 등 기본적인 규격사항 등이 기록된 품목의 명칭"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "전체 결과 수",
+     "description": "전체 결과 수"
+    },
+    {
+     "name": "sno",
+     "name_ko": "순번",
+     "description": "순번"
+    },
+    {
+     "name": "prdctImgLrge",
+     "name_ko": "물품이미지(대)",
+     "description": "물품이미지(대)"
+    },
+    {
+     "name": "prdctClsfcNo",
+     "name_ko": "물품분류번호",
+     "description": "품명에 대한 분류번호로서 8자리로 표시"
+    },
+    {
+     "name": "dltYn",
+     "name_ko": "삭제유무",
+     "description": "삭제유무"
+    },
+    {
+     "name": "useYn",
+     "name_ko": "사용여부",
+     "description": "사용여부"
+    },
+    {
+     "name": "prcrmntCorpRgstNo",
+     "name_ko": "조달업체등록번호",
+     "description": "조달업체등록번호"
+    },
+    {
+     "name": "mnfctCorpNm",
+     "name_ko": "제조업체명",
+     "description": "물품의 제조업체명"
+    },
+    {
+     "name": "cmpntYn",
+     "name_ko": "부품여부",
+     "description": "부품여부"
+    },
+    {
+     "name": "rgstDt",
+     "name_ko": "등록일시",
+     "description": "물품식별번호에 대한 정보 등록일시  'YYYY-MM-DD HH24:MI'"
+    },
+    {
+     "name": "prodctCertList",
+     "name_ko": "제품인증목록",
+     "description": "해당 제품이 취득한 인증목록"
+    },
+    {
+     "name": "chgDt",
+     "name_ko": "변경일시",
+     "description": "물품식별번호에 대한 정보 변경일시  'YYYY-MM-DD HH24:MI'"
+    },
+    {
+     "name": "prdlstDiv",
+     "name_ko": "품목구분",
+     "description": "품목에 대한 구분"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/ThngListInfoService/getThngPrdnmLocplcAccotListInfoInfoPrdlstSearch?dtilPrdctClsfcNo=2611160701&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  },
+  {
+   "seq": 3,
+   "operation": "getThngPrdnmLocplcAccotListInfoInfoPrdnmSearch",
+   "name_ko": "목록정보(일반검색) 품명 목록 조회",
+   "description": "목록정보(일반검색) 품명 목록 조회의 검색조건(물품분류번호, 세부품명번호,영문품명, 품명)을 입력하면 물품분류번호,품명,영문품명,세부품명번호 등 조회된다",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/ao/ThngListInfoService/getThngPrdnmLocplcAccotListInfoInfoPrdnmSearch",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "prdctClsfcNo",
+     "name_ko": "물품분류번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 10,
+     "sample": "12142106",
+     "description": "조회하고자 하는 물품분류번호"
+    },
+    {
+     "name": "dtilPrdctClsfcNo",
+     "name_ko": "세부품명번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 8,
+     "sample": "1214210601",
+     "description": "조회하고자 하는 세부품명번호"
+    },
+    {
+     "name": "prdctClsfcNoEngNm",
+     "name_ko": "영문품명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 200,
+     "description": "조회하고자 하는 영문품명"
+    },
+    {
+     "name": "prdctClsfcNoNm",
+     "name_ko": "품명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 200,
+     "description": "조회하고자 하는 품명"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "prdctClsfcNo",
+     "name_ko": "물품분류번호",
+     "description": "품명에 대한 분류번호로서 8자리로 표시"
+    },
+    {
+     "name": "dtilPrdctClsfcNo",
+     "name_ko": "세부품명번호",
+     "description": "품명에 대한 분류번호로서 10자리로 표시"
+    },
+    {
+     "name": "prdctClsfcNoEngNm",
+     "name_ko": "영문품명",
+     "description": "한글품명에 대한 영문이름"
+    },
+    {
+     "name": "prdctClsfcNoNm",
+     "name_ko": "품명",
+     "description": "물품분류번호 8자리에 해당하는 물품의 한글이름"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "전체 결과 수",
+     "description": "전체 결과 수"
+    },
+    {
+     "name": "sno",
+     "name_ko": "순번",
+     "description": "순번"
+    },
+    {
+     "name": "dtilPrdctClsfcNoNm",
+     "name_ko": "세부품명",
+     "description": "세부품명번호 10자리에 대한 한글명"
+    },
+    {
+     "name": "dtilPrdctClsfcNoEngNm",
+     "name_ko": "세부영문품명",
+     "description": "세부품명번호 10자리에 대한 영문명"
+    },
+    {
+     "name": "dtilPrdctClsfcNoNum",
+     "name_ko": "세부품명번호건수",
+     "description": "세부품명번호 10자리에 대한 매핑건수"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/ThngListInfoService/getThngPrdnmLocplcAccotListInfoInfoPrdnmSearch?prdctClsfcNo=12142106&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  },
+  {
+   "seq": 4,
+   "operation": "getThngPrdnmLocplcAccotListInfoInfoLocplcSearch",
+   "name_ko": "목록정보(일반검색) 소재지 목록 조회",
+   "description": "목록정보(일반검색) 소재지 목록조회의 검색조건(세부품명번호, 물품식별번호,제조업체명, 제조업체의 지역코드 등)을 입력하면 물품분류번호,품명,영문품명,세부품명번호,지역코드 등 조회된다",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/ao/ThngListInfoService/getThngPrdnmLocplcAccotListInfoInfoLocplcSearch",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "dtilPrdctClsfcNo",
+     "name_ko": "세부품명번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 10,
+     "sample": "2611160701",
+     "description": "조회하고자 하는 세부품명번호"
+    },
+    {
+     "name": "prdctIdntNo",
+     "name_ko": "물품식별번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 8,
+     "sample": "23062106",
+     "description": "조회하고자 하는 물품식별번호 (G2B물품번호)"
+    },
+    {
+     "name": "mnfctCorpNm",
+     "name_ko": "제조업체명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 100,
+     "description": "조회하고자 하는 물품의 제조업체명"
+    },
+    {
+     "name": "krnPrdctNm",
+     "name_ko": "한글품목명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 200,
+     "description": "조회하고자 하는 한글품목명"
+    },
+    {
+     "name": "rgnCd",
+     "name_ko": "지역코드",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 2,
+     "sample": "50",
+     "description": "조회하고자 하는 제조업체의 지역코드\r\n11 : 서울특별시\r\n26 : 부산광역시\r\n27 : 대구광역시\r\n28 : 인천광역시\r\n29 : 광주광역시\r\n30 : 대전광역시\r\n31 : 울산광역시\r\n36 : 세종특별자치시\r\n41 : 경기도\r\n42 : 강원도\r\n43 : 충청북도\r\n44 : 충청남도\r\n45 : 전라북도\r\n46 : 전라남도\r\n47 : 경상북도\r\n48 : 경상남도\r\n50 : 제주도\r\n99 : 기타"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "dtilPrdctClsfcNo",
+     "name_ko": "세부품명번호",
+     "description": "품명에 대한 고유번호로서 10자리로 표시"
+    },
+    {
+     "name": "prdctIdntNo",
+     "name_ko": "물품식별번호",
+     "description": "품목에 대한 고유번호로서 8자리로 표시"
+    },
+    {
+     "name": "mnfctCorpNm",
+     "name_ko": "제조업체명",
+     "description": "물품의 제조업체명"
+    },
+    {
+     "name": "krnPrdctNm",
+     "name_ko": "한글품목명",
+     "description": "세부품명, 제조업체명, 제작국/모델명, 특성값 등 기본전인 규격사항등이 기록된 품목의 명칭"
+    },
+    {
+     "name": "rgnCd",
+     "name_ko": "지역코드",
+     "description": "제조업체의 지역코드"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "전체 결과 수",
+     "description": "전체 결과 수"
+    },
+    {
+     "name": "sno",
+     "name_ko": "순번",
+     "description": "순번"
+    },
+    {
+     "name": "prdctClsfcNo",
+     "name_ko": "물품분류번호",
+     "description": "품명에 대한 고유번호로서 8자리로 표시"
+    },
+    {
+     "name": "prdctClsfcNoNm",
+     "name_ko": "품명",
+     "description": "물품분류번호 8자리에 해당하는 물품의 한글이름"
+    },
+    {
+     "name": "prdctClsfcNoEngNm",
+     "name_ko": "영문품명",
+     "description": "한글품명에 대한 영문이름"
+    },
+    {
+     "name": "dltYn",
+     "name_ko": "삭제여부",
+     "description": "삭제유무"
+    },
+    {
+     "name": "useYn",
+     "name_ko": "사용여부",
+     "description": "사용여부"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/ThngListInfoService/getThngPrdnmLocplcAccotListInfoInfoLocplcSearch?dtilPrdctClsfcNo=2611160701&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  },
+  {
+   "seq": 5,
+   "operation": "getThngListClChangeHistInfo",
+   "name_ko": "목록정보(일반검색) 분류변경이력 조회",
+   "description": "목록정보(일반검색) 분류변경이력 조회의 검색조건(현재 물품분류번호)을 입력하면 변경전후물품분류번호,변경전후품명 등 물품분류변경 이력이 조회된다",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/ao/ThngListInfoService/getThngListClChangeHistInfo",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "prdctClsfcNo",
+     "name_ko": "물품분류번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 8,
+     "sample": "811015",
+     "description": "현재 물품분류 번호/ 변경후물품분류번호로 확인 가능"
+    },
+    {
+     "name": "inqryBgnDt",
+     "name_ko": "조회기준시작일시",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 12,
+     "sample": "200101010000",
+     "description": "검색하고자하는 검색기준시작일시 입력\r\n\"YYYYMMDDHHMM\"\r\n조회구분 2 일경우 필수\r\n(조회 범위는 최대 12개월로 제한))"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    },
+    {
+     "name": "inqryDiv",
+     "name_ko": "조회구분",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 1,
+     "sample": "1",
+     "description": "검색하고자하는 조회구분 입력\r\n1: 물품분류번호 기준검색\r\n2: 변경 일시 기준 검색"
+    },
+    {
+     "name": "inqryEndDt",
+     "name_ko": "조회기준종료일시",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 12,
+     "sample": "200112312359",
+     "description": "검색하고자하는 검색기준종료일시 입력\r\n\"YYYYMMDDHHMM\"\r\n조회구분 2일경우 필수\r\n(조회 범위는 최대 12개월로 제한)"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "전체 결과 수",
+     "description": "전체 결과 수"
+    },
+    {
+     "name": "sno",
+     "name_ko": "순번",
+     "description": "순번"
+    },
+    {
+     "name": "prdctClsfcDiv",
+     "name_ko": "물품분류구분",
+     "description": "\"물품분류\""
+    },
+    {
+     "name": "bfchgPrdctClsfcNo",
+     "name_ko": "변경전물품분류번호",
+     "description": "변경전 물품분류번호"
+    },
+    {
+     "name": "bfchgPrdctClsfcNoNm",
+     "name_ko": "번경전품명",
+     "description": "번경전 품명"
+    },
+    {
+     "name": "afchgPrdctClsfcNo",
+     "name_ko": "변경후물품분류번호",
+     "description": "현재 물품분류번호"
+    },
+    {
+     "name": "afchgPrdctClsfcNm",
+     "name_ko": "변경후품명",
+     "description": "현재 품명"
+    },
+    {
+     "name": "chgDivNm",
+     "name_ko": "변경구분명",
+     "description": "N:품명변경, C:분류이동"
+    },
+    {
+     "name": "prdctChgreqNo",
+     "name_ko": "물품변경요청번호",
+     "description": "물품변경 요청번호"
+    },
+    {
+     "name": "prdctClsfcDivCd",
+     "name_ko": "물품분류구분코드",
+     "description": "\"물품분류구분코드 \r\nsp:8단위이하품목분류, sn:10단위품목분류\""
+    },
+    {
+     "name": "chgDivCd",
+     "name_ko": "변경구분코드",
+     "description": "변경구분코드"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/ThngListInfoService/getThngListClChangeHistInfo?pdctClsfcNo=811015&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  },
+  {
+   "seq": 6,
+   "operation": "getLsfgdNdPrdlstChghstlnfoSttus",
+   "name_ko": "목록정보(일반검색) 품목변경이력 조회",
+   "description": "목록정보(일반검색) 품목변경이력 조회의 검색조건(물품식별번호)을 입력하면 변경전후물품분류번호,변경전후품명,변경전물품속성값 등 품목변경이력이 조회된다",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/ao/ThngListInfoService/getLsfgdNdPrdlstChghstlnfoSttus",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "prdctIdntNo",
+     "name_ko": "물품식별번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 8,
+     "sample": "10001136",
+     "description": "조회하고자 하는 물품식별번호"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    },
+    {
+     "name": "inqryDiv",
+     "name_ko": "조회구분",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 1,
+     "sample": "1",
+     "description": "검색하고자 하는 조회구분 입력\r\n1: 물품식별번호 기준검색\r\n2: 변경 일시 기준 검색"
+    },
+    {
+     "name": "inqryBgnDt",
+     "name_ko": "조회기준시작일시",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 12,
+     "sample": "201105200000",
+     "description": "검색하고자 하는 검색기준시작일시 입력\n\"YYYYMMDDHHMM\"\n조회구분 2일경우 필수\n(조회 범위는 최대 1개월로 제한)"
+    },
+    {
+     "name": "inqryEndDt",
+     "name_ko": "조회기준종료일시",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 12,
+     "sample": "201105312359",
+     "description": "검색하고자 하는 검색기준종료일시 입력\n\"YYYYMMDDHHMM\"\n조회구분 2일경우 필수\n(조회 범위는 최대 1개월로 제한)"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "prdctIdntNo",
+     "name_ko": "물품식별번호",
+     "description": "물품식별번호(품목에 대한 고유번호로서 8자리로 표시)"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "전체 결과 수",
+     "description": "전체 결과 수"
+    },
+    {
+     "name": "sno",
+     "name_ko": "순번",
+     "description": "순번"
+    },
+    {
+     "name": "bfchgPrdctClsfcNo",
+     "name_ko": "변경전 물품분류번호 또는 변경전 세부품명번호",
+     "description": "변경전 물품분류번호"
+    },
+    {
+     "name": "afchgPrdctClsfcNo",
+     "name_ko": "변경후 물품분류번호 또는 변경후 세부품명번호",
+     "description": "변경후 물품분류번호"
+    },
+    {
+     "name": "bfchgPrdctAttrbtVal",
+     "name_ko": "변경전물품속성값",
+     "description": "변경전 물품 속성 값"
+    },
+    {
+     "name": "afchgPrdctAttrbtVal",
+     "name_ko": "변경후물품속성값",
+     "description": "변경후 물품 속성 값"
+    },
+    {
+     "name": "prdctInfoChgDate",
+     "name_ko": "물품정보변경일자",
+     "description": "물품분류 정보의 변경일자  \"YYYY-MM-DD\""
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/ThngListInfoService/getLsfgdNdPrdlstChghstlnfoSttus?prdctIdntNo=20557088&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  },
+  {
+   "seq": 7,
+   "operation": "getPrdctClsfcNoUnit2Info",
+   "name_ko": "물품분류2단위 내역조회",
+   "description": "물품분류2단위 내역조회의 검색조건(물품분류번호시작번호, 물품분류번호종료번호,품명,영문품명)을 입력하면 물품분류번호(2단위),품명(2단위),영문품명(2단위),품명해설 등이 조회된다<br/>\n\n▶ 조달청 물품분류번호는 대분류(Segment) - 중분류(Family) - 소분류(Class) - 세분류(Commodity) 4단계의 계층구조로 구성되며, 각 단계별 2자리의 코드를 가지고 있는 총 8자리의 번호로 되어 있으며 물품분류2단위는 대분류에 해당됨<br/>\n▶ 조건 입력을 하지 않을 경우 물품분류2단위 전체 조회.",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/ao/ThngListInfoService/getPrdctClsfcNoUnit2Info",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "prdctClsfcNoBgnNo",
+     "name_ko": "물품분류번호시작번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 2,
+     "sample": "10",
+     "description": "조회하고자 하는 물품분류2단위 시작번호"
+    },
+    {
+     "name": "prdctClsfcNoEndNo",
+     "name_ko": "물품분류번호종료번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 2,
+     "sample": "11",
+     "description": "조회하고자 하는 물품분류2단위 종료번호"
+    },
+    {
+     "name": "prdctClsfcNoNm",
+     "name_ko": "품명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 200,
+     "description": "조회하고자 하는 물품분류명으로 Like 검색\r\n예)조약돌"
+    },
+    {
+     "name": "prdctClsfcNoEngNm",
+     "name_ko": "영문품명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 200,
+     "description": "조회하고자 하는 영문품명"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "prdctClsfcNoNm",
+     "name_ko": "품명",
+     "description": "물품에 대한 2단위 물품분류명"
+    },
+    {
+     "name": "prdctClsfcNoEngNm",
+     "name_ko": "영문품명",
+     "description": "물품에 대한 2단위 물품분류 영문명"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "전체 결과 수",
+     "description": "전체 결과 수"
+    },
+    {
+     "name": "prdctClsfcNo",
+     "name_ko": "물품분류번호(2단위)",
+     "description": "2단위 물품 분류번호"
+    },
+    {
+     "name": "prdctClsfcNoNmDscrpt",
+     "name_ko": "품명해설",
+     "description": "물품 분류에 대한 상세설명"
+    },
+    {
+     "name": "useYn",
+     "name_ko": "사용여부",
+     "description": "물품분류번호의 사용여부"
+    },
+    {
+     "name": "chgDate",
+     "name_ko": "변경일자",
+     "description": "물품분류번호에 대한 정보 변경일자  \"YYYY-MM-DD\""
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/ThngListInfoService/getPrdctClsfcNoUnit2Info?prdctClsfcNoBgnNo=10&prdctClsfcNoEndNo=11&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  },
+  {
+   "seq": 8,
+   "operation": "getPrdctClsfcNoUnit4Info",
+   "name_ko": "물품분류4단위 내역조회",
+   "description": "물품분류4단위 내역조회의 검색조건(물품분류번호시작번호, 물품분류번호종료번호, 품명,영문품명 )을 입력하면 물품분류번호(4단위),품명(4단위),영문품명(4단위),품명해설 등이 조회된다<br/>\n\n▶ 조달청 물품분류번호는 대분류(Segment) - 중분류(Family) - 소분류(Class) - 세분류(Commodity) 4단계의 계층구조로 구성되며, 각 단계별 2자리의 코드를 가지고 있는 총 8자리의 번호로 되어 있으며 물품분류4단위는 중분류에 해당됨<br/>\n▶ 조건 입력을 하지 않을 경우 물품분류4단위 전체 조회.",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/ao/ThngListInfoService/getPrdctClsfcNoUnit4Info",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "prdctClsfcNoBgnNo",
+     "name_ko": "물품분류번호시작번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "1010",
+     "description": "조회하고자 하는 물품분류4단위 시작번호"
+    },
+    {
+     "name": "prdctClsfcNoEndNo",
+     "name_ko": "물품분류번호종료번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "1013",
+     "description": "조회하고자 하는 물품분류4단위 종료번호"
+    },
+    {
+     "name": "prdctClsfcNoNm",
+     "name_ko": "품명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 200,
+     "description": "조회하고자 하는 물품분류명으로 Like 검색\r\n예)조약돌"
+    },
+    {
+     "name": "prdctClsfcNoEngNm",
+     "name_ko": "영문품명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 200,
+     "description": "조회하고자 하는 영문품명"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "prdctClsfcNoNm",
+     "name_ko": "품명",
+     "description": "물품에 대한 4단위 물품분류명"
+    },
+    {
+     "name": "prdctClsfcNoEngNm",
+     "name_ko": "영문품명",
+     "description": "물품에 대한 4단위 물품분류 영문명"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "전체 결과 수",
+     "description": "전체 결과 수"
+    },
+    {
+     "name": "prdctClsfcNo",
+     "name_ko": "물품분류번호(4단위)",
+     "description": "4단위 물품 분류번호"
+    },
+    {
+     "name": "prdctClsfcNoNmDscrpt",
+     "name_ko": "품명해설",
+     "description": "물품 분류에 대한 상세설명"
+    },
+    {
+     "name": "useYn",
+     "name_ko": "사용여부",
+     "description": "물품분류번호의 사용여부"
+    },
+    {
+     "name": "chgDate",
+     "name_ko": "변경일자",
+     "description": "물품분류번호에 대한 정보 변경일자 \"YYYY-MM-DD\""
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/ThngListInfoService/getPrdctClsfcNoUnit4Info?prdctClsfcNoBgnNo=1010&prdctClsfcNoEndNo=1015&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  },
+  {
+   "seq": 9,
+   "operation": "getPrdctClsfcNoUnit6Info",
+   "name_ko": "물품분류6단위 내역조회",
+   "description": "물품분류6단위 내역조회의 검색조건(물품분류번호시작번호,물품분류번호종료번호,품명,영문품명)을 입력하면 물품분류번호(6단위),품명(6단위),영문품명(6단위),품명해설 등이 조회된다<br/>\n\n▶ 조달청 물품분류번호는 대분류(Segment) - 중분류(Family) - 소분류(Class) - 세분류(Commodity) 4단계의 계층구조로 구성되며, 각 단계별 2자리의 코드를 가지고 있는 총 8자리의 번호로 되어 있으며 물품분류6단위는 소분류에 해당됨<br/>\n ▶ 조건 입력을 하지 않을 경우 물품분류6단위 전체 조회",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/ao/ThngListInfoService/getPrdctClsfcNoUnit6Info",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "prdctClsfcNoBgnNo",
+     "name_ko": "물품분류번호시작번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 6,
+     "sample": "101316",
+     "description": "조회하고자 하는 물품분류6단위 시작번호"
+    },
+    {
+     "name": "prdctClsfcNoEndNo",
+     "name_ko": "물품분류번호종료번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 6,
+     "sample": "101316",
+     "description": "조회하고자 하는 물품분류6단위 종료번호"
+    },
+    {
+     "name": "prdctClsfcNoNm",
+     "name_ko": "품명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 200,
+     "description": "조회하고자 하는 물품분류명으로 Like 검색\r\n예)조약돌"
+    },
+    {
+     "name": "prdctClsfcNoEngNm",
+     "name_ko": "영문품명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 200,
+     "description": "조회하고자 하는 영문품명"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "prdctClsfcNoNm",
+     "name_ko": "품명",
+     "description": "물품에 대한 6단위 물품분류명"
+    },
+    {
+     "name": "prdctClsfcNoEngNm",
+     "name_ko": "영문품명",
+     "description": "물품에 대한 6단위 물품분류 영문명"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "전체 결과 수",
+     "description": "전체 결과 수"
+    },
+    {
+     "name": "prdctClsfcNo",
+     "name_ko": "물품분류번호(6단위)",
+     "description": "6단위 물품 분류번호"
+    },
+    {
+     "name": "prdctClsfcNoNmDscrpt",
+     "name_ko": "품명해설",
+     "description": "물품 분류에 대한 상세설명"
+    },
+    {
+     "name": "useYn",
+     "name_ko": "사용여부",
+     "description": "물품분류번호의 사용여부"
+    },
+    {
+     "name": "chgDate",
+     "name_ko": "변경일자",
+     "description": "물품분류번호에 대한 정보 변경일자  \"YYYY-MM-DD\""
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/ThngListInfoService/getPrdctClsfcNoUnit6Info?prdctClsfcNoBgnNo=101015&prdctClsfcNoEndNo=101016&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  },
+  {
+   "seq": 10,
+   "operation": "getPrdctClsfcNoUnit8Info",
+   "name_ko": "물품분류8단위 내역조회",
+   "description": "물품분류8단위 내역조회의 검색조건(물품분류번호시작번호, 물품분류번호종료번호, 품명,영문품명)을 입력하면 물품분류번호,품명영문품명,품명해설 등이 조회된다<br/>\n\n▶ 조달청 물품분류번호는 대분류(Segment) - 중분류(Family) - 소분류(Class) - 세분류(Commodity) 4단계의 계층구조로 구성되며, 각 단계별 2자리의 코드를 가지고 있는 총 8자리의 번호로 되어 있으며 물품분류8단위는 세분류에 해당됨<br/>\n▶ 조건 입력을 하지 않을 경우 물품분류번호 전체 조회",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/ao/ThngListInfoService/getPrdctClsfcNoUnit8Info",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "prdctClsfcNoBgnNo",
+     "name_ko": "물품분류번호시작번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 8,
+     "sample": "10131601",
+     "description": "조회하고자 하는 물품분류8단위 시작번호"
+    },
+    {
+     "name": "prdctClsfcNoEndNo",
+     "name_ko": "물품분류번호종료번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 8,
+     "sample": "10131702",
+     "description": "조회하고자 하는 물품분류8단위 종료번호"
+    },
+    {
+     "name": "prdctClsfcNoNm",
+     "name_ko": "품명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 200,
+     "description": "조회하고자 하는 물품분류명으로 Like 검색\r\n예)조약돌"
+    },
+    {
+     "name": "prdctClsfcNoEngNm",
+     "name_ko": "영문품명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 200,
+     "description": "조회하고자 하는 영문품명"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "prdctClsfcNoNm",
+     "name_ko": "품명",
+     "description": "물품분류번호 8자리에 해당하는 물품의 한글이름"
+    },
+    {
+     "name": "prdctClsfcNoEngNm",
+     "name_ko": "영문품명",
+     "description": "한글품명에 대한 영문이름"
+    },
+    {
+     "name": "prdctClsfcNo",
+     "name_ko": "물품분류번호",
+     "description": "품명에 대한 분류번호로서 8자리로 표시"
+    },
+    {
+     "name": "prdctClsfcNoNmDscrpt",
+     "name_ko": "품명해설",
+     "description": "물품 분류에 대한 상세설명"
+    },
+    {
+     "name": "useYn",
+     "name_ko": "사용여부",
+     "description": "물품분류번호의 사용여부"
+    },
+    {
+     "name": "chgDate",
+     "name_ko": "변경일자",
+     "description": "물품분류번호에 대한 정보 변경일자  \"YYYY-MM-DD\""
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/ThngListInfoService/getPrdctClsfcNoUnit8Info?prdctClsfcNoBgnNo=10131601&prdctClsfcNoEndNo=10131702&prdctClsfcNoNm=&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  },
+  {
+   "seq": 11,
+   "operation": "getPrdctClsfcNoUnit10Info",
+   "name_ko": "물품분류10단위 내역조회",
+   "description": "물품분류10단위 내역조회의 검색조건(물품분류번호시작번호, 물품분류번호종료번호, 품명, 영문품명)을 입력하면 세부품명번호,세부품명,세부영문품명,세부품명해설,사용여부 등이 조회된다<br/>\n\n▶ 물품분류번호10단위는 세부품명번호로 세분류(Commodity)의 품명보다 세분화가 필요한 품명을 세부품명으로 분류하며, 이에 대응하는 세부품명번호는 물품분류번호 다음에 2자리를 추가하여 10자리 숫자로 이루어짐<br/>\n▶ 조건 입력을 하지 않을 경우 물품분류10단위(세부품명분류) 전체 조회",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/ao/ThngListInfoService/getPrdctClsfcNoUnit10Info",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "dtilPrdctClsfcNoBgnNo",
+     "name_ko": "세부품명번호시작번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 10,
+     "sample": "1013160101",
+     "description": "조회하고자 하는 물품분류10단위 시작번호"
+    },
+    {
+     "name": "dtilPrdctClsfcNoEndNo",
+     "name_ko": "세부품명번호종료번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 10,
+     "sample": "1013160102",
+     "description": "조회하고자 하는 물품분류10단위 종료번호"
+    },
+    {
+     "name": "dtilPrdctClsfcNoNm",
+     "name_ko": "세부품명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 200,
+     "description": "조회하고자 하는 물품분류명으로 Like 검색\r\n예)조약돌"
+    },
+    {
+     "name": "dtilPrdctClsfcNoEngNm",
+     "name_ko": "세부영문품명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 200,
+     "description": "조회하고자 하는 세부영문품명"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "dtilPrdctClsfcNoNm",
+     "name_ko": "세부품명",
+     "description": "세부품명번호 10자리에 대한 한글명"
+    },
+    {
+     "name": "dtilPrdctClsfcNoEngNm",
+     "name_ko": "세부영문품명",
+     "description": "세부품명에 대한 영문명"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "전체 결과 수",
+     "description": "전체 결과 수"
+    },
+    {
+     "name": "dtilPrdctClsfcNo",
+     "name_ko": "세부품명번호",
+     "description": "10단위 물품 분류번호"
+    },
+    {
+     "name": "dtilPrdctClsfcNoNmDscrpt",
+     "name_ko": "세부품명해설",
+     "description": "세부품명에 대한 상세설명"
+    },
+    {
+     "name": "useYn",
+     "name_ko": "사용여부",
+     "description": "물품분류번호의 사용여부"
+    },
+    {
+     "name": "chgDate",
+     "name_ko": "변경일자",
+     "description": "물품분류번호에 대한 정보 변경일자  \"YYYY-MM-DD\""
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/ThngListInfoService/getPrdctClsfcNoUnit10Info?dtilPrdctClsfcNoBgnNo=10&dtilPrdctClsfcNoEndNo=11&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  },
+  {
+   "seq": 12,
+   "operation": "getPrdctClsfcNoChgHstry",
+   "name_ko": "물품분류변경 이력조회",
+   "description": "물품목록분류(물품분류2단위, 4단위, 6단위, 8단위) 변경이력조회의 검색조건(변경기간시작일자,변경기간종료일자,물품분류번호)을 입력하면 물품분류번호,품명, 변경전후물품분류번호,변경전후물품분류번호명, 변경사유내용 등이 조회된다",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/ao/ThngListInfoService/getPrdctClsfcNoChgHstry",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "chgPrdBgnDt",
+     "name_ko": "변경기간시작일자",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 16,
+     "sample": "20160501",
+     "description": "변경일자 범위 (시작일자) \"YYYYMMDD\""
+    },
+    {
+     "name": "chgPrdEndDt",
+     "name_ko": "변경기간종료일자",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 16,
+     "sample": "20160719",
+     "description": "변경일자 범위 (종료일자) \"YYYYMMDD\""
+    },
+    {
+     "name": "prdctClsfcNo",
+     "name_ko": "물품분류번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 8,
+     "sample": "53102503",
+     "description": "조회하고자 하는 물품분류번호 (물품분류번호는 2단위, 4단위, 6단위, 8단위로 입력 가능)"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "prdctClsfcNo",
+     "name_ko": "물품분류번호",
+     "description": "품명에 대한 분류번호로서 8자리로 표시"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "전체 결과 수",
+     "description": "전체 결과 수"
+    },
+    {
+     "name": "chgTyCd",
+     "name_ko": "변경유형코드",
+     "description": "변경유형 타입 신규추가시 \"I\", 변경시 \"U\", 삭제시 \"D\""
+    },
+    {
+     "name": "prdctClsfcNoNm",
+     "name_ko": "품명",
+     "description": "물품분류번호 8자리에 대한 한글명"
+    },
+    {
+     "name": "prdctClsfcNoEngNm",
+     "name_ko": "영문품명",
+     "description": "물품에 대한 분류 영문명"
+    },
+    {
+     "name": "prdctClsfcNoNmDscrpt",
+     "name_ko": "품명해설",
+     "description": "물품 분류에 대한 상세설명"
+    },
+    {
+     "name": "rgstDt",
+     "name_ko": "등록일시",
+     "description": "물품분류번호에 대한 정보 등록일자  \"YYYY-MM-DD HH24:MI\""
+    },
+    {
+     "name": "chgDt",
+     "name_ko": "변경일시",
+     "description": "물품분류번호에 대한 정보 변경일자  \"YYYY-MM-DD HH24:MI\""
+    },
+    {
+     "name": "afchgPrdctClsfcNo",
+     "name_ko": "변경후물품분류번호",
+     "description": "변경 후 물품분류번호"
+    },
+    {
+     "name": "afchgPrdctClsfcNoNm",
+     "name_ko": "변경후물품분류번호명",
+     "description": "변경 후 물품분류명"
+    },
+    {
+     "name": "bfchgPrdctClsfcNo",
+     "name_ko": "변경전물품분류번호",
+     "description": "변경 전 물품분류번호"
+    },
+    {
+     "name": "bfchgPrdctClsfcNoNm",
+     "name_ko": "변경전물품분류번호명",
+     "description": "변경 전 물품분류명"
+    },
+    {
+     "name": "chgRsnCntnts",
+     "name_ko": "변경사유내용",
+     "description": "물품분류번호나 물품분류명이 변경된 사유"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/ThngListInfoService/getPrdctClsfcNoChgHstry?chgPrdBgnDt=20160501&chgPrdEndDt=20160719&prdctClsfcNo=&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  }
+ ]
+}

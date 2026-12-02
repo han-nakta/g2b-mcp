@@ -1,0 +1,188 @@
+{
+ "source": "data.go.kr 참고문서 (조달청 OpenAPI참고자료)",
+ "public_data_pk": "15129470",
+ "file_name": "조달청_OpenAPI참고자료_조달청_물품관리정보서비스_1.0.docx",
+ "revision_history": [
+  {
+   "version": "1.0",
+   "date": "2025",
+   "change_type": "최초 개정",
+   "reason": "최초 개정"
+  }
+ ],
+ "service": {
+  "서비스 정보 / 서비스 ID": "PrdctMngInfoService",
+  "서비스 정보 / 서비스명(국문)": "조달청 물품관리정보서비스",
+  "서비스 정보 / 서비스명(영문)": "PrdctMngInfoService",
+  "서비스 정보 / 서비스 설명": "조달청에서 고시하는 물품에 대한 내용연수 정보(물품분류번호, 품명, 내용연수)를 제공하는 조달청물품관리서비스",
+  "서비스 보안 / 서비스 인증/권한": "[O] 서비스 Key[ ] 인증서 (GPKI)\n[] Basic (ID/PW) [ ] 없음 | [ ]WS-Security",
+  "서비스 보안 / 메시지 레벨 암호화": "[ ] 전자서명 [ ] 암호화 [O] 없음 | [ ]WS-Security",
+  "서비스 보안 / 전송 레벨 암호화": "[ ] SSL [ O] 없음",
+  "적용 기술 수준 / 인터페이스 표준": "[ ] SOAP 1.2\n(RPC-Encoded, Document Literal, Document Literal Wrapped)\n[ O ] REST (GET)\n[ ] RSS 1.0 [ ] RSS 2.0 [ ] Atom 1.0 [ ] 기타",
+  "적용 기술 수준 / 교환 데이터 표준": "[ O ] XML [ O ] JSON [ ] MIME [ ] MTOM",
+  "서비스 URL / 개발환경": "http://apis.data.go.kr/1230000/ao/PrdctMngInfoService",
+  "서비스 URL / 운영환경": "http://apis.data.go.kr/1230000/ao/PrdctMngInfoService",
+  "서비스 WADL / 개발환경": "N/A",
+  "서비스 WADL / 운영환경": "N/A",
+  "서비스 배포 정보 / 서비스 버전": "1.0",
+  "서비스 배포 정보 / 서비스 시작일": "2025-01-06 | 배포 일자 | 2025-01-06",
+  "서비스 배포 정보 / 서비스 이력": "N/A",
+  "메시지 로깅 수준 / 성공": "[O] Header [ ] Body | 실패 | [O] Header [O} Body"
+ },
+ "operation_list": [
+  {
+   "no": "1",
+   "operation": "getPrdctClsfcNoUslfsvc",
+   "name_ko": "물품분류번호별 내용연수조회"
+  }
+ ],
+ "operations": [
+  {
+   "no": "1",
+   "operation": "getPrdctClsfcNoUslfsvc",
+   "name_ko": "물품분류번호별 내용연수조회",
+   "type": "조회(목록)",
+   "description": "조달청에서 고시하는 물품분류번호별 내용연수(service life, 견적된 가능 연수)를 제공하는 오퍼레이션으로 검색조건(물품분류번호시작번호, 물품분류번호종료번호, 품명)을 입력하면 물품분류번호, 품명, 내용년수, 등록일자 등이 조회된다\n▶ 조건 입력을 하지 않을 경우 전체 조회",
+   "max_message_size": "4000bytes",
+   "avg_response_time": "500 ms",
+   "max_tps": "30 tps",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "size": "4",
+     "required": true,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "size": "4",
+     "required": true,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "size": "400",
+     "required": true,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "size": "4",
+     "required": false,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    },
+    {
+     "name": "prdctClsfcNoBgnNo",
+     "name_ko": "물품분류번호시작번호",
+     "size": "8",
+     "required": false,
+     "sample": "27112703",
+     "description": "조회하고자 하는 물품분류번호 시작번호"
+    },
+    {
+     "name": "prdctClsfcNoEndNo",
+     "name_ko": "물품분류번호종료번호",
+     "size": "8",
+     "required": false,
+     "sample": "27112703",
+     "description": "조회하고자 하는 물품분류번호 종료번호"
+    },
+    {
+     "name": "prdctClsfcNoNm",
+     "name_ko": "품명",
+     "size": "200",
+     "required": false,
+     "description": "조회하고자 하는 물품분류명으로 Like 검색\n예)전기시스템"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "size": "2",
+     "required": true,
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "size": "50",
+     "required": true,
+     "description": "결과메세지"
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "size": "4",
+     "required": true,
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "size": "4",
+     "required": true,
+     "description": "페이지 번호"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "전체 결과 수",
+     "size": "4",
+     "required": true,
+     "description": "전체 결과 수"
+    },
+    {
+     "name": "prdctClsfcNo",
+     "name_ko": "물품분류번호",
+     "size": "8",
+     "required": true,
+     "description": "품명에 대한 분류번호로서 8자리로 표시"
+    },
+    {
+     "name": "prdctClsfcNoNm",
+     "name_ko": "품명",
+     "size": "200",
+     "required": true,
+     "description": "물품분류번호 8자리에 해당하는 물품의 한글이름"
+    },
+    {
+     "name": "uslfsvc",
+     "name_ko": "내용연수",
+     "size": "5",
+     "required": true,
+     "description": "물품정보에 대한 내용 연수"
+    },
+    {
+     "name": "rgstDate",
+     "name_ko": "등록일자",
+     "size": "10",
+     "required": true,
+     "description": "물품정보 사용 시작일자 'YYYY-MM-DD'"
+    },
+    {
+     "name": "endDate",
+     "name_ko": "종료일자",
+     "size": "10",
+     "required": true,
+     "description": "물품정보 사용 종료일자 'YYYY-MM-DD'"
+    },
+    {
+     "name": "chgRsn",
+     "name_ko": "변경사유",
+     "size": "4000",
+     "required": false,
+     "description": "물품목록정보에 대한 변경사유"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/PrdctMngInfoService/getPrdctClsfcNoUslfsvc?prdctClsfcNoBgnNo=27112703&prdctClsfcNoEndNo=27112703&pageNo=1&numOfRows=10&ServiceKey=인증키"
+  }
+ ]
+}

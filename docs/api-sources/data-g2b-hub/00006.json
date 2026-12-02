@@ -1,0 +1,338 @@
+{
+ "source": "data.g2b.go.kr 조달데이터허브 > 데이터이용안내 > 오픈API 목록/상세",
+ "source_url": "https://data.g2b.go.kr/",
+ "oapi_srvc_no": "00006",
+ "service": {
+  "name": "나라장터 업종 및 근거법규서비스(IndstrytyBaseLawrgltInfoService)",
+  "name_en": "IndstrytyBaseLawrgltInfoService",
+  "formats": "XML,JSON",
+  "service_type": "REST",
+  "registered": "20161026",
+  "updated": "20240805",
+  "approval": {
+   "development": "자동승인",
+   "production": "자동승인"
+  },
+  "business_area": "기타",
+  "stage": "이행",
+  "description": "나라장터 업종 및 근거법규를 조회한다.\n법제처가 분류하고 있는 법 분야에 따라 업종이 분류되어 있으며 법 분야별로 업종을 코드화하여 제공\n법령의 제정?개정?폐지 등으로 업종이 추가/수정/삭제될 경우 조회시점에 유효한 업종 정보만 제공",
+  "reference_docs": [
+   {
+    "file_name": "조달청_OpenAPI참고자료_나라장터_업종및근거법규서비스_1.1.docx",
+    "uploaded": "2026/10/23 15:35:48"
+   }
+  ]
+ },
+ "messages": [
+  {
+   "code": "01",
+   "name": "Application Error",
+   "category": "제공자시스템에러",
+   "description": "제공기관 서비스 제공 상태가 원할하지 않습니다.",
+   "action": "서비스 제공기관의 관리자에게 문의하시기 바랍니다."
+  },
+  {
+   "code": "02",
+   "name": "DB Error",
+   "category": "제공자시스템에러",
+   "description": "제공기관 서비스 제공 상태가 원할하지 않습니다.",
+   "action": "서비스 제공기관의 관리자에게 문의하시기 바랍니다."
+  },
+  {
+   "code": "03",
+   "name": "No Data",
+   "category": "제공자시스템에러",
+   "description": "데이터없음 에러",
+   "action": ""
+  },
+  {
+   "code": "04",
+   "name": "HTTP Error",
+   "category": "제공자시스템에러",
+   "description": "제공기관 서비스 제공 상태가 원할하지 않습니다.",
+   "action": "서비스 제공기관의 관리자에게 문의하시기 바랍니다."
+  },
+  {
+   "code": "05",
+   "name": "service time out",
+   "category": "제공자시스템에러",
+   "description": "제공기관 서비스 제공 상태가 원할하지 않습니다.",
+   "action": "서비스 제공기관의 관리자에게 문의하시기 바랍니다."
+  },
+  {
+   "code": "06",
+   "name": "날짜Format 에러",
+   "category": "제공자시스템에러",
+   "description": "날짜 Default, Format Error",
+   "action": "날짜형식을 확인 하시기 바랍니다."
+  },
+  {
+   "code": "07",
+   "name": "입력범위값 초과 에러",
+   "category": "제공자시스템에러",
+   "description": "요청하신 OpenAPI의 파라미터 입력값 범위가 초과 되었습니다.",
+   "action": "기술문서를 다시 한번 확인하여 주시기 바랍니다."
+  },
+  {
+   "code": "08",
+   "name": "필수값 입력 에러",
+   "category": "제공자시스템에러",
+   "description": "요청하신 OpenAPI의 필수 파라미터가 누락되었습니다.",
+   "action": "기술문서를 다시 한번 확인하여 주시기 바랍니다."
+  },
+  {
+   "code": "10",
+   "name": "잘못된 요청 파라메터 에러",
+   "category": "요청메세지에러",
+   "description": "OpenAPI 요청시 ServiceKey 파라미터가 없음",
+   "action": "OpenAPI 요청 URL을 확인하시기 바랍니다."
+  },
+  {
+   "code": "11",
+   "name": "필수요청 파라메터가 없음",
+   "category": "요청메세지에러",
+   "description": "요청하신 OpenAPI의 필수 파라미터가 누락되었습니다.",
+   "action": "기술문서를 다시 한번 확인하시어 주시기 바랍니다."
+  },
+  {
+   "code": "12",
+   "name": "해당 오픈API서비스가 없거나 폐기됨",
+   "category": "요청메세지에러",
+   "description": "OpenAPI 호출시 URL이 잘못됨",
+   "action": "제공기관 관리자에게 폐기된 서비스인지 확인바랍니다.\n폐기된 서비스가 아니면 개발가이드에서 OpenAPI요청 URL을 다시 확인하시기 바랍니다."
+  },
+  {
+   "code": "20",
+   "name": "서비스 접근거부",
+   "category": "서비스정책위반에러",
+   "description": "활용승인이 되지 않은 OpenAPI호출",
+   "action": "OpenAPI활용신청정보의 승인상태를 확인하시기 바랍니다."
+  },
+  {
+   "code": "21",
+   "name": "일시적으로 사용할 수 없는 서비스 키",
+   "category": "서비스정책위반에러",
+   "description": "일시적으로 사용할 수 없는 서비스 키",
+   "action": "일시적으로 사용할 수 없는 서비스 키"
+  },
+  {
+   "code": "22",
+   "name": "서비스 요청제한횟수 초과에러(일별 요청한도 등)",
+   "category": "서비스정책위반에러",
+   "description": "일일 활용건수가 초과함(활용건수 증가 필요)",
+   "action": "OpenAPI활용신청정보의 서비스 상세기능별 일일 트래픽량을 확인하시기 바랍니다."
+  },
+  {
+   "code": "30",
+   "name": "등록되지 않는 서비스 키",
+   "category": "유효하지않은서비스키",
+   "description": "잘못된 서비스키를 사용하였거나 서비스키를 URL인코딩하지 않음",
+   "action": "OpenAPI활용신청정보의 발급받은 서비스키를 다시 확인하시기 바랍니다."
+  },
+  {
+   "code": "31",
+   "name": "기한만료된 서비스 키",
+   "category": "유효하지않은서비스키",
+   "description": "OpenAPI 사용기간이 만료됨",
+   "action": "OpenAPI 활용신청정보의 활용기간을 확인합니다."
+  },
+  {
+   "code": "32",
+   "name": "등록되지 않은 IP주소",
+   "category": "유효하지않은서비스키",
+   "description": "활용신청한 서버의 IP와 실제 OpenAPI호출한 서버가 다를 경우",
+   "action": "OpenAPI 활용신청정보의 등록된 도메인명이나 IP주소를 다시 확인합니다."
+  }
+ ],
+ "operation_count": 1,
+ "operations": [
+  {
+   "seq": 1,
+   "operation": "getIndstrytyBaseLawrgltInfoList",
+   "name_ko": "업종 및 근거법규 정보 조회",
+   "description": "업종 및 근거법규 정보 목록을 조회할 수 있다.<br/>\n- 조건 입력을 하지 않을 경우 전체 조회",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/ao/IndstrytyBaseLawrgltInfoService/getIndstrytyBaseLawrgltInfoList",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "indstrytyClsfcCd",
+     "name_ko": "업종분류코드",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 23,
+     "sample": "41",
+     "description": "검색하고자하는 업종을 분류하는 코드"
+    },
+    {
+     "name": "indstrytyNm",
+     "name_ko": "업종명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 200,
+     "description": "검색하고자하는 업종에 대한 분류 명"
+    },
+    {
+     "name": "indstrytyCd",
+     "name_ko": "업종코드",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "4161",
+     "description": "검색하고자하는 업종을 분류하는 코드(코드값)"
+    },
+    {
+     "name": "inqryBgnDt",
+     "name_ko": "조회시작일시",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 12,
+     "sample": "201801010000",
+     "description": "검색하고자하는 업종등록일 기준 조회시작일시"
+    },
+    {
+     "name": "inqryEndDt",
+     "name_ko": "조회종료일시",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 12,
+     "sample": "201807312359",
+     "description": "검색하고자하는 업종등록일 기준 조회종료일시"
+    },
+    {
+     "name": "indstrytyUseYn",
+     "name_ko": "업종사용여부",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 1,
+     "sample": "Y",
+     "description": "업종사용여부, 값이 없을 경우 전체 조회"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "indstrytyClsfcCd",
+     "name_ko": "업종분류코드",
+     "description": "분류코드는 법제처의 「법분야」에 따라 업종 분류(단,분류코드 =\"99\" : 근거법령 및 관련규정이 없는 임의로 부여한 업종)"
+    },
+    {
+     "name": "indstrytyNm",
+     "name_ko": "업종명",
+     "description": "업종에 대한 명"
+    },
+    {
+     "name": "indstrytyCd",
+     "name_ko": "업종코드",
+     "description": "업종코드: 국가종합전자조달시스템(나라장터) 입찰참가자격등록규정에 따라 조달청이 업종DB분류체계에 의하여 법령분야별로 업종을 분류한 4자리 숫자 코드"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "전체 결과 수",
+     "description": "전체 결과 수"
+    },
+    {
+     "name": "indstrytyClsfcNm",
+     "name_ko": "업종분류명",
+     "description": "업종에 대한 분류 명"
+    },
+    {
+     "name": "baseLawordNm",
+     "name_ko": "근거법령명",
+     "description": "근거법령"
+    },
+    {
+     "name": "baseLawordArtclClauseNm",
+     "name_ko": "근거법령조항명",
+     "description": "근거법령"
+    },
+    {
+     "name": "baseLawordUrl",
+     "name_ko": "근거법령URL",
+     "description": "관련법령PDF 파일 URL링크"
+    },
+    {
+     "name": "rltnRgltCntnts",
+     "name_ko": "관련규정내용",
+     "description": "관련 규정 내용"
+    },
+    {
+     "name": "inclsnLcns",
+     "name_ko": "포함면허",
+     "description": "\"업종의 제한업종과 허용업종에 관한 서브데이터셋\r\n[순번^제한업종코드^제한업종명^허용업종코드^허용업종명]\""
+    },
+    {
+     "name": "indstrytyUseYn",
+     "name_ko": "업종사용여부",
+     "description": "업종사용여부"
+    },
+    {
+     "name": "indstrytyRgstDt",
+     "name_ko": "업종등록일시",
+     "description": "업종의 등록일시 YYYY-MM-DD HH:MM"
+    },
+    {
+     "name": "indstrytyChgDt",
+     "name_ko": "업종변경일시",
+     "description": "업종의 변경일시 YYYY-MM-DD HH:MM"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/IndstrytyBaseLawrgltInfoService/getIndstrytyBaseLawrgltInfoList02?indstrytyClsfcCd=49&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  }
+ ]
+}

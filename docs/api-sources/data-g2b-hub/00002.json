@@ -1,0 +1,2412 @@
+{
+ "source": "data.g2b.go.kr 조달데이터허브 > 데이터이용안내 > 오픈API 목록/상세",
+ "source_url": "https://data.g2b.go.kr/",
+ "oapi_srvc_no": "00002",
+ "service": {
+  "name": "나라장터 가격정보현황서비스(PriceInfoService)",
+  "name_en": "PriceInfoService",
+  "formats": "XML,JSON",
+  "service_type": "REST",
+  "registered": "20161026",
+  "updated": "20240612",
+  "approval": {
+   "development": "자동승인",
+   "production": "자동승인"
+  },
+  "business_area": "기타",
+  "stage": "이행",
+  "description": "조달청에서 조사된 또는 계약된 조경수목 가격정보, 시설공통자재(토목, 건축, 기계설비, 전기, 정보통신) 가격정보 및, 토목, 건축, 기계설비 분야 시장시공가격 정보를 제공하는 서비스",
+  "reference_docs": []
+ },
+ "messages": [
+  {
+   "code": "01",
+   "name": "Application Error",
+   "category": "제공자시스템에러",
+   "description": "제공기관 서비스 제공 상태가 원할하지 않습니다.",
+   "action": "서비스 제공기관의 관리자에게 문의하시기 바랍니다."
+  },
+  {
+   "code": "02",
+   "name": "DB Error",
+   "category": "제공자시스템에러",
+   "description": "제공기관 서비스 제공 상태가 원할하지 않습니다.",
+   "action": "서비스 제공기관의 관리자에게 문의하시기 바랍니다."
+  },
+  {
+   "code": "03",
+   "name": "No Data",
+   "category": "제공자시스템에러",
+   "description": "데이터없음 에러",
+   "action": ""
+  },
+  {
+   "code": "04",
+   "name": "HTTP Error",
+   "category": "제공자시스템에러",
+   "description": "제공기관 서비스 제공 상태가 원할하지 않습니다.",
+   "action": "서비스 제공기관의 관리자에게 문의하시기 바랍니다."
+  },
+  {
+   "code": "05",
+   "name": "service time out",
+   "category": "제공자시스템에러",
+   "description": "제공기관 서비스 제공 상태가 원할하지 않습니다.",
+   "action": "서비스 제공기관의 관리자에게 문의하시기 바랍니다."
+  },
+  {
+   "code": "06",
+   "name": "날짜Format 에러",
+   "category": "제공자시스템에러",
+   "description": "날짜 Default, Format Error",
+   "action": "날짜형식을 확인 하시기 바랍니다."
+  },
+  {
+   "code": "07",
+   "name": "입력범위값 초과 에러",
+   "category": "제공자시스템에러",
+   "description": "요청하신 OpenAPI의 파라미터 입력값 범위가 초과 되었습니다.",
+   "action": "기술문서를 다시 한번 확인하여 주시기 바랍니다."
+  },
+  {
+   "code": "08",
+   "name": "필수값 입력 에러",
+   "category": "제공자시스템에러",
+   "description": "요청하신 OpenAPI의 필수 파라미터가 누락되었습니다.",
+   "action": "기술문서를 다시 한번 확인하여 주시기 바랍니다."
+  },
+  {
+   "code": "10",
+   "name": "잘못된 요청 파라메터 에러",
+   "category": "요청메세지에러",
+   "description": "OpenAPI 요청시 ServiceKey 파라미터가 없음",
+   "action": "OpenAPI 요청 URL을 확인하시기 바랍니다."
+  },
+  {
+   "code": "11",
+   "name": "필수요청 파라메터가 없음",
+   "category": "요청메세지에러",
+   "description": "요청하신 OpenAPI의 필수 파라미터가 누락되었습니다.",
+   "action": "기술문서를 다시 한번 확인하시어 주시기 바랍니다."
+  },
+  {
+   "code": "12",
+   "name": "해당 오픈API서비스가 없거나 폐기됨",
+   "category": "요청메세지에러",
+   "description": "OpenAPI 호출시 URL이 잘못됨",
+   "action": "제공기관 관리자에게 폐기된 서비스인지 확인바랍니다.\n폐기된 서비스가 아니면 개발가이드에서 OpenAPI요청 URL을 다시 확인하시기 바랍니다."
+  },
+  {
+   "code": "20",
+   "name": "서비스 접근거부",
+   "category": "서비스정책위반에러",
+   "description": "활용승인이 되지 않은 OpenAPI호출",
+   "action": "OpenAPI활용신청정보의 승인상태를 확인하시기 바랍니다."
+  },
+  {
+   "code": "21",
+   "name": "일시적으로 사용할 수 없는 서비스 키",
+   "category": "서비스정책위반에러",
+   "description": "일시적으로 사용할 수 없는 서비스 키",
+   "action": "일시적으로 사용할 수 없는 서비스 키"
+  },
+  {
+   "code": "22",
+   "name": "서비스 요청제한횟수 초과에러(일별 요청한도 등)",
+   "category": "서비스정책위반에러",
+   "description": "일일 활용건수가 초과함(활용건수 증가 필요)",
+   "action": "OpenAPI활용신청정보의 서비스 상세기능별 일일 트래픽량을 확인하시기 바랍니다."
+  },
+  {
+   "code": "30",
+   "name": "등록되지 않는 서비스 키",
+   "category": "유효하지않은서비스키",
+   "description": "잘못된 서비스키를 사용하였거나 서비스키를 URL인코딩하지 않음",
+   "action": "OpenAPI활용신청정보의 발급받은 서비스키를 다시 확인하시기 바랍니다."
+  },
+  {
+   "code": "31",
+   "name": "기한만료된 서비스 키",
+   "category": "유효하지않은서비스키",
+   "description": "OpenAPI 사용기간이 만료됨",
+   "action": "OpenAPI 활용신청정보의 활용기간을 확인합니다."
+  },
+  {
+   "code": "32",
+   "name": "등록되지 않은 IP주소",
+   "category": "유효하지않은서비스키",
+   "description": "활용신청한 서버의 IP와 실제 OpenAPI호출한 서버가 다를 경우",
+   "action": "OpenAPI 활용신청정보의 등록된 도메인명이나 IP주소를 다시 확인합니다."
+  }
+ ],
+ "operation_count": 11,
+ "operations": [
+  {
+   "seq": 2,
+   "operation": "getPriceInfoListFcltyCmmnMtrilEngrk",
+   "name_ko": "시설공통자재(토목) 가격정보",
+   "description": "시설공통자재(토목) 가격정보의 검색조건(물품분류번호,품명,물품식별번호,규격명)을 입력하면 물품분류번호,관련부서정보,관련계약정보,가격 등 조회.",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/ao/PriceInfoService/getPriceInfoListFcltyCmmnMtrilEngrk",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "prdctClsfcNo",
+     "name_ko": "물품분류번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 8,
+     "sample": "30199997",
+     "description": "품명에 대한 분류번호로서 8자리로 표시"
+    },
+    {
+     "name": "prdctClsfcNoNm",
+     "name_ko": "품명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 100,
+     "description": "물품분류번호 8자리에 대한 한글명"
+    },
+    {
+     "name": "prdctIdntNo",
+     "name_ko": "물품식별번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 8,
+     "sample": "22146252",
+     "description": "품목에 대한 고유번호로서 8자리로 표시"
+    },
+    {
+     "name": "krnPrdctNm",
+     "name_ko": "규격명(한글품목명)",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 200,
+     "description": "세부품명, 제조업체명, 제작국/모델명, 특성값 등 기본적인 규격사항 등이 기록된 품목의 명칭"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "prdctClsfcNo",
+     "name_ko": "물품분류번호",
+     "description": "품명에 대한 분류번호로서 8자리로 표시"
+    },
+    {
+     "name": "prdctClsfcNoNm",
+     "name_ko": "품명",
+     "description": "물품분류번호 8자리에 대한 한글명"
+    },
+    {
+     "name": "prdctIdntNo",
+     "name_ko": "물품식별번호",
+     "description": "품목에 대한 고유번호로서 8자리로 표시"
+    },
+    {
+     "name": "krnPrdctNm",
+     "name_ko": "규격명(한글품목명)",
+     "description": "세부품명, 제조업체명, 제작국/모델명, 특성값 등 기본적인 규격사항 등이 기록된 품목의 명칭"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "전체 결과 수",
+     "description": "전체 결과 수"
+    },
+    {
+     "name": "prceNticeNo",
+     "name_ko": "가격게시번호",
+     "description": "시설공통자재(토목)의 가격게시번호"
+    },
+    {
+     "name": "nticeDt",
+     "name_ko": "게시일시",
+     "description": "게시일시 \"YYYY-MM-DD HH24:MI\""
+    },
+    {
+     "name": "bsnsDivCd",
+     "name_ko": "업무구분코드",
+     "description": "시설공통자재(토목)의 업무구분코드"
+    },
+    {
+     "name": "bsnsDivNm",
+     "name_ko": "업무구분명",
+     "description": "시설공통자재(토목)의 업무구분명"
+    },
+    {
+     "name": "invstDeptNm",
+     "name_ko": "조사부서명",
+     "description": "시설공통자재(토목)의 조사부서명"
+    },
+    {
+     "name": "invstDeptTelNo",
+     "name_ko": "조사부서전화번호",
+     "description": "시설공통자재(토목)의 조사부서전화번호"
+    },
+    {
+     "name": "invstOfclNm",
+     "name_ko": "조사담당자명",
+     "description": "시설공통자재(토목)의 조사담당자명"
+    },
+    {
+     "name": "unit",
+     "name_ko": "단위",
+     "description": "시설공통자재(토목)의 단위"
+    },
+    {
+     "name": "prce",
+     "name_ko": "가격",
+     "description": "시설공통자재(토목)의 가격(원화,단위:원)"
+    },
+    {
+     "name": "splyJrsdctRgnNm",
+     "name_ko": "공급관할지역명",
+     "description": "시설공통자재(토목)의 공급관할지역명"
+    },
+    {
+     "name": "etcCntnts",
+     "name_ko": "기타내용",
+     "description": "시설공통자재(토목)의 기타내용"
+    },
+    {
+     "name": "mtrlcst",
+     "name_ko": "재료비",
+     "description": "시설공통자재(토목)의 재료비(원화,단위:원)"
+    },
+    {
+     "name": "lbrcst",
+     "name_ko": "노무비",
+     "description": "시설공통자재(토목)의 노무비(원화,단위:원)"
+    },
+    {
+     "name": "gnrlexpns",
+     "name_ko": "경비",
+     "description": "시설공통자재(토목)의 경비(원화,단위:원)"
+    },
+    {
+     "name": "vatYnNm",
+     "name_ko": "부가가치세여부명",
+     "description": "시설공통자재(토목)의 부가가치세여부명"
+    },
+    {
+     "name": "prceDiv",
+     "name_ko": "가격구분",
+     "description": "시설공통자재(토목)의 가격구분"
+    },
+    {
+     "name": "dlvryCndtnNm",
+     "name_ko": "인도조건명",
+     "description": "시설공통자재(토목)의 인도조건명"
+    },
+    {
+     "name": "distbStep",
+     "name_ko": "유통단계",
+     "description": "시설공통자재(토목)의 유통단계"
+    },
+    {
+     "name": "payCndtn",
+     "name_ko": "결제조건",
+     "description": "시설공통자재(토목)의 결제조건"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/PriceInfoService/getPriceInfoListFcltyCmmnMtrilEngrk?prdctClsfcNo=30199997&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  },
+  {
+   "seq": 3,
+   "operation": "getPriceInfoListFcltyCmmnMtrilBildng",
+   "name_ko": "시설공통자재(건축) 가격정보",
+   "description": "시설공통자재(건축) 가격정보의 검색조건(물품분류번호,품명,물품식별번호,규격명)을 입력하면 물품분류번호,관련부서정보,관련계약정보,가격 등 조회",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/ao/PriceInfoService/getPriceInfoListFcltyCmmnMtrilBildng",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "prdctClsfcNo",
+     "name_ko": "물품분류번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 8,
+     "sample": "30103698",
+     "description": "품명에 대한 분류번호로서 8자리로 표시"
+    },
+    {
+     "name": "prdctClsfcNoNm",
+     "name_ko": "품명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 100,
+     "description": "물품분류번호 8자리에 대한 한글명"
+    },
+    {
+     "name": "prdctIdntNo",
+     "name_ko": "물품식별번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 8,
+     "sample": "20141038",
+     "description": "품목에 대한 고유번호로서 8자리로 표시"
+    },
+    {
+     "name": "krnPrdctNm",
+     "name_ko": "규격명(한글품목명)",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 200,
+     "description": "세부품명, 제조업체명, 제작국/모델명, 특성값 등 기본적인 규격사항 등이 기록된 품목의 명칭"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "prdctClsfcNo",
+     "name_ko": "물품분류번호",
+     "description": "품명에 대한 분류번호로서 8자리로 표시"
+    },
+    {
+     "name": "prdctClsfcNoNm",
+     "name_ko": "품명",
+     "description": "물품분류번호 8자리에 대한 한글명"
+    },
+    {
+     "name": "prdctIdntNo",
+     "name_ko": "물품식별번호",
+     "description": "품목에 대한 고유번호로서 8자리로 표시"
+    },
+    {
+     "name": "krnPrdctNm",
+     "name_ko": "규격명(한글품목명)",
+     "description": "세부품명, 제조업체명, 제작국/모델명, 특성값 등 기본적인 규격사항 등이 기록된 품목의 명칭"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "전체 결과 수",
+     "description": "전체 결과 수"
+    },
+    {
+     "name": "prceNticeNo",
+     "name_ko": "가격게시번호",
+     "description": "시설공통자재(건축)의 가격게시번호"
+    },
+    {
+     "name": "nticeDt",
+     "name_ko": "게시일시",
+     "description": "게시일시 \"YYYY-MM-DD HH24:MI\""
+    },
+    {
+     "name": "bsnsDivCd",
+     "name_ko": "업무구분코드",
+     "description": "시설공통자재(건축)의 업무구분코드"
+    },
+    {
+     "name": "bsnsDivNm",
+     "name_ko": "업무구분명",
+     "description": "시설공통자재(건축)의 업무구분명"
+    },
+    {
+     "name": "invstDeptNm",
+     "name_ko": "조사부서명",
+     "description": "시설공통자재(건축)의 조사부서명"
+    },
+    {
+     "name": "invstDeptTelNo",
+     "name_ko": "조사부서전화번호",
+     "description": "시설공통자재(건축)의 조사부서전화번호"
+    },
+    {
+     "name": "invstOfclNm",
+     "name_ko": "조사담당자명",
+     "description": "시설공통자재(건축)의 조사담당자명"
+    },
+    {
+     "name": "unit",
+     "name_ko": "단위",
+     "description": "시설공통자재(건축)의 단위"
+    },
+    {
+     "name": "prce",
+     "name_ko": "가격",
+     "description": "시설공통자재(건축)의 가격(원화,단위:원)"
+    },
+    {
+     "name": "splyJrsdctRgnNm",
+     "name_ko": "공급관할지역명",
+     "description": "시설공통자재(건축)의 공급관할지역명"
+    },
+    {
+     "name": "etcCntnts",
+     "name_ko": "기타내용",
+     "description": "시설공통자재(건축)의 기타내용"
+    },
+    {
+     "name": "mtrlcst",
+     "name_ko": "재료비",
+     "description": "시설공통자재(건축)의 재료비(원화,단위:원)"
+    },
+    {
+     "name": "lbrcst",
+     "name_ko": "노무비",
+     "description": "시설공통자재(건축)의 노무비(원화,단위:원)"
+    },
+    {
+     "name": "gnrlexpns",
+     "name_ko": "경비",
+     "description": "시설공통자재(건축)의 경비(원화,단위:원)"
+    },
+    {
+     "name": "vatYnNm",
+     "name_ko": "부가가치세여부명",
+     "description": "시설공통자재(건축)의 부가가치세여부명"
+    },
+    {
+     "name": "prceDiv",
+     "name_ko": "가격구분",
+     "description": "시설공통자재(건축)의 가격구분"
+    },
+    {
+     "name": "dlvryCndtnNm",
+     "name_ko": "인도조건명",
+     "description": "시설공통자재(건축)의 인도조건명"
+    },
+    {
+     "name": "distbStep",
+     "name_ko": "유통단계",
+     "description": "시설공통자재(건축)의 유통단계"
+    },
+    {
+     "name": "payCndtn",
+     "name_ko": "결제조건",
+     "description": "시설공통자재(건축)의 결제조건"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/PriceInfoService/getPriceInfoListFcltyCmmnMtrilBildng?prdctClsfcNo=30103698&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  },
+  {
+   "seq": 4,
+   "operation": "getPriceInfoListFcltyCmmnMtrilMchnEqp",
+   "name_ko": "시설공통자재(기계설비) 가격정보",
+   "description": "시설공통자재(기계설비) 가격정보의 검색조건(물품분류번호,품명,물품식별번호,규격명)을 입력하면 물품분류번호,관련부서정보,관련계약정보,가격 등 조회",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/ao/PriceInfoService/getPriceInfoListFcltyCmmnMtrilMchnEqp",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "prdctClsfcNo",
+     "name_ko": "물품분류번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 8,
+     "sample": "46191601",
+     "description": "품명에 대한 분류번호로서 8자리로 표시"
+    },
+    {
+     "name": "prdctClsfcNoNm",
+     "name_ko": "품명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 100,
+     "description": "물품분류번호 8자리에 대한 한글명"
+    },
+    {
+     "name": "prdctIdntNo",
+     "name_ko": "물품식별번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 8,
+     "sample": "20096944",
+     "description": "품목에 대한 고유번호로서 8자리로 표시"
+    },
+    {
+     "name": "krnPrdctNm",
+     "name_ko": "규격명(한글품목명)",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 200,
+     "description": "세부품명, 제조업체명, 제작국/모델명, 특성값 등 기본적인 규격사항 등이 기록된 품목의 명칭"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "prdctClsfcNo",
+     "name_ko": "물품분류번호",
+     "description": "품명에 대한 분류번호로서 8자리로 표시"
+    },
+    {
+     "name": "prdctClsfcNoNm",
+     "name_ko": "품명",
+     "description": "물품분류번호 8자리에 대한 한글명"
+    },
+    {
+     "name": "prdctIdntNo",
+     "name_ko": "물품식별번호",
+     "description": "품목에 대한 고유번호로서 8자리로 표시"
+    },
+    {
+     "name": "krnPrdctNm",
+     "name_ko": "규격명(한글품목명)",
+     "description": "세부품명, 제조업체명, 제작국/모델명, 특성값 등 기본적인 규격사항 등이 기록된 품목의 명칭"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "전체 결과 수",
+     "description": "전체 결과 수"
+    },
+    {
+     "name": "prceNticeNo",
+     "name_ko": "가격게시번호",
+     "description": "시설공통자재(기계설비)의 가격게시번호"
+    },
+    {
+     "name": "nticeDt",
+     "name_ko": "게시일시",
+     "description": "게시일시 \"YYYY-MM-DD HH24:MI\""
+    },
+    {
+     "name": "bsnsDivCd",
+     "name_ko": "업무구분코드",
+     "description": "시설공통자재(기계설비)의 업무구분코드"
+    },
+    {
+     "name": "bsnsDivNm",
+     "name_ko": "업무구분명",
+     "description": "시설공통자재(기계설비)의 업무구분명"
+    },
+    {
+     "name": "invstDeptNm",
+     "name_ko": "조사부서명",
+     "description": "시설공통자재(기계설비)의 조사부서명"
+    },
+    {
+     "name": "invstDeptTelNo",
+     "name_ko": "조사부서전화번호",
+     "description": "시설공통자재(기계설비)의 조사부서전화번호"
+    },
+    {
+     "name": "invstOfclNm",
+     "name_ko": "조사담당자명",
+     "description": "시설공통자재(기계설비)의 조사담당자명"
+    },
+    {
+     "name": "unit",
+     "name_ko": "단위",
+     "description": "시설공통자재(기계설비)의 단위"
+    },
+    {
+     "name": "prce",
+     "name_ko": "가격",
+     "description": "시설공통자재(기계설비)의 가격(원화,단위:원)"
+    },
+    {
+     "name": "splyJrsdctRgnNm",
+     "name_ko": "공급관할지역명",
+     "description": "시설공통자재(기계설비)의 공급관할지역명"
+    },
+    {
+     "name": "etcCntnts",
+     "name_ko": "기타내용",
+     "description": "시설공통자재(기계설비)의 기타내용"
+    },
+    {
+     "name": "mtrlcst",
+     "name_ko": "재료비",
+     "description": "시설공통자재(기계설비)의 재료비(원화,단위:원)"
+    },
+    {
+     "name": "lbrcst",
+     "name_ko": "노무비",
+     "description": "시설공통자재(기계설비)의 노무비(원화,단위:원)"
+    },
+    {
+     "name": "gnrlexpns",
+     "name_ko": "경비",
+     "description": "시설공통자재(기계설비)의 경비(원화,단위:원)"
+    },
+    {
+     "name": "vatYnNm",
+     "name_ko": "부가가치세여부명",
+     "description": "시설공통자재(기계설비)의 부가가치세여부명"
+    },
+    {
+     "name": "prceDiv",
+     "name_ko": "가격구분",
+     "description": "시설공통자재(기계설비)의 가격구분"
+    },
+    {
+     "name": "dlvryCndtnNm",
+     "name_ko": "인도조건명",
+     "description": "시설공통자재(기계설비)의 인도조건명"
+    },
+    {
+     "name": "distbStep",
+     "name_ko": "유통단계",
+     "description": "시설공통자재(기계설비)의 유통단계"
+    },
+    {
+     "name": "payCndtn",
+     "name_ko": "결제조건",
+     "description": "시설공통자재(기계설비)의 결제조건"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/PriceInfoService/getPriceInfoListFcltyCmmnMtrilMchnEqp?prdctClsfcNo=46191601&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  },
+  {
+   "seq": 5,
+   "operation": "getPriceInfoListFcltyCmmnMtrilElctyIrmc",
+   "name_ko": "시설공통자재(전기, 정보통신) 가격정보",
+   "description": "시설공통자재(전기,정보통신) 가격정보의 검색조건(물품분류번호,품명,물품식별번호,규격명)을 입력하면 물품분류번호,관련부서정보,관련계약정보,가격 등 조회",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/ao/PriceInfoService/getPriceInfoListFcltyCmmnMtrilElctyIrmc",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "prdctClsfcNo",
+     "name_ko": "물품분류번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 8,
+     "sample": "39131708",
+     "description": "품명에 대한 분류번호로서 8자리로 표시"
+    },
+    {
+     "name": "prdctClsfcNoNm",
+     "name_ko": "품명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 100,
+     "description": "물품분류번호 8자리에 대한 한글명"
+    },
+    {
+     "name": "prdctIdntNo",
+     "name_ko": "물품식별번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 8,
+     "sample": "20174931",
+     "description": "품목에 대한 고유번호로서 8자리로 표시"
+    },
+    {
+     "name": "krnPrdctNm",
+     "name_ko": "규격명(한글품목명)",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 200,
+     "description": "세부품명, 제조업체명, 제작국/모델명, 특성값 등 기본적인 규격사항 등이 기록된 품목의 명칭"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "prdctClsfcNo",
+     "name_ko": "물품분류번호",
+     "description": "품명에 대한 분류번호로서 8자리로 표시"
+    },
+    {
+     "name": "prdctClsfcNoNm",
+     "name_ko": "품명",
+     "description": "물품분류번호 8자리에 대한 한글명"
+    },
+    {
+     "name": "prdctIdntNo",
+     "name_ko": "물품식별번호",
+     "description": "품목에 대한 고유번호로서 8자리로 표시"
+    },
+    {
+     "name": "krnPrdctNm",
+     "name_ko": "규격명(한글품목명)",
+     "description": "세부품명, 제조업체명, 제작국/모델명, 특성값 등 기본적인 규격사항 등이 기록된 품목의 명칭"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "전체 결과 수",
+     "description": "전체 결과 수"
+    },
+    {
+     "name": "prceNticeNo",
+     "name_ko": "가격게시번호",
+     "description": "시설공통자재(전기,정보통신)의 가격게시번호"
+    },
+    {
+     "name": "nticeDt",
+     "name_ko": "게시일시",
+     "description": "게시일시 \"YYYY-MM-DD HH24:MI\""
+    },
+    {
+     "name": "bsnsDivCd",
+     "name_ko": "업무구분코드",
+     "description": "시설공통자재(전기,정보통신)의 업무구분코드"
+    },
+    {
+     "name": "bsnsDivNm",
+     "name_ko": "업무구분명",
+     "description": "시설공통자재(전기,정보통신)의 업무구분명"
+    },
+    {
+     "name": "invstDeptNm",
+     "name_ko": "조사부서명",
+     "description": "시설공통자재(전기,정보통신)의 조사부서명"
+    },
+    {
+     "name": "invstDeptTelNo",
+     "name_ko": "조사부서전화번호",
+     "description": "시설공통자재(전기,정보통신)의 조사부서전화번호"
+    },
+    {
+     "name": "invstOfclNm",
+     "name_ko": "조사담당자명",
+     "description": "시설공통자재(전기,정보통신)의 조사담당자명"
+    },
+    {
+     "name": "unit",
+     "name_ko": "단위",
+     "description": "시설공통자재(전기,정보통신)의 단위"
+    },
+    {
+     "name": "prce",
+     "name_ko": "가격",
+     "description": "시설공통자재(전기,정보통신)의 가격(원화,단위:원)"
+    },
+    {
+     "name": "splyJrsdctRgnNm",
+     "name_ko": "공급관할지역명",
+     "description": "시설공통자재(전기,정보통신)의 공급관할지역명"
+    },
+    {
+     "name": "etcCntnts",
+     "name_ko": "기타내용",
+     "description": "시설공통자재(전기,정보통신)의 기타내용"
+    },
+    {
+     "name": "mtrlcst",
+     "name_ko": "재료비",
+     "description": "시설공통자재(전기,정보통신)의 재료비(원화,단위:원)"
+    },
+    {
+     "name": "lbrcst",
+     "name_ko": "노무비",
+     "description": "시설공통자재(전기,정보통신)의 노무비(원화,단위:원)"
+    },
+    {
+     "name": "gnrlexpns",
+     "name_ko": "경비",
+     "description": "시설공통자재(전기,정보통신)의 경비(원화,단위:원)"
+    },
+    {
+     "name": "vatYnNm",
+     "name_ko": "부가가치세여부명",
+     "description": "시설공통자재(전기,정보통신)의 부가가치세여부명"
+    },
+    {
+     "name": "prceDiv",
+     "name_ko": "가격구분",
+     "description": "시설공통자재(전기,정보통신)의 가격구분"
+    },
+    {
+     "name": "dlvryCndtnNm",
+     "name_ko": "인도조건명",
+     "description": "시설공통자재(전기,정보통신)의 인도조건명"
+    },
+    {
+     "name": "distbStep",
+     "name_ko": "유통단계",
+     "description": "시설공통자재(전기,정보통신)의 유통단계"
+    },
+    {
+     "name": "payCndtn",
+     "name_ko": "결제조건",
+     "description": "시설공통자재(전기,정보통신)의 결제조건"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/PriceInfoService/getPriceInfoListFcltyCmmnMtrilElctyIrmc?prdctClsfcNo=39131706&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  },
+  {
+   "seq": 6,
+   "operation": "getPriceInfoListMrktCnstrctPcEngrk",
+   "name_ko": "시장시공가격(토목) 가격정보",
+   "description": "시장시공가격(토목) 정보의 검색조건(물품분류번호,품명,물품식별번호,규격명)을 입력하면 물품분류번호,관련부서정보,관련계약정보,시장시공가격 등 조회",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/ao/PriceInfoService/getPriceInfoListMrktCnstrctPcEngrk",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "prdctClsfcNo",
+     "name_ko": "물품분류번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 8,
+     "sample": "0",
+     "description": "품명에 대한 분류번호로서 8자리로 표시"
+    },
+    {
+     "name": "prdctClsfcNoNm",
+     "name_ko": "품명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 100,
+     "description": "물품분류번호 8자리에 대한 한글명"
+    },
+    {
+     "name": "prdctIdntNo",
+     "name_ko": "물품식별번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 8,
+     "sample": "90000000",
+     "description": "품목에 대한 고유번호로서 8자리로 표시"
+    },
+    {
+     "name": "krnPrdctNm",
+     "name_ko": "규격명(한글품목명)",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 200,
+     "description": "세부품명, 제조업체명, 제작국/모델명, 특성값 등 기본적인 규격사항 등이 기록된 품목의 명칭"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "prdctClsfcNo",
+     "name_ko": "물품분류번호",
+     "description": "품명에 대한 분류번호로서 8자리로 표시"
+    },
+    {
+     "name": "prdctClsfcNoNm",
+     "name_ko": "품명",
+     "description": "물품분류번호 8자리에 대한 한글명"
+    },
+    {
+     "name": "prdctIdntNo",
+     "name_ko": "물품식별번호",
+     "description": "품목에 대한 고유번호로서 8자리로 표시"
+    },
+    {
+     "name": "krnPrdctNm",
+     "name_ko": "규격명(한글품목명)",
+     "description": "세부품명, 제조업체명, 제작국/모델명, 특성값 등 기본적인 규격사항 등이 기록된 품목의 명칭"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "전체 결과 수",
+     "description": "전체 결과 수"
+    },
+    {
+     "name": "prceNticeNo",
+     "name_ko": "가격게시번호",
+     "description": "시장시공가격(토목)의 가격게시번호"
+    },
+    {
+     "name": "nticeDt",
+     "name_ko": "게시일시",
+     "description": "게시일시 \"YYYY-MM-DD HH24:MI\""
+    },
+    {
+     "name": "bsnsDivCd",
+     "name_ko": "업무구분코드",
+     "description": "시장시공가격(토목)의 업무구분코드"
+    },
+    {
+     "name": "bsnsDivNm",
+     "name_ko": "업무구분명",
+     "description": "시장시공가격(토목)의 업무구분명"
+    },
+    {
+     "name": "invstDeptNm",
+     "name_ko": "조사부서명",
+     "description": "시장시공가격(토목)의 조사부서명"
+    },
+    {
+     "name": "invstDeptTelNo",
+     "name_ko": "조사부서전화번호",
+     "description": "시장시공가격(토목)의 조사부서전화번호"
+    },
+    {
+     "name": "invstOfclNm",
+     "name_ko": "조사담당자명",
+     "description": "시장시공가격(토목)의 조사담당자명"
+    },
+    {
+     "name": "unit",
+     "name_ko": "단위",
+     "description": "시장시공가격(토목)의 단위"
+    },
+    {
+     "name": "prce",
+     "name_ko": "가격",
+     "description": "시장시공가격(토목)의 가격(원화,단위:원)"
+    },
+    {
+     "name": "splyJrsdctRgnNm",
+     "name_ko": "공급관할지역명",
+     "description": "시장시공가격(토목)의 공급관할지역명"
+    },
+    {
+     "name": "etcCntnts",
+     "name_ko": "기타내용",
+     "description": "시장시공가격(토목)의 기타내용"
+    },
+    {
+     "name": "mtrlcst",
+     "name_ko": "재료비",
+     "description": "시장시공가격(토목)의 재료비(원화,단위:원)"
+    },
+    {
+     "name": "lbrcst",
+     "name_ko": "노무비",
+     "description": "시장시공가격(토목)의 노무비(원화,단위:원)"
+    },
+    {
+     "name": "gnrlexpns",
+     "name_ko": "경비",
+     "description": "시장시공가격(토목)의 경비(원화,단위:원)"
+    },
+    {
+     "name": "vatYnNm",
+     "name_ko": "부가가치세여부명",
+     "description": "시장시공가격(토목)의 부가가치세여부명"
+    },
+    {
+     "name": "prceDiv",
+     "name_ko": "가격구분",
+     "description": "시장시공가격(토목)의 가격구분"
+    },
+    {
+     "name": "dlvryCndtnNm",
+     "name_ko": "인도조건명",
+     "description": "시장시공가격(토목)의 인도조건명"
+    },
+    {
+     "name": "distbStep",
+     "name_ko": "유통단계",
+     "description": "시장시공가격(토목)의 유통단계"
+    },
+    {
+     "name": "payCndtn",
+     "name_ko": "결제조건",
+     "description": "시장시공가격(토목)의 결제조건"
+    },
+    {
+     "name": "specRootDmLen",
+     "name_ko": "규격근원직경길이",
+     "description": "조경수목전용"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/PriceInfoService/getPriceInfoListMrktCnstrctPcEngrk?prdctClsfcNo=0&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  },
+  {
+   "seq": 7,
+   "operation": "getPriceInfoListMrktCnstrctPcBildng",
+   "name_ko": "시장시공가격(건축) 가격정보",
+   "description": "시장시공가격(건축) 정보의 검색조건(물품분류번호,품명,물품식별번호,규격명)을 입력하면 물품분류번호,관련부서정보,관련계약정보,시장시공가격 등 조회",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/ao/PriceInfoService/getPriceInfoListMrktCnstrctPcBildng",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "prdctClsfcNo",
+     "name_ko": "물품분류번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 8,
+     "sample": "0",
+     "description": "품명에 대한 분류번호로서 8자리로 표시"
+    },
+    {
+     "name": "prdctClsfcNoNm",
+     "name_ko": "품명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 100,
+     "description": "물품분류번호 8자리에 대한 한글명"
+    },
+    {
+     "name": "prdctIdntNo",
+     "name_ko": "물품식별번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 8,
+     "sample": "90000000",
+     "description": "품목에 대한 고유번호로서 8자리로 표시"
+    },
+    {
+     "name": "krnPrdctNm",
+     "name_ko": "규격명(한글품목명)",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 200,
+     "description": "세부품명, 제조업체명, 제작국/모델명, 특성값 등 기본적인 규격사항 등이 기록된 품목의 명칭"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "bsnsDivNm",
+     "name_ko": "업무구분명",
+     "description": "시장시공가격(건축)의 업무구분명"
+    },
+    {
+     "name": "invstDeptNm",
+     "name_ko": "조사부서명",
+     "description": "시장시공가격(건축)의 조사부서명"
+    },
+    {
+     "name": "invstDeptTelNo",
+     "name_ko": "조사부서전화번호",
+     "description": "시장시공가격(건축)의 조사부서전화번호"
+    },
+    {
+     "name": "invstOfclNm",
+     "name_ko": "조사담당자명",
+     "description": "시장시공가격(건축)의 조사담당자명"
+    },
+    {
+     "name": "unit",
+     "name_ko": "단위",
+     "description": "시장시공가격(건축)의 단위"
+    },
+    {
+     "name": "prce",
+     "name_ko": "가격",
+     "description": "시장시공가격(건축)의 가격(원화,단위:원)"
+    },
+    {
+     "name": "splyJrsdctRgnNm",
+     "name_ko": "공급관할지역명",
+     "description": "시장시공가격(건축)의 공급관할지역명"
+    },
+    {
+     "name": "etcCntnts",
+     "name_ko": "기타내용",
+     "description": "시장시공가격(건축)의 기타내용"
+    },
+    {
+     "name": "mtrlcst",
+     "name_ko": "재료비",
+     "description": "시장시공가격(건축)의 재료비(원화,단위:원)"
+    },
+    {
+     "name": "lbrcst",
+     "name_ko": "노무비",
+     "description": "시장시공가격(건축)의 노무비(원화,단위:원)"
+    },
+    {
+     "name": "gnrlexpns",
+     "name_ko": "경비",
+     "description": "시장시공가격(건축)의 경비(원화,단위:원)"
+    },
+    {
+     "name": "vatYnNm",
+     "name_ko": "부가가치세여부명",
+     "description": "시장시공가격(건축)의 부가가치세여부명"
+    },
+    {
+     "name": "prceDiv",
+     "name_ko": "가격구분",
+     "description": "시장시공가격(건축)의 가격구분"
+    },
+    {
+     "name": "dlvryCndtnNm",
+     "name_ko": "인도조건명",
+     "description": "시장시공가격(건축)의 인도조건명"
+    },
+    {
+     "name": "distbStep",
+     "name_ko": "유통단계",
+     "description": "시장시공가격(건축)의 유통단계"
+    },
+    {
+     "name": "payCndtn",
+     "name_ko": "결제조건",
+     "description": "시장시공가격(건축)의 결제조건"
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "prdctClsfcNo",
+     "name_ko": "물품분류번호",
+     "description": "품명에 대한 분류번호로서 8자리로 표시"
+    },
+    {
+     "name": "prdctClsfcNoNm",
+     "name_ko": "품명",
+     "description": "물품분류번호 8자리에 대한 한글명"
+    },
+    {
+     "name": "prdctIdntNo",
+     "name_ko": "물품식별번호",
+     "description": "품목에 대한 고유번호로서 8자리로 표시"
+    },
+    {
+     "name": "krnPrdctNm",
+     "name_ko": "규격명(한글품목명)",
+     "description": "세부품명, 제조업체명, 제작국/모델명, 특성값 등 기본적인 규격사항 등이 기록된 품목의 명칭"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "전체 결과 수",
+     "description": "전체 결과 수"
+    },
+    {
+     "name": "prceNticeNo",
+     "name_ko": "가격게시번호",
+     "description": "시장시공가격(건축)의 가격게시번호"
+    },
+    {
+     "name": "nticeDt",
+     "name_ko": "게시일시",
+     "description": "게시일시 \"YYYY-MM-DD HH24:MI\""
+    },
+    {
+     "name": "bsnsDivCd",
+     "name_ko": "업무구분코드",
+     "description": "시장시공가격(건축)의 업무구분코드"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/PriceInfoService/getPriceInfoListMrktCnstrctPcBildng?prdctClsfcNo=0&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  },
+  {
+   "seq": 8,
+   "operation": "getPriceInfoListMrktCnstrctPcMchnEqp",
+   "name_ko": "시장시공가격(기계설비) 가격정보",
+   "description": "시장시공가격(기계설비) 정보의 검색조건(물품분류번호, 품명, 물품식별번호, 규격명)을 입력하면 물품분류번호, 관련부서정보, 관련계약정보, 시장시공가격 등 조회",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/ao/PriceInfoService/getPriceInfoListMrktCnstrctPcMchnEqp",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "prdctClsfcNo",
+     "name_ko": "물품분류번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 8,
+     "sample": "0",
+     "description": "품명에 대한 분류번호로서 8자리로 표시"
+    },
+    {
+     "name": "prdctClsfcNoNm",
+     "name_ko": "품명",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 100,
+     "description": "물품분류번호 8자리에 대한 한글명"
+    },
+    {
+     "name": "krnPrdctNm",
+     "name_ko": "규격명(한글품목명)",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 200,
+     "description": "세부품명, 제조업체명, 제작국/모델명, 특성값 등 기본적인 규격사항 등이 기록된 품목의 명칭"
+    },
+    {
+     "name": "prdctIdntNo",
+     "name_ko": "물품식별번호",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 8,
+     "sample": "90000000",
+     "description": "품목에 대한 고유번호로서 8자리로 표시"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "prdctClsfcNo",
+     "name_ko": "물품분류번호",
+     "description": "품명에 대한 분류번호로서 8자리로 표시"
+    },
+    {
+     "name": "prdctClsfcNoNm",
+     "name_ko": "품명",
+     "description": "물품분류번호 8자리에 대한 한글명"
+    },
+    {
+     "name": "krnPrdctNm",
+     "name_ko": "규격명(한글품목명)",
+     "description": "세부품명, 제조업체명, 제작국/모델명, 특성값 등 기본적인 규격사항 등이 기록된 품목의 명칭"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "전체 결과 수",
+     "description": "전체 결과 수"
+    },
+    {
+     "name": "prceNticeNo",
+     "name_ko": "가격게시번호",
+     "description": "시장시공가격(기계설비)의 가격게시번호"
+    },
+    {
+     "name": "nticeDt",
+     "name_ko": "게시일시",
+     "description": "게시일시 \"YYYY-MM-DD HH24:MI\""
+    },
+    {
+     "name": "bsnsDivCd",
+     "name_ko": "업무구분코드",
+     "description": "시장시공가격(기계설비)의 업무구분코드"
+    },
+    {
+     "name": "bsnsDivNm",
+     "name_ko": "업무구분명",
+     "description": "시장시공가격(기계설비)의 업무구분명"
+    },
+    {
+     "name": "invstDeptNm",
+     "name_ko": "조사부서명",
+     "description": "시장시공가격(기계설비)의 조사부서명"
+    },
+    {
+     "name": "invstDeptTelNo",
+     "name_ko": "조사부서전화번호",
+     "description": "시장시공가격(기계설비)의 조사부서전화번호"
+    },
+    {
+     "name": "invstOfclNm",
+     "name_ko": "조사담당자명",
+     "description": "시장시공가격(기계설비)의 조사담당자명"
+    },
+    {
+     "name": "unit",
+     "name_ko": "단위",
+     "description": "시장시공가격(기계설비)의 단위"
+    },
+    {
+     "name": "prce",
+     "name_ko": "가격",
+     "description": "시장시공가격(기계설비)의 가격(원화,단위:원)"
+    },
+    {
+     "name": "splyJrsdctRgnNm",
+     "name_ko": "공급관할지역명",
+     "description": "시장시공가격(기계설비)의 공급관할지역명"
+    },
+    {
+     "name": "etcCntnts",
+     "name_ko": "기타내용",
+     "description": "시장시공가격(기계설비)의 기타내용"
+    },
+    {
+     "name": "mtrlcst",
+     "name_ko": "재료비",
+     "description": "시장시공가격(기계설비)의 재료비(원화,단위:원)"
+    },
+    {
+     "name": "lbrcst",
+     "name_ko": "노무비",
+     "description": "시장시공가격(기계설비)의 노무비(원화,단위:원)"
+    },
+    {
+     "name": "gnrlexpns",
+     "name_ko": "경비",
+     "description": "시장시공가격(기계설비)의 경비(원화,단위:원)"
+    },
+    {
+     "name": "vatYnNm",
+     "name_ko": "부가가치세여부명",
+     "description": "시장시공가격(기계설비)의 부가가치세여부명"
+    },
+    {
+     "name": "prceDiv",
+     "name_ko": "가격구분",
+     "description": "시장시공가격(기계설비)의 가격구분"
+    },
+    {
+     "name": "dlvryCndtnNm",
+     "name_ko": "인도조건명",
+     "description": "시장시공가격(기계설비)의 인도조건명"
+    },
+    {
+     "name": "distbStep",
+     "name_ko": "유통단계",
+     "description": "시장시공가격(기계설비)의 유통단계"
+    },
+    {
+     "name": "payCndtn",
+     "name_ko": "결제조건",
+     "description": "시장시공가격(기계설비)의 결제조건"
+    },
+    {
+     "name": "prdctIdntNo",
+     "name_ko": "물품식별번호",
+     "description": "품목에 대한 고유번호로서 8자리로 표시"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/PriceInfoService/getPriceInfoListMrktCnstrctPcMchnEqp?prdctClsfcNo=0&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  },
+  {
+   "seq": 9,
+   "operation": "getCnsttyClsfcInfoList",
+   "name_ko": "공종분류및세부공종",
+   "description": "시설공사공종분류 검색조건(공사분류코드)을 입력하면 수량산출공종분류코, 수량산출코드명 등 조회.",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/ao/PriceInfoService/getCnsttyClsfcInfoList",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "전체 결과 수",
+     "description": "전체 결과 수"
+    },
+    {
+     "name": "cnstwkDivCd",
+     "name_ko": "공사구분코드",
+     "description": "공사를 분류하는 코드"
+    },
+    {
+     "name": "cnstwkDivNm",
+     "name_ko": "공사구분코드명",
+     "description": "공사를 분류하는 코드명"
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "LvlqtyCalcCtyclCd1",
+     "name_ko": "일레벨수량산출공종분류코드",
+     "description": "일레벨수량산출분류코드"
+    },
+    {
+     "name": "LvlqtyCalcCtyclNm1",
+     "name_ko": "일레벨수량산출공종분류명",
+     "description": "일레벨수량산출공종분류명"
+    },
+    {
+     "name": "LvlqtyCalcCtyclDscrpt1",
+     "name_ko": "일레벨수량산출공종분류설명",
+     "description": "일레벨수량산출설명"
+    },
+    {
+     "name": "LvlqtyCalcCtyclCd2",
+     "name_ko": "이레벨수량산출공종분류코드",
+     "description": "이레벨수량산출분류코드"
+    },
+    {
+     "name": "LvlqtyCalcCtyclNm2",
+     "name_ko": "이레벨수량산출공종분류명",
+     "description": "이레벨수량산출공종분류명"
+    },
+    {
+     "name": "LvlqtyCalcCtyclDscrpt2",
+     "name_ko": "이레벨수량산출공종분류설명",
+     "description": "이레벨수량산출설명"
+    },
+    {
+     "name": "LvlqtyCalcCtyclCd3",
+     "name_ko": "삼레벨수량산출공종분류코드",
+     "description": "삼레벨수량산출분류코드"
+    },
+    {
+     "name": "LvlqtyCalcCtyclNm3",
+     "name_ko": "삼레벨수량산출공종분류명",
+     "description": "삼레벨수량산출공종분류명"
+    },
+    {
+     "name": "LvlqtyCalcCtyclDscrpt3",
+     "name_ko": "삼레벨수량산출공종분류설명",
+     "description": "삼레벨수량산출설명"
+    },
+    {
+     "name": "LvlqtyCalcCtyclCd4",
+     "name_ko": "사레벨수량산출공종분류코드",
+     "description": "사레벨수량산출분류코드"
+    },
+    {
+     "name": "LvlqtyCalcCtyclNm4",
+     "name_ko": "사레벨수량산출공종분류명",
+     "description": "사레벨수량산출공종분류명"
+    },
+    {
+     "name": "LvlqtyCalcCtyclDscrpt4",
+     "name_ko": "사레벨수량산출공종분류설명",
+     "description": "사레벨수량산출설명"
+    },
+    {
+     "name": "LvlqtyCalcCtyclCd5",
+     "name_ko": "오레벨수량산출공종분류코드",
+     "description": "오레벨수량산출분류코드"
+    },
+    {
+     "name": "LvlqtyCalcCtyclNm5",
+     "name_ko": "오레벨수량산출공종분류명",
+     "description": "오레벨수량산출공종분류명"
+    },
+    {
+     "name": "LvlqtyCalcCtyclDscrpt5",
+     "name_ko": "오레벨수량산출공종분류설명",
+     "description": "오레벨수량산출설명"
+    },
+    {
+     "name": "qtyCalcCtyclcd",
+     "name_ko": "수량산출공종코드",
+     "description": "수량산출공종코드"
+    },
+    {
+     "name": "qtyCalcCtyclNm",
+     "name_ko": "수량산출공종명",
+     "description": "수량산출공종명"
+    },
+    {
+     "name": "spec",
+     "name_ko": "규격",
+     "description": "규격"
+    },
+    {
+     "name": "unit",
+     "name_ko": "단위",
+     "description": "단위"
+    },
+    {
+     "name": "dscrpt",
+     "name_ko": "설명",
+     "description": "세부공종 설명"
+    },
+    {
+     "name": "SpectnYn",
+     "name_ko": "규격화여부",
+     "description": "규격화 여부"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "description": "페이지 번호"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/PriceInfoService/getCnsttyClsfcInfoList?pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  },
+  {
+   "seq": 10,
+   "operation": "getStdMarkUprcinfoList",
+   "name_ko": "표준시장단가및시장시공가격 정보",
+   "description": "시설공사 표준시장단가 공사구분(토목,건축,전기,통신,설비) 발표일에 구성된 세부공종, 품명, 규격,단위, 재료비,노무비,경비 합계",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/ao/PriceInfoService/getStdMarkUprcinfoList",
+   "request_params": [
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "inqryDiv",
+     "name_ko": "조회구분",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 1,
+     "sample": "1",
+     "description": "검색하고자하는 조회구분\r\n1:공표일자"
+    },
+    {
+     "name": "inqryBgnDate",
+     "name_ko": "조회시작일시",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 8,
+     "sample": "20220922",
+     "description": "검색하고자하는 공표일자 \"YYYYMMDD”\r\n조회구분이 1인 경우 필수"
+    },
+    {
+     "name": "inqryEndDate",
+     "name_ko": "조회종료일자",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 8,
+     "sample": "20220923",
+     "description": "검색하고자하는 공표일자 \"YYYYMMDD”\r\n조회구분이 1인 경우 필수"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "totalCount",
+     "name_ko": "전체 결과 수",
+     "description": "전체 결과 수"
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "pblctDate",
+     "name_ko": "공표일자",
+     "description": "자원단가 발표일자"
+    },
+    {
+     "name": "cnstwkDivCd",
+     "name_ko": "공사구분코드",
+     "description": "공사를 분류하는 코드"
+    },
+    {
+     "name": "cnstwkDivCdNm",
+     "name_ko": "공사구분코드명",
+     "description": "공사를 분류하는 코드명"
+    },
+    {
+     "name": "uprcDivNm",
+     "name_ko": "단가구분명",
+     "description": "세부공종구분"
+    },
+    {
+     "name": "qtyCalcCtyclcd",
+     "name_ko": "수량산출공종코드",
+     "description": "시설공사세부공종코드"
+    },
+    {
+     "name": "prdnm",
+     "name_ko": "품명",
+     "description": "품명"
+    },
+    {
+     "name": "spec",
+     "name_ko": "규격",
+     "description": "규격"
+    },
+    {
+     "name": "unit",
+     "name_ko": "단위",
+     "description": "단위"
+    },
+    {
+     "name": "mtrlcstUprc",
+     "name_ko": "재료비단가",
+     "description": "재료비단가"
+    },
+    {
+     "name": "lbrcstUprc",
+     "name_ko": "노무비단가",
+     "description": "노무비단가"
+    },
+    {
+     "name": "gnrexpnsUprc",
+     "name_ko": "경비단가",
+     "description": "경비단가"
+    },
+    {
+     "name": "uprcAplCndtnCntnts",
+     "name_ko": "단가적용조건내용",
+     "description": "단가를적용하는조건내용"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/PriceInfoService/getStdMarkUprcinfoList?inqryDiv=1&inqryBgnDate=20220922&inqryEndDate=20220923&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  },
+  {
+   "seq": 11,
+   "operation": "getPriceInfoListFcltyCmmnMtrilTotal",
+   "name_ko": "시설공통자재(종합) 가격정보",
+   "description": ".시설공통자재(토목, 건축, 기계설비, 전기·정보통신) 가격정보의 검색조건(물품분류번호,품명,물품식별번호,규격명)을 입력하면 물품분류번호,관련부서정보,관련계약정보,가격 등 조회.",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/ao/PriceInfoService/getPriceInfoListMrktCnstrctPcEngrk",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    },
+    {
+     "name": "inqryBgnDate",
+     "name_ko": "조회시작일자",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 8,
+     "sample": "20240701",
+     "description": "검색하고자하는 가격게시일시\r\n\"YYYYMMDD”"
+    },
+    {
+     "name": "inqryEndDate",
+     "name_ko": "조회종료일자",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 8,
+     "sample": "20240705",
+     "description": "검색하고자하는 가격게시일시\r\n\"YYYYMMDD”"
+    },
+    {
+     "name": "inqryDiv",
+     "name_ko": "조회구분",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 1,
+     "sample": "1",
+     "description": "검색하고자하는 조회구분 입력 1: 가격게시일시"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "krnPrdctNm",
+     "name_ko": "한글품목명",
+     "description": "세부품명, 제조업체명, 제작국/모델명, 특성값 등 기본적인 규격사항 등이 기록된 품목의 명칭"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "전체 결과 수",
+     "description": "전체 결과 수"
+    },
+    {
+     "name": "prceNticeNo",
+     "name_ko": "가격게시번호",
+     "description": "시설공통자재 가격게시번호"
+    },
+    {
+     "name": "bsnsDivCd",
+     "name_ko": "업무구분코드",
+     "description": "시설공통자재 업무구분코드"
+    },
+    {
+     "name": "bsnsDivNm",
+     "name_ko": "업무구분명",
+     "description": "시설공통자재 업무구분명"
+    },
+    {
+     "name": "prdctClsfcNo",
+     "name_ko": "물품분류번호",
+     "description": "품명에 대한 분류번호로서 8자리로 표시"
+    },
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "invstDeptNm",
+     "name_ko": "조사부서명",
+     "description": "시설공통자재 조사부서명"
+    },
+    {
+     "name": "invstDeptTelNo",
+     "name_ko": "조사부서전화번호",
+     "description": "시설공통자재 조사부서전화번호"
+    },
+    {
+     "name": "invstOfclNm",
+     "name_ko": "조사담당자명",
+     "description": "시설공통자재 조사담당자명"
+    },
+    {
+     "name": "prdctClsfcNoNm",
+     "name_ko": "품명",
+     "description": "물품분류번호 8자리에 대한 한글명"
+    },
+    {
+     "name": "nticeDt",
+     "name_ko": "게시일시",
+     "description": "게시일시 'YYYY-MM-DD HH24:MI'"
+    },
+    {
+     "name": "prdctIdntNo",
+     "name_ko": "물품식별번호",
+     "description": "품목에 대한 고유번호로서 8자리로 표시"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/PriceInfoService/getPriceInfoListMrktCnstrctPcEngrk?prdctClsfcNo=0&pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  },
+  {
+   "seq": 12,
+   "operation": "getNetRsceinfoList",
+   "name_ko": "자원분류및순수자원",
+   "description": "조달청 시설공사 가격조사 및 관리업무 규정에 따라 자원분류 및 순수자원을 정기적으로 가격을 조사한 자료",
+   "daily_traffic_dev": 1000,
+   "url": "http://apis.data.go.kr/1230000/ao/PriceInfoService/getNetRsceinfoList",
+   "request_params": [
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 400,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "type": "VARCHAR2(필수)",
+     "required": true,
+     "length": 4,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "type": "VARCHAR2(옵션)",
+     "required": false,
+     "length": 4,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "description": "결과코드"
+    },
+    {
+     "name": "rsceTyExtrnlCd",
+     "name_ko": "자원유형외부코드",
+     "description": "경제 생산에 이용되는 원료의 유형을 구분하는 외부사용 코드"
+    },
+    {
+     "name": "lvlRsceClsfcNo1",
+     "name_ko": "일레벨자원분류번호",
+     "description": "자원분류번호"
+    },
+    {
+     "name": "lvlRsceClsfcNm1",
+     "name_ko": "일레벨자원분류명",
+     "description": "자원분류명"
+    },
+    {
+     "name": "lvlRsceClsfcDscrpt1",
+     "name_ko": "일레벨자원분류설명",
+     "description": "자원분류설명"
+    },
+    {
+     "name": "lvlRsceClsfcNm2",
+     "name_ko": "이레벨자원분류명",
+     "description": "자원분류명"
+    },
+    {
+     "name": "lvlRsceClsfcNo3",
+     "name_ko": "삼레벨자원분류번호",
+     "description": "자원분류번호"
+    },
+    {
+     "name": "lvlRsceClsfcNm3",
+     "name_ko": "삼레벨자원분류명",
+     "description": "자원분류명"
+    },
+    {
+     "name": "lvlRsceClsfcDscrpt3",
+     "name_ko": "삼레벨자원분류설명",
+     "description": "자원분류설명"
+    },
+    {
+     "name": "lvlRsceClsfcNo4",
+     "name_ko": "사레벨자원분류번호",
+     "description": "자원분류번호"
+    },
+    {
+     "name": "lvlRsceClsfcNm4",
+     "name_ko": "사레벨자원분류명",
+     "description": "자원분류명"
+    },
+    {
+     "name": "gnrlexpnsItemGrpExtrnCd",
+     "name_ko": "경비항목그룹외부코드",
+     "description": "물품관리구분코드"
+    },
+    {
+     "name": "netRsceCd",
+     "name_ko": "순수자원코드",
+     "description": "순수자원코드"
+    },
+    {
+     "name": "rsceNm",
+     "name_ko": "자원명",
+     "description": "품명"
+    },
+    {
+     "name": "rsceSpecNm",
+     "name_ko": "자원규격명",
+     "description": "규격"
+    },
+    {
+     "name": "unit",
+     "name_ko": "단위",
+     "description": "단위"
+    },
+    {
+     "name": "rsceDscrpt",
+     "name_ko": "자원설명",
+     "description": "설명"
+    },
+    {
+     "name": "dlvryCndtnNm",
+     "name_ko": "인도조건명",
+     "description": "인도조건명"
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "description": "결과메세지"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "전체 결과 수",
+     "description": "전체 결과 수"
+    },
+    {
+     "name": "grpUnitCnstwkExtrnlCdNm",
+     "name_ko": "그룹단위공사외부코드명",
+     "description": "통합코드의 명칭"
+    },
+    {
+     "name": "lvlRsceClsfcNo2",
+     "name_ko": "이레벨자원분류번호",
+     "description": "자원분류번호"
+    },
+    {
+     "name": "lvlRsceClsfcDscrpt2",
+     "name_ko": "이레벨자원분류설명",
+     "description": "자원분류설명"
+    },
+    {
+     "name": "lvlRsceClsfcDscrpt4",
+     "name_ko": "사레벨자원분류설명",
+     "description": "자원분류설명"
+    },
+    {
+     "name": "prdctMngDivNm",
+     "name_ko": "경비항목그룹외부코드명",
+     "description": "물품관리구분명"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/PriceInfoService/getNetRsceinfoList?pageNo=1&numOfRows=10&ServiceKey=인증키",
+   "capture_complete": true
+  }
+ ]
+}

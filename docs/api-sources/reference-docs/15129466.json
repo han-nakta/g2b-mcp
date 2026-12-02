@@ -1,0 +1,1244 @@
+{
+ "source": "data.go.kr 참고문서 (조달청 OpenAPI참고자료)",
+ "public_data_pk": "15129466",
+ "file_name": "조달청_OpenAPI참고자료_나라장터_사용자정보서비스_1.1.docx",
+ "revision_history": [
+  {
+   "version": "1.0",
+   "date": "2025.01.01",
+   "change_type": "최초 개정",
+   "reason": "최초 개정"
+  },
+  {
+   "version": "1.1",
+   "date": "2025.12.19",
+   "change_type": "기능 추가",
+   "reason": "[공공데이터 제공신청서_127896]에 의한 기능 추가\n추가 오퍼레이션 : 부정당재제업체정보조회"
+  }
+ ],
+ "service": {
+  "서비스 정보 / 서비스 ID": "UsrInfoService02",
+  "서비스 정보 / 서비스명(국문)": "나라장터 사용자정보서비스",
+  "서비스 정보 / 서비스명(영문)": "UsrInfoService02",
+  "서비스 정보 / 서비스 설명": "나라장터에 등록된 조달업체와 수요기관에 대한 정보를 제공하는 서비스로 조달업체정보에는 사업자등록번호, 업체명, 업체주소, 업체의 등록업종정보, 업체의 공급물품정보가 포함되며 수요기관정보에는 수요기관코드(행자부코드가 기본으로 제공되며 행자부코드가 없을 경우 나라장터 수요기관코드가 제공됨), 소관구분, 주소, 최상위기관코드, 최상위기관명 등이 포함되는 나라장터 사용자정보서비스",
+  "서비스 보안 / 서비스 인증/권한": "[O] 서비스 Key[ ] 인증서 (GPKI)\n[] Basic (ID/PW) [ ] 없음 | [ ]WS-Security",
+  "서비스 보안 / 메시지 레벨 암호화": "[ ] 전자서명 [ ] 암호화 [O] 없음 | [ ]WS-Security",
+  "서비스 보안 / 전송 레벨 암호화": "[ ] SSL [ O] 없음",
+  "적용 기술 수준 / 인터페이스 표준": "[ ] SOAP 1.2\n(RPC-Encoded, Document Literal, Document Literal Wrapped)\n[ O ] REST (GET)\n[ ] RSS 1.0 [ ] RSS 2.0 [ ] Atom 1.0 [ ] 기타",
+  "적용 기술 수준 / 교환 데이터 표준": "[ O ] XML [ O ] JSON [ ] MIME [ ] MTOM",
+  "서비스 URL / 개발환경": "http://apis.data.go.kr/1230000/ao/UsrInfoService02",
+  "서비스 URL / 운영환경": "http://apis.data.go.kr/1230000/ao/UsrInfoService02",
+  "서비스 WADL / 개발환경": "N/A",
+  "서비스 WADL / 운영환경": "N/A",
+  "서비스 배포 정보 / 서비스 버전": "1.0",
+  "서비스 배포 정보 / 서비스 시작일": "2025-01-06 | 배포 일자 | 2025-01-06",
+  "서비스 배포 정보 / 서비스 이력": "N/A",
+  "메시지 로깅 수준 / 성공": "[O] Header [ ] Body | 실패 | [O] Header [O} Body"
+ },
+ "operation_list": [
+  {
+   "no": "1",
+   "operation": "getDminsttInfo02",
+   "name_ko": "수요기관정보조회"
+  },
+  {
+   "no": "2",
+   "operation": "getPrcrmntCorpBasicInfo02",
+   "name_ko": "조달업체 기본정보"
+  },
+  {
+   "no": "3",
+   "operation": "getPrcrmntCorpIndstrytyInfo02",
+   "name_ko": "조달업체업종정보조회"
+  },
+  {
+   "no": "4",
+   "operation": "getPrcrmntCorpSplyPrdctInfo02",
+   "name_ko": "조달업체공급물품정보조회"
+  }
+ ],
+ "operations": [
+  {
+   "no": "1",
+   "operation": "getDminsttInfo02",
+   "name_ko": "수요기관정보조회",
+   "type": "조회(목록)",
+   "description": "수요기관코드, 사업자등록번호, 수요기관명을 입력하여 수요기관명, 유효기간,법인등록번호, 사업자등록번호, 소관구분명, 기관유형명, 업태명, 업종명, 주소,등록일시 등 수요기관정보 목록을 조회.",
+   "max_message_size": "4000bytes",
+   "avg_response_time": "500 ms",
+   "max_tps": "30 tps",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "size": "4",
+     "required": true,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "size": "4",
+     "required": true,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "size": "400",
+     "required": true,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "size": "4",
+     "required": false,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    },
+    {
+     "name": "inqryDiv",
+     "name_ko": "조회구분",
+     "size": "1",
+     "required": true,
+     "sample": "1",
+     "description": "검색하고자하는 조회구분 입력\n1: 등록일기준 검색\n2: 변경일기준 검색\n3: 사업자등록번호 기준검색"
+    },
+    {
+     "name": "inqryBgnDt",
+     "name_ko": "조회기준시작일시",
+     "size": "12",
+     "required": false,
+     "sample": "201301010000",
+     "description": "검색하고자하는 검색기준시작일시 입력\n\"YYYYMMDDHHMM\"\n조회구분 1,2인 경우 필수"
+    },
+    {
+     "name": "inqryEndDt",
+     "name_ko": "조회기준종료일시",
+     "size": "12",
+     "required": false,
+     "sample": "201312312359",
+     "description": "검색하고자하는 검색기준종료일시 입력\n\"YYYYMMDDHHMM\"\n조회구분 1,2인 경우 필수"
+    },
+    {
+     "name": "dminsttCd",
+     "name_ko": "수요기관코드",
+     "size": "7",
+     "required": false,
+     "sample": "9111117",
+     "description": "검색하고자하는 수요기관코드\n조회구분 1,2인 경우 선택"
+    },
+    {
+     "name": "dminsttNm",
+     "name_ko": "수요기관명",
+     "size": "200",
+     "required": false,
+     "description": "검색하고자하는 수요기관명\n조회구분 1,2인 경우 선택"
+    },
+    {
+     "name": "bizno",
+     "name_ko": "사업자등록번호",
+     "size": "10",
+     "required": false,
+     "description": "검색하고자하는 사업자등록번호\n조회구분 3인 경우 필수"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "size": "2",
+     "required": true,
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "size": "50",
+     "required": true,
+     "description": "결과메세지"
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "size": "4",
+     "required": true,
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "size": "4",
+     "required": true,
+     "description": "페이지 번호"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "전체 결과 수",
+     "size": "4",
+     "required": true,
+     "description": "전체 결과 수"
+    },
+    {
+     "name": "dminsttCd",
+     "name_ko": "수요기관코드",
+     "size": "7",
+     "required": true,
+     "description": "수요기관코드 행자부코드(행정자치부에서 부여한 기관코드)가 있는 경우 행자부코드가 행자부코드가 없는 경우 조달청에서 부여한 수요기관 코드가 표기됨"
+    },
+    {
+     "name": "vldPrdBgnDt",
+     "name_ko": "유효기간시작일시",
+     "size": "19",
+     "required": false,
+     "description": "유효기간시작일시 'YYYY-MM-DD HH:MM:SS'"
+    },
+    {
+     "name": "vldPrdEndDt",
+     "name_ko": "유효기간종료일시",
+     "size": "19",
+     "required": false,
+     "description": "유효기간종료일시 'YYYY-MM-DD HH:MM:SS'"
+    },
+    {
+     "name": "dminsttNm",
+     "name_ko": "수요기관명",
+     "size": "200",
+     "required": false,
+     "description": "중앙조달인 경우 조달사업에 관한 법률 제2조(정의)에 따라 수요물자의 구매 공급 또는 시설공사 계약의 체결을 조달청장에게 요청할 수 있도록 조달청장이 인정하여 등록한 기관 또는 자체전자조달시스템을 이용하는 기관인 경우 계약을 의뢰한 기관의 명으로 공고기관과 수요기관이 동일할 수 있음"
+    },
+    {
+     "name": "dminsttAbrvtNm",
+     "name_ko": "수요기관약어명",
+     "size": "100",
+     "required": false,
+     "description": "수요기관약어명"
+    },
+    {
+     "name": "dminsttEngNm",
+     "name_ko": "수요기관영문명",
+     "size": "400",
+     "required": false,
+     "description": "수요기관영문명"
+    },
+    {
+     "name": "corprtRgstNo",
+     "name_ko": "법인등록번호",
+     "size": "13",
+     "required": false,
+     "description": "법인등록번호"
+    },
+    {
+     "name": "bizno",
+     "name_ko": "사업자등록번호",
+     "size": "10",
+     "required": false,
+     "description": "사업자등록번호"
+    },
+    {
+     "name": "jrsdctnDivNm",
+     "name_ko": "소관구분명",
+     "size": "200",
+     "required": false,
+     "description": "소관구분명"
+    },
+    {
+     "name": "insttTyCdLrgclsfcNm",
+     "name_ko": "기관유형코드대분류명",
+     "size": "200",
+     "required": false,
+     "description": "기관유형코드대분류명"
+    },
+    {
+     "name": "insttTyCdMidclsfcNm",
+     "name_ko": "기관유형코드중분류명",
+     "size": "200",
+     "required": false,
+     "description": "기관유형코드중분류명"
+    },
+    {
+     "name": "insttTyCdSmlclsfcNm",
+     "name_ko": "기관유형코드소분류명",
+     "size": "200",
+     "required": false,
+     "description": "기관유형코드소분류명"
+    },
+    {
+     "name": "bizcndtnNm",
+     "name_ko": "업태명",
+     "size": "50",
+     "required": false,
+     "description": "업태명"
+    },
+    {
+     "name": "indstrytyNm",
+     "name_ko": "업종명",
+     "size": "50",
+     "required": false,
+     "description": "업종명"
+    },
+    {
+     "name": "ofclFaxNo",
+     "name_ko": "담당자팩스번호",
+     "size": "25",
+     "required": false,
+     "description": "담당자팩스번호"
+    },
+    {
+     "name": "rgnCd",
+     "name_ko": "지역코드",
+     "size": "10",
+     "required": false,
+     "description": "지역코드"
+    },
+    {
+     "name": "rgnNm",
+     "name_ko": "지역명",
+     "size": "200",
+     "required": false,
+     "description": "지역구분명"
+    },
+    {
+     "name": "zip",
+     "name_ko": "우편번호",
+     "size": "6",
+     "required": false,
+     "description": "우편번호"
+    },
+    {
+     "name": "adrs",
+     "name_ko": "주소",
+     "size": "100",
+     "required": false,
+     "description": "주소"
+    },
+    {
+     "name": "dtlAdrs",
+     "name_ko": "상세주소",
+     "size": "100",
+     "required": false,
+     "description": "상세주소"
+    },
+    {
+     "name": "telNo",
+     "name_ko": "전화번호",
+     "size": "25",
+     "required": false,
+     "description": "전화번호"
+    },
+    {
+     "name": "faxNo",
+     "name_ko": "팩스번호",
+     "size": "25",
+     "required": false,
+     "description": "팩스번호"
+    },
+    {
+     "name": "hmpgAdrs",
+     "name_ko": "홈페이지주소",
+     "size": "255",
+     "required": false,
+     "description": "홈페이지주소"
+    },
+    {
+     "name": "dltYn",
+     "name_ko": "삭제여부",
+     "size": "1",
+     "required": false,
+     "description": "삭제여부"
+    },
+    {
+     "name": "toplvlInsttCd",
+     "name_ko": "최상위기관코드",
+     "size": "7",
+     "required": false,
+     "description": "최상위기관코드"
+    },
+    {
+     "name": "toplvlInsttNm",
+     "name_ko": "최상위기관명",
+     "size": "200",
+     "required": false,
+     "description": "최상위기관명"
+    },
+    {
+     "name": "rgstDt",
+     "name_ko": "등록일시",
+     "size": "19",
+     "required": false,
+     "description": "등록일시 \"YYYY-MM-DD HH:MM:SS”"
+    },
+    {
+     "name": "chgDt",
+     "name_ko": "변경일시",
+     "size": "19",
+     "required": false,
+     "description": "변경일시 \"YYYY-MM-DD HH:MM:SS”"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/UsrInfoService02/getDminsttInfo02?inqryDiv=1&inqryBgnDt=201301010000&inqryEndDt=201312312359&dminsttCd=9111117&pageNo=1&numOfRows=10&ServiceKey=인증키"
+  },
+  {
+   "no": "2",
+   "operation": "getPrcrmntCorpBasicInfo02",
+   "name_ko": "조달업체 기본정보",
+   "type": "조회(목록)",
+   "description": "검색조건에 사업자등록번호와 업체명을 입력하여 사업자등록번호, 업체명, 영문업체명, 개업일시, 지역코드, 지역명, 우편번호, 주소, 상세주소, 전화번호, 팩스번호, 국가명, 홈페이지주소, 제조구분코드, 제조구분명, 종업원수, 업체업무구분코드, 업체업무구분명, 본사구분명, 등록일시, 변경일시, 고유번호증명등록여부, 대표자명 등 조달업체 기본정보 목록을 조회.",
+   "max_message_size": "4000bytes",
+   "avg_response_time": "500 ms",
+   "max_tps": "30 tps",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "size": "4",
+     "required": true,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "size": "4",
+     "required": true,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "size": "400",
+     "required": true,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "size": "4",
+     "required": false,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    },
+    {
+     "name": "inqryDiv",
+     "name_ko": "조회구분",
+     "size": "1",
+     "required": true,
+     "sample": "1",
+     "description": "검색하고자하는 조회구분 입력\n1: 등록일기준 검색\n2: 변경일기준검색\n3: 사업자등록번호 기준검색"
+    },
+    {
+     "name": "inqryBgnDt",
+     "name_ko": "조회기준시작일시",
+     "size": "12",
+     "required": false,
+     "sample": "200101010000",
+     "description": "검색하고자하는 검색기준시작일시 입력\n\"YYYYMMDDHHMM\"\n조회구분 1,2인 경우 필수"
+    },
+    {
+     "name": "inqryEndDt",
+     "name_ko": "조회기준종료일시",
+     "size": "12",
+     "required": false,
+     "sample": "200112312359",
+     "description": "검색하고자하는 검색기준종료일시 입력\n\"YYYYMMDDHHMM\"\n조회구분 1,2인 경우 필수"
+    },
+    {
+     "name": "corpNm",
+     "name_ko": "업체명",
+     "size": "100",
+     "required": false,
+     "description": "검색하고자 하는 업체명\n조회구분 1,2인 경우 선택"
+    },
+    {
+     "name": "bizno",
+     "name_ko": "사업자등록번호",
+     "size": "10",
+     "required": false,
+     "description": "검색하고자 하는 사업자등록번호\n조회구분 3인 경우 필수"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "size": "2",
+     "required": true,
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "size": "50",
+     "required": true,
+     "description": "결과메세지"
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "size": "4",
+     "required": true,
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "size": "4",
+     "required": true,
+     "description": "페이지 번호"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "전체 결과 수",
+     "size": "4",
+     "required": true,
+     "description": "전체 결과 수"
+    },
+    {
+     "name": "bizno",
+     "name_ko": "사업자등록번호",
+     "size": "10",
+     "required": true,
+     "description": "조달업체의 사업자등록번호"
+    },
+    {
+     "name": "corpNm",
+     "name_ko": "업체명",
+     "size": "100",
+     "required": false,
+     "description": "입찰참가자격 등록한 업체명"
+    },
+    {
+     "name": "engCorpNm",
+     "name_ko": "영문업체명",
+     "size": "100",
+     "required": false,
+     "description": "영문업체명"
+    },
+    {
+     "name": "opbizDt",
+     "name_ko": "개업일시",
+     "size": "19",
+     "required": false,
+     "description": "개업일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "rgnCd",
+     "name_ko": "지역코드",
+     "size": "10",
+     "required": false,
+     "description": "조달업체의 지역코드"
+    },
+    {
+     "name": "rgnNm",
+     "name_ko": "지역명",
+     "size": "200",
+     "required": false,
+     "description": "조달업체의 지역명"
+    },
+    {
+     "name": "zip",
+     "name_ko": "우편번호",
+     "size": "6",
+     "required": false,
+     "description": "조달업체의 우편번호"
+    },
+    {
+     "name": "adrs",
+     "name_ko": "주소",
+     "size": "100",
+     "required": false,
+     "description": "조달업체의 주소"
+    },
+    {
+     "name": "dtlAdrs",
+     "name_ko": "상세주소",
+     "size": "100",
+     "required": false,
+     "description": "조달업체의 상세주소"
+    },
+    {
+     "name": "telNo",
+     "name_ko": "전화번호",
+     "size": "25",
+     "required": false,
+     "description": "조달업체의 전화번호"
+    },
+    {
+     "name": "faxNo",
+     "name_ko": "팩스번호",
+     "size": "25",
+     "required": false,
+     "description": "조달업체의 팩스번호"
+    },
+    {
+     "name": "cntryNm",
+     "name_ko": "국가명",
+     "size": "200",
+     "required": false,
+     "description": "조달업체의 국가명"
+    },
+    {
+     "name": "hmpgAdrs",
+     "name_ko": "홈페이지주소",
+     "size": "255",
+     "required": false,
+     "description": "조달업체의 홈페이지주소"
+    },
+    {
+     "name": "mnfctDivCd",
+     "name_ko": "제조구분코드",
+     "size": "2",
+     "required": false,
+     "description": "제조구분코드 제240001:제조\n제240002:공급"
+    },
+    {
+     "name": "mnfctDivNm",
+     "name_ko": "제조구분명",
+     "size": "200",
+     "required": false,
+     "description": "제조구분명"
+    },
+    {
+     "name": "emplyeNum",
+     "name_ko": "종업원수",
+     "size": "10",
+     "required": false,
+     "description": "조달업체의 종업원수"
+    },
+    {
+     "name": "corpBsnsDivCd",
+     "name_ko": "업체업무구분코드",
+     "size": "20",
+     "required": false,
+     "description": "업체업무구분코드\n01 : 물품 07 : 공사\n05 : 용역 03 :일반용역\n02,04 : 외자"
+    },
+    {
+     "name": "corpBsnsDivNm",
+     "name_ko": "업체업무구분명",
+     "size": "200",
+     "required": false,
+     "description": "업체업무구분명"
+    },
+    {
+     "name": "hdoffceDivNm",
+     "name_ko": "본사구분명",
+     "size": "100",
+     "required": true,
+     "description": "본사구분명"
+    },
+    {
+     "name": "rgstDt",
+     "name_ko": "등록일시",
+     "size": "19",
+     "required": false,
+     "description": "등록일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "chgDt",
+     "name_ko": "변경일시",
+     "size": "19",
+     "required": false,
+     "description": "변경일시 \"YYYY-MM-DD HH:MM:SS\""
+    },
+    {
+     "name": "esntlNoCertRgstYn",
+     "name_ko": "고유번호증명등록여부",
+     "size": "1",
+     "required": false,
+     "description": "고유번호증명등록여부가 'Y'이면 해당 업체의 관련법규(조항조)를 알 수 있음\n법령으로 지정된 비영리법인,사회복지사업,금융사업 등 등록여부\nex)장애인복지시설, 국민연금사업, 농업협동조합"
+    },
+    {
+     "name": "ceoNm",
+     "name_ko": "대표자명",
+     "size": "35",
+     "required": false,
+     "description": "대표자명"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/UsrInfoService02/getPrcrmntCorpBasicInfo02?inqryDiv=3&bizno=6168122531&pageNo=1&numOfRows=10&ServiceKey=인증키"
+  },
+  {
+   "no": "3",
+   "operation": "getPrcrmntCorpIndstrytyInfo02",
+   "name_ko": "조달업체업종정보조회",
+   "type": "조회(목록)",
+   "description": "검색조건에 사업자등록번호를 입력하여 사업자등록번호, 업종코드, 업종명, 등록일시, 유효기간만료일시, 시스템등록일시, 변경일시, 업종상태명, 대표업종여부 등 조달업체 업종정보 목록을 조회.",
+   "max_message_size": "4000bytes",
+   "avg_response_time": "500 ms",
+   "max_tps": "30 tps",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "size": "4",
+     "required": true,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "size": "4",
+     "required": true,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "size": "400",
+     "required": true,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "size": "4",
+     "required": false,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    },
+    {
+     "name": "inqryDiv",
+     "name_ko": "조회구분",
+     "size": "1",
+     "required": true,
+     "sample": "1",
+     "description": "검색하고자하는 조회구분 입력\n1: 사업자등록번호 기준검색\n2: 시스템등록일기준 검색\n3:시스템변경일기준검색"
+    },
+    {
+     "name": "bizno",
+     "name_ko": "사업자등록번호",
+     "size": "10",
+     "required": false,
+     "description": "검색하고자 하는 사업자등록번호 조회구분 1 일경우 필수"
+    },
+    {
+     "name": "inqryBgnDt",
+     "name_ko": "조회기준시작일시",
+     "size": "12",
+     "required": false,
+     "sample": "201501010000",
+     "description": "검색하고자하는 검색기준시작일시 입력\n\"YYYYMMDDHHMM\"\n조회구분 2,3인 경우 필수"
+    },
+    {
+     "name": "inqryEndDt",
+     "name_ko": "조회기준종료일시",
+     "size": "12",
+     "required": false,
+     "sample": "201512302359",
+     "description": "검색하고자하는 검색기준종료일시 입력\n\"YYYYMMDDHHMM\"\n조회구분 2,3인 경우 필수"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "size": "2",
+     "required": true,
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "size": "50",
+     "required": true,
+     "description": "결과메세지"
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "size": "4",
+     "required": true,
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "size": "4",
+     "required": true,
+     "description": "페이지 번호"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "전체 결과 수",
+     "size": "4",
+     "required": true,
+     "description": "전체 결과 수"
+    },
+    {
+     "name": "bizno",
+     "name_ko": "사업자등록번호",
+     "size": "10",
+     "required": true,
+     "description": "사업자등록번호"
+    },
+    {
+     "name": "indstrytyNm",
+     "name_ko": "업종명",
+     "size": "200",
+     "required": false,
+     "description": "업종명"
+    },
+    {
+     "name": "indstrytyCd",
+     "name_ko": "업종코드",
+     "size": "4",
+     "required": false,
+     "description": "업종코드"
+    },
+    {
+     "name": "rgstDt",
+     "name_ko": "등록일시",
+     "size": "19",
+     "required": false,
+     "description": "등록일시\n“YYYY-MM-DD HH:MM:SS”"
+    },
+    {
+     "name": "vldPrdExprtDt",
+     "name_ko": "유효기간만료일시",
+     "size": "19",
+     "required": false,
+     "description": "유효기간만료일시\n“YYYY-MM-DD HH:MM:SS”"
+    },
+    {
+     "name": "systmRgstDt",
+     "name_ko": "시스템등록일시",
+     "size": "19",
+     "required": false,
+     "description": "시스템등록일시\n“YYYY-MM-DD HH:MM:SS”"
+    },
+    {
+     "name": "chgDt",
+     "name_ko": "변경일시",
+     "size": "19",
+     "required": false,
+     "description": "변경일시\n“YYYY-MM-DD HH:MM:SS”"
+    },
+    {
+     "name": "indstrytyStatsNm",
+     "name_ko": "업종상태명",
+     "size": "200",
+     "required": false,
+     "description": "업종상태명"
+    },
+    {
+     "name": "rprsntIndstrytyYn",
+     "name_ko": "대표업종여부",
+     "size": "1",
+     "required": false,
+     "description": "대표업종여부 [Y/N]"
+    },
+    {
+     "name": "systmChgDt",
+     "name_ko": "시스템변경일시",
+     "size": "19",
+     "required": false,
+     "description": "시스템변경일시\n“YYYY-MM-DD HH:MM:SS”"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/UsrInfoService02/getPrcrmntCorpIndstrytyInfo02?bizno=3068134668&pageNo=1&numOfRows=10&ServiceKey=인증키"
+  },
+  {
+   "no": "4",
+   "operation": "getPrcrmntCorpSplyPrdctInfo02",
+   "name_ko": "조달업체공급물품정보조회",
+   "type": "조회(목록)",
+   "description": "검색조건에 사업자등록번호를 입력하여 사업자등록번호, 세부품명, 세부품명번호, 등록일시, 변경일시, 대표품명여부 등 조달업체 공급물품정보 목록을 조회.",
+   "max_message_size": "4000bytes",
+   "avg_response_time": "500 ms",
+   "max_tps": "30 tps",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "size": "4",
+     "required": true,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "size": "4",
+     "required": true,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "size": "400",
+     "required": true,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "size": "4",
+     "required": false,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    },
+    {
+     "name": "inqryDiv",
+     "name_ko": "조회구분",
+     "size": "1",
+     "required": true,
+     "sample": "1",
+     "description": "검색하고자하는 조회구분 입력\n1: 사업자등록번호 기준검색\n2: 등록일기준 검색\n3: 변경일기준검색"
+    },
+    {
+     "name": "bizno",
+     "name_ko": "사업자등록번호",
+     "size": "10",
+     "required": false,
+     "description": "검색하고자 하는 사업자등록번호"
+    },
+    {
+     "name": "inqryBgnDt",
+     "name_ko": "조회기준시작일시",
+     "size": "12",
+     "required": false,
+     "sample": "202404010000",
+     "description": "검색하고자하는 검색기준시작일시 입력\n\"YYYYMMDDHHMM\"\n조회구분 2,3인 경우 필수"
+    },
+    {
+     "name": "inqryEndDt",
+     "name_ko": "조회기준종료일시",
+     "size": "12",
+     "required": false,
+     "sample": "202404302359",
+     "description": "검색하고자하는 검색기준종료일시 입력\n\"YYYYMMDDHHMM\"\n조회구분 2,3인 경우 필수"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "size": "2",
+     "required": true,
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "size": "50",
+     "required": true,
+     "description": "결과메세지"
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "size": "4",
+     "required": true,
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "size": "4",
+     "required": true,
+     "description": "페이지 번호"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "전체 결과 수",
+     "size": "4",
+     "required": true,
+     "description": "전체 결과 수"
+    },
+    {
+     "name": "bizno",
+     "name_ko": "사업자등록번호",
+     "size": "10",
+     "required": true,
+     "description": "사업자등록번호"
+    },
+    {
+     "name": "dtilPrdctClsfcNoNm",
+     "name_ko": "세부품명",
+     "size": "200",
+     "required": false,
+     "description": "세부품명번호 10자리에 대한 한글명"
+    },
+    {
+     "name": "dtilPrdctClsfcNo",
+     "name_ko": "세부품명번호",
+     "size": "10",
+     "required": false,
+     "description": "품명에 대한 분류번호로서 10자리로 표시"
+    },
+    {
+     "name": "rgstDt",
+     "name_ko": "등록일시",
+     "size": "19",
+     "required": false,
+     "description": "조달업체에 대한 세부품명 등록일시\n“YYYY-MM-DD HH:MM:SS”"
+    },
+    {
+     "name": "chgDt",
+     "name_ko": "변경일시",
+     "size": "19",
+     "required": false,
+     "description": "조달업체에 대한 세부품명 변경일시\n“YYYY-MM-DD HH:MM:SS”"
+    },
+    {
+     "name": "rprsntPrdctClsfcNoNmYn",
+     "name_ko": "대표품명여부",
+     "size": "1",
+     "required": false,
+     "description": "조달업체에 대한 세부품명의 대표여부 [Y/N]"
+    },
+    {
+     "name": "mnfctYn",
+     "name_ko": "제조여부",
+     "size": "1",
+     "required": false,
+     "description": "조달업체에 대한 세부품명의 제조물품여부[Y/N]"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/UsrInfoService02/getPrcrmntCorpSplyPrdctInfo02?bizno=8633000223&pageNo=1&numOfRows=10&ServiceKey=인증키"
+  },
+  {
+   "no": "5",
+   "operation": "getUnptRsttCorpInfo02",
+   "name_ko": "부정당재제업체정보조회",
+   "type": "조회(목록)",
+   "description": "부정당 제재 업체 정보를 사업자등록번호, 재재시작일자 검색조건으로 사업자등록번호, 업체명,법인등록번호, 제재시작일자, 재재종료일자, 재재기관명, 계약법구분,제재근거법률,조항호, 조항호코드, 조항호코드명,시행규칙코드, 시행규칙코드명 목록을 조회.\n(나라장터미등록업체 , 개인에 대한 부정당제재는 미제공)\n[국가계약법] –조회시점에 제재만료,해제된 것은 제공되지 않습니다.\n[지방계약법]-조회시점에 정지,제재만료,해제된 것은 제공되지 않습니다.",
+   "max_message_size": "4000bytes",
+   "avg_response_time": "500 ms",
+   "max_tps": "30 tps",
+   "request_params": [
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "size": "4",
+     "required": true,
+     "sample": "10",
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "size": "4",
+     "required": true,
+     "sample": "1",
+     "description": "페이지 번호"
+    },
+    {
+     "name": "ServiceKey",
+     "name_ko": "서비스키",
+     "size": "400",
+     "required": true,
+     "sample": "공공데이터포털에서 받은 인증키",
+     "description": "공공데이터포털에서 받은 인증키"
+    },
+    {
+     "name": "type",
+     "name_ko": "타입",
+     "size": "4",
+     "required": false,
+     "sample": "json",
+     "description": "오픈API 리턴 타입을 JSON으로 받고 싶을 경우 'json' 으로 지정함"
+    },
+    {
+     "name": "inqryDiv",
+     "name_ko": "조회구분",
+     "size": "1",
+     "required": true,
+     "sample": "1",
+     "description": "검색하고자하는 조회구분 입력\n1: 사업자등록번호 기준검색\n2: 재재시작일자 검색"
+    },
+    {
+     "name": "bizno",
+     "name_ko": "사업자등록번호",
+     "size": "10",
+     "required": false,
+     "description": "검색하고자 하는 사업자등록번호 조회구분 1인 경우 필수"
+    },
+    {
+     "name": "inqryBgnDt",
+     "name_ko": "조회기준시작일시",
+     "size": "12",
+     "required": false,
+     "sample": "202508240000",
+     "description": "검색하고자하는 검색기준시작일시 \"YYYYMMDDHHMM\"\n조회구분 2인 경우 필수 \n국가계약법: 최초제재시작일자(201609030000) \n지방계약법: 최초제재시작일자(201609030000)"
+    },
+    {
+     "name": "inqryEndDt",
+     "name_ko": "조회기준종료일시",
+     "size": "12",
+     "required": false,
+     "sample": "202511242359",
+     "description": "검색하고자하는 검색기준종료일시 \"YYYYMMDDHHMM\"\n조회구분 2인 경우 필수 \n국가계약법: 최초제재시작일자(201609030000) \n지방계약법: 최초제재시작일자(201609030000)"
+    }
+   ],
+   "response_fields": [
+    {
+     "name": "resultCode",
+     "name_ko": "결과코드",
+     "size": "2",
+     "required": true,
+     "description": "결과코드"
+    },
+    {
+     "name": "resultMsg",
+     "name_ko": "결과메세지",
+     "size": "50",
+     "required": true,
+     "description": "결과메세지"
+    },
+    {
+     "name": "numOfRows",
+     "name_ko": "한 페이지 결과 수",
+     "size": "4",
+     "required": true,
+     "description": "한 페이지 결과 수"
+    },
+    {
+     "name": "pageNo",
+     "name_ko": "페이지 번호",
+     "size": "4",
+     "required": true,
+     "description": "페이지 번호"
+    },
+    {
+     "name": "totalCount",
+     "name_ko": "전체 결과 수",
+     "size": "4",
+     "required": true,
+     "description": "전체 결과 수"
+    },
+    {
+     "name": "bizno",
+     "name_ko": "사업자등록번호",
+     "size": "10",
+     "required": true,
+     "description": "사업자등록번호"
+    },
+    {
+     "name": "corpNm",
+     "name_ko": "업체명",
+     "size": "200",
+     "required": true,
+     "description": "부정당업체명"
+    },
+    {
+     "name": "unptRsttDocNm",
+     "name_ko": "제재문서명",
+     "size": "200",
+     "required": false,
+     "description": "부정당제재처리 문서명"
+    },
+    {
+     "name": "rsttBgnDate",
+     "name_ko": "제재시작일자",
+     "size": "10",
+     "required": false,
+     "description": "제재시작일자(\"YYYY-MM-DD\")"
+    },
+    {
+     "name": "rsttEndDate",
+     "name_ko": "제재종료일자",
+     "size": "10",
+     "required": false,
+     "description": "제재종료일자(\"YYYY-MM-DD\")"
+    },
+    {
+     "name": "insttCd",
+     "name_ko": "수요기관코드",
+     "size": "7",
+     "required": false,
+     "description": "제재 통보 수요기관코드"
+    },
+    {
+     "name": "insttNm",
+     "name_ko": "수요기관명",
+     "size": "400",
+     "required": false,
+     "description": "제재 통보 수요기관명"
+    },
+    {
+     "name": "lawordNm",
+     "name_ko": "근거법령명",
+     "size": "500",
+     "required": false,
+     "description": "재재근거 계약법 구분-근거 법률"
+    },
+    {
+     "name": "lawordArtclClause",
+     "name_ko": "조항호",
+     "size": "50",
+     "required": false,
+     "description": "조항호"
+    },
+    {
+     "name": "lawordArtclClauseCd",
+     "name_ko": "조항호코드",
+     "size": "50",
+     "required": false,
+     "description": "조항호코드"
+    },
+    {
+     "name": "lawordArtclClauseCdNm",
+     "name_ko": "조항호코드명",
+     "size": "4000",
+     "required": false,
+     "description": "조항호코드명"
+    },
+    {
+     "name": "enfcAtcsCd",
+     "name_ko": "시행규칙코드",
+     "size": "200",
+     "required": false,
+     "description": "시행령규칙코드"
+    },
+    {
+     "name": "enfcPrvNm",
+     "name_ko": "시행규칙코드명",
+     "size": "500",
+     "required": false,
+     "description": "시행령규칙코드명"
+    },
+    {
+     "name": "ntfcnDt",
+     "name_ko": "게재일시",
+     "size": "19",
+     "required": false,
+     "description": "부정당 제제 업체 정보 게재한 일시\n “YYYY-MM-DD HH:MM:SS”"
+    },
+    {
+     "name": "rsttPrdMonthNum",
+     "name_ko": "제재기간개월수",
+     "size": "22",
+     "required": false,
+     "description": "제재시작월과 종료월간의 개월 수"
+    },
+    {
+     "name": "rsttPrdDayNum",
+     "name_ko": "제재기간일수",
+     "size": "22",
+     "required": false,
+     "description": "제재시작일과 종료일간의 일수"
+    },
+    {
+     "name": "rsttProgrsNm",
+     "name_ko": "제재상태명",
+     "size": "500",
+     "required": false,
+     "description": "부정당 제제 이력의 최종 상태명"
+    }
+   ],
+   "sample_request": "http://apis.data.go.kr/1230000/ao/UsrInfoService02/getUnptRsttCorpInfo02?inqryDiv=1&bizno=1198686612&numOfRows=999&pageNo=1&type=xml&ServiceKey=인증키"
+  }
+ ]
+}
