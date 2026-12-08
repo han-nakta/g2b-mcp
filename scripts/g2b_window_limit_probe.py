@@ -53,6 +53,8 @@ def api_key() -> str:
 
 
 def param_format(op: dict[str, Any], name: str) -> int:
+    if name in DATE_WIDTH:
+        return DATE_WIDTH[name]
     for p in op.get("request_params", []) or []:
         if p.get("name") == name:
             size = re.sub(r"\D", "", str(p.get("size") or p.get("length") or ""))
@@ -92,7 +94,25 @@ def call(endpoint: str, params: dict[str, Any], key: str) -> dict[str, Any]:
 
 # Extra request values some operations need before they answer a date-range request at all
 # (see docs/catalog-verification.md "Operation notes"). Names and enum values only.
-EXTRA_PARAMS: dict[str, dict[str, str]] = {}
+EXTRA_PARAMS: dict[str, dict[str, str]] = {
+    # inqryDiv=2 selects the change-date search; inqryDiv=1 needs an identifier instead
+    "getThngListClChangeHistInfo02": {"inqryDiv": "2"},
+    "getLsfgdNdPrdlstChghstlnfoSttus02": {"inqryDiv": "2"},
+    "getPrcrmntCorpIndstrytyInfo02": {"inqryDiv": "2"},
+    "getPrcrmntCorpSplyPrdctInfo02": {"inqryDiv": "2"},
+    "getDataSetOpnStdScsbidInfo": {"bsnsDivCd": "1"},
+    # 조회물품구분 1 (품명) needs a 품명 filter
+    "getSpcifyPrdlstPrcureInfoList": {"inqryPrdctDiv": "1", "prdctClsfcNoNm": "데스크톱컴퓨터"},
+    "getSpcifyPrdlstPrcureTotList": {"inqryPrdctDiv": "1", "prdctClsfcNoNm": "데스크톱컴퓨터"},
+}
+# Date width where the catalog size is not the request format (reference doc: 'YYYYMMDD').
+DATE_WIDTH: dict[str, int] = {"chgPrdBgnDt": 8, "chgPrdEndDt": 8}
+# Operations whose inqryDiv=1 needs both the month pair and the day pair: while one pair is
+# probed, the other gets the shortest window (current month / yesterday).
+FILL_OTHER_PAIR = {"getOrderPlanSttusListThng", "getOrderPlanSttusListCnstwk", "getOrderPlanSttusListServc",
+                   "getOrderPlanSttusListFrgcpt"}
+# Extra spans tried when nothing up to 367 days was rejected but a document states a longer limit.
+EXTEND_SPANS = (1096, 1097)
 
 
 def _runner(op: dict[str, Any], pair: tuple[str, str], unit: str, key: str, base: dict[str, Any],
@@ -167,13 +187,31 @@ def summarize(entry: dict[str, Any]) -> dict[str, Any]:
     return entry
 
 
-def _base(op: dict[str, Any]) -> dict[str, Any]:
+def _base(op: dict[str, Any], pair: tuple[str, str]) -> dict[str, Any]:
     names = {p.get("name") for p in op.get("request_params", []) or []}
     base = dict(op.get("default_params") or {})
     if "inqryDiv" in names:
         base.setdefault("inqryDiv", "1")
     base.update(EXTRA_PARAMS.get(op["operation"], {}))
+    if op["operation"] in FILL_OTHER_PAIR:
+        yesterday = dt.date.today() - dt.timedelta(days=1)
+        for other in DAY_PAIRS + MONTH_PAIRS:
+            if other == pair or other[0] not in names or other[1] not in names:
+                continue
+            if other in MONTH_PAIRS:
+                base.update({other[0]: yesterday.strftime("%Y%m"), other[1]: yesterday.strftime("%Y%m")})
+            else:
+                base.update({other[0]: fmt_day(yesterday, param_format(op, other[0]), False),
+                             other[1]: fmt_day(yesterday, param_format(op, other[1]), True)})
     return base
+
+
+def _needs_retry(entry: dict[str, Any]) -> bool:
+    if "NET_ERR" in entry.get("other_codes", []):
+        return True
+    configured = entry["operation"] in EXTRA_PARAMS or entry["operation"] in FILL_OTHER_PAIR \
+        or entry["pair"][0] in DATE_WIDTH
+    return bool(entry["other_codes"]) and entry["max_ok"] is None and configured and not entry.get("retried")
 
 
 def main() -> int:
@@ -189,9 +227,7 @@ def main() -> int:
     done: dict[tuple[str, str, str], dict[str, Any]] = {}
     if out.exists():
         for entry in json.loads(out.read_text(encoding="utf-8")).get("results", []):
-            retry_other = entry["other_codes"] and entry["max_ok"] is None and entry["operation"] in EXTRA_PARAMS \
-                and entry.get("extra_params") != sorted(EXTRA_PARAMS[entry["operation"]])
-            if "NET_ERR" not in entry.get("other_codes", []) and not retry_other:
+            if not _needs_retry(entry):
                 done[(entry["service"], entry["operation"], entry["pair"][0])] = entry
     results = list(done.values())
 
@@ -204,22 +240,34 @@ def main() -> int:
             continue
         for op in svc["operations"]:
             names = {p.get("name") for p in op.get("request_params", []) or []}
-            base = _base(op)
             for pair in DAY_PAIRS + MONTH_PAIRS:
                 if pair[0] not in names or pair[1] not in names:
                     continue
+                base = _base(op, pair)
                 entry = done.get((svc["slug"], op["operation"], pair[0]))
                 if entry is None:
                     entry = summarize(probe(op, pair, key, base))
                     entry.update({"service": svc["slug"], "operation": op["operation"]})
-                    if op["operation"] in EXTRA_PARAMS:
-                        entry["extra_params"] = sorted(EXTRA_PARAMS[op["operation"]])
+                    added = sorted(set(base) - set(op.get("default_params") or {}) - {"inqryDiv"}
+                                   | set(EXTRA_PARAMS.get(op["operation"], {})))
+                    if added:
+                        entry["extra_params"] = added  # names only
+                    if pair[0] in DATE_WIDTH:
+                        entry["date_width"] = DATE_WIDTH[pair[0]]
+                    entry["retried"] = True
                     results.append(entry)
-                elif not (refine_mode and entry["max_ok"] and entry["min_rejected"]
-                          and entry["min_rejected"] - entry["max_ok"] > 1):
-                    continue
-                else:
+                elif refine_mode and entry["max_ok"] and entry["min_rejected"] and entry["min_rejected"] - entry["max_ok"] > 1:
                     refine(op, entry, key, base)
+                elif refine_mode and entry["unit"] == "day" and entry["max_ok"] == 367 and entry["min_rejected"] is None \
+                        and any((w.get("max_months") or 0) > 12 for w in op.get("query_windows", []) if w["params"] == list(pair)):
+                    run = _runner(op, pair, "day", key, base, tried := {int(k): v for k, v in entry["results"].items()})
+                    for span in EXTEND_SPANS:
+                        if run(span) == "07":
+                            break
+                    entry["results"] = {str(k): v for k, v in sorted(tried.items())}
+                    summarize(entry)
+                else:
+                    continue
                 save()
                 print(svc["slug"], op["operation"], pair[0], "max_ok", entry["max_ok"], "rejected", entry["min_rejected"], entry["other_codes"], flush=True)
     save()
