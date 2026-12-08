@@ -14,7 +14,7 @@ Usage:
 Re-running with the same OUT.json resumes: finished entries are kept, NET_ERR entries are
 probed again. ``--refine`` binary-searches the exact maximum where the first pass left a gap
 (for example 8 days accepted and 31 rejected), tries 24/36/60/120 months where 13 months were
-accepted, and 1096/1097 days where a document states a limit longer than a year.
+accepted, and the exact boundary of a documented limit longer than a year.
 
 The key is read from G2B_SERVICE_KEY in the environment, or from ~/.config/g2b-mcp/.env.
 """
@@ -51,6 +51,17 @@ def api_key() -> str:
     if not key:
         raise SystemExit("G2B_SERVICE_KEY is not set")
     return key
+
+
+def _add_months(day: dt.date, months: int) -> dt.date:
+    month = day.month - 1 + months
+    year, month = day.year + month // 12, month % 12 + 1
+    for last in (31, 30, 29, 28):
+        try:
+            return dt.date(year, month, min(day.day, last))
+        except ValueError:
+            continue
+    raise ValueError(day)
 
 
 def param_format(op: dict[str, Any], name: str) -> int:
@@ -112,8 +123,6 @@ DATE_WIDTH: dict[str, int] = {"chgPrdBgnDt": 8, "chgPrdEndDt": 8}
 # probed, the other gets the shortest window (current month / yesterday).
 FILL_OTHER_PAIR = {"getOrderPlanSttusListThng", "getOrderPlanSttusListCnstwk", "getOrderPlanSttusListServc",
                    "getOrderPlanSttusListFrgcpt"}
-# Extra spans tried when nothing up to 367 days was rejected but a document states a longer limit.
-EXTEND_SPANS = (1096, 1097)
 # Month spans tried in --refine when nothing up to 13 months was rejected.
 EXTEND_MONTHS = (24, 36, 60, 120)
 
@@ -270,10 +279,13 @@ def main() -> int:
                     summarize(entry)
                     if entry["min_rejected"] and entry["max_ok"] and entry["min_rejected"] - entry["max_ok"] > 1:
                         refine(op, entry, key, base)
-                elif refine_mode and entry["unit"] == "day" and entry["max_ok"] == 367 and entry["min_rejected"] is None \
-                        and any((w.get("max_months") or 0) > 12 for w in op.get("query_windows", []) if w["params"] == list(pair)):
+                elif refine_mode and entry["unit"] == "day" and (entry["max_ok"] or 0) >= 367 and entry["min_rejected"] is None \
+                        and (months := max([w.get("max_months") or 0 for w in op.get("query_windows", []) if w["params"] == list(pair)] or [0])) > 12:
+                    # a document states a limit longer than a year: try its exact boundary (N months, N months + 1 day)
                     run = _runner(op, pair, "day", key, base, tried := {int(k): v for k, v in entry["results"].items()})
-                    for span in EXTEND_SPANS:
+                    end = dt.date.today() - dt.timedelta(days=1)
+                    boundary = (end - _add_months(end, -months)).days + 1
+                    for span in (boundary, boundary + 1):
                         if run(span) == "07":
                             break
                     entry["results"] = {str(k): v for k, v in sorted(tried.items())}

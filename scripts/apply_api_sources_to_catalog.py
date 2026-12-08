@@ -159,7 +159,8 @@ def _add_months(day: dt.date, months: int) -> dt.date:
 def _documented_accepts(window: dict[str, Any], span: int, end: dt.date) -> bool:
     """Whether a request spanning ``span`` days/months ending on ``end`` fits the documented window."""
     if window["unit"] == "month":
-        return span <= int(window.get("max_months") or 0)
+        # probe spans count months inclusively (202612-202612 = 1); the provider limits the difference
+        return span - 1 <= int(window.get("max_months") or 0)
     if window.get("max_days"):
         return span <= int(window["max_days"])
     start = end - dt.timedelta(days=span - 1)
@@ -220,19 +221,21 @@ def apply_live(svc: dict[str, Any], op: dict[str, Any], windows: list[dict[str, 
             continue
         verdict = live_verdict(entry, window, probe_day)
         key = "max_months" if entry["unit"] == "month" else "max_days"
+        # month spans are inclusive counts; windows store the allowed month difference
+        live_value = entry["max_ok"] - 1 if entry["unit"] == "month" and entry["max_ok"] else entry["max_ok"]
         status = verdict["status"]
         if window and status == "match":
             window["verified_live"] = stamp
         elif window and status == "mismatch":
             documented = {f"documented_{k}": window.pop(k) for k in ("max_days", "max_months") if k in window}
-            window[key] = entry["max_ok"]
+            window[key] = live_value
             exact = "" if verdict["exact"] else f" (최대값은 {entry['max_ok']}~{entry['min_rejected'] - 1} 사이, 확인된 값 사용)"
             window.update(documented)
             window["source"] = f"live probe {stamp}: {verdict['text']}{exact}; documented: {window['source']}"
             window["verified_live"] = stamp
         elif window is None and status == "new":
             exact = "" if verdict["exact"] else f" (최대값은 {entry['max_ok']}~{entry['min_rejected'] - 1} 사이, 확인된 값 사용)"
-            window = {"params": list(pair), "unit": entry["unit"], key: entry["max_ok"],
+            window = {"params": list(pair), "unit": entry["unit"], key: live_value,
                       "source": f"live probe {stamp}: {verdict['text']}{exact}", "verified_live": stamp}
         if window:
             out.append(window)

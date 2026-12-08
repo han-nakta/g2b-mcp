@@ -646,10 +646,12 @@ def _query_window_violation(op: dict[str, Any], params: dict[str, Any]) -> dict[
         if end < start:
             reason = f"{end_name} must not be earlier than {begin_name}."
         elif unit == "month":
-            span = (end.year - start.year) * 12 + end.month - start.month + 1
-            if span <= int(window.get("max_months") or 0):
+            # YYYYMM pairs: the provider limits the month difference (live probe 2026-12-08:
+            # "최대 1년" accepts 202512-202612 and rejects 202511-202612).
+            diff = (end.year - start.year) * 12 + end.month - start.month
+            if diff <= int(window.get("max_months") or 0):
                 continue
-            reason = f"{begin_name}-{end_name} spans {span} months."
+            reason = f"{end_name} is {diff} months after {begin_name}."
         elif window.get("max_days"):
             span = (end - start).days + 1
             if span <= int(window["max_days"]):

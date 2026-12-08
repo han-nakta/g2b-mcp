@@ -159,7 +159,8 @@ class LiveWindowValidationTests(unittest.TestCase):
     def test_generic_call_rejects_range_over_documented_window_without_network(self):
         cases = [
             ("cntrct_info", "getCntrctInfoListThng", {"inqryDiv": "1", "inqryBgnDt": "202611250000", "inqryEndDt": "202612022359"}),
-            ("order_plan_sttus", "getOrderPlanSttusListThngPPSSrch", {"orderBgnYm": "202610", "orderEndYm": "202611"}),
+            ("order_plan_sttus", "getOrderPlanSttusListThngPPSSrch", {"orderBgnYm": "202610", "orderEndYm": "202612"}),
+            ("order_plan_sttus", "getOrderPlanSttusListThng", {"orderBgnYm": "202511", "orderEndYm": "202612"}),
             ("pub_data_opn_std", "getDataSetOpnStdCntrctInfo", {"cntrctCnclsBgnDate": "20261201", "cntrctCnclsEndDate": "20261202"}),
             ("thng_list_info", "getLsfgdNdPrdlstChghstlnfoSttus02", {"inqryBgnDt": "202611010000", "inqryEndDt": "202612022359"}),
         ]
@@ -174,7 +175,8 @@ class LiveWindowValidationTests(unittest.TestCase):
     def test_generic_call_allows_range_within_documented_window(self):
         cases = [
             ("cntrct_info", "getCntrctInfoListThng", {"inqryDiv": "1", "inqryBgnDt": "202611260000", "inqryEndDt": "202612022359"}),
-            ("order_plan_sttus", "getOrderPlanSttusListThng", {"orderBgnYm": "202601", "orderEndYm": "202612"}),
+            ("order_plan_sttus", "getOrderPlanSttusListThng", {"orderBgnYm": "202512", "orderEndYm": "202612"}),
+            ("order_plan_sttus", "getOrderPlanSttusListThngPPSSrch", {"orderBgnYm": "202611", "orderEndYm": "202612"}),
             ("thng_list_info", "getLsfgdNdPrdlstChghstlnfoSttus02", {"inqryBgnDt": "202611010000", "inqryEndDt": "202612012359"}),
         ]
         for service, operation, params in cases:
