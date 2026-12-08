@@ -792,7 +792,29 @@
             "items_sampled": 1,
             "live_field_count": 88,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "rgstDtBgnDt",
+                "rgstDtEndDt"
+              ],
+              "unit": "day",
+              "max_days": 366,
+              "source": "live probe 2026-12-08: 7일 00, 8일 00, 31일 00, 32일 00, 366일 00, 367일 07",
+              "verified_live": "2026-12-08"
+            },
+            {
+              "params": [
+                "chgDtBgnDt",
+                "chgDtEndDt"
+              ],
+              "unit": "day",
+              "max_days": 366,
+              "source": "live probe 2026-12-08: 7일 00, 8일 00, 31일 00, 32일 00, 366일 00, 367일 07",
+              "verified_live": "2026-12-08"
+            }
+          ]
         },
         {
           "operation": "getUcntrctPrdctInfoList",
@@ -1551,7 +1573,29 @@
             "items_sampled": 1,
             "live_field_count": 88,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "rgstDtBgnDt",
+                "rgstDtEndDt"
+              ],
+              "unit": "day",
+              "max_days": 366,
+              "source": "live probe 2026-12-08: 7일 00, 8일 00, 31일 00, 32일 00, 366일 00, 367일 07",
+              "verified_live": "2026-12-08"
+            },
+            {
+              "params": [
+                "chgDtBgnDt",
+                "chgDtEndDt"
+              ],
+              "unit": "day",
+              "max_days": 366,
+              "source": "live probe 2026-12-08: 7일 00, 8일 00, 31일 00, 32일 00, 366일 00, 367일 07",
+              "verified_live": "2026-12-08"
+            }
+          ]
         },
         {
           "operation": "getThptyUcntrctPrdctInfoList",
@@ -2310,7 +2354,29 @@
             "items_sampled": 1,
             "live_field_count": 88,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "rgstDtBgnDt",
+                "rgstDtEndDt"
+              ],
+              "unit": "day",
+              "max_days": 32,
+              "source": "live probe 2026-12-08: 7일 00, 8일 00, 31일 00, 32일 00, 366일 NET_ERR, 367일 07 (최대값은 32~366 사이, 확인된 값 사용)",
+              "verified_live": "2026-12-08"
+            },
+            {
+              "params": [
+                "chgDtBgnDt",
+                "chgDtEndDt"
+              ],
+              "unit": "day",
+              "max_days": 366,
+              "source": "live probe 2026-12-08: 7일 00, 8일 00, 31일 00, 32일 00, 366일 00, 367일 07",
+              "verified_live": "2026-12-08"
+            }
+          ]
         },
         {
           "operation": "getDlvrReqInfoList",
@@ -2668,7 +2734,8 @@
               ],
               "unit": "day",
               "max_months": 1,
-              "source": "reference doc 조달청_OpenAPI참고자료_조달청_나라장터쇼핑몰품목정보서비스_1.3.docx: inqryBgnDate description"
+              "source": "reference doc 조달청_OpenAPI참고자료_조달청_나라장터쇼핑몰품목정보서비스_1.3.docx: inqryBgnDate description",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -3085,7 +3152,8 @@
               ],
               "unit": "day",
               "max_months": 1,
-              "source": "reference doc 조달청_OpenAPI참고자료_조달청_나라장터쇼핑몰품목정보서비스_1.3.docx: inqryBgnDate description"
+              "source": "reference doc 조달청_OpenAPI참고자료_조달청_나라장터쇼핑몰품목정보서비스_1.3.docx: inqryBgnDate description",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -3487,7 +3555,8 @@
               ],
               "unit": "day",
               "max_months": 12,
-              "source": "reference doc 조달청_OpenAPI참고자료_조달청_나라장터쇼핑몰품목정보서비스_1.3.docx: inqryBgnDate description"
+              "source": "reference doc 조달청_OpenAPI참고자료_조달청_나라장터쇼핑몰품목정보서비스_1.3.docx: inqryBgnDate description",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -3729,7 +3798,8 @@
               ],
               "unit": "day",
               "max_months": 36,
-              "source": "reference doc 조달청_OpenAPI참고자료_조달청_나라장터쇼핑몰품목정보서비스_1.3.docx: inqryBgnDate description"
+              "source": "reference doc 조달청_OpenAPI참고자료_조달청_나라장터쇼핑몰품목정보서비스_1.3.docx: inqryBgnDate description",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -4245,7 +4315,8 @@
               ],
               "unit": "day",
               "max_months": 12,
-              "source": "reference doc 조달청_OpenAPI참고자료_조달청_나라장터쇼핑몰품목정보서비스_1.3.docx: inqryBgnDate description"
+              "source": "reference doc 조달청_OpenAPI참고자료_조달청_나라장터쇼핑몰품목정보서비스_1.3.docx: inqryBgnDate description",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -4677,7 +4748,8 @@
               ],
               "unit": "day",
               "max_months": 12,
-              "source": "reference doc 조달청_OpenAPI참고자료_조달청_나라장터쇼핑몰품목정보서비스_1.3.docx: inqryBgnDate description"
+              "source": "reference doc 조달청_OpenAPI참고자료_조달청_나라장터쇼핑몰품목정보서비스_1.3.docx: inqryBgnDate description",
+              "verified_live": "2026-12-08"
             }
           ]
         }
@@ -7365,7 +7437,19 @@
             "items_sampled": 1,
             "live_field_count": 12,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDate",
+                "inqryEndDate"
+              ],
+              "unit": "day",
+              "max_days": 366,
+              "source": "live probe 2026-12-08: 7일 00, 8일 00, 31일 00, 32일 00, 366일 00, 367일 07",
+              "verified_live": "2026-12-08"
+            }
+          ]
         },
         {
           "operation": "getPriceInfoListFcltyCmmnMtrilTotal",
@@ -7678,7 +7762,19 @@
               "specBhtDmLen",
               "specRootDmLen"
             ]
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDate",
+                "inqryEndDate"
+              ],
+              "unit": "day",
+              "max_days": 366,
+              "source": "live probe 2026-12-08: 7일 00, 8일 00, 31일 00, 32일 00, 366일 00, 367일 07",
+              "verified_live": "2026-12-08"
+            }
+          ]
         },
         {
           "operation": "getNetRsceinfoList",
@@ -10267,7 +10363,8 @@
               ],
               "unit": "day",
               "max_months": 12,
-              "source": "reference doc 조달청_OpenAPI참고자료_물품목록정보서비스_1.2.docx: inqryBgnDt description"
+              "source": "reference doc 조달청_OpenAPI참고자료_물품목록정보서비스_1.2.docx: inqryBgnDt description",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -10425,7 +10522,8 @@
               ],
               "unit": "day",
               "max_months": 1,
-              "source": "reference doc 조달청_OpenAPI참고자료_물품목록정보서비스_1.2.docx: inqryBgnDt description"
+              "source": "reference doc 조달청_OpenAPI참고자료_물품목록정보서비스_1.2.docx: inqryBgnDt description",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -11852,7 +11950,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -12090,7 +12189,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -12328,7 +12428,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -12571,7 +12672,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -12786,7 +12888,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -13001,7 +13104,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -13216,7 +13320,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -13431,7 +13536,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -13667,7 +13773,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -13908,7 +14015,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -14149,7 +14257,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -14390,7 +14499,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -15219,7 +15329,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -15552,7 +15663,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -15885,7 +15997,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -16224,7 +16337,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -16529,7 +16643,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -16834,7 +16949,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -17139,7 +17255,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -17444,7 +17561,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         }
@@ -17897,7 +18015,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -18134,7 +18253,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -18601,7 +18721,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -18980,7 +19101,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -19131,7 +19253,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -19550,7 +19673,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -20172,7 +20296,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -20540,7 +20665,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -20691,7 +20817,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -21103,7 +21230,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -21834,7 +21962,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -22195,7 +22324,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -22346,7 +22476,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -22695,7 +22826,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -22946,7 +23078,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -23375,7 +23508,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -23715,7 +23849,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -23866,7 +24001,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         }
@@ -24494,7 +24630,8 @@
               ],
               "unit": "day",
               "max_months": 1,
-              "source": "reference doc 조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx: inqryBgnDt description"
+              "source": "reference doc 조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx: inqryBgnDt description",
+              "verified_live": "2026-12-08"
             },
             {
               "params": [
@@ -24503,7 +24640,8 @@
               ],
               "unit": "month",
               "max_months": 12,
-              "source": "reference doc 조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx: orderBgnYm description"
+              "source": "reference doc 조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx: orderBgnYm description",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -25063,7 +25201,8 @@
               ],
               "unit": "day",
               "max_months": 1,
-              "source": "reference doc 조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx: inqryBgnDt description"
+              "source": "reference doc 조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx: inqryBgnDt description",
+              "verified_live": "2026-12-08"
             },
             {
               "params": [
@@ -25072,7 +25211,8 @@
               ],
               "unit": "month",
               "max_months": 12,
-              "source": "reference doc 조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx: orderBgnYm description"
+              "source": "reference doc 조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx: orderBgnYm description",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -25632,7 +25772,8 @@
               ],
               "unit": "day",
               "max_months": 1,
-              "source": "reference doc 조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx: inqryBgnDt description"
+              "source": "reference doc 조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx: inqryBgnDt description",
+              "verified_live": "2026-12-08"
             },
             {
               "params": [
@@ -25641,7 +25782,8 @@
               ],
               "unit": "month",
               "max_months": 12,
-              "source": "reference doc 조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx: orderBgnYm description"
+              "source": "reference doc 조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx: orderBgnYm description",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -26201,7 +26343,8 @@
               ],
               "unit": "day",
               "max_months": 1,
-              "source": "reference doc 조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx: inqryBgnDt description"
+              "source": "reference doc 조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx: inqryBgnDt description",
+              "verified_live": "2026-12-08"
             },
             {
               "params": [
@@ -26210,7 +26353,8 @@
               ],
               "unit": "month",
               "max_months": 12,
-              "source": "reference doc 조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx: orderBgnYm description"
+              "source": "reference doc 조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx: orderBgnYm description",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -26790,7 +26934,8 @@
               ],
               "unit": "day",
               "max_months": 1,
-              "source": "reference doc 조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx: inqryBgnDt description"
+              "source": "reference doc 조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx: inqryBgnDt description",
+              "verified_live": "2026-12-08"
             },
             {
               "params": [
@@ -26799,7 +26944,8 @@
               ],
               "unit": "month",
               "max_months": 1,
-              "source": "reference doc 조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx: orderBgnYm description"
+              "source": "reference doc 조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx: orderBgnYm description",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -27385,7 +27531,8 @@
               ],
               "unit": "day",
               "max_months": 1,
-              "source": "reference doc 조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx: inqryBgnDt description"
+              "source": "reference doc 조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx: inqryBgnDt description",
+              "verified_live": "2026-12-08"
             },
             {
               "params": [
@@ -27394,7 +27541,8 @@
               ],
               "unit": "month",
               "max_months": 1,
-              "source": "reference doc 조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx: orderBgnYm description"
+              "source": "reference doc 조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx: orderBgnYm description",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -27980,7 +28128,8 @@
               ],
               "unit": "day",
               "max_months": 1,
-              "source": "reference doc 조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx: inqryBgnDt description"
+              "source": "reference doc 조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx: inqryBgnDt description",
+              "verified_live": "2026-12-08"
             },
             {
               "params": [
@@ -27989,7 +28138,8 @@
               ],
               "unit": "month",
               "max_months": 1,
-              "source": "reference doc 조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx: orderBgnYm description"
+              "source": "reference doc 조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx: orderBgnYm description",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -28562,12 +28712,23 @@
           "query_windows": [
             {
               "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 31,
+              "source": "live probe 2026-12-08: 7일 00, 8일 00, 31일 00, 32일 07",
+              "verified_live": "2026-12-08"
+            },
+            {
+              "params": [
                 "orderBgnYm",
                 "orderEndYm"
               ],
               "unit": "month",
               "max_months": 1,
-              "source": "reference doc 조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx: orderBgnYm description"
+              "source": "reference doc 조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx: orderBgnYm description",
+              "verified_live": "2026-12-08"
             }
           ]
         }
@@ -28901,7 +29062,19 @@
             "items_sampled": 1,
             "live_field_count": 23,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 366,
+              "source": "live probe 2026-12-08: 7일 00, 8일 00, 31일 00, 32일 00, 366일 00, 367일 07",
+              "verified_live": "2026-12-08"
+            }
+          ]
         },
         {
           "operation": "getInsttAcctoThngListInfoThng",
@@ -29678,7 +29851,19 @@
             "items_sampled": 1,
             "live_field_count": 22,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 366,
+              "source": "live probe 2026-12-08: 7일 00, 8일 00, 31일 00, 32일 00, 366일 00, 367일 07",
+              "verified_live": "2026-12-08"
+            }
+          ]
         },
         {
           "operation": "getInsttAcctoThngListInfoFrgcpt",
@@ -30430,7 +30615,19 @@
             "items_sampled": 1,
             "live_field_count": 23,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 366,
+              "source": "live probe 2026-12-08: 7일 00, 8일 00, 31일 00, 32일 00, 366일 00, 367일 07",
+              "verified_live": "2026-12-08"
+            }
+          ]
         },
         {
           "operation": "getInsttAcctoThngListInfoServc",
@@ -31207,7 +31404,19 @@
             "items_sampled": 1,
             "live_field_count": 22,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 366,
+              "source": "live probe 2026-12-08: 7일 00, 8일 00, 31일 00, 32일 00, 366일 00, 367일 07",
+              "verified_live": "2026-12-08"
+            }
+          ]
         },
         {
           "operation": "getInsttAcctoThngListInfoCnstwk",
@@ -32031,7 +32240,19 @@
             "items_sampled": 1,
             "live_field_count": 23,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 366,
+              "source": "live probe 2026-12-08: 7일 00, 8일 00, 31일 00, 32일 00, 366일 00, 367일 07",
+              "verified_live": "2026-12-08"
+            }
+          ]
         },
         {
           "operation": "getPublicPrcureThngInfoFrgcptPPSSrch",
@@ -32346,7 +32567,19 @@
             "items_sampled": 1,
             "live_field_count": 22,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 366,
+              "source": "live probe 2026-12-08: 7일 00, 8일 00, 31일 00, 32일 00, 366일 00, 367일 07",
+              "verified_live": "2026-12-08"
+            }
+          ]
         },
         {
           "operation": "getPublicPrcureThngInfoServcPPSSrch",
@@ -32677,7 +32910,19 @@
             "items_sampled": 1,
             "live_field_count": 23,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 366,
+              "source": "live probe 2026-12-08: 7일 00, 8일 00, 31일 00, 32일 00, 366일 00, 367일 07",
+              "verified_live": "2026-12-08"
+            }
+          ]
         },
         {
           "operation": "getPublicPrcureThngInfoCnstwkPPSSrch",
@@ -32983,7 +33228,19 @@
             "items_sampled": 1,
             "live_field_count": 22,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 366,
+              "source": "live probe 2026-12-08: 7일 00, 8일 00, 31일 00, 32일 00, 366일 00, 367일 07",
+              "verified_live": "2026-12-08"
+            }
+          ]
         },
         {
           "operation": "getPublicPrcureThngOpinionInfoThng",
@@ -34039,7 +34296,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -34229,7 +34487,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -35295,7 +35554,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -36538,7 +36798,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -36712,7 +36973,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -37643,7 +37905,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -38438,7 +38701,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -39261,7 +39525,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -39607,7 +39872,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -39840,7 +40106,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -40779,7 +41046,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -41746,7 +42014,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -42030,7 +42299,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -42328,7 +42598,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -42521,7 +42792,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -42726,7 +42998,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -42919,7 +43192,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -43107,7 +43381,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -43274,7 +43549,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -43532,7 +43808,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -43790,7 +44067,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -44061,7 +44339,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -44219,7 +44498,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -44607,7 +44887,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -45040,7 +45321,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -45210,7 +45492,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -45488,7 +45771,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -45656,7 +45940,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -46773,7 +47058,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10: all operations"
+              "source": "data.go.kr notice 2026-11-10: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         }
@@ -47116,7 +47402,19 @@
             "items_sampled": 1,
             "live_field_count": 24,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 366,
+              "source": "live probe 2026-12-08: 7일 00, 8일 00, 31일 00, 32일 00, 366일 00, 367일 07",
+              "verified_live": "2026-12-08"
+            }
+          ]
         },
         {
           "operation": "getPrcrmntReqInfoListThngDetail",
@@ -47621,7 +47919,19 @@
             "items_sampled": 1,
             "live_field_count": 24,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 31,
+              "source": "live probe 2026-12-08: 7일 00, 8일 00, 31일 00, 32일 07",
+              "verified_live": "2026-12-08"
+            }
+          ]
         },
         {
           "operation": "getPrcrmntReqInfoListCnstwk",
@@ -47929,7 +48239,19 @@
             "items_sampled": 1,
             "live_field_count": 30,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 366,
+              "source": "live probe 2026-12-08: 7일 00, 8일 00, 31일 00, 32일 00, 366일 00, 367일 07",
+              "verified_live": "2026-12-08"
+            }
+          ]
         },
         {
           "operation": "getPrcrmntReqInfoListCnstwkPPSSrch",
@@ -48273,7 +48595,19 @@
             "items_sampled": 1,
             "live_field_count": 30,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 31,
+              "source": "live probe 2026-12-08: 7일 00, 8일 00, 31일 00, 32일 07",
+              "verified_live": "2026-12-08"
+            }
+          ]
         },
         {
           "operation": "getPrcrmntReqInfoListGnrlServc",
@@ -48539,7 +48873,19 @@
             "items_sampled": 1,
             "live_field_count": 24,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 366,
+              "source": "live probe 2026-12-08: 7일 00, 8일 00, 31일 00, 32일 00, 366일 00, 367일 07",
+              "verified_live": "2026-12-08"
+            }
+          ]
         },
         {
           "operation": "getPrcrmntReqInfoListGnrlServcPPSSrch",
@@ -48868,7 +49214,19 @@
             "items_sampled": 1,
             "live_field_count": 24,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 31,
+              "source": "live probe 2026-12-08: 7일 00, 8일 00, 31일 00, 32일 07",
+              "verified_live": "2026-12-08"
+            }
+          ]
         },
         {
           "operation": "getPrcrmntReqInfoListTechServc",
@@ -49148,7 +49506,19 @@
             "items_sampled": 1,
             "live_field_count": 26,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 366,
+              "source": "live probe 2026-12-08: 7일 00, 8일 00, 31일 00, 32일 00, 366일 00, 367일 07",
+              "verified_live": "2026-12-08"
+            }
+          ]
         },
         {
           "operation": "getPrcrmntReqInfoListTechServcPPSSrch",
@@ -49491,7 +49861,19 @@
               "cnstwkPrtmConrAmt",
               "presmptPrce"
             ]
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 31,
+              "source": "live probe 2026-12-08: 7일 00, 8일 00, 31일 00, 32일 07",
+              "verified_live": "2026-12-08"
+            }
+          ]
         },
         {
           "operation": "getPrcrmntReqInfoListFrgcpt",
@@ -49666,7 +50048,19 @@
             "items_sampled": 1,
             "live_field_count": 11,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 366,
+              "source": "live probe 2026-12-08: 7일 00, 8일 00, 31일 00, 32일 00, 366일 00, 367일 07",
+              "verified_live": "2026-12-08"
+            }
+          ]
         },
         {
           "operation": "getPrcrmntReqInfoListFrgcptDetail",
@@ -50108,7 +50502,19 @@
             "items_sampled": 1,
             "live_field_count": 11,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 31,
+              "source": "live probe 2026-12-08: 7일 00, 8일 00, 31일 00, 32일 07",
+              "verified_live": "2026-12-08"
+            }
+          ]
         }
       ],
       "catalog_status": "mvp-ready",
@@ -53572,7 +53978,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-11: all operations"
+              "source": "data.go.kr notice 2026-11-11: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -54178,7 +54585,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-11: all operations"
+              "source": "data.go.kr notice 2026-11-11: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -54784,7 +55192,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-11: all operations"
+              "source": "data.go.kr notice 2026-11-11: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -55381,7 +55790,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-11: all operations"
+              "source": "data.go.kr notice 2026-11-11: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -55548,7 +55958,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-11: all operations"
+              "source": "data.go.kr notice 2026-11-11: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -55714,8 +56125,10 @@
                 "inqryEndDt"
               ],
               "unit": "day",
-              "max_days": 7,
-              "source": "data.go.kr notice 2026-11-11: all operations"
+              "source": "live probe 2026-12-08: 7일 00, 8일 00, 31일 00, 32일 00, 366일 00, 367일 07; documented: data.go.kr notice 2026-11-11: all operations",
+              "max_days": 366,
+              "documented_max_days": 7,
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -56465,7 +56878,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-11: all operations"
+              "source": "data.go.kr notice 2026-11-11: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -57215,7 +57629,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-11: all operations"
+              "source": "data.go.kr notice 2026-11-11: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -57965,7 +58380,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-11: all operations"
+              "source": "data.go.kr notice 2026-11-11: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -58706,7 +59122,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-11: all operations"
+              "source": "data.go.kr notice 2026-11-11: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         }
@@ -59279,7 +59696,19 @@
             "items_sampled": 1,
             "live_field_count": 28,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 366,
+              "source": "live probe 2026-12-08: 7일 00, 8일 00, 31일 00, 32일 00, 366일 00, 367일 07",
+              "verified_live": "2026-12-08"
+            }
+          ]
         },
         {
           "operation": "getPrcrmntCorpBasicInfo02",
@@ -59534,7 +59963,19 @@
             "items_sampled": 1,
             "live_field_count": 23,
             "fields_added_from_live": []
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 366,
+              "source": "live probe 2026-12-08: 7일 00, 8일 00, 31일 00, 32일 00, 366일 00, 367일 07",
+              "verified_live": "2026-12-08"
+            }
+          ]
         },
         {
           "operation": "getPrcrmntCorpIndstrytyInfo02",
@@ -59692,7 +60133,19 @@
             "live_field_count": 10,
             "fields_added_from_live": [],
             "required_input_note": "needed chained identifiers or an operation-specific filter/window"
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 31,
+              "source": "live probe 2026-12-08: 7일 00, 8일 00, 31일 00, 32일 07",
+              "verified_live": "2026-12-08"
+            }
+          ]
         },
         {
           "operation": "getPrcrmntCorpSplyPrdctInfo02",
@@ -59829,7 +60282,19 @@
             "live_field_count": 7,
             "fields_added_from_live": [],
             "required_input_note": "needed chained identifiers or an operation-specific filter/window"
-          }
+          },
+          "query_windows": [
+            {
+              "params": [
+                "inqryBgnDt",
+                "inqryEndDt"
+              ],
+              "unit": "day",
+              "max_days": 31,
+              "source": "live probe 2026-12-08: 7일 00, 8일 00, 31일 00, 32일 07",
+              "verified_live": "2026-12-08"
+            }
+          ]
         }
       ],
       "catalog_status": "mvp-ready",
@@ -60125,7 +60590,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-11: all operations"
+              "source": "data.go.kr notice 2026-11-11: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -60317,7 +60783,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-11: all operations"
+              "source": "data.go.kr notice 2026-11-11: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -60682,7 +61149,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-11: all operations"
+              "source": "data.go.kr notice 2026-11-11: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -61018,7 +61486,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-11: all operations"
+              "source": "data.go.kr notice 2026-11-11: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -61823,7 +62292,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-11: all operations"
+              "source": "data.go.kr notice 2026-11-11: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -62165,7 +62635,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-11: all operations"
+              "source": "data.go.kr notice 2026-11-11: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -62463,7 +62934,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-11: all operations"
+              "source": "data.go.kr notice 2026-11-11: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -62614,7 +63086,8 @@
               ],
               "unit": "day",
               "max_days": 7,
-              "source": "data.go.kr notice 2026-11-11: all operations"
+              "source": "data.go.kr notice 2026-11-11: all operations",
+              "verified_live": "2026-12-08"
             }
           ]
         }
@@ -63139,8 +63612,10 @@
                 "bidNtceEndDt"
               ],
               "unit": "day",
-              "max_days": 7,
-              "source": "data.go.kr notice 2026-11-10 (입찰공고정보: 1개월 -> 7일)"
+              "source": "live probe 2026-12-08: 1일 00, 2일 07, 7일 07; documented: data.go.kr notice 2026-11-10 (입찰공고정보: 1개월 -> 7일)",
+              "max_days": 1,
+              "documented_max_days": 7,
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -63506,7 +63981,8 @@
               ],
               "unit": "day",
               "max_days": 1,
-              "source": "live check 2026-11-10: a ~7-day opening window returned 07, a 1-day window worked (exact maximum not probed)"
+              "source": "live check 2026-11-10: a ~7-day opening window returned 07, a 1-day window worked (exact maximum not probed)",
+              "verified_live": "2026-12-08"
             }
           ]
         },
@@ -63904,7 +64380,8 @@
               ],
               "unit": "day",
               "max_days": 1,
-              "source": "data.go.kr notice 2026-11-10 (계약정보: 7일 -> 1일)"
+              "source": "data.go.kr notice 2026-11-10 (계약정보: 7일 -> 1일)",
+              "verified_live": "2026-12-08"
             }
           ]
         }
@@ -64220,7 +64697,8 @@
     "sources": [
       "docs/api-sources/data-go-kr",
       "docs/api-sources/reference-docs",
-      "docs/api-sources/data-g2b-hub"
+      "docs/api-sources/data-g2b-hub",
+      "docs/api-sources/live-window-probe.json"
     ],
     "script": "scripts/apply_api_sources_to_catalog.py"
   }
