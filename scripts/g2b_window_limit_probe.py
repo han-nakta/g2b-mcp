@@ -13,7 +13,8 @@ Usage:
 
 Re-running with the same OUT.json resumes: finished entries are kept, NET_ERR entries are
 probed again. ``--refine`` binary-searches the exact maximum where the first pass left a gap
-(for example 8 days accepted and 31 rejected).
+(for example 8 days accepted and 31 rejected), tries 24/36/60/120 months where 13 months were
+accepted, and 1096/1097 days where a document states a limit longer than a year.
 
 The key is read from G2B_SERVICE_KEY in the environment, or from ~/.config/g2b-mcp/.env.
 """
@@ -113,6 +114,8 @@ FILL_OTHER_PAIR = {"getOrderPlanSttusListThng", "getOrderPlanSttusListCnstwk", "
                    "getOrderPlanSttusListFrgcpt"}
 # Extra spans tried when nothing up to 367 days was rejected but a document states a longer limit.
 EXTEND_SPANS = (1096, 1097)
+# Month spans tried in --refine when nothing up to 13 months was rejected.
+EXTEND_MONTHS = (24, 36, 60, 120)
 
 
 def _runner(op: dict[str, Any], pair: tuple[str, str], unit: str, key: str, base: dict[str, Any],
@@ -258,6 +261,15 @@ def main() -> int:
                     results.append(entry)
                 elif refine_mode and entry["max_ok"] and entry["min_rejected"] and entry["min_rejected"] - entry["max_ok"] > 1:
                     refine(op, entry, key, base)
+                elif refine_mode and entry["unit"] == "month" and entry["max_ok"] == 13 and entry["min_rejected"] is None:
+                    run = _runner(op, pair, "month", key, base, tried := {int(k): v for k, v in entry["results"].items()})
+                    for span in EXTEND_MONTHS:
+                        if run(span) == "07":
+                            break
+                    entry["results"] = {str(k): v for k, v in sorted(tried.items())}
+                    summarize(entry)
+                    if entry["min_rejected"] and entry["max_ok"] and entry["min_rejected"] - entry["max_ok"] > 1:
+                        refine(op, entry, key, base)
                 elif refine_mode and entry["unit"] == "day" and entry["max_ok"] == 367 and entry["min_rejected"] is None \
                         and any((w.get("max_months") or 0) > 12 for w in op.get("query_windows", []) if w["params"] == list(pair)):
                     run = _runner(op, pair, "day", key, base, tried := {int(k): v for k, v in entry["results"].items()})
