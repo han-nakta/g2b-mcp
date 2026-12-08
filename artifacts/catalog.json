@@ -2362,8 +2362,8 @@
                 "rgstDtEndDt"
               ],
               "unit": "day",
-              "max_days": 32,
-              "source": "live probe 2026-12-08: 7일 00, 8일 00, 31일 00, 32일 00, 366일 NET_ERR, 367일 07 (최대값은 32~366 사이, 확인된 값 사용)",
+              "max_days": 366,
+              "source": "live probe 2026-12-08: 7일 00, 8일 00, 31일 00, 32일 00, 366일 NET_ERR, 367일 07 (정확한 최대값 미확인: 32~366 사이는 응답 없음/미시험, 상한 366 사용)",
               "verified_live": "2026-12-08"
             },
             {
@@ -63981,7 +63981,7 @@
               ],
               "unit": "day",
               "max_days": 1,
-              "source": "live check 2026-11-10: a ~7-day opening window returned 07, a 1-day window worked (exact maximum not probed)",
+              "source": "live check 2026-11-10: a ~7-day opening window returned 07, a 1-day window worked",
               "verified_live": "2026-12-08"
             }
           ]

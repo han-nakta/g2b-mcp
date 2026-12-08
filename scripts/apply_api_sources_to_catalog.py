@@ -53,7 +53,7 @@ EXPLICIT_WINDOWS: dict[str, dict[str, Any]] = {
     "getDataSetOpnStdCntrctInfo": {"max_days": 1, "source": "data.go.kr notice 2026-11-10 (계약정보: 7일 -> 1일)"},
     "getDataSetOpnStdScsbidInfo": {
         "max_days": 1,
-        "source": "live check 2026-11-10: a ~7-day opening window returned 07, a 1-day window worked (exact maximum not probed)",
+        "source": "live check 2026-11-10: a ~7-day opening window returned 07, a 1-day window worked",
     },
 }
 
@@ -222,19 +222,23 @@ def apply_live(svc: dict[str, Any], op: dict[str, Any], windows: list[dict[str, 
         verdict = live_verdict(entry, window, probe_day)
         key = "max_months" if entry["unit"] == "month" else "max_days"
         # month spans are inclusive counts; windows store the allowed month difference
-        live_value = entry["max_ok"] - 1 if entry["unit"] == "month" and entry["max_ok"] else entry["max_ok"]
+        # exact maximum, or else the upper bound below the smallest rejected span, so that the
+        # pre-call check never blocks a range the API might accept
+        live_max = entry["max_ok"] if verdict["exact"] else (entry["min_rejected"] or 1) - 1
+        live_value = live_max - 1 if entry["unit"] == "month" else live_max
+        exact = "" if verdict["exact"] else (
+            f" (정확한 최대값 미확인: {entry['max_ok']}~{live_max} 사이는 응답 없음/미시험, 상한 {live_max} 사용)"
+            if entry.get("min_rejected") else "")
         status = verdict["status"]
         if window and status == "match":
             window["verified_live"] = stamp
         elif window and status == "mismatch":
             documented = {f"documented_{k}": window.pop(k) for k in ("max_days", "max_months") if k in window}
             window[key] = live_value
-            exact = "" if verdict["exact"] else f" (최대값은 {entry['max_ok']}~{entry['min_rejected'] - 1} 사이, 확인된 값 사용)"
             window.update(documented)
             window["source"] = f"live probe {stamp}: {verdict['text']}{exact}; documented: {window['source']}"
             window["verified_live"] = stamp
         elif window is None and status == "new":
-            exact = "" if verdict["exact"] else f" (최대값은 {entry['max_ok']}~{entry['min_rejected'] - 1} 사이, 확인된 값 사용)"
             window = {"params": list(pair), "unit": entry["unit"], key: live_value,
                       "source": f"live probe {stamp}: {verdict['text']}{exact}", "verified_live": stamp}
         if window:

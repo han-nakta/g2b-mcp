@@ -70,6 +70,32 @@ class CatalogProviderDocsTests(unittest.TestCase):
         stat = next(s for s in CATALOG["services"] if s["slug"] == "pub_prcrmnt_stat_info")
         self.assertEqual(stat["availability"], "suspended")
 
+    def test_live_probe_results_applied(self):
+        probe = json.loads((ROOT / "docs" / "api-sources" / "live-window-probe.json").read_text(encoding="utf-8"))
+        stamp = probe["probed_at"]
+        searched = _op("bid_public_info", "getBidPblancListInfoThngPPSSrch02")["query_windows"][0]
+        self.assertEqual((searched["max_days"], searched["verified_live"]), (7, stamp))
+        order = _op("order_plan_sttus", "getOrderPlanSttusListThngPPSSrch")["query_windows"]
+        self.assertTrue(all(w.get("verified_live") == stamp for w in order))
+        # documented 7 days, live 1 day: live value wins, documented value kept
+        opn_bid = _op("pub_data_opn_std", "getDataSetOpnStdBidPblancInfo")["query_windows"][0]
+        self.assertEqual((opn_bid["max_days"], opn_bid["documented_max_days"]), (1, 7))
+        self.assertTrue(opn_bid["source"].startswith("live probe"))
+        # no documented limit, live 07 at 367 days: new window
+        new = _op("hrcsp_ssstndrd_info", "getPublicPrcureThngInfoThng")["query_windows"][0]
+        self.assertEqual(new["max_days"], 366)
+        self.assertTrue(new["source"].startswith("live probe"))
+        # suspended service: probe recorded for reference only
+        self.assertNotIn("query_windows", _op("pub_prcrmnt_stat_info", "getRgnLmtSttus"))
+        self.assertTrue(any(e["service"] == "pub_prcrmnt_stat_info" for e in probe["results"]))
+
+    def test_live_probe_file_holds_codes_only(self):
+        text = (ROOT / "docs" / "api-sources" / "live-window-probe.json").read_text(encoding="utf-8")
+        self.assertNotRegex(text, r"(?i)servicekey|https?://")
+        for entry in json.loads(text)["results"]:
+            for result in entry["results"].values():
+                self.assertLessEqual(set(result), {"code", "total"})
+
     def test_collected_sources_contain_no_contact_values(self):
         pattern = r"(?<!\d)0\d{1,2}[-. ]?\d{3,4}[-. ]?\d{4}(?!\d)"
         for path in (ROOT / "docs" / "api-sources").rglob("*.json"):
@@ -124,6 +150,10 @@ class LiveProbeMergeTests(unittest.TestCase):
         self.assertEqual(apply_sources.live_verdict(_probe_entry("day", year), None, self.DAY)["status"], "new")
         self.assertEqual(apply_sources.live_verdict(_probe_entry("day", no_limit), self._window(max_months=36), self.DAY)["status"],
                          "limit_not_reached")
+        # YYYYMM pairs: "최대 12개월" is a month difference, so 13 inclusive months pass and 14 fail
+        year_ym = {"params": ["orderBgnYm", "orderEndYm"], "unit": "month", "max_months": 12, "source": "doc"}
+        months = _probe_entry("month", {1: "00", 2: "00", 12: "00", 13: "00", 14: "07"}, pair=("orderBgnYm", "orderEndYm"))
+        self.assertEqual(apply_sources.live_verdict(months, year_ym, self.DAY)["status"], "match")
 
     def test_apply_live_marks_replaces_and_adds_windows(self):
         svc = {"slug": "svc", "availability": "available"}
@@ -139,6 +169,10 @@ class LiveProbeMergeTests(unittest.TestCase):
         self.assertEqual(out, [{"params": ["inqryBgnDt", "inqryEndDt"], "unit": "day", "max_days": 366,
                                 "source": "live probe 2026-12-08: 7일 00, 8일 00, 31일 00, 32일 00, 366일 00, 367일 07",
                                 "verified_live": "2026-12-08"}])
+        gap = {("svc", "getX", "inqryBgnDt"): _probe_entry("day", {7: "00", 8: "00", 31: "00", 32: "00", 366: "NET_ERR", 367: "07"})}
+        out = apply_sources.apply_live(svc, op, [], gap, self.DAY)
+        self.assertEqual(out[0]["max_days"], 366)  # upper bound: never block a range the API might accept
+        self.assertIn("정확한 최대값 미확인", out[0]["source"])
         suspended = {"slug": "svc", "availability": "suspended"}
         self.assertEqual(apply_sources.apply_live(suspended, op, [], probe, self.DAY), [])
 

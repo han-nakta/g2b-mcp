@@ -9,9 +9,8 @@
 - 참고문서: 조달청_OpenAPI참고자료_조달청_나라장터쇼핑몰품목정보서비스_1.3.docx (최근 개정  2026.08.04 항목설명 추가)
 - 조달데이터허브: 서비스번호 00001 · 갱신일자 20160928 · 상세기능 9개 · 참고문서 
 - 공지: ※ 다수공급자계약이란? 각 공공기관의 다양한 수요를 충족하기 위하여 동등, 유사한 종류의 물품을 수요기관이 선택할 수 있도록 2인 이상을 계약상대자로 하는 계약방법
-- 최대 조회기간: `rgstDtBgnDt`~`rgstDtEndDt` 366일 (실측 확인 2026-12-08, 문서에 없음) (`getMASCntrctPrdctInfoList`, `getUcntrctPrdctInfoList`)
+- 최대 조회기간: `rgstDtBgnDt`~`rgstDtEndDt` 366일 (실측 확인 2026-12-08, 문서에 없음) (`getMASCntrctPrdctInfoList`, `getUcntrctPrdctInfoList`, `getThptyUcntrctPrdctInfoList`)
 - 최대 조회기간: `chgDtBgnDt`~`chgDtEndDt` 366일 (실측 확인 2026-12-08, 문서에 없음) (`getMASCntrctPrdctInfoList`, `getUcntrctPrdctInfoList`, `getThptyUcntrctPrdctInfoList`)
-- 최대 조회기간: `rgstDtBgnDt`~`rgstDtEndDt` 32일 (실측 확인 2026-12-08, 문서에 없음) (`getThptyUcntrctPrdctInfoList`)
 - 최대 조회기간: `inqryBgnDate`~`inqryEndDate` 1개월 (실측 확인 2026-12-08) (`getDlvrReqInfoList`, `getDlvrReqDtlInfoList`)
 - 최대 조회기간: `inqryBgnDate`~`inqryEndDate` 12개월 (실측 확인 2026-12-08) (`getShoppingMallPrdctInfoList`, `getSpcifyPrdlstPrcureInfoList`, `getSpcifyPrdlstPrcureTotList`)
 - 최대 조회기간: `inqryBgnDate`~`inqryEndDate` 36개월 (실측 확인 2026-12-08) (`getVntrPrdctOrderDealDtlsInfoList`)

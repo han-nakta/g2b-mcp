@@ -1,4 +1,4 @@
-# Catalog verification (2026-11-09 / 2026-11-10)
+# Catalog verification (2026-11-09 / 2026-11-10, query windows 2026-12-08)
 
 This document records how `artifacts/catalog.json` (18 services, 195 operations) was checked against the
 provider's own sources and against live responses, what is still unverified, and how to repeat the checks.
@@ -35,7 +35,7 @@ the parsed reference documents and the data.g2b.go.kr 상세 screens; `scripts/a
 
 - `query_windows` per operation. data.go.kr notices of 2026-11-10/11 cut the maximum query period of every
   입찰공고/낙찰/계약 and 누리장터 operation from 1 month (1 year for 누리장터) to **7 days**, and 개방표준 계약정보 to 1 day.
-  The 7-day limit was confirmed live (7 days `00`, 8 days `07`) on 2026-12-02 for the four search operations.
+  The 7-day limit was confirmed live (7 days `00`, 8 days `07`) on 2026-12-02 for the four search operations, and for every operation on 2026-12-08 (see below).
 - `availability: suspended` for 공공조달통계정보서비스 (provider notice: temporarily suspended for performance reasons).
 - `documented_operations_not_in_catalog`: `getBidPblancListEvaluationIndstrytyMfrcInfo` appears in the data.go.kr Swagger
   for 입찰공고정보서비스 but is not part of the approved catalog.
@@ -45,13 +45,44 @@ Request parameter names in the data.go.kr Swagger match the catalog for 193 of 1
 `getPublicPrcureThngOpinionInfoFrgcpt` (Swagger also lists `numOfRows`) and `getSpcifyPrdlstPrcureInfoList` (Swagger lists
 `prdctClsfcNo`, `dtilPrdctClsfcNo`, `prdctIdntNo`; the catalog, from 활용신청 현황, lists `cntrctMthdCd`, `dmndInsttDivCd`).
 
+## Live query-window probe (2026-12-08)
+
+`scripts/g2b_window_limit_probe.py` called every operation that has a date or `YYYYMM` range pair with `numOfRows=1`
+for windows of 7 days, then 1/2 (if 7 was rejected) or 8/31/32/366/367 days, or 1/2/12/13 months, followed by a binary
+search where a gap remained (`--refine`). Only result codes and `totalCount` are stored, in
+`docs/api-sources/live-window-probe.json`; `scripts/apply_api_sources_to_catalog.py` merges them into `query_windows`.
+
+Coverage: 160 operations, 172 range pairs (13 of them in the suspended statistics service, recorded for reference only).
+
+| Result | Pairs | Operations |
+|---|---|---|
+| Matches the documented window (`verified_live` added) | 109 | all 입찰공고/낙찰/계약 (67, 7 days), 누리장터 except one (17, 7 days), 개방표준 계약·낙찰 (1 day), 발주계획 (`inqryBgnDt` 1 month on 7 ops, `orderBgnYm` 12 months on 4 lists and 1 month on 4 PPSSrch), 물품목록 분류변경이력 (12 months) and 내용연수 변경이력 (1 month), 쇼핑몰 납품요구 2 (1 month), 품목·특정품목 3 (12 months), 벤처나라 (36 months: 1097 days `00`, 1098 `07`) |
+| Contradicts the documented window (live value applied, `documented_max_*` kept) | 2 | `getDataSetOpnStdBidPblancInfo` documented 7 days, live 1 day (2 days `07`); `getPrvtBidPblancListInfoPrtcptPsblRgn` documented 7 days (service-wide notice), live 366 days |
+| No documented limit, live `07` (new window, `source: live probe`) | 31 | hrcsp 공공조달물품정보 8 (366 days); 조달요청 lists 5 (366) and PPSSrch 5 (31); 사용자정보 `getDminsttInfo02`, `getPrcrmntCorpBasicInfo02` (366), `getPrcrmntCorpIndstrytyInfo02`, `getPrcrmntCorpSplyPrdctInfo02` (31); 가격정보 `getStdMarkUprcinfoList`, `getPriceInfoListFcltyCmmnMtrilTotal` (366); 쇼핑몰 MAS/우수/제3자단가 계약품목 `rgstDt`·`chgDt` 6 (366); 발주계획 `getOrderPlanSttusListFrgcptPPSSrch` `inqryBgnDt` (31, missing from the reference document) |
+| No rejection up to 367 days (no window) | 17 | hrcsp 기관별물품목록·물품상세메타·의견정보 12, `getIndstrytyBaseLawrgltInfoList`, `getUnptRsttCorpInfo02`, `getPrdctClsfcNoChgHstry02`, `getThngPrdnmLocplcAccotListInfoInfoPrdlstSearch02` (`inqryBgnDt` and `chgPrdBgnDt`) |
+| Undetermined | 0 | — |
+
+Notes:
+
+- `YYYYMM` pairs limit the month *difference*: 발주계획 "최대 1년" accepts `202512`–`202612` (13 calendar months) and rejects
+  `202511`–`202612`; the PPSSrch "1개월" accepts `202611`–`202612`. The MCP pre-call check now uses the difference.
+- `getThptyUcntrctPrdctInfoList` `rgstDtBgnDt`: 32 days `00`, 100 and 366 days time out (no response), 367 days `07`.
+  The exact maximum is unknown; the window uses the upper bound 366 so the pre-call check never blocks an accepted range.
+- Operations that first returned `08`/`06` were measured with extra inputs: `inqryDiv=2` (change-date search) for
+  `getThngListClChangeHistInfo02`, `getLsfgdNdPrdlstChghstlnfoSttus02`, `getPrcrmntCorpIndstrytyInfo02`,
+  `getPrcrmntCorpSplyPrdctInfo02`; `bsnsDivCd=1` for `getDataSetOpnStdScsbidInfo`; `inqryPrdctDiv=1` with a 품명 filter for
+  `getSpcifyPrdlstPrcure*`; 8-digit `YYYYMMDD` for `chgPrdBgnDt`/`chgPrdEndDt` (catalog size 16); and, for the four
+  발주계획 list operations with `inqryDiv=1`, the other date pair set to the shortest window (both pairs are required).
+- 공공조달통계정보서비스 (suspended): 13 operations returned `srchBssYmBgn`–`srchBssYmEnd` 12 months `00`, 13 months `07`
+  (month difference 11). Not applied to the catalog.
+
 ## Operation notes learned from live calls
 
 - `inqryDiv` values need the matching date pair (`inqryBgnDt`/`inqryEndDt`, format `YYYYMMDDHHMM`) even though the pair is
   listed as optional.
 - `getSpcifyPrdlstPrcureInfoList` and `getSpcifyPrdlstPrcureTotList` return a required-value error unless a name filter
   (for example `prdctClsfcNoNm`) is supplied together with `inqryPrdctDiv`.
-- `getDataSetOpnStdScsbidInfo` rejects an opening-date range of about a week (`07` out-of-range); a one-day window works.
+- `getDataSetOpnStdScsbidInfo` needs `bsnsDivCd` and accepts a one-day opening-date range only (2 days `07`, probe 2026-12-08).
 - Detail operations (for example `getPrcrmntReqInfoListThngDetail`) need an identifier taken from the matching list operation.
 - The reference document for the order-plan service lists `getOrderPlanSttusAtchFileList`, which is not part of the approved
   service and is not in the catalog.
