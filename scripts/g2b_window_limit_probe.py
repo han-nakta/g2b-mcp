@@ -75,7 +75,7 @@ def call(endpoint: str, params: dict[str, Any], key: str) -> dict[str, Any]:
     query = urllib.parse.urlencode({**params, "ServiceKey": key, "type": "json", "pageNo": 1, "numOfRows": 1})
     for attempt in range(8):
         try:
-            with urllib.request.urlopen(endpoint + "?" + query, timeout=30) as resp:
+            with urllib.request.urlopen(endpoint + "?" + query, timeout=60) as resp:
                 text = resp.read().decode("utf-8", "replace")
             break
         except Exception:
