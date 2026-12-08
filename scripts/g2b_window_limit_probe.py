@@ -9,6 +9,11 @@ window that is too long. No row values, keys or authenticated URLs are stored.
 
 Usage:
     python3 scripts/g2b_window_limit_probe.py OUT.json [service-slug ...]
+    python3 scripts/g2b_window_limit_probe.py --refine OUT.json [service-slug ...]
+
+Re-running with the same OUT.json resumes: finished entries are kept, NET_ERR entries are
+probed again. ``--refine`` binary-searches the exact maximum where the first pass left a gap
+(for example 8 days accepted and 31 rejected).
 
 The key is read from G2B_SERVICE_KEY in the environment, or from ~/.config/g2b-mcp/.env.
 """
@@ -65,7 +70,7 @@ def fmt_day(day: dt.date, width: int, end: bool) -> str:
 
 def call(endpoint: str, params: dict[str, Any], key: str) -> dict[str, Any]:
     query = urllib.parse.urlencode({**params, "ServiceKey": key, "type": "json", "pageNo": 1, "numOfRows": 1})
-    for attempt in range(5):
+    for attempt in range(8):
         try:
             with urllib.request.urlopen(endpoint + "?" + query, timeout=30) as resp:
                 text = resp.read().decode("utf-8", "replace")
@@ -85,31 +90,16 @@ def call(endpoint: str, params: dict[str, Any], key: str) -> dict[str, Any]:
     return {"code": str(header.get("resultCode") or header.get("returnReasonCode") or ""), "total": body.get("totalCount")}
 
 
-def probe_days(op: dict[str, Any], pair: tuple[str, str], key: str, base: dict[str, Any]) -> dict[str, Any]:
-    end = dt.date.today() - dt.timedelta(days=1)
-    wb, we = param_format(op, pair[0]), param_format(op, pair[1])
-    tried: dict[int, dict[str, Any]] = {}
-
-    def run(span: int) -> str:
-        start = end - dt.timedelta(days=span - 1)
-        res = call(op["endpoint"], {**base, pair[0]: fmt_day(start, wb, False), pair[1]: fmt_day(end, we, True)}, key)
-        tried[span] = res
-        time.sleep(0.4)
-        return res["code"]
-
-    if run(7) == "07":
-        run(1)
-        run(2)
-    else:
-        for span in (8, 31, 32, 366, 367):
-            if run(span) == "07":
-                break
-    return {"pair": list(pair), "unit": "day", "results": {str(k): v for k, v in sorted(tried.items())}}
+# Extra request values some operations need before they answer a date-range request at all
+# (see docs/catalog-verification.md "Operation notes"). Names and enum values only.
+EXTRA_PARAMS: dict[str, dict[str, str]] = {}
 
 
-def probe_months(op: dict[str, Any], pair: tuple[str, str], key: str, base: dict[str, Any]) -> dict[str, Any]:
+def _runner(op: dict[str, Any], pair: tuple[str, str], unit: str, key: str, base: dict[str, Any],
+            tried: dict[int, dict[str, Any]]) -> Any:
     today = dt.date.today()
-    tried: dict[int, dict[str, Any]] = {}
+    end = today - dt.timedelta(days=1)
+    wb, we = param_format(op, pair[0]), param_format(op, pair[1])
 
     def ym(months_back: int) -> str:
         y, m = today.year, today.month - months_back
@@ -117,13 +107,54 @@ def probe_months(op: dict[str, Any], pair: tuple[str, str], key: str, base: dict
             y, m = y - 1, m + 12
         return f"{y:04d}{m:02d}"
 
-    for span in (1, 2, 12, 13):
-        res = call(op["endpoint"], {**base, pair[0]: ym(span - 1), pair[1]: ym(0)}, key)
+    def run(span: int) -> str:
+        if unit == "month":
+            values = {pair[0]: ym(span - 1), pair[1]: ym(0)}
+        else:
+            start = end - dt.timedelta(days=span - 1)
+            values = {pair[0]: fmt_day(start, wb, False), pair[1]: fmt_day(end, we, True)}
+        res = call(op["endpoint"], {**base, **values}, key)
         tried[span] = res
         time.sleep(0.4)
-        if res["code"] == "07":
+        return str(res["code"])
+
+    return run
+
+
+def probe(op: dict[str, Any], pair: tuple[str, str], key: str, base: dict[str, Any]) -> dict[str, Any]:
+    unit = "month" if pair in MONTH_PAIRS else "day"
+    tried: dict[int, dict[str, Any]] = {}
+    run = _runner(op, pair, unit, key, base, tried)
+    if unit == "month":
+        for span in (1, 2, 12, 13):
+            if run(span) == "07":
+                break
+    elif run(7) == "07":
+        run(1)
+        run(2)
+    else:
+        for span in (8, 31, 32, 366, 367):
+            if run(span) == "07":
+                break
+    return {"pair": list(pair), "unit": unit, "results": {str(k): v for k, v in sorted(tried.items())}}
+
+
+def refine(op: dict[str, Any], entry: dict[str, Any], key: str, base: dict[str, Any]) -> dict[str, Any]:
+    """Binary-search the exact maximum between the largest accepted and smallest rejected span."""
+    tried = {int(k): v for k, v in entry["results"].items()}
+    run = _runner(op, tuple(entry["pair"]), entry["unit"], key, base, tried)  # type: ignore[arg-type]
+    lo, hi = entry["max_ok"], entry["min_rejected"]
+    while hi - lo > 1:
+        mid = (lo + hi) // 2
+        code = run(mid)
+        if code == "07":
+            hi = mid
+        elif code in {"00", "03"}:
+            lo = mid
+        else:
             break
-    return {"pair": list(pair), "unit": "month", "results": {str(k): v for k, v in sorted(tried.items())}}
+    entry["results"] = {str(k): v for k, v in sorted(tried.items())}
+    return summarize(entry)
 
 
 def summarize(entry: dict[str, Any]) -> dict[str, Any]:
@@ -136,29 +167,62 @@ def summarize(entry: dict[str, Any]) -> dict[str, Any]:
     return entry
 
 
+def _base(op: dict[str, Any]) -> dict[str, Any]:
+    names = {p.get("name") for p in op.get("request_params", []) or []}
+    base = dict(op.get("default_params") or {})
+    if "inqryDiv" in names:
+        base.setdefault("inqryDiv", "1")
+    base.update(EXTRA_PARAMS.get(op["operation"], {}))
+    return base
+
+
 def main() -> int:
-    out = Path(sys.argv[1])
-    only = set(sys.argv[2:])
+    args = sys.argv[1:]
+    refine_mode = "--refine" in args
+    args = [a for a in args if a != "--refine"]
+    out = Path(args[0])
+    only = set(args[1:])
     key = api_key()
     catalog = json.loads((ROOT / "artifacts" / "catalog.json").read_text(encoding="utf-8"))
-    results = []
+    # Resume: keep finished entries from a previous (partial) run; re-probe NET_ERR ones and,
+    # when EXTRA_PARAMS now supplies values, entries that failed with another code.
+    done: dict[tuple[str, str, str], dict[str, Any]] = {}
+    if out.exists():
+        for entry in json.loads(out.read_text(encoding="utf-8")).get("results", []):
+            retry_other = entry["other_codes"] and entry["max_ok"] is None and entry["operation"] in EXTRA_PARAMS \
+                and entry.get("extra_params") != sorted(EXTRA_PARAMS[entry["operation"]])
+            if "NET_ERR" not in entry.get("other_codes", []) and not retry_other:
+                done[(entry["service"], entry["operation"], entry["pair"][0])] = entry
+    results = list(done.values())
+
+    def save() -> None:
+        results.sort(key=lambda e: (e["service"], e["operation"], e["pair"][0]))
+        out.write_text(json.dumps({"probed_at": dt.datetime.now().isoformat(timespec="seconds"), "results": results}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
     for svc in catalog["services"]:
         if only and svc["slug"] not in only:
             continue
         for op in svc["operations"]:
             names = {p.get("name") for p in op.get("request_params", []) or []}
-            base = dict(op.get("default_params") or {})
-            if "inqryDiv" in names:
-                base.setdefault("inqryDiv", "1")
+            base = _base(op)
             for pair in DAY_PAIRS + MONTH_PAIRS:
-                if pair[0] in names and pair[1] in names:
-                    probe = probe_months if pair in MONTH_PAIRS else probe_days
+                if pair[0] not in names or pair[1] not in names:
+                    continue
+                entry = done.get((svc["slug"], op["operation"], pair[0]))
+                if entry is None:
                     entry = summarize(probe(op, pair, key, base))
                     entry.update({"service": svc["slug"], "operation": op["operation"]})
+                    if op["operation"] in EXTRA_PARAMS:
+                        entry["extra_params"] = sorted(EXTRA_PARAMS[op["operation"]])
                     results.append(entry)
-                    print(svc["slug"], op["operation"], pair[0], "max_ok", entry["max_ok"], "rejected", entry["min_rejected"], entry["other_codes"], flush=True)
-                    break
-    out.write_text(json.dumps({"probed_at": dt.datetime.now().isoformat(timespec="seconds"), "results": results}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+                elif not (refine_mode and entry["max_ok"] and entry["min_rejected"]
+                          and entry["min_rejected"] - entry["max_ok"] > 1):
+                    continue
+                else:
+                    refine(op, entry, key, base)
+                save()
+                print(svc["slug"], op["operation"], pair[0], "max_ok", entry["max_ok"], "rejected", entry["min_rejected"], entry["other_codes"], flush=True)
+    save()
     return 0
 
 

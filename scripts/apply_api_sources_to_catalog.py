@@ -12,6 +12,13 @@ and adds, without touching the existing verified fields:
   provider's notice or the reference document, with its source;
 - top level: ``result_codes`` — provider/gateway result codes with descriptions and actions.
 
+When ``docs/api-sources/live-window-probe.json`` (written from
+``scripts/g2b_window_limit_probe.py`` output) exists, each window is compared with the live
+result codes: a matching window gets ``verified_live``; a contradicted one takes the live value
+and keeps the documented value as ``documented_max_days``/``documented_max_months``; a pair
+with no documented limit that the API rejects (``07``) gets a new window from the probe.
+Services marked ``suspended`` are recorded in the probe file for reference only.
+
 The script is idempotent: re-running it rewrites the same keys.
 
 Usage:
@@ -20,6 +27,8 @@ Usage:
 
 from __future__ import annotations
 
+import calendar
+import datetime as dt
 import json
 import re
 from pathlib import Path
@@ -47,6 +56,11 @@ EXPLICIT_WINDOWS: dict[str, dict[str, Any]] = {
         "source": "live check 2026-11-10: a ~7-day opening window returned 07, a 1-day window worked (exact maximum not probed)",
     },
 }
+
+
+LIVE_PROBE = SOURCES / "live-window-probe.json"
+OK_CODES = {"00", "03"}  # 03: 데이터없음 — the range itself was accepted
+RANGE_ERROR = "07"  # 입력범위값 초과 에러
 
 
 def _load(path: Path) -> Any:
@@ -135,6 +149,96 @@ def query_windows(op: dict[str, Any], service_wide: tuple[int, str] | None, ref_
     return windows
 
 
+def _add_months(day: dt.date, months: int) -> dt.date:
+    month = day.month - 1 + months
+    year, month = day.year + month // 12, month % 12 + 1
+    last = calendar.monthrange(year, month)[1]
+    return dt.date(year, month, min(day.day, last))
+
+
+def _documented_accepts(window: dict[str, Any], span: int, end: dt.date) -> bool:
+    """Whether a request spanning ``span`` days/months ending on ``end`` fits the documented window."""
+    if window["unit"] == "month":
+        return span <= int(window.get("max_months") or 0)
+    if window.get("max_days"):
+        return span <= int(window["max_days"])
+    start = end - dt.timedelta(days=span - 1)
+    return end <= _add_months(start, int(window.get("max_months") or 0))
+
+
+def _live_text(entry: dict[str, Any]) -> str:
+    unit = "개월" if entry["unit"] == "month" else "일"
+    parts = [f"{span}{unit} {res['code']}" for span, res in sorted(entry["results"].items(), key=lambda kv: int(kv[0]))]
+    return ", ".join(parts)
+
+
+def live_verdict(entry: dict[str, Any], window: dict[str, Any] | None, probe_day: dt.date) -> dict[str, Any]:
+    """Compare one probe entry with the documented window (or its absence).
+
+    Returns ``{"status": match|mismatch|new|no_limit_seen|undetermined, ...}``. ``live_max`` is the
+    largest accepted span when the smallest rejected span is the next one (exact maximum).
+    """
+    end = probe_day - dt.timedelta(days=1)
+    decisive = {int(k): v["code"] for k, v in entry["results"].items() if v["code"] in OK_CODES | {RANGE_ERROR}}
+    max_ok, min_rej = entry.get("max_ok"), entry.get("min_rejected")
+    exact = max_ok is not None and min_rej is not None and min_rej == max_ok + 1
+    verdict: dict[str, Any] = {"live_max": max_ok if exact else None, "exact": exact, "text": _live_text(entry)}
+    if max_ok is None:
+        return {**verdict, "status": "undetermined"}
+    if window is None:
+        return {**verdict, "status": "new" if min_rej is not None else "no_limit_seen"}
+    contradicted = any(_documented_accepts(window, span, end) != (code in OK_CODES) for span, code in decisive.items())
+    if contradicted:
+        return {**verdict, "status": "mismatch" if min_rej is not None else "mismatch_no_limit_seen"}
+    # consistent: confirmed only if the probe reached the documented limit from both sides
+    reached = min_rej is not None and any(_documented_accepts(window, span, end) for span in decisive)
+    return {**verdict, "status": "match" if reached else "limit_not_reached"}
+
+
+def load_live_probe() -> tuple[dict[tuple[str, str, str], dict[str, Any]], dt.date | None]:
+    if not LIVE_PROBE.exists():
+        return {}, None
+    data = _load(LIVE_PROBE)
+    day = dt.date.fromisoformat(str(data["probed_at"])[:10])
+    return {(e["service"], e["operation"], e["pair"][0]): e for e in data.get("results", [])}, day
+
+
+def apply_live(svc: dict[str, Any], op: dict[str, Any], windows: list[dict[str, Any]],
+               probe: dict[tuple[str, str, str], dict[str, Any]], probe_day: dt.date | None) -> list[dict[str, Any]]:
+    """Merge live probe results into the documented windows of one operation."""
+    if probe_day is None or svc.get("availability") == "suspended":
+        return windows
+    stamp = probe_day.isoformat()
+    by_pair = {tuple(w["params"]): w for w in windows}
+    out: list[dict[str, Any]] = []
+    for pair in DAY_PAIRS + MONTH_PAIRS:
+        entry = probe.get((svc["slug"], op["operation"], pair[0]))
+        window = by_pair.get(pair)
+        if entry is None or tuple(entry["pair"]) != pair:
+            if window:
+                out.append(window)
+            continue
+        verdict = live_verdict(entry, window, probe_day)
+        key = "max_months" if entry["unit"] == "month" else "max_days"
+        status = verdict["status"]
+        if window and status == "match":
+            window["verified_live"] = stamp
+        elif window and status == "mismatch":
+            documented = {f"documented_{k}": window.pop(k) for k in ("max_days", "max_months") if k in window}
+            window[key] = entry["max_ok"]
+            exact = "" if verdict["exact"] else f" (최대값은 {entry['max_ok']}~{entry['min_rejected'] - 1} 사이, 확인된 값 사용)"
+            window.update(documented)
+            window["source"] = f"live probe {stamp}: {verdict['text']}{exact}; documented: {window['source']}"
+            window["verified_live"] = stamp
+        elif window is None and status == "new":
+            exact = "" if verdict["exact"] else f" (최대값은 {entry['max_ok']}~{entry['min_rejected'] - 1} 사이, 확인된 값 사용)"
+            window = {"params": list(pair), "unit": entry["unit"], key: entry["max_ok"],
+                      "source": f"live probe {stamp}: {verdict['text']}{exact}", "verified_live": stamp}
+        if window:
+            out.append(window)
+    return out
+
+
 def result_codes() -> list[dict[str, str]]:
     codes: dict[tuple[str, str], dict[str, str]] = {}
     hub_dir = SOURCES / "data-g2b-hub"
@@ -168,7 +272,13 @@ def result_codes() -> list[dict[str, str]]:
 
 def _window_text(window: dict[str, Any]) -> str:
     size = f"{window['max_days']}일" if window.get("max_days") else f"{window.get('max_months')}개월"
-    return f"`{window['params'][0]}`~`{window['params'][1]}` {size}"
+    live = f", 실측 확인 {window['verified_live']}" if window.get("verified_live") else ""
+    if window.get("documented_max_days") or window.get("documented_max_months"):
+        doc = f"{window['documented_max_days']}일" if window.get("documented_max_days") else f"{window.get('documented_max_months')}개월"
+        live += f", 문서값 {doc}"
+    elif window.get("source", "").startswith("live probe"):
+        live += ", 문서에 없음"
+    return f"`{window['params'][0]}`~`{window['params'][1]}` {size}" + (f" ({live[2:]})" if live else "")
 
 
 def services_markdown(catalog: dict[str, Any]) -> str:
@@ -215,6 +325,7 @@ def main() -> int:
     ref_dir = SOURCES / "reference-docs"
     by_key = {_service_key(s["base_url"]): s for s in catalog["services"]}
     touched = 0
+    probe, probe_day = load_live_probe()
     hub_by_name: dict[str, dict[str, Any]] = {}
     hub_index = SOURCES / "data-g2b-hub" / "index.json"
     if hub_index.exists():
@@ -276,6 +387,7 @@ def main() -> int:
         ]
         for op in svc["operations"]:
             windows = query_windows(op, service_wide, ref_ops.get(op["operation"]), ref_name)
+            windows = apply_live(svc, op, windows, probe, probe_day)
             if windows:
                 op["query_windows"] = windows
             else:
@@ -283,7 +395,8 @@ def main() -> int:
         touched += 1
     catalog["result_codes"] = result_codes()
     catalog["provider_docs_applied"] = {
-        "sources": ["docs/api-sources/data-go-kr", "docs/api-sources/reference-docs", "docs/api-sources/data-g2b-hub"],
+        "sources": ["docs/api-sources/data-go-kr", "docs/api-sources/reference-docs", "docs/api-sources/data-g2b-hub"]
+        + (["docs/api-sources/live-window-probe.json"] if probe_day else []),
         "script": "scripts/apply_api_sources_to_catalog.py",
     }
     CATALOG.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

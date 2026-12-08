@@ -11,6 +11,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import datetime as dt
+
+import apply_api_sources_to_catalog as apply_sources
 from api_source_privacy import REDACTED, scrub
 from g2b_mcp import server
 
@@ -87,6 +90,57 @@ class CatalogProviderDocsTests(unittest.TestCase):
         self.assertNotIn("sample", out["request_params"][1])
         self.assertNotIn("sample", out["response_fields"][0])
         self.assertEqual(out["note"], f"call {REDACTED}")
+
+
+def _probe_entry(unit: str, codes: dict[int, str], op: str = "getX", pair=("inqryBgnDt", "inqryEndDt")) -> dict:
+    ok = [k for k, v in codes.items() if v in {"00", "03"}]
+    bad = [k for k, v in codes.items() if v == "07"]
+    return {
+        "service": "svc", "operation": op, "pair": list(pair), "unit": unit,
+        "results": {str(k): {"code": v, "total": 0} for k, v in codes.items()},
+        "max_ok": max(ok) if ok else None, "min_rejected": min(bad) if bad else None,
+        "other_codes": sorted({v for v in codes.values() if v not in {"00", "03", "07"}}),
+    }
+
+
+class LiveProbeMergeTests(unittest.TestCase):
+    DAY = dt.date(2026, 12, 8)
+
+    def _window(self, **limit) -> dict:
+        return {"params": ["inqryBgnDt", "inqryEndDt"], "unit": "day", "source": "doc", **limit}
+
+    def test_verdicts(self):
+        seven = self._window(max_days=7)
+        self.assertEqual(apply_sources.live_verdict(_probe_entry("day", {7: "00", 8: "07"}), seven, self.DAY)["status"], "match")
+        verdict = apply_sources.live_verdict(_probe_entry("day", {7: "07", 1: "00", 2: "07"}), seven, self.DAY)
+        self.assertEqual((verdict["status"], verdict["live_max"]), ("mismatch", 1))
+        month = self._window(max_months=1)
+        codes = {7: "00", 8: "00", 31: "00", 32: "07"}
+        self.assertEqual(apply_sources.live_verdict(_probe_entry("day", codes), month, self.DAY)["status"], "match")
+        self.assertEqual(apply_sources.live_verdict(_probe_entry("day", {7: "08", 1: "08"}), seven, self.DAY)["status"], "undetermined")
+        no_limit = {7: "00", 8: "00", 31: "00", 32: "00", 366: "00", 367: "00"}
+        self.assertEqual(apply_sources.live_verdict(_probe_entry("day", no_limit), None, self.DAY)["status"], "no_limit_seen")
+        year = {7: "00", 8: "00", 31: "00", 32: "00", 366: "00", 367: "07"}
+        self.assertEqual(apply_sources.live_verdict(_probe_entry("day", year), None, self.DAY)["status"], "new")
+        self.assertEqual(apply_sources.live_verdict(_probe_entry("day", no_limit), self._window(max_months=36), self.DAY)["status"],
+                         "limit_not_reached")
+
+    def test_apply_live_marks_replaces_and_adds_windows(self):
+        svc = {"slug": "svc", "availability": "available"}
+        op = {"operation": "getX"}
+        probe = {("svc", "getX", "inqryBgnDt"): _probe_entry("day", {7: "07", 1: "00", 2: "07"})}
+        out = apply_sources.apply_live(svc, op, [self._window(max_days=7)], probe, self.DAY)
+        self.assertEqual(out[0]["max_days"], 1)
+        self.assertEqual(out[0]["documented_max_days"], 7)
+        self.assertEqual(out[0]["verified_live"], "2026-12-08")
+        self.assertIn("live probe", out[0]["source"])
+        probe = {("svc", "getX", "inqryBgnDt"): _probe_entry("day", {7: "00", 8: "00", 31: "00", 32: "00", 366: "00", 367: "07"})}
+        out = apply_sources.apply_live(svc, op, [], probe, self.DAY)
+        self.assertEqual(out, [{"params": ["inqryBgnDt", "inqryEndDt"], "unit": "day", "max_days": 366,
+                                "source": "live probe 2026-12-08: 7일 00, 8일 00, 31일 00, 32일 00, 366일 00, 367일 07",
+                                "verified_live": "2026-12-08"}])
+        suspended = {"slug": "svc", "availability": "suspended"}
+        self.assertEqual(apply_sources.apply_live(suspended, op, [], probe, self.DAY), [])
 
 
 class LiveWindowValidationTests(unittest.TestCase):
