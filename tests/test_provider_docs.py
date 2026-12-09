@@ -245,5 +245,31 @@ class LiveWindowValidationTests(unittest.TestCase):
         self.assertEqual(described["operation"]["query_windows"][0]["max_days"], 7)
 
 
+class ApiReferenceDocsTests(unittest.TestCase):
+    def test_every_service_and_operation_is_documented(self):
+        for svc in CATALOG["services"]:
+            path = ROOT / "docs" / "api-reference" / f"{svc['slug']}.md"
+            with self.subTest(service=svc["slug"]):
+                text = path.read_text(encoding="utf-8")
+                for op in svc["operations"]:
+                    self.assertIn(f"### `{op['operation']}`", text)
+
+    def test_reference_docs_are_up_to_date_with_generator(self):
+        import generate_api_reference as gen
+
+        for svc in CATALOG["services"][:3]:
+            path = ROOT / "docs" / "api-reference" / f"{svc['slug']}.md"
+            self.assertEqual(path.read_text(encoding="utf-8"), gen.service_document(svc), svc["slug"])
+
+    def test_remark_marks_summary_fields_and_embedded_person_lists(self):
+        import generate_api_reference as gen
+
+        self.assertIn("title", gen.field_remark("bidNtceNm", ""))
+        self.assertIn("amount_band", gen.field_remark("presmptPrce", ""))
+        self.assertIn("민감", gen.field_remark("cntrctInsttOfclTelNo", ""))
+        self.assertIn("민감", gen.field_remark("corpList", "업체목록 [순번^업체명^대표자명^사업자등록번호]"))
+        self.assertEqual(gen.field_remark("cntrctNm", "계약명"), "")
+
+
 if __name__ == "__main__":
     unittest.main()

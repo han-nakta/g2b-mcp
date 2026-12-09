@@ -541,19 +541,25 @@ def _amount_band(value: Any) -> str:
     return "over_1b_krw"
 
 
+# Response fields the live tools surface in summaries (field name -> summary key); everything else is dropped.
+SAFE_ITEM_ALIASES = {
+    "bidNtceNm": "title",
+    "ntceInsttNm": "notice_org",
+    "dminsttNm": "demand_org",
+    "bidNtceDt": "notice_date",
+    "opengDt": "notice_date",
+    "bidClseDt": "close_date",
+    "bsnsDivNm": "procurement_type",
+    "cntrctCnclsMthdNm": "procurement_type",
+}
+# Amount fields reported only as a coarse ``amount_band``.
+AMOUNT_BAND_FIELDS = {"presmptPrce", "asignBdgtAmt", "bdgtAmt", "bssamt"}
+
+
 def _sanitize_item(item: dict[str, Any]) -> dict[str, Any]:
     safe: dict[str, Any] = {}
-    safe_aliases = {
-        "bidNtceNm": "title",
-        "ntceInsttNm": "notice_org",
-        "dminsttNm": "demand_org",
-        "bidNtceDt": "notice_date",
-        "opengDt": "notice_date",
-        "bidClseDt": "close_date",
-        "bsnsDivNm": "procurement_type",
-        "cntrctCnclsMthdNm": "procurement_type",
-    }
-    amount_fields = {"presmptPrce", "asignBdgtAmt", "bdgtAmt", "bssamt"}
+    safe_aliases = SAFE_ITEM_ALIASES
+    amount_fields = AMOUNT_BAND_FIELDS
     for key, value in item.items():
         if _sensitive_categories([key]):
             continue

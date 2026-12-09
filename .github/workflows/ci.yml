@@ -32,6 +32,7 @@ jobs:
           src/g2b_openapi/catalog.py
           src/g2b_graph/relationships.py
           scripts/g2b_live_smoke.py
+          scripts/generate_api_reference.py
           tests/test_api_key_setup.py
           tests/test_artifacts.py
           tests/test_live_mcp_tools.py
