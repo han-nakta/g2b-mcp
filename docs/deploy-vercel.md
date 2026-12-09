@@ -50,7 +50,8 @@ python3 scripts/generate_remote_secrets.py hong kim lee
 
 ## 3. 배포
 
-1. Vercel에서 이 리포를 새 프로젝트로 가져옵니다(Framework는 Other). `vercel.json`, `requirements.txt`, `api/index.py`가 이미 들어 있습니다.
+1. Vercel에서 이 리포를 새 프로젝트로 가져옵니다. Python 프로젝트로 자동 감지되고, `vercel.json`과 `api/index.py`가 이미 들어 있습니다. 의존성(`mcp`)은 `pyproject.toml`의 `dependencies`에서 설치됩니다. Vercel은 `pyproject.toml`이 있으면 `requirements.txt`를 읽지 않습니다.
+   - `vercel.json`에 `rewrites`를 넣지 마세요. Python 백엔드 프로젝트는 모든 경로를 진입점으로 보내 주는데, 재작성(rewrite)을 하면 앱이 받는 경로가 바뀌어 `/mcp`와 OAuth 경로가 404가 됩니다.
 2. 환경변수를 넣고 배포합니다. 첫 배포 로그에서 `mcp` 설치와 Python 함수 생성이 성공했는지 확인합니다.
 3. **프로덕션 URL이 로그인 없이 열려야 합니다.** Vercel의 Deployment Protection(Vercel Authentication)이 프로덕션 주소에 걸려 있으면 claude.ai가 접근하지 못합니다. 설정을 확인하세요.
 4. 점검:

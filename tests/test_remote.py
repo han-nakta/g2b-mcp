@@ -343,9 +343,14 @@ class VercelEntrypointTests(unittest.TestCase):
 
     def test_vercel_config_routes_everything_to_the_function(self):
         config = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))
-        self.assertEqual(config["rewrites"], [{"source": "/(.*)", "destination": "/api/index"}])
+        # Python backend projects route every path to the entrypoint; a rewrite would change the
+        # path the app sees (Vercel warns about this), which breaks /mcp and the OAuth endpoints.
+        self.assertNotIn("rewrites", config)
         self.assertLessEqual(config["functions"]["api/index.py"]["maxDuration"], 300)  # Hobby maximum
-        self.assertTrue((ROOT / "requirements.txt").read_text(encoding="utf-8").strip())
+        pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+        # Vercel installs [project] dependencies from pyproject.toml and ignores requirements.txt.
+        self.assertRegex(pyproject, r'(?m)^dependencies = \[.*"mcp>=')
+        self.assertFalse((ROOT / "requirements.txt").exists())
 
 
 if __name__ == "__main__":

@@ -10,10 +10,12 @@ readme = "README.md"
 requires-python = ">=3.11"
 license = {text = "MIT"}
 authors = [{name = "han.nakta"}]
-dependencies = []
+# Vercel installs only [project] dependencies from pyproject.toml (it ignores requirements.txt when
+# a pyproject.toml exists), and the hosted deployment (api/index.py) needs the MCP SDK at runtime.
+dependencies = ["mcp>=1.30,<2"]
 
 [project.optional-dependencies]
-mcp = ["mcp>=1.0,<2"]
+mcp = ["mcp>=1.30,<2"]
 test = []
 
 [project.scripts]

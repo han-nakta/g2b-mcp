@@ -1,2 +1,0 @@
-# Dependencies of the hosted (Vercel) deployment; the local CLI needs only `pip install -e '.[mcp]'`.
-mcp>=1.30,<2
