@@ -33,11 +33,17 @@ jobs:
           src/g2b_graph/relationships.py
           scripts/g2b_live_smoke.py
           scripts/generate_api_reference.py
+          scripts/generate_remote_secrets.py
+          src/g2b_mcp/remote.py
+          src/g2b_mcp/remote_auth.py
+          src/g2b_mcp/remote_limits.py
+          api/index.py
           tests/test_api_key_setup.py
           tests/test_artifacts.py
           tests/test_live_mcp_tools.py
           tests/test_live_smoke.py
           tests/test_provider_docs.py
+          tests/test_remote.py
           tests/test_mcp_transport.py
           tests/test_privacy_scan.py
           tests/test_public_mcp_tools.py

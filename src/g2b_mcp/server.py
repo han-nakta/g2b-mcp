@@ -60,6 +60,9 @@ LIVE_PRIVACY_NOTICE = {
 }
 
 MAX_LIVE_RESPONSE_BYTES = 10 * 1024 * 1024
+# Per-attempt timeout for upstream calls. Hosted deployments lower it (G2B_FETCH_TIMEOUT) so a
+# slow upstream cannot hold a serverless function open for minutes.
+LIVE_FETCH_TIMEOUT_SECONDS = float(os.environ.get("G2B_FETCH_TIMEOUT", "20"))
 # Seconds to wait before each retry of a transient network failure (connection
 # reset, timeout, HTTP 429/5xx). Upstream result errors are never retried.
 LIVE_FETCH_RETRY_DELAYS: tuple[float, ...] = (1.0, 2.0)
@@ -91,9 +94,25 @@ def artifact_dir() -> Path:
     return candidates[0]
 
 
+_ARTIFACT_CACHE: dict[tuple[str, int, int], Any] = {}
+
+
 def load_artifact(name: str) -> Any:
+    """Load a packaged JSON artifact, cached per process (keyed by path, mtime and size).
+
+    The 2.4MB catalog is read on every tool call; parsing it each time costs ~25ms of CPU.
+    Callers must treat the returned object as read-only.
+    """
     path = artifact_dir() / name
-    return json.loads(path.read_text(encoding="utf-8"))
+    stat = path.stat()
+    key = (str(path), stat.st_mtime_ns, stat.st_size)
+    cached = _ARTIFACT_CACHE.get(key)
+    if cached is None:
+        cached = json.loads(path.read_text(encoding="utf-8"))
+        for old in [k for k in _ARTIFACT_CACHE if k[0] == key[0]]:
+            del _ARTIFACT_CACHE[old]
+        _ARTIFACT_CACHE[key] = cached
+    return cached
 
 
 def _parse_simple_env_line(line: str) -> tuple[str, str] | None:
@@ -696,7 +715,7 @@ def _attach_service_notice(result: dict[str, Any], svc: dict[str, Any]) -> dict[
 
 
 def _fetch_live_payload(req: urllib.request.Request) -> dict[str, Any]:
-    with urllib.request.urlopen(req, timeout=20) as response:
+    with urllib.request.urlopen(req, timeout=LIVE_FETCH_TIMEOUT_SECONDS) as response:
         body = response.read(MAX_LIVE_RESPONSE_BYTES + 1)
     if len(body) > MAX_LIVE_RESPONSE_BYTES:
         raise ValueError("live response exceeds size limit")
@@ -1206,10 +1225,30 @@ def _tool_functions() -> list[Callable[..., dict[str, Any]]]:
     ]
 
 
-def create_mcp_server(host: str = "127.0.0.1", port: int = 8000, stateless_http: bool = True):
-    """Create a FastMCP server with public-safe G2B tools."""
+def create_mcp_server(
+    host: str = "127.0.0.1",
+    port: int = 8000,
+    stateless_http: bool = True,
+    *,
+    auth_server_provider: Any = None,
+    auth: Any = None,
+    transport_security: Any = None,
+    tool_wrapper: Callable[[Callable[..., Any]], Callable[..., Any]] | None = None,
+):
+    """Create a FastMCP server with public-safe G2B tools.
+
+    The keyword-only arguments are used by the hosted (remote) deployment: OAuth provider and
+    settings, DNS-rebinding/host settings, and a wrapper applied to every tool (rate limits).
+    """
     if FastMCP is None:
         raise RuntimeError("mcp package is not installed; install with `pip install 'g2b-procurement-intelligence[mcp]'`")
+    extra: dict[str, Any] = {}
+    if auth_server_provider is not None:
+        extra["auth_server_provider"] = auth_server_provider
+    if auth is not None:
+        extra["auth"] = auth
+    if transport_security is not None:
+        extra["transport_security"] = transport_security
     mcp = FastMCP(
         "g2b-procurement-intelligence",
         instructions="Public-safe G2B procurement catalog, evidence graph, ontology, and dataset status MCP server. Does not expose raw rows or credentials.",
@@ -1218,9 +1257,10 @@ def create_mcp_server(host: str = "127.0.0.1", port: int = 8000, stateless_http:
         streamable_http_path="/mcp",
         stateless_http=stateless_http,
         json_response=True,
+        **extra,
     )
     for func in _tool_functions():
-        mcp.tool()(func)
+        mcp.tool()(tool_wrapper(func) if tool_wrapper else func)
     return mcp
 
 
