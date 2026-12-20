@@ -284,7 +284,7 @@ class ApiReferenceDocsTests(unittest.TestCase):
         import generate_api_reference as gen
 
         self.assertIn("title", gen.field_remark("bidNtceNm", ""))
-        self.assertIn("amount_band", gen.field_remark("presmptPrce", ""))
+        self.assertIn("estimated_price_band", gen.field_remark("presmptPrce", ""))
         self.assertIn("민감", gen.field_remark("cntrctInsttOfclTelNo", ""))
         self.assertIn("민감", gen.field_remark("corpList", "업체목록 [순번^업체명^대표자명^사업자등록번호]"))
         self.assertEqual(gen.field_remark("cntrctPrd", "계약기간"), "")

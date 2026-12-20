@@ -263,6 +263,14 @@ class LiveMcpToolTests(unittest.TestCase):
                 result = server.g2b_search_contracts("word", "20261214", "20261220", category=category)
                 self.assertEqual(result["keyword_param"], name)
 
+    def test_estimated_price_and_budget_are_reported_as_separate_bands(self):
+        item = {"presmptPrce": "5000000", "asignBdgtAmt": "50000000"}
+        for ordered in (item, dict(reversed(list(item.items())))):
+            self.assertEqual(
+                server._sanitize_item(ordered),
+                {"estimated_price_band": server._amount_band("5000000"), "budget_band": server._amount_band("50000000")},
+            )
+
     def test_no_operation_returns_two_fields_with_the_same_summary_key(self):
         # Two fields may share a key (cntrctNm / cnstwkNm) only if no response contains both.
         catalog = json.loads((Path(__file__).resolve().parents[1] / "artifacts" / "catalog.json").read_text(encoding="utf-8"))
@@ -270,7 +278,8 @@ class LiveMcpToolTests(unittest.TestCase):
         for service in catalog["services"]:
             for operation in service["operations"]:
                 names = {field["name"] for field in operation.get("sample_output_fields") or []}
-                keys = [key for name, key in server.SAFE_ITEM_ALIASES.items() if name in names]
+                summary_keys = {**server.SAFE_ITEM_ALIASES, **server.AMOUNT_BAND_FIELDS}
+                keys = [key for name, key in summary_keys.items() if name in names]
                 checked += bool(keys)
                 self.assertEqual(len(keys), len(set(keys)), f"{operation['operation']}: {keys}")
         self.assertGreater(checked, 0)
@@ -303,7 +312,7 @@ class LiveMcpToolTests(unittest.TestCase):
                     "contract_date": "2026-12-14",
                     "procurement_type": "물품",
                     "contract_method": "수의계약",
-                    "amount_band": "10m_to_100m_krw",
+                    "contract_amount_band": "10m_to_100m_krw",
                 }
             ],
         )
@@ -313,7 +322,7 @@ class LiveMcpToolTests(unittest.TestCase):
     def test_construction_contract_name_and_foreign_currency_amount(self):
         self.assertEqual(server._sanitize_item({"cnstwkNm": "Road works"}), {"contract_name": "Road works"})
         won = {"thtmCntrctAmt": "23456789", "thtmCntrctAmtCrncy": "KRW"}
-        self.assertEqual(server._sanitize_item(won), {"amount_band": "10m_to_100m_krw"})
+        self.assertEqual(server._sanitize_item(won), {"contract_amount_band": "10m_to_100m_krw"})
         # The bands are in won, so an amount in another currency must not be given one.
         self.assertEqual(server._sanitize_item({**won, "thtmCntrctAmtCrncy": "USD"}), {})
 

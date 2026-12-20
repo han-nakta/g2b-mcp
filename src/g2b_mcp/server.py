@@ -590,8 +590,15 @@ SAFE_ITEM_ALIASES = {
     "cntrctInsttNm": "contract_org",
     "cntrctCnclsDate": "contract_date",
 }
-# Amount fields reported only as a coarse ``amount_band``.
-AMOUNT_BAND_FIELDS = {"presmptPrce", "asignBdgtAmt", "bdgtAmt", "bssamt", "thtmCntrctAmt"}
+# Amount fields reported only as coarse bands (field name -> summary key). Two fields may share a key
+# only if no response contains both.
+AMOUNT_BAND_FIELDS = {
+    "presmptPrce": "estimated_price_band",
+    "asignBdgtAmt": "budget_band",
+    "bdgtAmt": "budget_band",
+    "bssamt": "base_price_band",
+    "thtmCntrctAmt": "contract_amount_band",
+}
 # Public lookup identifiers, passed through under their own names so they can be sent back as
 # request parameters (several detail operations accept nothing else).
 SAFE_IDENTIFIER_FIELDS = (
@@ -641,7 +648,7 @@ def _sanitize_item(item: dict[str, Any]) -> dict[str, Any]:
             currency = str(item.get(f"{key}Crncy") or "KRW").strip().upper()
             band = _amount_band(value) if currency == "KRW" else ""
             if band:
-                safe["amount_band"] = band
+                safe[amount_fields[key]] = band
         elif key in SAFE_IDENTIFIER_FIELDS and value not in (None, ""):
             safe[key] = _safe_identifier(value)
         elif key in SAFE_REFERENCE_FIELDS and value not in (None, ""):
