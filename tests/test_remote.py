@@ -3,8 +3,10 @@
 import base64
 import datetime as dt
 import hashlib
+import html
 import json
 import os
+import re
 import sys
 import time
 import unittest
@@ -92,8 +94,14 @@ class RemoteTests(unittest.TestCase):
         wrong = client.post("/login", data={"t": ticket, "code": "not-a-valid-code"})
         self.assertEqual(wrong.status_code, 401)
         done = client.post("/login", data={"t": ticket, "code": code})
-        self.assertEqual(done.status_code, 302, done.text)
-        target = urlsplit(done.headers["location"])
+        # Not a 3xx: form-action 'self' makes browsers block cross-origin redirects after a form post.
+        self.assertEqual(done.status_code, 200, done.text)
+        self.assertNotIn("location", done.headers)
+        self.assertIn("form-action 'self'", done.headers["content-security-policy"])
+        self.assertEqual(done.headers["cache-control"], "no-store")
+        refresh = re.search(r'<meta http-equiv="refresh" content="0;url=([^"]+)">', done.text)
+        self.assertIsNotNone(refresh, done.text)
+        target = urlsplit(html.unescape(refresh.group(1)))
         self.assertEqual(f"{target.scheme}://{target.netloc}{target.path}", CALLBACK)
         returned = parse_qs(target.query)
         self.assertEqual(returned["state"], ["st-123"])
@@ -312,6 +320,7 @@ class ConfigTests(unittest.TestCase):
         self.assertEqual(remote.load_config({**ENV, "G2B_PUBLIC_URL": "http://localhost:8000"}).public_url, "http://localhost:8000")
         vercel = {k: v for k, v in ENV.items() if k != "G2B_PUBLIC_URL"}
         self.assertEqual(remote.load_config({**vercel, "VERCEL_PROJECT_PRODUCTION_URL": "g2b.vercel.app"}).public_url, "https://g2b.vercel.app")
+        self.assertEqual(remote.load_config({**vercel, "RAILWAY_PUBLIC_DOMAIN": "g2b.up.railway.app"}).public_url, "https://g2b.up.railway.app")
 
     def test_signer_binds_token_type_and_epoch(self):
         signer = remote_auth.Signer("k" * 40)
@@ -323,6 +332,23 @@ class ConfigTests(unittest.TestCase):
 
 
 @unittest.skipIf(TestClient is None, "mcp / starlette not installed")
+class RailwayConfigTests(unittest.TestCase):
+    def test_railway_json_runs_the_hosted_app_with_a_health_check(self):
+        config = json.loads((ROOT / "railway.json").read_text(encoding="utf-8"))
+        self.assertEqual(config["build"]["builder"], "DOCKERFILE")
+        self.assertEqual(config["deploy"]["startCommand"], "python -m g2b_mcp.remote")
+        self.assertEqual(config["deploy"]["healthcheckPath"], "/healthz")
+        # Counters live in process memory unless Upstash is configured, so keep a single replica.
+        self.assertEqual(config["deploy"]["numReplicas"], 1)
+
+    @unittest.skipIf(TestClient is None, "mcp not installed")
+    def test_railway_domain_is_an_allowed_host(self):
+        env = {k: v for k, v in ENV.items() if k != "G2B_PUBLIC_URL"}
+        env["RAILWAY_PUBLIC_DOMAIN"] = "g2b.up.railway.app"
+        config = remote.load_config(env)
+        self.assertIn("g2b.up.railway.app", remote._allowed_hosts(config, env))
+
+
 class VercelEntrypointTests(unittest.TestCase):
     def load_entrypoint(self):
         import importlib.util

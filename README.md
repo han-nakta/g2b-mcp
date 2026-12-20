@@ -260,6 +260,8 @@ are in [docs/api-reference/](docs/api-reference/README.md). They are generated b
 custom connectors (one access code per person), a shared G2B key kept on the server, and request limits sized to
 the plan's allowances. The code is in `src/g2b_mcp/remote*.py` and `api/index.py`.
 
+The same app can run as an always-on service on Railway (`railway.json`, `docs/deploy-railway.md`).
+
 ## Public MCP tools
 
 Artifact/catalog tools:

@@ -40,7 +40,7 @@ from mcp.server.auth.provider import (
 from mcp.shared.auth import OAuthClientInformationFull, OAuthToken
 from pydantic import AnyUrl
 from starlette.requests import Request
-from starlette.responses import HTMLResponse, RedirectResponse, Response
+from starlette.responses import HTMLResponse, Response
 
 from g2b_mcp.remote_limits import Limiter
 
@@ -285,7 +285,7 @@ class G2BOAuthProvider:
 _PAGE = """<!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>G2B MCP 접속</title>
+<title>G2B MCP 접속</title>{head}
 <style>
 body{{font-family:system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;background:#f4f5f7;margin:0;
 display:flex;min-height:100vh;align-items:center;justify-content:center}}
@@ -297,10 +297,12 @@ button{{width:100%;padding:10px;font-size:15px;border:0;border-radius:6px;backgr
 .err{{color:#b00020;font-size:13px;margin:0 0 10px}}
 </style></head><body><main>
 <h1>G2B MCP 접속</h1>
-<p>조달청 OpenAPI 도우미에 Claude를 연결합니다. 담당자에게 받은 접속 코드를 입력하세요.</p>
+<p>{intro}</p>
 {message}
 {form}
 </main></body></html>"""
+
+_INTRO = "조달청 OpenAPI 도우미에 Claude를 연결합니다. 담당자에게 받은 접속 코드를 입력하세요."
 
 _SECURITY_HEADERS = {
     "Cache-Control": "no-store",
@@ -310,8 +312,25 @@ _SECURITY_HEADERS = {
 }
 
 
-def _page(status: int, message: str = "", form: str = "") -> HTMLResponse:
-    return HTMLResponse(_PAGE.format(message=message, form=form), status_code=status, headers=_SECURITY_HEADERS)
+def _page(status: int, message: str = "", form: str = "", head: str = "", intro: str = _INTRO) -> HTMLResponse:
+    content = _PAGE.format(message=message, form=form, head=head, intro=intro)
+    return HTMLResponse(content, status_code=status, headers=_SECURITY_HEADERS)
+
+
+def _continue_page(target: str) -> HTMLResponse:
+    """Send the browser on to ``target`` after a successful login.
+
+    This must not be a 3xx answer to the form post: browsers apply ``form-action 'self'`` to every
+    redirect that follows a form submission, so they silently block the hop to claude.ai and the
+    login page appears to do nothing. A meta refresh is an ordinary navigation and is allowed.
+    """
+    url = html.escape(target, quote=True)
+    return _page(
+        200,
+        form=f'<p><a href="{url}">자동으로 이동하지 않으면 여기를 누르세요.</a></p>',
+        head=f'<meta http-equiv="refresh" content="0;url={url}">',
+        intro="확인되었습니다. Claude로 돌아갑니다.",
+    )
 
 
 def _client_ip(request: Request) -> str:
@@ -362,4 +381,4 @@ class LoginPage:
             return _page(401, '<p class="err">접속 코드가 올바르지 않습니다.</p>', self._form(ticket))
         authorization_code = self.provider.issue_authorization_code(data, user)
         target = construct_redirect_uri(data["ru"], code=authorization_code, state=data.get("st"))
-        return RedirectResponse(target, status_code=302, headers=_SECURITY_HEADERS)
+        return _continue_page(target)
