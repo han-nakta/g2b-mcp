@@ -184,9 +184,59 @@ class LiveMcpToolTests(unittest.TestCase):
         self.assertEqual(server._sanitize_item({**method, **division}), both)
         self.assertEqual(server._sanitize_item(method), {"contract_method": "일반경쟁"})
 
-    def test_summary_keys_are_unique_so_no_field_overwrites_another(self):
-        keys = list(server.SAFE_ITEM_ALIASES.values())
-        self.assertEqual(len(keys), len(set(keys)), keys)
+    def test_no_operation_returns_two_fields_with_the_same_summary_key(self):
+        # Two fields may share a key (cntrctNm / cnstwkNm) only if no response contains both.
+        catalog = json.loads((Path(__file__).resolve().parents[1] / "artifacts" / "catalog.json").read_text(encoding="utf-8"))
+        checked = 0
+        for service in catalog["services"]:
+            for operation in service["operations"]:
+                names = {field["name"] for field in operation.get("sample_output_fields") or []}
+                keys = [key for name, key in server.SAFE_ITEM_ALIASES.items() if name in names]
+                checked += bool(keys)
+                self.assertEqual(len(keys), len(set(keys)), f"{operation['operation']}: {keys}")
+        self.assertGreater(checked, 0)
+
+    def test_contract_search_summarizes_contract_without_company_or_contact_details(self):
+        os.environ["G2B_ENABLE_LIVE_FETCH"] = "1"
+        os.environ["G2B_SERVICE_KEY"] = "TOPSECRET"
+        item = {
+            "cntrctNm": "Laptop supply",
+            "cntrctInsttNm": "Seoul Office",
+            "cntrctCnclsDate": "2026-12-14",
+            "cntrctDate": "2026-12-15",
+            "bsnsDivNm": "물품",
+            "cntrctCnclsMthdNm": "수의계약",
+            "thtmCntrctAmt": "23456789",
+            "totCntrctAmt": "0",
+            "corpList": "[1^Private Company^Private Person]",
+            "dminsttList": "[1^Office^Private Officer]",
+            "cntrctInsttOfclNm": "Private Officer",
+        }
+        payload = {"response": {"header": {"resultCode": "00", "resultMsg": "OK"}, "body": {"totalCount": 1, "items": [item]}}}
+        with patch("urllib.request.urlopen", return_value=_FakeResponse(payload)):
+            result = server.g2b_search_contracts(start_date="20261214", end_date="20261218")
+        self.assertEqual(
+            result["sanitized_items"],
+            [
+                {
+                    "contract_name": "Laptop supply",
+                    "contract_org": "Seoul Office",
+                    "contract_date": "2026-12-14",
+                    "procurement_type": "물품",
+                    "contract_method": "수의계약",
+                    "amount_band": "10m_to_100m_krw",
+                }
+            ],
+        )
+        self.assertNotIn("Private", repr(result))
+        self.assertNotIn("23456789", repr(result))
+
+    def test_construction_contract_name_and_foreign_currency_amount(self):
+        self.assertEqual(server._sanitize_item({"cnstwkNm": "Road works"}), {"contract_name": "Road works"})
+        won = {"thtmCntrctAmt": "23456789", "thtmCntrctAmtCrncy": "KRW"}
+        self.assertEqual(server._sanitize_item(won), {"amount_band": "10m_to_100m_krw"})
+        # The bands are in won, so an amount in another currency must not be given one.
+        self.assertEqual(server._sanitize_item({**won, "thtmCntrctAmtCrncy": "USD"}), {})
 
     def test_oversized_live_response_is_rejected_as_fetch_failure(self):
         os.environ["G2B_ENABLE_LIVE_FETCH"] = "1"
