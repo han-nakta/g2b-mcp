@@ -245,6 +245,25 @@ class LiveWindowValidationTests(unittest.TestCase):
         self.assertEqual(described["operation"]["query_windows"][0]["max_days"], 7)
 
 
+class CallFactsTests(unittest.TestCase):
+    def test_call_fact_tables_name_real_operations_and_match_the_catalog(self):
+        ops = {o["operation"]: o for s in CATALOG["services"] for o in s["operations"]}
+        for table in (apply_sources.CALL_HINTS, apply_sources.SLOW_OPERATIONS, apply_sources.NOT_ACTUALLY_REQUIRED):
+            self.assertEqual(sorted(set(table) - set(ops)), [])
+        for name, hint in apply_sources.CALL_HINTS.items():
+            self.assertEqual(ops[name]["call_hints"], [hint], name)
+        for name, seconds in apply_sources.SLOW_OPERATIONS.items():
+            self.assertEqual(ops[name]["fetch_timeout_seconds"], seconds, name)
+        for name, params in apply_sources.NOT_ACTUALLY_REQUIRED.items():
+            flags = {p["name"]: p.get("required") for p in ops[name]["request_params"]}
+            self.assertEqual([p for p in params if flags[p]], [], name)
+
+    def test_page_parameter_is_spelled_as_the_api_reads_it(self):
+        for service in CATALOG["services"]:
+            for operation in service["operations"]:
+                self.assertNotIn("PageNo", [p["name"] for p in operation["request_params"]], operation["operation"])
+
+
 class ApiReferenceDocsTests(unittest.TestCase):
     def test_every_service_and_operation_is_documented(self):
         for svc in CATALOG["services"]:

@@ -12,7 +12,7 @@
 ## 구조
 - `src/g2b_mcp/server.py`: 공개 카탈로그 MCP 서버. `src/g2b_mcp/remote*.py`: 호스팅용 앱(OAuth, 접속 코드, 요청 제한, `/healthz`).
 - 배포: Vercel(`api/index.py`, `vercel.json`, `docs/deploy-vercel.md`), Railway(`railway.json`, `docs/deploy-railway.md`).
-- 테스트: `PYTHONPATH=src python -m pytest tests -q` (현재 94개 통과, 네트워크 불필요).
+- 테스트: `PYTHONPATH=src python -m pytest tests -q` (현재 104개 통과, 네트워크 불필요).
 
 ## 진행 상황 (2026-12-20, 갱신)
 - Railway 배포 완료: 프로젝트 `authentic-spirit`(싱가포르), 서비스 `g2b-mcp`, 브랜치 `main`에서 자동 배포(2026-12-20에 `feat/railway-deploy`에서 전환). `https://g2b-mcp-production-a7d0cde1.up.railway.app`에서 `/healthz` 200, 인증 없는 `/mcp`는 401, OAuth 메타데이터 정상, 응답 약 0.23초(한국에서).
@@ -21,10 +21,17 @@
 - PR #1(Railway 배포, 로그인 수정)과 PR #2(공고일·개찰일 분리)를 `main`에 병합하고 Railway에 배포함(`b9d22d8`). 배포 후 `/healthz` 200, 인증 없는 `/mcp` 401, 같은 조회에서 `notice_date`(공고일)와 `opening_date`(개찰일)가 따로 나오는 것을 확인.
 - 아직 안 한 것: Upstash 설정(없으면 재시작 때 호출 카운터 초기화), `G2B_LIMIT_*` 조정, Vercel 배포에서 로그인 확인.
 
+## API 전체 점검 (2026-12-21)
+- `scripts/g2b_catalog_live_check.py`로 195개를 MCP 코드 경로에서 호출: 데이터 168, 정상 0건 27, 실패 0. 상세는 `docs/catalog-verification.md`.
+- 고친 것: 물품·외자 등 검색 `category`(모르는 값은 거절), 요약에 조회용 식별자·품목/업종/지역 정보 표시(담당자·업체명·파일 URL·정확한 금액은 계속 제외), 버려진 입력 `ignored_params`, 조건부 필수값 `call_hints`, 느린 API의 개별 대기 시간, 검증 도구의 `numOfRows`/`pageNo` 오탐, 잘못된 필수 표시와 `PageNo`.
+- Railway MCP 커넥터 연결됨(claude.ai 커넥터 "Railway"). 배포 상태·로그 확인은 브라우저 없이 가능. 비밀값은 Railway 화면에서 직접 관리.
+
 ## 다음 작업
 - 1) Upstash 설정과 `G2B_LIMIT_*` 조정 여부 결정.
-- 2) 계약 조회 요약 배포 확인: `contract_name`·`contract_org`·`contract_date`·`amount_band`(금차계약금액, 원화만)를 추가함. 병합·배포 후 계약 조회로 확인. (`contract_method` 분리는 PR #4로 배포해 실제 조회로 확인 완료.)
-- 3) `feat/railway-deploy`는 이제 배포에 쓰지 않으므로 삭제해도 됨.
+- 2) 추정가격·예산금액이 같은 `amount_band` 키를 써서 하나만 남음(9개 오퍼레이션).
+- 3) 조달통계 14개는 제공기관 일시 중단. 재개되면 다시 점검.
+- 4) `getBidPblancIncntvRgnListInfo02`는 제공기관이 느려 1일 범위만 현실적.
+- 5) `feat/railway-deploy`는 이제 배포에 쓰지 않으므로 삭제해도 됨.
 - 접속 코드는 Railway Variables의 `G2B_ACCESS_CODES`에서 콜론 뒤 값만 사용하고, 사람이 직접 입력함(Claude는 입력하지 않음).
 
 ## 로그인 멈춤 버그 (2026-12-20, 개인 계정 세션)

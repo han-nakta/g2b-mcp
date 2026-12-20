@@ -96,7 +96,7 @@
 
 | 이름 | 국문명 | 크기 | 설명 | 비고 |
 |---|---|---|---|---|
-| `dminsttCd` | 수요기관코드 | 7 | 수요기관코드 |  |
+| `dminsttCd` | 수요기관코드 | 7 | 수요기관코드 | MCP 요약 노출(`dminsttCd`) |
 | `vldPrdBgnDt` | 유효기간시작일시 | 19 | 유효기간시작일시 |  |
 | `vldPrdEndDt` | 유효기간종료일시 | 19 | 유효기간종료일시 |  |
 | `dminsttNm` | 수요기관명 | 200 | 수요기관명 | MCP 요약 노출(`demand_org`) |
@@ -109,10 +109,10 @@
 | `insttTyCdMidclsfcNm` | 기관유형코드중분류명 | 200 | 기관유형코드중분류명 |  |
 | `insttTyCdSmlclsfcNm` | 기관유형코드소분류명 | 200 | 기관유형코드소분류명 |  |
 | `bizcndtnNm` | 업태명 | 50 | 업태명 |  |
-| `indstrytyNm` | 업종명 | 50 | 업종명 |  |
+| `indstrytyNm` | 업종명 | 50 | 업종명 | MCP 요약 노출(`indstrytyNm`) |
 | `ofclFaxNo` | 담당자팩스번호 | 25 | 담당자팩스번호 | 민감: 전화/팩스/담당자 |
 | `rgnCd` | 지역코드 | 10 | 지역코드 |  |
-| `rgnNm` | 지역명 | 200 | 지역명 |  |
+| `rgnNm` | 지역명 | 200 | 지역명 | MCP 요약 노출(`rgnNm`) |
 | `zip` | 우편번호 | 6 | 우편번호 |  |
 | `adrs` | 주소 | 100 | 주소 | 민감: 주소 |
 | `dtlAdrs` | 상세주소 | 100 | 상세주소 | 민감: 주소 |
@@ -122,8 +122,8 @@
 | `dltYn` | 삭제여부 | 1 | 삭제여부 |  |
 | `toplvlInsttCd` | 최상위기관코드 | 7 | 최상위기관코드 |  |
 | `toplvlInsttNm` | 최상위기관명 | 200 | 최상위기관명 |  |
-| `rgstDt` | 등록일시 | 19 | 등록일시 |  |
-| `chgDt` | 변경일시 | 19 | 변경일시 |  |
+| `rgstDt` | 등록일시 | 19 | 등록일시 | MCP 요약 노출(`rgstDt`) |
+| `chgDt` | 변경일시 | 19 | 변경일시 | MCP 요약 노출(`chgDt`) |
 
 ### `getPrcrmntCorpBasicInfo02` — 조달업체 기본정보 조회
 
@@ -157,7 +157,7 @@
 | `engCorpNm` | 영문업체명 | 100 | 영문업체명 |  |
 | `opbizDt` | 개업일시 | 19 | 개업일시 |  |
 | `rgnCd` | 지역코드 | 10 | 지역코드 |  |
-| `rgnNm` | 지역명 | 200 | 지역명 |  |
+| `rgnNm` | 지역명 | 200 | 지역명 | MCP 요약 노출(`rgnNm`) |
 | `zip` | 우편번호 | 6 | 우편번호 |  |
 | `adrs` | 주소 | 100 | 주소 | 민감: 주소 |
 | `dtlAdrs` | 상세주소 | 100 | 상세주소 | 민감: 주소 |
@@ -166,13 +166,13 @@
 | `cntryNm` | 국가명 | 200 | 국가명 |  |
 | `hmpgAdrs` | 홈페이지주소 | 255 | 홈페이지주소 | 민감: 주소 |
 | `mnfctDivCd` | 제조구분코드 | 2 | 제조구분코드 |  |
-| `mnfctDivNm` | 제조구분명 | 200 | 제조구분명 |  |
+| `mnfctDivNm` | 제조구분명 | 200 | 제조구분명 | MCP 요약 노출(`mnfctDivNm`) |
 | `emplyeNum` | 종업원수 | 10 | 종업원수 |  |
 | `corpBsnsDivCd` | 업체업무구분코드 | 20 | 업체업무구분코드 |  |
-| `corpBsnsDivNm` | 업체업무구분명 | 200 | 업체업무구분명 |  |
+| `corpBsnsDivNm` | 업체업무구분명 | 200 | 업체업무구분명 | MCP 요약 노출(`corpBsnsDivNm`) |
 | `hdoffceDivNm` | 본사구분명 | 100 | 본사구분명 |  |
-| `rgstDt` | 등록일시 | 19 | 등록일시 |  |
-| `chgDt` | 변경일시 | 19 | 변경일시 |  |
+| `rgstDt` | 등록일시 | 19 | 등록일시 | MCP 요약 노출(`rgstDt`) |
+| `chgDt` | 변경일시 | 19 | 변경일시 | MCP 요약 노출(`chgDt`) |
 | `esntlNoCertRgstYn` | 고유번호증명등록여부 | 1 | 고유번호증명등록여부 |  |
 | `ceoNm` | 대표자명 | 35 | 대표자명 |  |
 
@@ -184,6 +184,7 @@
 - 트래픽: 일일 1,000,000회, 초당 최대 30 tps
 - 실응답 확인: 응답 필드가 카탈로그와 일치 (2026-11-10)
 - 참고: 조달업체 업종정보 조회. inqryDiv=1은 bizno 기준, 2/3은 시스템등록/변경일 기준이다.
+- 호출 조건: inqryDiv=1 searches by bizno (business number); inqryDiv=2 by registration date and 3 by change date (inqryBgnDt/inqryEndDt). Dates with inqryDiv=1 return 08.
 
 **요청변수**
 
@@ -203,13 +204,13 @@
 | 이름 | 국문명 | 크기 | 설명 | 비고 |
 |---|---|---|---|---|
 | `bizno` | 사업자등록번호 | 10 | 사업자등록번호 | 민감: 사업자/등록번호 |
-| `indstrytyNm` | 업종명 | 200 | 업종명 |  |
-| `indstrytyCd` | 업종코드 | 4 | 업종코드 |  |
-| `rgstDt` | 등록일시 | 19 | 등록일시 |  |
-| `vldPrdExprtDt` | 유효기간만료일시 | 19 | 유효기간만료일시 |  |
+| `indstrytyNm` | 업종명 | 200 | 업종명 | MCP 요약 노출(`indstrytyNm`) |
+| `indstrytyCd` | 업종코드 | 4 | 업종코드 | MCP 요약 노출(`indstrytyCd`) |
+| `rgstDt` | 등록일시 | 19 | 등록일시 | MCP 요약 노출(`rgstDt`) |
+| `vldPrdExprtDt` | 유효기간만료일시 | 19 | 유효기간만료일시 | MCP 요약 노출(`vldPrdExprtDt`) |
 | `systmRgstDt` | 시스템등록일시 | 19 | 시스템등록일시 |  |
-| `chgDt` | 변경일시 | 19 | 변경일시 |  |
-| `indstrytyStatsNm` | 업종상태명 | 200 | 업종상태명 |  |
+| `chgDt` | 변경일시 | 19 | 변경일시 | MCP 요약 노출(`chgDt`) |
+| `indstrytyStatsNm` | 업종상태명 | 200 | 업종상태명 | MCP 요약 노출(`indstrytyStatsNm`) |
 | `rprsntIndstrytyYn` | 대표업종여부 | 1 | 대표업종여부 | 민감: 대표자 |
 | `systmChgDt` | 시스템변경일시 | 19 | 시스템변경일시 |  |
 
@@ -221,6 +222,7 @@
 - 트래픽: 일일 1,000,000회, 초당 최대 30 tps
 - 실응답 확인: 응답 필드가 카탈로그와 일치 (2026-11-10)
 - 참고: 조달업체 공급물품정보 조회. inqryDiv=1은 bizno 기준, 2/3은 등록/변경일 기준이다. data.go.kr swagger의 response schema가 업종정보 필드처럼 중복 표기되어 있어 실제 JSON 응답 기준 공급물품 필드(dtilPrdctClsfcNoNm, dtilPrdctClsfcNo 등)로 보정했다.
+- 호출 조건: inqryDiv=1 searches by bizno (business number); inqryDiv=2 by registration date and 3 by change date (inqryBgnDt/inqryEndDt). Dates with inqryDiv=1 return 08.
 
 **요청변수**
 
@@ -240,9 +242,9 @@
 | 이름 | 국문명 | 크기 | 설명 | 비고 |
 |---|---|---|---|---|
 | `bizno` | 사업자등록번호 | 10 | 사업자등록번호 | 민감: 사업자/등록번호 |
-| `dtilPrdctClsfcNoNm` | 세부품명 | 200 | 세부품명 |  |
-| `dtilPrdctClsfcNo` | 세부품명번호 | 10 | 세부품명번호 |  |
-| `rgstDt` | 등록일시 | 19 | 등록일시 |  |
-| `chgDt` | 변경일시 | 19 | 변경일시 |  |
+| `dtilPrdctClsfcNoNm` | 세부품명 | 200 | 세부품명 | MCP 요약 노출(`dtilPrdctClsfcNoNm`) |
+| `dtilPrdctClsfcNo` | 세부품명번호 | 10 | 세부품명번호 | MCP 요약 노출(`dtilPrdctClsfcNo`) |
+| `rgstDt` | 등록일시 | 19 | 등록일시 | MCP 요약 노출(`rgstDt`) |
+| `chgDt` | 변경일시 | 19 | 변경일시 | MCP 요약 노출(`chgDt`) |
 | `rprsntPrdctClsfcNoNmYn` | 대표품명여부 | 1 | 대표품명여부 | 민감: 대표자 |
-| `mnfctYn` | 제조여부 | 1 | 제조여부 |  |
+| `mnfctYn` | 제조여부 | 1 | 제조여부 | MCP 요약 노출(`mnfctYn`) |

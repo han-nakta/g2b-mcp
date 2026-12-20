@@ -814,7 +814,8 @@
               "source": "live probe 2026-12-08: 7일 00, 8일 00, 31일 00, 32일 00, 366일 00, 367일 07",
               "verified_live": "2026-12-08"
             }
-          ]
+          ],
+          "fetch_timeout_seconds": 45
         },
         {
           "operation": "getUcntrctPrdctInfoList",
@@ -1626,7 +1627,7 @@
             {
               "name": "rgstDtBgnDt",
               "type": "string",
-              "required": true,
+              "required": false,
               "name_ko": "등록일시시작일시",
               "length": 12,
               "sample": "202409010000",
@@ -1636,7 +1637,7 @@
             {
               "name": "rgstDtEndDt",
               "type": "string",
-              "required": true,
+              "required": false,
               "name_ko": "등록일시종료일시",
               "length": 12,
               "sample": "202409302359",
@@ -2376,7 +2377,8 @@
               "source": "live probe 2026-12-08: 7일 00, 8일 00, 31일 00, 32일 00, 366일 00, 367일 07",
               "verified_live": "2026-12-08"
             }
-          ]
+          ],
+          "fetch_timeout_seconds": 45
         },
         {
           "operation": "getDlvrReqInfoList",
@@ -3269,7 +3271,7 @@
             {
               "name": "shopngCntrctNo",
               "type": "string",
-              "required": true,
+              "required": false,
               "name_ko": "쇼핑계약번호",
               "length": 11,
               "sample": "121710662_1",
@@ -3558,7 +3560,11 @@
               "source": "reference doc 조달청_OpenAPI참고자료_조달청_나라장터쇼핑몰품목정보서비스_1.3.docx: inqryBgnDate description",
               "verified_live": "2026-12-08"
             }
-          ]
+          ],
+          "call_hints": [
+            "Large and slow: keep the range to 1 month (about 5 s); 6 to 12 months took 20 to 28 s on 2026-12-21."
+          ],
+          "fetch_timeout_seconds": 45
         },
         {
           "operation": "getVntrPrdctOrderDealDtlsInfoList",
@@ -4318,6 +4324,9 @@
               "source": "reference doc 조달청_OpenAPI참고자료_조달청_나라장터쇼핑몰품목정보서비스_1.3.docx: inqryBgnDate description",
               "verified_live": "2026-12-08"
             }
+          ],
+          "call_hints": [
+            "Needs a product filter, or the API returns 08: inqryPrdctDiv=1 with prdctClsfcNoNm (품명), or inqryPrdctDiv=2 with dtilPrdctClsfcNoNm (세부품명)."
           ]
         },
         {
@@ -4751,6 +4760,9 @@
               "source": "reference doc 조달청_OpenAPI참고자료_조달청_나라장터쇼핑몰품목정보서비스_1.3.docx: inqryBgnDate description",
               "verified_live": "2026-12-08"
             }
+          ],
+          "call_hints": [
+            "Needs a product filter, or the API returns 08: inqryPrdctDiv=1 with prdctClsfcNoNm (품명), or inqryPrdctDiv=2 with dtilPrdctClsfcNoNm (세부품명)."
           ]
         }
       ],
@@ -8310,7 +8322,10 @@
             "date": "2026-11-10",
             "result": "not_verified",
             "reason": "empty_result_after_retries (service returned no rows for the windows and identifiers tried)"
-          }
+          },
+          "call_hints": [
+            "Looks up one procurement by identifier; a date range is not accepted. inqryDiv=1 with bidNtceNo, 2 with bfSpecRgstNo, 3 with orderPlanNo, 4 with prcrmntReqNo."
+          ]
         },
         {
           "operation": "getCntrctProcssIntgOpenThng",
@@ -8570,7 +8585,10 @@
             "live_field_count": 21,
             "fields_added_from_live": [],
             "required_input_note": "needed chained identifiers or an operation-specific filter/window"
-          }
+          },
+          "call_hints": [
+            "Looks up one procurement by identifier; a date range is not accepted. inqryDiv=1 with bidNtceNo, 2 with bfSpecRgstNo, 3 with orderPlanNo, 4 with prcrmntReqNo."
+          ]
         },
         {
           "operation": "getCntrctProcssIntgOpenServc",
@@ -8827,7 +8845,10 @@
             "date": "2026-11-10",
             "result": "not_verified",
             "reason": "empty_result_after_retries (service returned no rows for the windows and identifiers tried)"
-          }
+          },
+          "call_hints": [
+            "Looks up one procurement by identifier; a date range is not accepted. inqryDiv=1 with bidNtceNo, 2 with bfSpecRgstNo, 3 with orderPlanNo, 4 with prcrmntReqNo."
+          ]
         },
         {
           "operation": "getCntrctProcssIntgOpenCnstwk",
@@ -9084,7 +9105,10 @@
             "date": "2026-11-10",
             "result": "not_verified",
             "reason": "empty_result_after_retries (service returned no rows for the windows and identifiers tried)"
-          }
+          },
+          "call_hints": [
+            "Looks up one procurement by identifier; a date range is not accepted. inqryDiv=1 with bidNtceNo, 2 with bfSpecRgstNo, 3 with orderPlanNo, 4 with prcrmntReqNo."
+          ]
         }
       ],
       "catalog_status": "mvp-ready",
@@ -10366,6 +10390,9 @@
               "source": "reference doc 조달청_OpenAPI참고자료_물품목록정보서비스_1.2.docx: inqryBgnDt description",
               "verified_live": "2026-12-08"
             }
+          ],
+          "call_hints": [
+            "inqryDiv=1 searches by prdctClsfcNo; inqryDiv=2 searches by change date (inqryBgnDt/inqryEndDt). Dates with inqryDiv=1 return 08."
           ]
         },
         {
@@ -10525,6 +10552,9 @@
               "source": "reference doc 조달청_OpenAPI참고자료_물품목록정보서비스_1.2.docx: inqryBgnDt description",
               "verified_live": "2026-12-08"
             }
+          ],
+          "call_hints": [
+            "inqryDiv=1 searches by prdctIdntNo; inqryDiv=2 searches by change date (inqryBgnDt/inqryEndDt)."
           ]
         },
         {
@@ -19104,7 +19134,11 @@
               "source": "data.go.kr notice 2026-11-10: all operations",
               "verified_live": "2026-12-08"
             }
-          ]
+          ],
+          "call_hints": [
+            "Change and delete history is sparse: recent date ranges often return nothing although older ones have rows. inqryDiv=2 with untyCntrctNo looks up one contract."
+          ],
+          "fetch_timeout_seconds": 45
         },
         {
           "operation": "getCntrctInfoListThngDltHstry",
@@ -19256,6 +19290,9 @@
               "source": "data.go.kr notice 2026-11-10: all operations",
               "verified_live": "2026-12-08"
             }
+          ],
+          "call_hints": [
+            "Change and delete history is sparse: recent date ranges often return nothing although older ones have rows. inqryDiv=2 with untyCntrctNo looks up one contract."
           ]
         },
         {
@@ -20668,7 +20705,11 @@
               "source": "data.go.kr notice 2026-11-10: all operations",
               "verified_live": "2026-12-08"
             }
-          ]
+          ],
+          "call_hints": [
+            "Change and delete history is sparse: recent date ranges often return nothing although older ones have rows. inqryDiv=2 with untyCntrctNo looks up one contract."
+          ],
+          "fetch_timeout_seconds": 45
         },
         {
           "operation": "getCntrctInfoListCnstwkDltHstry",
@@ -20820,6 +20861,9 @@
               "source": "data.go.kr notice 2026-11-10: all operations",
               "verified_live": "2026-12-08"
             }
+          ],
+          "call_hints": [
+            "Change and delete history is sparse: recent date ranges often return nothing although older ones have rows. inqryDiv=2 with untyCntrctNo looks up one contract."
           ]
         },
         {
@@ -22327,7 +22371,11 @@
               "source": "data.go.kr notice 2026-11-10: all operations",
               "verified_live": "2026-12-08"
             }
-          ]
+          ],
+          "call_hints": [
+            "Change and delete history is sparse: recent date ranges often return nothing although older ones have rows. inqryDiv=2 with untyCntrctNo looks up one contract."
+          ],
+          "fetch_timeout_seconds": 45
         },
         {
           "operation": "getCntrctInfoListServcDltHstry",
@@ -22479,6 +22527,9 @@
               "source": "data.go.kr notice 2026-11-10: all operations",
               "verified_live": "2026-12-08"
             }
+          ],
+          "call_hints": [
+            "Change and delete history is sparse: recent date ranges often return nothing although older ones have rows. inqryDiv=2 with untyCntrctNo looks up one contract."
           ]
         },
         {
@@ -23102,7 +23153,7 @@
               "placeholder": "[api key]"
             },
             {
-              "name": "PageNo",
+              "name": "pageNo",
               "name_ko": "페이지 번호",
               "type": "integer",
               "required": true,
@@ -23852,7 +23903,11 @@
               "source": "data.go.kr notice 2026-11-10: all operations",
               "verified_live": "2026-12-08"
             }
-          ]
+          ],
+          "call_hints": [
+            "Change and delete history is sparse: recent date ranges often return nothing although older ones have rows. inqryDiv=2 with untyCntrctNo looks up one contract."
+          ],
+          "fetch_timeout_seconds": 45
         },
         {
           "operation": "getCntrctInfoListFrgcptDltHstry",
@@ -24004,6 +24059,9 @@
               "source": "data.go.kr notice 2026-11-10: all operations",
               "verified_live": "2026-12-08"
             }
+          ],
+          "call_hints": [
+            "Change and delete history is sparse: recent date ranges often return nothing although older ones have rows. inqryDiv=2 with untyCntrctNo looks up one contract."
           ]
         }
       ],
@@ -24643,6 +24701,9 @@
               "source": "reference doc 조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx: orderBgnYm description",
               "verified_live": "2026-12-08"
             }
+          ],
+          "call_hints": [
+            "inqryDiv=1 needs both ranges, orderBgnYm/orderEndYm (YYYYMM) and inqryBgnDt/inqryEndDt, or the API returns 08. inqryDiv=2 looks up one plan by orderPlanUntyNo."
           ]
         },
         {
@@ -25214,6 +25275,9 @@
               "source": "reference doc 조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx: orderBgnYm description",
               "verified_live": "2026-12-08"
             }
+          ],
+          "call_hints": [
+            "inqryDiv=1 needs both ranges, orderBgnYm/orderEndYm (YYYYMM) and inqryBgnDt/inqryEndDt, or the API returns 08. inqryDiv=2 looks up one plan by orderPlanUntyNo."
           ]
         },
         {
@@ -25785,6 +25849,9 @@
               "source": "reference doc 조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx: orderBgnYm description",
               "verified_live": "2026-12-08"
             }
+          ],
+          "call_hints": [
+            "inqryDiv=1 needs both ranges, orderBgnYm/orderEndYm (YYYYMM) and inqryBgnDt/inqryEndDt, or the API returns 08. inqryDiv=2 looks up one plan by orderPlanUntyNo."
           ]
         },
         {
@@ -26356,6 +26423,9 @@
               "source": "reference doc 조달청_OpenAPI참고자료_나라장터_발주계획현황서비스_1.1.docx: orderBgnYm description",
               "verified_live": "2026-12-08"
             }
+          ],
+          "call_hints": [
+            "inqryDiv=1 needs both ranges, orderBgnYm/orderEndYm (YYYYMM) and inqryBgnDt/inqryEndDt, or the API returns 08. inqryDiv=2 looks up one plan by orderPlanUntyNo."
           ]
         },
         {
@@ -27027,7 +27097,7 @@
               "name": "bizNm",
               "name_ko": "사업명",
               "type": "string",
-              "required": true,
+              "required": false,
               "description": "검색하고자하는 발주계획의 사업명",
               "sample": "지례초등학교 옹벽 및 배수로 설치공사"
             },
@@ -27624,7 +27694,7 @@
               "name": "bizNm",
               "name_ko": "사업명",
               "type": "string",
-              "required": true,
+              "required": false,
               "description": "검색하고자하는 발주계획의 사업명",
               "sample": "HTML5 모바일 웹 취약점 탐지 및 시각화 도구 시제품 제작 개발 용역"
             },
@@ -28221,7 +28291,7 @@
               "name": "bizNm",
               "name_ko": "사업명",
               "type": "string",
-              "required": true,
+              "required": false,
               "description": "검색하고자하는 발주계획의 사업명",
               "sample": "고온 고압 증기 멸균기"
             },
@@ -34299,7 +34369,11 @@
               "source": "data.go.kr notice 2026-11-10: all operations",
               "verified_live": "2026-12-08"
             }
-          ]
+          ],
+          "call_hints": [
+            "Very slow at the provider: use a 1-day range. On 2026-12-21 a 2-day range took about 49 s and 4 days or more did not answer within 60 s."
+          ],
+          "fetch_timeout_seconds": 55
         },
         {
           "operation": "getBidPblancListInfoAtchFileInfo02",
@@ -47590,7 +47664,10 @@
             "live_field_count": 15,
             "fields_added_from_live": [],
             "required_input_note": "needed chained identifiers or an operation-specific filter/window"
-          }
+          },
+          "call_hints": [
+            "Takes prcrmntReqNo from the matching procurement request list operation."
+          ]
         },
         {
           "operation": "getPrcrmntReqInfoListThngPPSSrch",
@@ -50282,7 +50359,10 @@
             "date": "2026-11-10",
             "result": "not_verified",
             "reason": "empty_result_after_retries (service returned no rows for the windows and identifiers tried)"
-          }
+          },
+          "call_hints": [
+            "Takes prcrmntReqNo from the matching procurement request list operation."
+          ]
         },
         {
           "operation": "getPrcrmntReqInfoListFrgcptPPSSrch",
@@ -60145,6 +60225,9 @@
               "source": "live probe 2026-12-08: 7일 00, 8일 00, 31일 00, 32일 07",
               "verified_live": "2026-12-08"
             }
+          ],
+          "call_hints": [
+            "inqryDiv=1 searches by bizno (business number); inqryDiv=2 by registration date and 3 by change date (inqryBgnDt/inqryEndDt). Dates with inqryDiv=1 return 08."
           ]
         },
         {
@@ -60294,7 +60377,11 @@
               "source": "live probe 2026-12-08: 7일 00, 8일 00, 31일 00, 32일 07",
               "verified_live": "2026-12-08"
             }
-          ]
+          ],
+          "call_hints": [
+            "inqryDiv=1 searches by bizno (business number); inqryDiv=2 by registration date and 3 by change date (inqryBgnDt/inqryEndDt). Dates with inqryDiv=1 return 08."
+          ],
+          "fetch_timeout_seconds": 45
         }
       ],
       "catalog_status": "mvp-ready",
@@ -60869,7 +60956,7 @@
             {
               "name": "bidNtceNo",
               "type": "varchar2",
-              "required": true,
+              "required": false,
               "length": 11,
               "sample": "20160433971",
               "name_ko": "입찰공고번호",
@@ -61235,7 +61322,7 @@
             {
               "name": "bidNtceNo",
               "type": "varchar2",
-              "required": true,
+              "required": false,
               "length": 11,
               "sample": "20131202821",
               "name_ko": "입찰공고번호",
@@ -63984,6 +64071,9 @@
               "source": "live check 2026-11-10: a ~7-day opening window returned 07, a 1-day window worked",
               "verified_live": "2026-12-08"
             }
+          ],
+          "call_hints": [
+            "bsnsDivCd is required: 1=물품, 2=외자, 3=공사, 5=용역."
           ]
         },
         {

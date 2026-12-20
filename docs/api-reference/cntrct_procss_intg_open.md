@@ -32,6 +32,7 @@
 - 트래픽: 일일 100,000회, 초당 최대 30 tps
 - 실응답 확인: 실응답 미확인 (조회 결과 0건) (2026-11-10)
 - 참고: 계약과정통합공개정보 조회. `inqryDiv=1`과 대표 입찰공고번호/차수 조합으로 live rows를 확인했다. 검증 가능한 샘플: `inqryDiv=1 bidNtceNo=20160312130` `bidNtceOrd=000`.
+- 호출 조건: Looks up one procurement by identifier; a date range is not accepted. inqryDiv=1 with bidNtceNo, 2 with bfSpecRgstNo, 3 with orderPlanNo, 4 with prcrmntReqNo.
 
 **요청변수**
 
@@ -58,21 +59,21 @@
 | `orderYm` | 발주년월 | 7 | 발주 년월 "YYYY-MM" |  |
 | `prcrmntMethdNm` | 조달방식명 | 200 | 조달 방식에 대한 명 |  |
 | `cntrctCnclsMthdNm` | 계약체결방법명 | 200 | 계약체결방법에 대한 명 | MCP 요약 노출(`contract_method`) |
-| `bfSpecRgstNo` | 사전규격등록번호 | 10 | 사전규격 등록번호 |  |
+| `bfSpecRgstNo` | 사전규격등록번호 | 10 | 사전규격 등록번호 | MCP 요약 노출(`bfSpecRgstNo`) |
 | `bfSpecBizNm` | 사전규격사업명 | 200 | 사전규격 사업명 |  |
 | `bfSpecDminsttNm` | 사전규격수요기관명 | 200 | 사전규격 수요기관명 |  |
 | `bfSpecNtceInsttNm` | 사전규격공고기관명 | 200 | 사전규격 공고기관명 |  |
 | `opninRgstClseDt` | 의견등록마감일시 | 10 | 의견등록 마감일시 "YYYY-MM-DD HH:MM" |  |
-| `bidNtceNo` | 입찰공고번호 | 11 | 입찰에 대한 공고번호 |  |
-| `bidNtceOrd` | 입찰공고차수 | 2 | 입찰공고번호에 따른 공고 차수 |  |
-| `prcrmntReqNo` | 조달요청번호 | 13 | 조달요청번호 |  |
+| `bidNtceNo` | 입찰공고번호 | 11 | 입찰에 대한 공고번호 | MCP 요약 노출(`bidNtceNo`) |
+| `bidNtceOrd` | 입찰공고차수 | 2 | 입찰공고번호에 따른 공고 차수 | MCP 요약 노출(`bidNtceOrd`) |
+| `prcrmntReqNo` | 조달요청번호 | 13 | 조달요청번호 | MCP 요약 노출(`prcrmntReqNo`) |
 | `bidNtceNm` | 입찰공고명 | 100 | 입찰공고의 명 | MCP 요약 노출(`title`) |
 | `bidDminsttNm` | 입찰수요기관명 | 200 | 입찰공고 수요기관 명 |  |
 | `bidMthdNm` | 입찰방법명 | 200 | 입찰방법명 예) 직찰, 우편, 상시 |  |
 | `bidNtceDt` | 입찰공고일시 | 16 | 입찰 공고 일시 "YYYY-MM-DD HH:MM" | MCP 요약 노출(`notice_date`) |
 | `bidwinrInfoList` | 낙찰자정보목록 | 4000 | 낙찰정보 [순번^낙찰업체명^낙찰업체사업자번호^대표자명^낙찰금액(원화,원)^낙찰률^참가업체수^개찰일시(YYYY-MM-DD HH:MM)] | 민감: 목록 안에 담당자/대표자/연락처 포함 |
 | `cntrctInfoList` | 계약정보목록 | 4000 | 입찰공고의 입찰공고번호와 연관된 계약정보목록제공 [순번^계약번호^계약명^계약기관명^계약수요기관명^계약체결방법명^계약금액(원화,원)^계약일자(YYYY-MM-DD)] |  |
-| `orderPlanUntyNo` | 발주계획통합번호 | 40 | 발주계획통합번호는 발주계획번호에서 발주차수(2)를 제외한 번호임 |  |
+| `orderPlanUntyNo` | 발주계획통합번호 | 40 | 발주계획통합번호는 발주계획번호에서 발주차수(2)를 제외한 번호임 | MCP 요약 노출(`orderPlanUntyNo`) |
 
 ### `getCntrctProcssIntgOpenThng` — 계약과정통합공개정보에 대한 물품조회
 
@@ -82,6 +83,7 @@
 - 트래픽: 일일 100,000회, 초당 최대 30 tps
 - 실응답 확인: 응답 필드가 카탈로그와 일치 (2026-11-10)
 - 참고: 계약과정통합공개정보 조회. `inqryDiv=1`과 대표 입찰공고번호/차수 조합으로 live rows를 확인했다. 검증 가능한 샘플: `inqryDiv=1 bidNtceNo=[PHONE_REDACTED]` `bidNtceOrd=000`.
+- 호출 조건: Looks up one procurement by identifier; a date range is not accepted. inqryDiv=1 with bidNtceNo, 2 with bfSpecRgstNo, 3 with orderPlanNo, 4 with prcrmntReqNo.
 
 **요청변수**
 
@@ -108,21 +110,21 @@
 | `orderYm` | 발주년월 | 7 | 발주 년월 "YYYY-MM" |  |
 | `prcrmntMethdNm` | 조달방식명 | 200 | 조달 방식에 대한 명 |  |
 | `cntrctCnclsMthdNm` | 계약체결방법명 | 200 | 계약체결방법에 대한 명 | MCP 요약 노출(`contract_method`) |
-| `bfSpecRgstNo` | 사전규격등록번호 | 10 | 사전규격 등록번호 |  |
+| `bfSpecRgstNo` | 사전규격등록번호 | 10 | 사전규격 등록번호 | MCP 요약 노출(`bfSpecRgstNo`) |
 | `bfSpecBizNm` | 사전규격사업명 | 200 | 사전규격 사업명 |  |
 | `bfSpecDminsttNm` | 사전규격수요기관명 | 200 | 사전규격 수요기관명 |  |
 | `bfSpecNtceInsttNm` | 사전규격공고기관명 | 200 | 사전규격 공고기관명 |  |
 | `opninRgstClseDt` | 의견등록마감일시 | 10 | 의견등록 마감일시 "YYYY-MM-DD HH:MM" |  |
-| `bidNtceNo` | 입찰공고번호 | 11 | 입찰에 대한 공고번호 |  |
-| `bidNtceOrd` | 입찰공고차수 | 2 | 입찰공고번호에 따른 공고 차수 |  |
-| `prcrmntReqNo` | 조달요청번호 | 13 | 조달요청번호 |  |
+| `bidNtceNo` | 입찰공고번호 | 11 | 입찰에 대한 공고번호 | MCP 요약 노출(`bidNtceNo`) |
+| `bidNtceOrd` | 입찰공고차수 | 2 | 입찰공고번호에 따른 공고 차수 | MCP 요약 노출(`bidNtceOrd`) |
+| `prcrmntReqNo` | 조달요청번호 | 13 | 조달요청번호 | MCP 요약 노출(`prcrmntReqNo`) |
 | `bidNtceNm` | 입찰공고명 | 100 | 입찰공고의 명 | MCP 요약 노출(`title`) |
 | `bidDminsttNm` | 입찰수요기관명 | 200 | 입찰공고 수요기관 명 |  |
 | `bidMthdNm` | 입찰방법명 | 200 | 입찰방법명 예) 직찰, 우편, 상시 |  |
 | `bidNtceDt` | 입찰공고일시 | 16 | 입찰 공고 일시 "YYYY-MM-DD HH:MM" | MCP 요약 노출(`notice_date`) |
 | `bidwinrInfoList` | 낙찰자정보목록 | 4000 | 입찰공고정보의 입찰공고번호와 연결된 낙찰자정보목록 [순번^낙찰업체명^낙찰업체사업자번호^대표자명^낙찰금액(원화,원)^낙찰률^참가업체수^개찰일시(YYYY-MM-DD)] | 민감: 목록 안에 담당자/대표자/연락처 포함 |
 | `cntrctInfoList` | 계약정보목록 | 4000 | 입찰공고의 입찰공고번호와 연관된 계약정보목록제공 [순번^계약번호^계약명^계약기관명^계약수요기관명^계약체결방법명^계약금액(원화,원)^계약일자(YYYY-MM-DD)] |  |
-| `orderPlanUntyNo` | 발주계획통합번호 | 40 | 발주계획통합번호는 발주계획번호에서 발주차수(2)를 제외한 번호임 |  |
+| `orderPlanUntyNo` | 발주계획통합번호 | 40 | 발주계획통합번호는 발주계획번호에서 발주차수(2)를 제외한 번호임 | MCP 요약 노출(`orderPlanUntyNo`) |
 
 ### `getCntrctProcssIntgOpenServc` — 계약과정통합공개정보에 대한 용역조회
 
@@ -132,6 +134,7 @@
 - 트래픽: 일일 100,000회, 초당 최대 30 tps
 - 실응답 확인: 실응답 미확인 (조회 결과 0건) (2026-11-10)
 - 참고: 계약과정통합공개정보 조회. `inqryDiv=1`과 대표 입찰공고번호/차수 조합으로 live rows를 확인했다. 검증 가능한 샘플: `inqryDiv=1 bidNtceNo=20160318205` `bidNtceOrd=000`.
+- 호출 조건: Looks up one procurement by identifier; a date range is not accepted. inqryDiv=1 with bidNtceNo, 2 with bfSpecRgstNo, 3 with orderPlanNo, 4 with prcrmntReqNo.
 
 **요청변수**
 
@@ -158,21 +161,21 @@
 | `orderYm` | 발주년월 | 7 | 발주 년월 "YYYY-MM" |  |
 | `prcrmntMethdNm` | 조달방식명 | 200 | 조달 방식에 대한 명 |  |
 | `cntrctCnclsMthdNm` | 계약체결방법명 | 200 | 계약체결방법에 대한 명 | MCP 요약 노출(`contract_method`) |
-| `bfSpecRgstNo` | 사전규격등록번호 | 10 | 사전규격 등록번호 |  |
+| `bfSpecRgstNo` | 사전규격등록번호 | 10 | 사전규격 등록번호 | MCP 요약 노출(`bfSpecRgstNo`) |
 | `bfSpecBizNm` | 사전규격사업명 | 200 | 사전규격 사업명 |  |
 | `bfSpecDminsttNm` | 사전규격수요기관명 | 200 | 사전규격 수요기관명 |  |
 | `bfSpecNtceInsttNm` | 사전규격공고기관명 | 200 | 사전규격 공고기관명 |  |
 | `opninRgstClseDt` | 의견등록마감일시 | 10 | 의견등록 마감일시 "YYYY-MM-DD HH:MM" |  |
-| `bidNtceNo` | 입찰공고번호 | 11 | 입찰에 대한 공고번호 |  |
-| `bidNtceOrd` | 입찰공고차수 | 2 | 입찰공고번호에 따른 공고 차수 |  |
-| `prcrmntReqNo` | 조달요청번호 | 13 | 조달요청번호 |  |
+| `bidNtceNo` | 입찰공고번호 | 11 | 입찰에 대한 공고번호 | MCP 요약 노출(`bidNtceNo`) |
+| `bidNtceOrd` | 입찰공고차수 | 2 | 입찰공고번호에 따른 공고 차수 | MCP 요약 노출(`bidNtceOrd`) |
+| `prcrmntReqNo` | 조달요청번호 | 13 | 조달요청번호 | MCP 요약 노출(`prcrmntReqNo`) |
 | `bidNtceNm` | 입찰공고명 | 100 | 입찰공고의 명 | MCP 요약 노출(`title`) |
 | `bidDminsttNm` | 입찰수요기관명 | 200 | 입찰공고 수요기관 명 |  |
 | `bidMthdNm` | 입찰방법명 | 200 | 입찰방법명 예) 직찰, 우편, 상시 |  |
 | `bidNtceDt` | 입찰공고일시 | 16 | 입찰 공고 일시 "YYYY-MM-DD HH:MM" | MCP 요약 노출(`notice_date`) |
 | `bidwinrInfoList` | 낙찰자정보목록 | 4000 | 입찰공고정보의 입찰공고번호와 연결된 낙찰자정보목록 [순번^낙찰업체명^낙찰업체사업자번호^대표자명^낙찰금액(원화,원)^낙찰률^참가업체수^개찰일시(YYYY-MM-DD)] | 민감: 목록 안에 담당자/대표자/연락처 포함 |
 | `cntrctInfoList` | 계약정보목록 | 4000 | 입찰공고의 입찰공고번호와 연관된 계약정보목록제공 [순번^계약번호^계약명^계약기관명^계약수요기관명^계약체결방법명^계약금액(원화,원)^계약일자(YYYY-MM-DD)] |  |
-| `orderPlanUntyNo` | 발주계획통합번호 | 40 | 발주계획통합번호는 발주계획번호에서 발주차수(2)를 제외한 번호임 |  |
+| `orderPlanUntyNo` | 발주계획통합번호 | 40 | 발주계획통합번호는 발주계획번호에서 발주차수(2)를 제외한 번호임 | MCP 요약 노출(`orderPlanUntyNo`) |
 
 ### `getCntrctProcssIntgOpenCnstwk` — 계약과정통합공개정보에 대한 공사조회
 
@@ -182,6 +185,7 @@
 - 트래픽: 일일 100,000회, 초당 최대 30 tps
 - 실응답 확인: 실응답 미확인 (조회 결과 0건) (2026-11-10)
 - 참고: 계약과정통합공개정보 조회. `inqryDiv=1`과 대표 입찰공고번호/차수 조합으로 live rows를 확인했다. 검증 가능한 샘플: `inqryDiv=1 bidNtceNo=20160618729` `bidNtceOrd=000`.
+- 호출 조건: Looks up one procurement by identifier; a date range is not accepted. inqryDiv=1 with bidNtceNo, 2 with bfSpecRgstNo, 3 with orderPlanNo, 4 with prcrmntReqNo.
 
 **요청변수**
 
@@ -208,18 +212,18 @@
 | `orderYm` | 발주년월 | 7 | 발주 년월 "YYYY-MM" |  |
 | `prcrmntMethdNm` | 조달방식명 | 200 | 조달 방식에 대한 명 |  |
 | `cntrctCnclsMthdNm` | 계약체결방법명 | 200 | 계약체결방법에 대한 명 | MCP 요약 노출(`contract_method`) |
-| `bfSpecRgstNo` | 사전규격등록번호 | 10 | 사전규격 등록번호 |  |
+| `bfSpecRgstNo` | 사전규격등록번호 | 10 | 사전규격 등록번호 | MCP 요약 노출(`bfSpecRgstNo`) |
 | `bfSpecBizNm` | 사전규격사업명 | 200 | 사전규격 사업명 |  |
 | `bfSpecDminsttNm` | 사전규격수요기관명 | 200 | 사전규격 수요기관명 |  |
 | `bfSpecNtceInsttNm` | 사전규격공고기관명 | 200 | 사전규격 공고기관명 |  |
 | `opninRgstClseDt` | 의견등록마감일시 | 10 | 의견등록 마감일시 "YYYY-MM-DD HH:MM" |  |
-| `bidNtceNo` | 입찰공고번호 | 11 | 입찰에 대한 공고번호 |  |
-| `bidNtceOrd` | 입찰공고차수 | 2 | 입찰공고번호에 따른 공고 차수 |  |
-| `prcrmntReqNo` | 조달요청번호 | 13 | 조달요청번호 |  |
+| `bidNtceNo` | 입찰공고번호 | 11 | 입찰에 대한 공고번호 | MCP 요약 노출(`bidNtceNo`) |
+| `bidNtceOrd` | 입찰공고차수 | 2 | 입찰공고번호에 따른 공고 차수 | MCP 요약 노출(`bidNtceOrd`) |
+| `prcrmntReqNo` | 조달요청번호 | 13 | 조달요청번호 | MCP 요약 노출(`prcrmntReqNo`) |
 | `bidNtceNm` | 입찰공고명 | 100 | 입찰공고의 명 | MCP 요약 노출(`title`) |
 | `bidDminsttNm` | 입찰수요기관명 | 200 | 입찰공고 수요기관 명 |  |
 | `bidMthdNm` | 입찰방법명 | 200 | 입찰방법명 예) 직찰, 우편, 상시 |  |
 | `bidNtceDt` | 입찰공고일시 | 16 | 입찰 공고 일시 "YYYY-MM-DD HH:MM" | MCP 요약 노출(`notice_date`) |
 | `bidwinrInfoList` | 낙찰자정보목록 | 4000 | 입찰공고정보의 입찰공고번호와 연결된 낙찰정보 [순번^낙찰업체명^낙찰업체사업자번호^대표자명^낙찰금액(원화,원)^낙찰률^참가업체수^개찰일시(YYYY-MM-DD)] | 민감: 목록 안에 담당자/대표자/연락처 포함 |
 | `cntrctInfoList` | 계약정보목록 | 4000 | 입찰공고의 입찰공고번호와 연관된 계약정보목록제공 [순번^계약번호^계약명^계약기관명^계약수요기관명^계약체결방법명^계약금액(원화,원)#계약일자(YYYY-MM-DD)] |  |
-| `orderPlanUntyNo` | 발주계획통합번호 | 40 | 발주계획통합번호는 발주계획번호에서 발주차수(2)를 제외한 번호임 |  |
+| `orderPlanUntyNo` | 발주계획통합번호 | 40 | 발주계획통합번호는 발주계획번호에서 발주차수(2)를 제외한 번호임 | MCP 요약 노출(`orderPlanUntyNo`) |
