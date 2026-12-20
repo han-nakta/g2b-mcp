@@ -69,7 +69,7 @@
 | `rprsntUprc` | 대표단가 | 25 | 조달요청의 대표단가 | 민감: 대표자 |
 | `rprsntQty` | 대표수량 | 25 | 조달요청의 대표수량 | 민감: 대표자 |
 | `rprsntAmt` | 대표금액 | 25 | 조달요청의 대표금액(원화, 원) | 민감: 대표자 |
-| `bdgtAmt` | 예산금액 | 22 | 품대에 수수료를 합한금액 (원화, 원) | MCP 요약 노출(`amount_band`, 금액대만) |
+| `bdgtAmt` | 예산금액 | 22 | 품대에 수수료를 합한금액 (원화, 원) | MCP 요약 노출(`budget_band`, 금액대만) |
 | `prcrmntReqOfclEmpNo` | 조달요청담당자사번 | 8 | 조달요청시 조달청 담당자의 사번 | 민감: 담당자/사업자/등록번호 |
 | `prcrmntReqOfclNm` | 조달요청담당자명 | 35 | 조달요청시 조달청 담당자의 명 | 민감: 담당자 |
 | `prcrmntReqInfoUrl` | 조달요청정보URL | 500 | 나라장터에서 조달요청상세정보를 확인할수 있는 URL |  |
@@ -167,7 +167,7 @@
 | `rprsntUprc` | 대표단가 | 25 | 조달요청의 대표단가 | 민감: 대표자 |
 | `rprsntQty` | 대표수량 | 25 | 조달요청의 대표수량 | 민감: 대표자 |
 | `rprsntAmt` | 대표금액 | 25 | 조달요청의 대표금액(원화, 원) | 민감: 대표자 |
-| `bdgtAmt` | 예산금액 | 21 | 품대에 수수료를 합한금액 (원화, 원) | MCP 요약 노출(`amount_band`, 금액대만) |
+| `bdgtAmt` | 예산금액 | 21 | 품대에 수수료를 합한금액 (원화, 원) | MCP 요약 노출(`budget_band`, 금액대만) |
 | `prcrmntReqOfclEmpNo` | 조달요청담당자사번 | 8 | 조달요청시 조달청 담당자의 사번 | 민감: 담당자/사업자/등록번호 |
 | `prcrmntReqOfclNm` | 조달요청담당자명 | 35 | 조달요청시 조달청 담당자의 명 | 민감: 담당자 |
 | `prcrmntReqInfoUrl` | 조달요청정보URL | 500 | 나라장터에서 조달요청상세정보를 확인할수 있는 URL |  |
@@ -234,7 +234,7 @@
 | `inptDt` | 입력일시 | 19 | 입력일시 "YYYY-MM-DD HH:MM:SS" | MCP 요약 노출(`inptDt`) |
 | `cnstwkConstGvspAmt` | 공사관급자설치관급금액 | 25 | 공사관급자설치관급금액(원화, 원) |  |
 | `cnstwkPrtmConrAmt` | 공사도급자설치관급금액 | 25 | 조달요청의 공사도급자설치관급금액(원화, 원) |  |
-| `presmptPrce` | 추정가격 | 25 | 추정가격 | MCP 요약 노출(`amount_band`, 금액대만) |
+| `presmptPrce` | 추정가격 | 25 | 추정가격 | MCP 요약 노출(`estimated_price_band`, 금액대만) |
 
 ### `getPrcrmntReqInfoListCnstwkPPSSrch` — 나라장터검색조건에 의한 조달요청 공사조회
 
@@ -295,7 +295,7 @@
 | `inptDt` | 입력일시 | 19 | 입력일시 "YYYY-MM-DD HH:MM:SS" | MCP 요약 노출(`inptDt`) |
 | `cnstwkConstGvspAmt` | 공사관급자설치관급금액 | 25 | 공사관급자설치관급금액(원화, 원) |  |
 | `cnstwkPrtmConrAmt` | 공사도급자설치관급금액 | 25 | 조달요청의 공사도급자설치관급금액(원화, 원) |  |
-| `presmptPrce` | 추정가격 | 25 | 추정가격 | MCP 요약 노출(`amount_band`, 금액대만) |
+| `presmptPrce` | 추정가격 | 25 | 추정가격 | MCP 요약 노출(`estimated_price_band`, 금액대만) |
 
 ### `getPrcrmntReqInfoListGnrlServc` — 조달요청에 대한 일반용역조회
 
@@ -336,7 +336,7 @@
 | `rprsntUprc` | 대표단가 | 25 | 조달요청의 대표단가 | 민감: 대표자 |
 | `rprsntQty` | 대표수량 | 25 | 조달요청의 대표수량 | 민감: 대표자 |
 | `rprsntAmt` | 대표금액 | 25 | 조달요청의 대표금액(원화, 원) | 민감: 대표자 |
-| `bdgtAmt` | 예산금액 | 21 | 품대에 수수료를 합한금액 (원화, 원) | MCP 요약 노출(`amount_band`, 금액대만) |
+| `bdgtAmt` | 예산금액 | 21 | 품대에 수수료를 합한금액 (원화, 원) | MCP 요약 노출(`budget_band`, 금액대만) |
 | `prcrmntReqOfclEmpNo` | 조달요청담당자사번 | 8 | 조달요청시 조달청 담당자의 사번 | 민감: 담당자/사업자/등록번호 |
 | `prcrmntReqOfclNm` | 조달요청담당자명 | 35 | 조달요청시 조달청 담당자의 명 | 민감: 담당자 |
 | `prcrmntReqInfoUrl` | 조달요청정보URL | 500 | 나라장터에서 조달요청상세정보를 확인할수 있는 URL |  |
@@ -394,7 +394,7 @@
 | `rprsntUprc` | 대표단가 | 25 | 조달요청의 대표단가 | 민감: 대표자 |
 | `rprsntQty` | 대표수량 | 25 | 조달요청의 대표수량 | 민감: 대표자 |
 | `rprsntAmt` | 대표금액 | 25 | 조달요청의 대표금액(원화, 원) | 민감: 대표자 |
-| `bdgtAmt` | 예산금액 | 21 | 품대에 수수료를 합한금액 (원화, 원) | MCP 요약 노출(`amount_band`, 금액대만) |
+| `bdgtAmt` | 예산금액 | 21 | 품대에 수수료를 합한금액 (원화, 원) | MCP 요약 노출(`budget_band`, 금액대만) |
 | `prcrmntReqOfclEmpNo` | 조달요청담당자사번 | 8 | 조달요청시 조달청 담당자의 사번 | 민감: 담당자/사업자/등록번호 |
 | `prcrmntReqOfclNm` | 조달요청담당자명 | 35 | 조달요청시 조달청 담당자의 명 | 민감: 담당자 |
 | `prcrmntReqInfoUrl` | 조달요청정보URL | 500 | 나라장터에서 조달요청상세정보를 확인할수 있는 URL |  |
@@ -518,7 +518,7 @@
 | `cnstwkPrearngAmt` |  |  |  |  |
 | `cnstwkConstGvspAmt` |  |  |  |  |
 | `cnstwkPrtmConrAmt` |  |  |  |  |
-| `presmptPrce` |  |  |  | MCP 요약 노출(`amount_band`, 금액대만) |
+| `presmptPrce` |  |  |  | MCP 요약 노출(`estimated_price_band`, 금액대만) |
 
 ### `getPrcrmntReqInfoListFrgcpt` — 조달요청에 대한 외자조회
 

@@ -78,7 +78,7 @@
 | `cntrctPrd` | 계약기간 | 70 | 계약의 효력이 있는 기간 |  |
 | `baseLawNm` | 근거법률명 | 1200 | 계약의 근거법률명 |  |
 | `totCntrctAmt` | 총계약금액 | 25 | 장기계속계약의 경우에만 발생되며 장기계속계약 전체 계약금액(총부기금액) 을 의미함(원화,원) |  |
-| `thtmCntrctAmt` | 금차계약금액 | 25 | 계약의 금차계약금액(원화,원) | MCP 요약 노출(`amount_band`, 금액대만) |
+| `thtmCntrctAmt` | 금차계약금액 | 25 | 계약의 금차계약금액(원화,원) | MCP 요약 노출(`contract_amount_band`, 금액대만) |
 | `grntymnyRate` | 보증금률 | 25 | 계약의 보증금율(%) |  |
 | `cntrctInfoUrl` | 계약정보URL | 500 | 계약정보가 등록 되어 있는 사이트URL |  |
 | `payDivNm` | 지급구분명 | 30 | 계약의 지급구분명 연구원, 한국조폐 |  |
@@ -202,7 +202,7 @@
 | `cntrctPrd` | 계약기간 | 70 | 계약의 효력이 있는 기간 |  |
 | `baseLawNm` | 근거법률명 | 1200 | 계약의 근거법률명 |  |
 | `totCntrctAmt` | 총계약금액 | 25 | 장기계속계약의 경우에만 발생되며 장기계속계약 전체 계약금액(총부기금액) 을 의미함(원화,원) |  |
-| `thtmCntrctAmt` | 금차계약금액 | 25 | 계약의 금차계약금액(원화,원) | MCP 요약 노출(`amount_band`, 금액대만) |
+| `thtmCntrctAmt` | 금차계약금액 | 25 | 계약의 금차계약금액(원화,원) | MCP 요약 노출(`contract_amount_band`, 금액대만) |
 | `grntymnyRate` | 보증금률 | 25 | 계약의 보증금율(%) |  |
 | `cntrctInfoUrl` | 계약정보URL | 500 | 계약정보가 등록 되어 있는 사이트URL |  |
 | `payDivNm` | 지급구분명 | 30 | 계약의 지급구분명 |  |
@@ -271,7 +271,7 @@
 | `cntrctPrd` | 계약기간 | 70 | 계약의 효력이 있는 기간 |  |
 | `baseLawNm` | 근거법률명 | 1200 | 계약의 근거법률명 |  |
 | `totCntrctAmt` | 총계약금액 | 25 | 장기계속계약의 경우에만 발생되며 장기계속계약 전체 계약금액(총부기금액) 을 의미함(원화,원) |  |
-| `thtmCntrctAmt` | 금차계약금액 | 25 | 계약의 금차계약금액(원화,원) | MCP 요약 노출(`amount_band`, 금액대만) |
+| `thtmCntrctAmt` | 금차계약금액 | 25 | 계약의 금차계약금액(원화,원) | MCP 요약 노출(`contract_amount_band`, 금액대만) |
 | `grntymnyRate` | 보증금률 | 25 | 계약의 보증금율(%) |  |
 | `cntrctInfoUrl` | 계약정보URL | 500 | 계약정보가 등록 되어 있는 사이트URL |  |
 | `payDivNm` | 지급구분명 | 30 | 계약의 지급구분명 |  |
@@ -372,7 +372,7 @@
 | `cntrctPrd` | 계약기간 | 70 | 계약의 효력이 있는 기간 |  |
 | `baseLawNm` | 근거법률명 | 1200 | 계약의 근거법률명 |  |
 | `totCntrctAmt` | 총계약금액 | 25 | 장기계속계약의 경우에만 발생되며 장기계속계약 전체 계약금액(총부기금액) 을 의미함(원화,원) |  |
-| `thtmCntrctAmt` | 금차계약금액 | 25 | 계약의 금차계약금액(원화,원) | MCP 요약 노출(`amount_band`, 금액대만) |
+| `thtmCntrctAmt` | 금차계약금액 | 25 | 계약의 금차계약금액(원화,원) | MCP 요약 노출(`contract_amount_band`, 금액대만) |
 | `grntymnyRate` | 보증금률 | 25 | 계약의 보증금율(%) |  |
 | `cntrctInfoUrl` | 계약정보URL | 500 | 계약정보가 등록 되어 있는 사이트URL |  |
 | `payDivNm` | 지급구분명 | 30 | 계약의 지급구분명 |  |
@@ -485,7 +485,7 @@
 | `cntrctPrd` | 계약기간 | 70 | 계약의 효력이 있는 기간 |  |
 | `baseLawNm` | 근거법률명 | 1200 | 계약의 근거법률명 |  |
 | `totCntrctAmt` | 총계약금액 | 25 | 장기계속계약의 경우에만 발생되며 장기계속계약 전체 계약금액(총부기금액) 을 의미함(원화,원) |  |
-| `thtmCntrctAmt` | 금차계약금액 | 25 | 계약의 금차계약금액(원화,원) | MCP 요약 노출(`amount_band`, 금액대만) |
+| `thtmCntrctAmt` | 금차계약금액 | 25 | 계약의 금차계약금액(원화,원) | MCP 요약 노출(`contract_amount_band`, 금액대만) |
 | `grntymnyRate` | 보증금률 | 25 | 계약의 보증금율(%) |  |
 | `cntrctInfoUrl` | 계약정보URL | 500 | 계약정보가 등록 되어 있는 사이트URL |  |
 | `payDivNm` | 지급구분명 | 30 | 계약의 지급구분명 |  |
@@ -558,7 +558,7 @@
 | `cntrctPrd` | 계약기간 | 70 | 계약의 효력이 있는 기간 |  |
 | `baseLawNm` | 근거법률명 | 1200 | 계약의 근거법률명 |  |
 | `totCntrctAmt` | 총계약금액 | 25 | 장기계속계약의 경우에만 발생되며 장기계속계약 전체 계약금액(총부기금액) 을 의미함(원화,원) |  |
-| `thtmCntrctAmt` | 금차계약금액 | 25 | 계약의 금차계약금액(원화,원) | MCP 요약 노출(`amount_band`, 금액대만) |
+| `thtmCntrctAmt` | 금차계약금액 | 25 | 계약의 금차계약금액(원화,원) | MCP 요약 노출(`contract_amount_band`, 금액대만) |
 | `grntymnyRate` | 보증금률 | 25 | 계약의 보증금율(%) |  |
 | `cntrctInfoUrl` | 계약정보URL | 500 | 계약정보가 등록 되어 있는 사이트URL |  |
 | `payDivNm` | 지급구분명 | 30 | 계약의 지급구분명 |  |
@@ -658,7 +658,7 @@
 | `cntrctPrd` | 계약기간 | 70 | 계약의 효력이 있는 기간 |  |
 | `baseLawNm` | 근거법률명 | 1200 | 계약의 근거법률명 |  |
 | `totCntrctAmt` | 총계약금액 | 25 | 장기계속계약의 경우에만 발생되며 장기계속계약 전체 계약금액(총부기금액) 을 의미함(원화,원) |  |
-| `thtmCntrctAmt` | 금차계약금액 | 25 | 계약의 금차계약금액(원화,원) | MCP 요약 노출(`amount_band`, 금액대만) |
+| `thtmCntrctAmt` | 금차계약금액 | 25 | 계약의 금차계약금액(원화,원) | MCP 요약 노출(`contract_amount_band`, 금액대만) |
 | `grntymnyRate` | 보증금률 | 25 | 계약의 보증금율(%) |  |
 | `cntrctInfoUrl` | 계약정보URL | 500 | 계약정보가 등록 되어 있는 사이트URL |  |
 | `payDivNm` | 지급구분명 | 30 | 계약의 지급구분명 |  |
@@ -801,7 +801,7 @@
 | `cntrctPrd` | 계약기간 | 70 | 계약의 효력이 있는 기간 |  |
 | `baseLawNm` | 근거법률명 | 1200 | 계약의 근거법률명 |  |
 | `totCntrctAmt` | 총계약금액 | 25 | 장기계속계약의 경우에만 발생되며 장기계속계약 전체 계약금액(총부기금액) 을 의미함(원화,원) |  |
-| `thtmCntrctAmt` | 금차계약금액 | 25 | 계약의 금차계약금액(원화,원) | MCP 요약 노출(`amount_band`, 금액대만) |
+| `thtmCntrctAmt` | 금차계약금액 | 25 | 계약의 금차계약금액(원화,원) | MCP 요약 노출(`contract_amount_band`, 금액대만) |
 | `grntymnyRate` | 보증금률 | 25 | 계약의 보증금율(%) |  |
 | `cntrctInfoUrl` | 계약정보URL | 500 | 계약정보가 등록 되어 있는 사이트URL |  |
 | `payDivNm` | 지급구분명 | 30 | 계약의 지급구분명 |  |
@@ -873,7 +873,7 @@
 | `cntrctPrd` | 계약기간 | 70 | 계약의 효력이 있는 기간 |  |
 | `baseLawNm` | 근거법률명 | 1200 | 계약의 근거법률명 |  |
 | `totCntrctAmt` | 총계약금액 | 25 | 장기계속계약의 경우에만 발생되며 장기계속계약 전체 계약금액(총부기금액) 을 의미함(원화,원) |  |
-| `thtmCntrctAmt` | 금차계약금액 | 25 | 계약의 금차계약금액(원화,원) | MCP 요약 노출(`amount_band`, 금액대만) |
+| `thtmCntrctAmt` | 금차계약금액 | 25 | 계약의 금차계약금액(원화,원) | MCP 요약 노출(`contract_amount_band`, 금액대만) |
 | `grntymnyRate` | 보증금률 | 25 | 계약의 보증금율(%) |  |
 | `cntrctInfoUrl` | 계약정보URL | 500 | 계약정보가 등록 되어 있는 사이트URL |  |
 | `payDivNm` | 지급구분명 | 30 | 계약의 지급구분명 |  |
@@ -973,7 +973,7 @@
 | `baseLawNm` | 근거법률명 | 1200 | 계약의 근거법률명 |  |
 | `totCntrctAmt` | 총계약금액 | 25 | 장기계속계약의 경우에만 발생되며 장기계속계약 전체 계약금액(총부기금액) 을 의미함. 통화 단위는 총계약금액통화 항목 참고 |  |
 | `totCntrctAmtCrncy` | 총계약금액통화 | 3 | 총계약금액의 통화단위 |  |
-| `thtmCntrctAmt` | 금차계약금액 | 25 | 계약의 금차계약금액. 통화 단위는 금차계약금액통화 항목 참고 | MCP 요약 노출(`amount_band`, 금액대만) |
+| `thtmCntrctAmt` | 금차계약금액 | 25 | 계약의 금차계약금액. 통화 단위는 금차계약금액통화 항목 참고 | MCP 요약 노출(`contract_amount_band`, 금액대만) |
 | `thtmCntrctAmtCrncy` | 금차계약금액통화 | 3 | 금차계약금액의 통화단위 |  |
 | `grntymnyRate` | 보증금률 | 25 | 계약의 보증금율(%) |  |
 | `cntrctInfoUrl` | 계약정보URL | 500 | 계약정보가 등록 되어 있는 사이트URL |  |
@@ -1093,7 +1093,7 @@
 | `baseLawNm` | 근거법률명 | 1200 | 계약의 근거법률명 |  |
 | `totCntrctAmt` | 총계약금액 | 25 | 장기계속계약의 경우에만 발생되며 장기계속계약 전체 계약금액(총부기금액) 을 의미함. 통화 단위는 총계약금액통화 항목 참고 |  |
 | `totCntrctAmtCrncy` | 총계약금액통화 | 3 | 총계약금액의 통화단위 |  |
-| `thtmCntrctAmt` | 금차계약금액 | 25 | 계약의 금차계약금액. 통화 단위는 금차계약금액통화 항목 참고 | MCP 요약 노출(`amount_band`, 금액대만) |
+| `thtmCntrctAmt` | 금차계약금액 | 25 | 계약의 금차계약금액. 통화 단위는 금차계약금액통화 항목 참고 | MCP 요약 노출(`contract_amount_band`, 금액대만) |
 | `thtmCntrctAmtCrncy` | 금차계약금액통화 | 3 | 금차계약금액의 통화단위 |  |
 | `grntymnyRate` | 보증금률 | 25 | 계약의 보증금율(%) |  |
 | `cntrctInfoUrl` | 계약정보URL | 500 | 계약정보가 등록 되어 있는 사이트URL |  |
@@ -1156,7 +1156,7 @@
 | `baseLawNm` | 근거법률명 | 1200 | 계약의 근거법률명 |  |
 | `totCntrctAmt` | 총계약금액 | 25 | 장기계속계약의 경우에만 발생되며 장기계속계약 전체 계약금액(총부기금액) 을 의미함. 통화 단위는 총계약금액통화 항목 참고 |  |
 | `totCntrctAmtCrncy` | 총계약금액통화 | 3 | 총계약금액의 통화단위 |  |
-| `thtmCntrctAmt` | 금차계약금액 | 25 | 계약의 금차계약금액. 통화 단위는 금차계약금액통화 항목 참고 | MCP 요약 노출(`amount_band`, 금액대만) |
+| `thtmCntrctAmt` | 금차계약금액 | 25 | 계약의 금차계약금액. 통화 단위는 금차계약금액통화 항목 참고 | MCP 요약 노출(`contract_amount_band`, 금액대만) |
 | `thtmCntrctAmtCrncy` | 금차계약금액통화 | 3 | 금차계약금액의 통화단위 |  |
 | `grntymnyRate` | 보증금률 | 25 | 계약의 보증금율(%) |  |
 | `cntrctInfoUrl` | 계약정보URL | 500 | 계약정보가 등록 되어 있는 사이트URL |  |

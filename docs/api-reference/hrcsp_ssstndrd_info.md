@@ -69,7 +69,7 @@
 | `prdctClsfcNoNm` | 품명 | 200 | 품명(사업명)/물품분류명 | MCP 요약 노출(`prdctClsfcNoNm`) |
 | `orderInsttNm` | 발주기관명 | 200 | 발주기관의 명 |  |
 | `rlDminsttNm` | 실수요기관명 | 200 | 실수요기관의 명 |  |
-| `asignBdgtAmt` | 배정예산금액 | 22 | 배정예산액(원화,원) | MCP 요약 노출(`amount_band`, 금액대만) |
+| `asignBdgtAmt` | 배정예산금액 | 22 | 배정예산액(원화,원) | MCP 요약 노출(`budget_band`, 금액대만) |
 | `rcptDt` | 접수일시 | 19 | 접수일시 ‘YYYY-MM-DD HH:MM:SS’ |  |
 | `opninRgstClseDt` | 의견등록마감일시 | 19 | 의견등록마감일시 ‘YYYY-MM-DD HH:MM:SS’ |  |
 | `ofclTelNo` | 담당자전화번호 | 25 | 사전규격정보의 담당자전화번호 | 민감: 전화/팩스/담당자 |
@@ -119,7 +119,7 @@
 | `prdctClsfcNoNm` | 품명 | 200 | 품명(사업명)/물품분류명 | MCP 요약 노출(`prdctClsfcNoNm`) |
 | `orderInsttNm` | 발주기관명 | 200 | 발주기관의 명 |  |
 | `rlDminsttNm` | 실수요기관명 | 200 | 실수요기관의 명 |  |
-| `asignBdgtAmt` | 배정예산금액 | 22 | 배정예산액(원화,원) | MCP 요약 노출(`amount_band`, 금액대만) |
+| `asignBdgtAmt` | 배정예산금액 | 22 | 배정예산액(원화,원) | MCP 요약 노출(`budget_band`, 금액대만) |
 | `rcptDt` | 접수일시 | 19 | 접수일시 “YYYY-MM-DD HH:MM:SS” |  |
 | `opninRgstClseDt` | 의견등록마감일시 | 19 | 의견등록마감일시 “YYYY-MM-DD HH:MM:SS” |  |
 | `ofclTelNo` | 담당자전화번호 | 25 | 사전규격정보의 담당자전화번호 | 민감: 전화/팩스/담당자 |
@@ -170,7 +170,7 @@
 | `prdctClsfcNoNm` | 품명 | 200 | 품명(사업명)/물품분류명 | MCP 요약 노출(`prdctClsfcNoNm`) |
 | `orderInsttNm` | 발주기관명 | 200 | 발주기관의 명 |  |
 | `rlDminsttNm` | 실수요기관명 | 200 | 실수요기관의 명 |  |
-| `asignBdgtAmt` | 배정예산금액 | 22 | 배정예산액(원화,원) | MCP 요약 노출(`amount_band`, 금액대만) |
+| `asignBdgtAmt` | 배정예산금액 | 22 | 배정예산액(원화,원) | MCP 요약 노출(`budget_band`, 금액대만) |
 | `rcptDt` | 접수일시 | 19 | 접수일시 “YYYY-MM-DD HH:MM:SS” |  |
 | `opninRgstClseDt` | 의견등록마감일시 | 19 | 의견등록마감일시 “YYYY-MM-DD HH:MM:SS” |  |
 | `ofclTelNo` | 담당자전화번호 | 25 | 사전규격정보의 담당자전화번호 | 민감: 전화/팩스/담당자 |
@@ -220,7 +220,7 @@
 | `prdctClsfcNoNm` | 품명 | 200 | 품명(사업명)/물품분류명 | MCP 요약 노출(`prdctClsfcNoNm`) |
 | `orderInsttNm` | 발주기관명 | 200 | 발주기관명 |  |
 | `rlDminsttNm` | 실수요기관명 | 200 | 실수요기관명 |  |
-| `asignBdgtAmt` | 배정예산금액 | 22 | 배정예산액(달러) | MCP 요약 노출(`amount_band`, 금액대만) |
+| `asignBdgtAmt` | 배정예산금액 | 22 | 배정예산액(달러) | MCP 요약 노출(`budget_band`, 금액대만) |
 | `rcptDt` | 접수일시 | 19 | 접수일시 ‘YYYY-MM-DD HH:MM:SS’ |  |
 | `opninRgstClseDt` | 의견등록마감일시 | 19 | 의견등록마감일시 ‘YYYY-MM-DD HH:MM:SS’ |  |
 | `ofclTelNo` | 담당자전화번호 | 25 | 사전규격정보의 담당자전화번호 | 민감: 전화/팩스/담당자 |
@@ -269,7 +269,7 @@
 | `prdctClsfcNoNm` | 품명 | 200 | 품명(사업명)/물품분류명 | MCP 요약 노출(`prdctClsfcNoNm`) |
 | `orderInsttNm` | 발주기관명 | 200 | 발주기관명 |  |
 | `rlDminsttNm` | 실수요기관명 | 200 | 실수요기관명 |  |
-| `asignBdgtAmt` | 배정예산금액 | 22 | 배정예산액(달러) | MCP 요약 노출(`amount_band`, 금액대만) |
+| `asignBdgtAmt` | 배정예산금액 | 22 | 배정예산액(달러) | MCP 요약 노출(`budget_band`, 금액대만) |
 | `rcptDt` | 접수일시 | 19 | 접수일시 “YYYY-MM-DD HH:MM:SS” |  |
 | `opninRgstClseDt` | 의견등록마감일시 | 19 | 의견등록마감일시 “YYYY-MM-DD HH:MM:SS” |  |
 | `ofclTelNo` | 담당자전화번호 | 25 | 사전규격정보의 담당자전화번호 | 민감: 전화/팩스/담당자 |
@@ -317,7 +317,7 @@
 | `prdctClsfcNoNm` | 품명 | 200 | 품명(사업명)/물품분류명 | MCP 요약 노출(`prdctClsfcNoNm`) |
 | `orderInsttNm` | 발주기관명 | 200 | 발주기관명 |  |
 | `rlDminsttNm` | 실수요기관명 | 200 | 실수요기관명 |  |
-| `asignBdgtAmt` | 배정예산금액 | 22 | 배정예산액(달러) | MCP 요약 노출(`amount_band`, 금액대만) |
+| `asignBdgtAmt` | 배정예산금액 | 22 | 배정예산액(달러) | MCP 요약 노출(`budget_band`, 금액대만) |
 | `rcptDt` | 접수일시 | 19 | 접수일시 “YYYY-MM-DD HH:MM:SS” |  |
 | `opninRgstClseDt` | 의견등록마감일시 | 19 | 의견등록마감일시 “YYYY-MM-DD HH:MM:SS” |  |
 | `ofclTelNo` | 담당자전화번호 | 25 | 사전규격정보의 담당자전화번호 | 민감: 전화/팩스/담당자 |
@@ -366,7 +366,7 @@
 | `prdctClsfcNoNm` | 품명 | 200 | 품명(사업명)/물품분류명 | MCP 요약 노출(`prdctClsfcNoNm`) |
 | `orderInsttNm` | 발주기관명 | 200 | 발주기관명 |  |
 | `rlDminsttNm` | 실수요기관명 | 200 | 실수요기관명 |  |
-| `asignBdgtAmt` | 배정예산금액 | 22 | 배정예산액(원화,원) | MCP 요약 노출(`amount_band`, 금액대만) |
+| `asignBdgtAmt` | 배정예산금액 | 22 | 배정예산액(원화,원) | MCP 요약 노출(`budget_band`, 금액대만) |
 | `rcptDt` | 접수일시 | 19 | 접수일시 ‘YYYY-MM-DD HH:MM:SS’ |  |
 | `opninRgstClseDt` | 의견등록마감일시 | 19 | 의견등록마감일시 ‘YYYY-MM-DD HH:MM:SS’ |  |
 | `ofclTelNo` | 담당자전화번호 | 25 | 사전규격정보의 담당자전화번호 | 민감: 전화/팩스/담당자 |
@@ -416,7 +416,7 @@
 | `prdctClsfcNoNm` | 품명 | 200 | 품명(사업명)/물품분류명 | MCP 요약 노출(`prdctClsfcNoNm`) |
 | `orderInsttNm` | 발주기관명 | 200 | 발주기관명 |  |
 | `rlDminsttNm` | 실수요기관명 | 200 | 실수요기관명 |  |
-| `asignBdgtAmt` | 배정예산금액 | 22 | 배정예산액(원화,원) | MCP 요약 노출(`amount_band`, 금액대만) |
+| `asignBdgtAmt` | 배정예산금액 | 22 | 배정예산액(원화,원) | MCP 요약 노출(`budget_band`, 금액대만) |
 | `rcptDt` | 접수일시 | 19 | 접수일시 “YYYY-MM-DD HH:MM:SS” |  |
 | `opninRgstClseDt` | 의견등록마감일시 | 19 | 의견등록마감일시 “YYYY-MM-DD HH:MM:SS” |  |
 | `ofclTelNo` | 담당자전화번호 | 25 | 사전규격정보의 담당자전화번호 | 민감: 전화/팩스/담당자 |
@@ -467,7 +467,7 @@
 | `prdctClsfcNoNm` | 품명 | 200 | 품명(사업명)/물품분류명 | MCP 요약 노출(`prdctClsfcNoNm`) |
 | `orderInsttNm` | 발주기관명 | 200 | 발주기관명 |  |
 | `rlDminsttNm` | 실수요기관명 | 200 | 실수요기관명 |  |
-| `asignBdgtAmt` | 배정예산금액 | 22 | 배정예산액(원화,원) | MCP 요약 노출(`amount_band`, 금액대만) |
+| `asignBdgtAmt` | 배정예산금액 | 22 | 배정예산액(원화,원) | MCP 요약 노출(`budget_band`, 금액대만) |
 | `rcptDt` | 접수일시 | 19 | 접수일시 “YYYY-MM-DD HH:MM:SS” |  |
 | `opninRgstClseDt` | 의견등록마감일시 | 19 | 의견등록마감일시 “YYYY-MM-DD HH:MM:SS” |  |
 | `ofclTelNo` | 담당자전화번호 | 25 | 사전규격정보의 담당자전화번호 | 민감: 전화/팩스/담당자 |
@@ -517,7 +517,7 @@
 | `prdctClsfcNoNm` | 품명 | 200 | 품명(사업명)/물품분류명 | MCP 요약 노출(`prdctClsfcNoNm`) |
 | `orderInsttNm` | 발주기관명 | 200 | 발주기관명 |  |
 | `rlDminsttNm` | 실수요기관명 | 200 | 실수요기관명 |  |
-| `asignBdgtAmt` | 배정예산금액 | 22 | 배정예산액(원화,원) | MCP 요약 노출(`amount_band`, 금액대만) |
+| `asignBdgtAmt` | 배정예산금액 | 22 | 배정예산액(원화,원) | MCP 요약 노출(`budget_band`, 금액대만) |
 | `rcptDt` | 접수일시 | 19 | 접수일시 ‘YYYY-MM-DD HH:MM:SS’ |  |
 | `opninRgstClseDt` | 의견등록마감일시 | 19 | 의견등록마감일시 ‘YYYY-MM-DD HH:MM:SS’ |  |
 | `ofclTelNo` | 담당자전화번호 | 25 | 사전규격정보의 담당자전화번호 | 민감: 전화/팩스/담당자 |
@@ -566,7 +566,7 @@
 | `prdctClsfcNoNm` | 품명 | 200 | 품명(사업명)/물품분류명 | MCP 요약 노출(`prdctClsfcNoNm`) |
 | `orderInsttNm` | 발주기관명 | 200 | 발주기관명 |  |
 | `rlDminsttNm` | 실수요기관명 | 200 | 실수요기관명 |  |
-| `asignBdgtAmt` | 배정예산금액 | 22 | 배정예산액(원화,원) | MCP 요약 노출(`amount_band`, 금액대만) |
+| `asignBdgtAmt` | 배정예산금액 | 22 | 배정예산액(원화,원) | MCP 요약 노출(`budget_band`, 금액대만) |
 | `rcptDt` | 접수일시 | 19 | 접수일시 “YYYY-MM-DD HH:MM:SS” |  |
 | `opninRgstClseDt` | 의견등록마감일시 | 19 | 의견등록마감일시 “YYYY-MM-DD HH:MM:SS” |  |
 | `ofclTelNo` | 담당자전화번호 | 25 | 사전규격정보의 담당자전화번호 | 민감: 전화/팩스/담당자 |
@@ -614,7 +614,7 @@
 | `prdctClsfcNoNm` | 품명 | 200 | 품명(사업명)/물품분류명 | MCP 요약 노출(`prdctClsfcNoNm`) |
 | `orderInsttNm` | 발주기관명 | 200 | 발주기관명 |  |
 | `rlDminsttNm` | 실수요기관명 | 200 | 실수요기관명 |  |
-| `asignBdgtAmt` | 배정예산금액 | 22 | 배정예산액(원화,원) | MCP 요약 노출(`amount_band`, 금액대만) |
+| `asignBdgtAmt` | 배정예산금액 | 22 | 배정예산액(원화,원) | MCP 요약 노출(`budget_band`, 금액대만) |
 | `rcptDt` | 접수일시 | 19 | 접수일시 “YYYY-MM-DD HH:MM:SS” |  |
 | `opninRgstClseDt` | 의견등록마감일시 | 19 | 의견등록마감일시 “YYYY-MM-DD HH:MM:SS” |  |
 | `ofclTelNo` | 담당자전화번호 | 25 | 사전규격정보의 담당자전화번호 | 민감: 전화/팩스/담당자 |
@@ -671,7 +671,7 @@
 | `prdctClsfcNoNm` | 품명 | 200 | 품명(사업명)/물품분류명 | MCP 요약 노출(`prdctClsfcNoNm`) |
 | `orderInsttNm` | 발주기관명 | 200 | 발주기관의 명 |  |
 | `rlDminsttNm` | 실수요기관명 | 200 | 실수요기관의 명 |  |
-| `asignBdgtAmt` | 배정예산금액 | 22 | 배정예산액(원화,원) | MCP 요약 노출(`amount_band`, 금액대만) |
+| `asignBdgtAmt` | 배정예산금액 | 22 | 배정예산액(원화,원) | MCP 요약 노출(`budget_band`, 금액대만) |
 | `rcptDt` | 접수일시 | 19 | 접수일시 ‘YYYY-MM-DD HH:MM:SS’ |  |
 | `opninRgstClseDt` | 의견등록마감일시 | 19 | 의견등록마감일시 ‘YYYY-MM-DD HH:MM:SS’ |  |
 | `ofclTelNo` | 담당자전화번호 | 25 | 사전규격정보의 담당자전화번호 | 민감: 전화/팩스/담당자 |
@@ -728,7 +728,7 @@
 | `prdctClsfcNoNm` | 품명 | 200 | 품명(사업명)/물품분류명 | MCP 요약 노출(`prdctClsfcNoNm`) |
 | `orderInsttNm` | 발주기관명 | 200 | 발주기관명 |  |
 | `rlDminsttNm` | 실수요기관명 | 200 | 실수요기관명 |  |
-| `asignBdgtAmt` | 배정예산금액 | 22 | 배정예산액(달러) | MCP 요약 노출(`amount_band`, 금액대만) |
+| `asignBdgtAmt` | 배정예산금액 | 22 | 배정예산액(달러) | MCP 요약 노출(`budget_band`, 금액대만) |
 | `rcptDt` | 접수일시 | 19 | 접수일시 ‘YYYY-MM-DD HH:MM:SS’ |  |
 | `opninRgstClseDt` | 의견등록마감일시 | 19 | 의견등록마감일시 ‘YYYY-MM-DD HH:MM:SS’ |  |
 | `ofclTelNo` | 담당자전화번호 | 25 | 사전규격정보의 담당자전화번호 | 민감: 전화/팩스/담당자 |
@@ -785,7 +785,7 @@
 | `prdctClsfcNoNm` | 품명 | 200 | 품명(사업명)/물품분류명 | MCP 요약 노출(`prdctClsfcNoNm`) |
 | `orderInsttNm` | 발주기관명 | 200 | 발주기관명 |  |
 | `rlDminsttNm` | 실수요기관명 | 200 | 실수요기관명 |  |
-| `asignBdgtAmt` | 배정예산금액 | 22 | 배정예산액(원화,원) | MCP 요약 노출(`amount_band`, 금액대만) |
+| `asignBdgtAmt` | 배정예산금액 | 22 | 배정예산액(원화,원) | MCP 요약 노출(`budget_band`, 금액대만) |
 | `rcptDt` | 접수일시 | 19 | 접수일시 ‘YYYY-MM-DD HH:MM:SS’ |  |
 | `opninRgstClseDt` | 의견등록마감일시 | 19 | 의견등록마감일시 ‘YYYY-MM-DD HH:MM:SS’ |  |
 | `ofclTelNo` | 담당자전화번호 | 25 | 사전규격정보의 담당자전화번호 | 민감: 전화/팩스/담당자 |
@@ -841,7 +841,7 @@
 | `prdctClsfcNoNm` | 품명 | 200 | 품명(사업명)/물품분류명 | MCP 요약 노출(`prdctClsfcNoNm`) |
 | `orderInsttNm` | 발주기관명 | 200 | 발주기관명 |  |
 | `rlDminsttNm` | 실수요기관명 | 200 | 실수요기관명 |  |
-| `asignBdgtAmt` | 배정예산금액 | 22 | 배정예산액(원화,원) | MCP 요약 노출(`amount_band`, 금액대만) |
+| `asignBdgtAmt` | 배정예산금액 | 22 | 배정예산액(원화,원) | MCP 요약 노출(`budget_band`, 금액대만) |
 | `rcptDt` | 접수일시 | 19 | 접수일시 ‘YYYY-MM-DD HH:MM:SS’ |  |
 | `opninRgstClseDt` | 의견등록마감일시 | 19 | 의견등록마감일시 ‘YYYY-MM-DD HH:MM:SS’ |  |
 | `ofclTelNo` | 담당자전화번호 | 25 | 사전규격정보의 담당자전화번호 | 민감: 전화/팩스/담당자 |

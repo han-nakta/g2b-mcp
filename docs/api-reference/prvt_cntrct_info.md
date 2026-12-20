@@ -59,7 +59,7 @@
 | `cntrctCnclsDate` | 계약체결일자 | 10 | 계약이 성립된 체결일자 ”YYYY-MM-DD” | MCP 요약 노출(`contract_date`) |
 | `cntrctPrd` | 계약기간 | 70 | 계약의 효력이 있는 기간 |  |
 | `totCntrctAmt` | 총계약금액 | 25 | 장기계속계약의 경우에만 발생되며 장기계속계약 전체 계약금액(총부기금액) 을 의미함(원화,원) |  |
-| `thtmCntrctAmt` | 금차계약금액 | 25 | 계약의 금차계약금액(원화,원) | MCP 요약 노출(`amount_band`, 금액대만) |
+| `thtmCntrctAmt` | 금차계약금액 | 25 | 계약의 금차계약금액(원화,원) | MCP 요약 노출(`contract_amount_band`, 금액대만) |
 | `grntymnyRate` | 보증금률 | 25 | 계약의 보증금율(%) |  |
 | `dfctGrntymnyRate` | 하자보증금률 | 25 | 계약의 하자보증금율(%) |  |
 | `cntrctInfoUrl` | 계약정보URL | 500 | 계약정보가 등록 되어 있는 사이트URL |  |
@@ -117,7 +117,7 @@
 | `cntrctCnclsDate` | 계약체결일자 | 10 | 계약이 성립된 체결일자 ”YYYY-MM-DD” | MCP 요약 노출(`contract_date`) |
 | `cntrctPrd` | 계약기간 | 70 | 계약의 효력이 있는 기간 |  |
 | `totCntrctAmt` | 총계약금액 | 25 | 장기계속계약의 경우에만 발생되며 장기계속계약 전체 계약금액(총부기금액) 을 의미함(원화,원) |  |
-| `thtmCntrctAmt` | 금차계약금액 | 25 | 계약의 금차계약금액(원화,원) | MCP 요약 노출(`amount_band`, 금액대만) |
+| `thtmCntrctAmt` | 금차계약금액 | 25 | 계약의 금차계약금액(원화,원) | MCP 요약 노출(`contract_amount_band`, 금액대만) |
 | `grntymnyRate` | 보증금률 | 25 | 계약의 보증금율(%) |  |
 | `dfctGrntymnyRate` | 하자보증금률 | 25 | 계약의 하자보증금율(%) |  |
 | `cntrctInfoUrl` | 계약정보URL | 500 | 계약정보가 등록 되어 있는 사이트URL |  |
@@ -170,7 +170,7 @@
 | `cntrctCnclsDate` | 계약체결일자 | 10 | 계약이 성립된 체결일자 ”YYYY-MM-DD” | MCP 요약 노출(`contract_date`) |
 | `cntrctPrd` | 계약기간 | 70 | 계약의 효력이 있는 기간 |  |
 | `totCntrctAmt` | 총계약금액 | 25 | 장기계속계약의 경우에만 발생되며 장기계속계약 전체 계약금액(총부기금액) 을 의미함(원화,원) |  |
-| `thtmCntrctAmt` | 금차계약금액 | 25 | 계약의 금차계약금액(원화,원) | MCP 요약 노출(`amount_band`, 금액대만) |
+| `thtmCntrctAmt` | 금차계약금액 | 25 | 계약의 금차계약금액(원화,원) | MCP 요약 노출(`contract_amount_band`, 금액대만) |
 | `grntymnyRate` | 보증금률 | 25 | 계약의 보증금율(%) |  |
 | `dfctGrntymnyRate` | 하자보증금률 | 25 | 계약의 하자보증금율(%) |  |
 | `cntrctInfoUrl` | 계약정보URL | 500 | 계약정보가 등록 되어 있는 사이트URL |  |

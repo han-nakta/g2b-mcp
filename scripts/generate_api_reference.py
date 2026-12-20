@@ -63,7 +63,7 @@ def field_remark(name: str, description: str) -> str:
     if name in SAFE_ITEM_ALIASES:
         notes.append(f"MCP 요약 노출(`{SAFE_ITEM_ALIASES[name]}`)")
     elif name in AMOUNT_BAND_FIELDS:
-        notes.append("MCP 요약 노출(`amount_band`, 금액대만)")
+        notes.append(f"MCP 요약 노출(`{AMOUNT_BAND_FIELDS[name]}`, 금액대만)")
     elif name in SAFE_IDENTIFIER_FIELDS or name in SAFE_REFERENCE_FIELDS:
         notes.append(f"MCP 요약 노출(`{name}`)")
     labels = sensitive_labels(name)
