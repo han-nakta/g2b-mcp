@@ -177,6 +177,17 @@ class LiveMcpToolTests(unittest.TestCase):
                 self.assertEqual(result["result_code"], "00", result)
                 self.assertEqual(result["sanitized_items"], [both, both, {"opening_date": "2026-12-22 15:00:00"}])
 
+    def test_business_division_and_contract_method_are_reported_separately(self):
+        division, method = {"bsnsDivNm": "물품"}, {"cntrctCnclsMthdNm": "일반경쟁"}
+        both = {"procurement_type": "물품", "contract_method": "일반경쟁"}
+        self.assertEqual(server._sanitize_item({**division, **method}), both)
+        self.assertEqual(server._sanitize_item({**method, **division}), both)
+        self.assertEqual(server._sanitize_item(method), {"contract_method": "일반경쟁"})
+
+    def test_summary_keys_are_unique_so_no_field_overwrites_another(self):
+        keys = list(server.SAFE_ITEM_ALIASES.values())
+        self.assertEqual(len(keys), len(set(keys)), keys)
+
     def test_oversized_live_response_is_rejected_as_fetch_failure(self):
         os.environ["G2B_ENABLE_LIVE_FETCH"] = "1"
         os.environ["G2B_SERVICE_KEY"] = "TOPSECRET"

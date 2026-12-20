@@ -12,7 +12,7 @@
 ## 구조
 - `src/g2b_mcp/server.py`: 공개 카탈로그 MCP 서버. `src/g2b_mcp/remote*.py`: 호스팅용 앱(OAuth, 접속 코드, 요청 제한, `/healthz`).
 - 배포: Vercel(`api/index.py`, `vercel.json`, `docs/deploy-vercel.md`), Railway(`railway.json`, `docs/deploy-railway.md`).
-- 테스트: `PYTHONPATH=src python -m pytest tests -q` (현재 90개 통과, 네트워크 불필요).
+- 테스트: `PYTHONPATH=src python -m pytest tests -q` (현재 92개 통과, 네트워크 불필요).
 
 ## 진행 상황 (2026-12-20, 갱신)
 - Railway 배포 완료: 프로젝트 `authentic-spirit`(싱가포르), 서비스 `g2b-mcp`, 브랜치 `main`에서 자동 배포(2026-12-20에 `feat/railway-deploy`에서 전환). `https://g2b-mcp-production-a7d0cde1.up.railway.app`에서 `/healthz` 200, 인증 없는 `/mcp`는 401, OAuth 메타데이터 정상, 응답 약 0.23초(한국에서).
@@ -23,7 +23,7 @@
 
 ## 다음 작업
 - 1) Upstash 설정과 `G2B_LIMIT_*` 조정 여부 결정.
-- 2) `procurement_type` 충돌 검토: `server.py`에서 `bsnsDivNm`(업무구분)과 `cntrctCnclsMthdNm`(계약체결방법)이 같은 이름으로 나가 하나가 덮어써짐. 카탈로그의 응답 목록 22곳이 해당.
+- 2) `contract_method` 배포 확인: 계약체결방법(`cntrctCnclsMthdNm`)을 `procurement_type`에서 분리함. `procurement_type`에는 이제 업무구분(`bsnsDivNm`)만 들어감. 병합·배포 후 입찰공고 조회로 확인.
 - 3) `feat/railway-deploy`는 이제 배포에 쓰지 않으므로 삭제해도 됨.
 - 접속 코드는 Railway Variables의 `G2B_ACCESS_CODES`에서 콜론 뒤 값만 사용하고, 사람이 직접 입력함(Claude는 입력하지 않음).
 
