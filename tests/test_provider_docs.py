@@ -268,7 +268,7 @@ class ApiReferenceDocsTests(unittest.TestCase):
         self.assertIn("amount_band", gen.field_remark("presmptPrce", ""))
         self.assertIn("민감", gen.field_remark("cntrctInsttOfclTelNo", ""))
         self.assertIn("민감", gen.field_remark("corpList", "업체목록 [순번^업체명^대표자명^사업자등록번호]"))
-        self.assertEqual(gen.field_remark("cntrctNm", "계약명"), "")
+        self.assertEqual(gen.field_remark("cntrctPrd", "계약기간"), "")
 
 
 if __name__ == "__main__":

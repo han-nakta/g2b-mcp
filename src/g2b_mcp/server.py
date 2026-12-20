@@ -570,9 +570,13 @@ SAFE_ITEM_ALIASES = {
     "bidClseDt": "close_date",
     "bsnsDivNm": "procurement_type",
     "cntrctCnclsMthdNm": "contract_method",
+    "cntrctNm": "contract_name",
+    "cnstwkNm": "contract_name",  # construction contracts return this instead of cntrctNm
+    "cntrctInsttNm": "contract_org",
+    "cntrctCnclsDate": "contract_date",
 }
 # Amount fields reported only as a coarse ``amount_band``.
-AMOUNT_BAND_FIELDS = {"presmptPrce", "asignBdgtAmt", "bdgtAmt", "bssamt"}
+AMOUNT_BAND_FIELDS = {"presmptPrce", "asignBdgtAmt", "bdgtAmt", "bssamt", "thtmCntrctAmt"}
 
 
 def _sanitize_item(item: dict[str, Any]) -> dict[str, Any]:
@@ -585,7 +589,9 @@ def _sanitize_item(item: dict[str, Any]) -> dict[str, Any]:
         if key in safe_aliases and value not in (None, ""):
             safe[safe_aliases[key]] = _safe_value(value)
         elif key in amount_fields:
-            band = _amount_band(value)
+            # Foreign-procurement contracts give the currency in "<field>Crncy"; the bands are in won.
+            currency = str(item.get(f"{key}Crncy") or "KRW").strip().upper()
+            band = _amount_band(value) if currency == "KRW" else ""
             if band:
                 safe["amount_band"] = band
         elif key in {"bidNtceNm", "dminsttNm", "bidNtceDt", "bidClseDt"} and value not in (None, ""):
