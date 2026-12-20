@@ -566,7 +566,7 @@ SAFE_ITEM_ALIASES = {
     "ntceInsttNm": "notice_org",
     "dminsttNm": "demand_org",
     "bidNtceDt": "notice_date",
-    "opengDt": "notice_date",
+    "opengDt": "opening_date",
     "bidClseDt": "close_date",
     "bsnsDivNm": "procurement_type",
     "cntrctCnclsMthdNm": "procurement_type",
