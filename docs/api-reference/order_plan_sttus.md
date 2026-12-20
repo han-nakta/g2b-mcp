@@ -38,6 +38,7 @@
 - 트래픽: 일일 100,000회, 초당 최대 30 tps
 - 기본 파라미터: `inqryDiv=1`
 - 실응답 확인: 응답 필드가 카탈로그와 일치 (2026-11-10)
+- 호출 조건: inqryDiv=1 needs both ranges, orderBgnYm/orderEndYm (YYYYMM) and inqryBgnDt/inqryEndDt, or the API returns 08. inqryDiv=2 looks up one plan by orderPlanUntyNo.
 
 **요청변수**
 
@@ -87,10 +88,10 @@
 | `agrmntYn` | 협정여부 | 1 | 발주계획의 협정여부 |  |
 | `usgCntnts` | 용도내용 | 50 | 발주계획의 용도내용 |  |
 | `qtyCntnts` | 수량내용 | 12 | 발주계획의 수량내용 |  |
-| `unit` | 단위 | 30 | 발주계획의 수량단위 |  |
-| `prdctClsfcNo` | 물품분류번호 | 11 | 품명에 대한 분류번호로서 8자리로 표시 |  |
-| `dtilPrdctClsfcNo` | 세부품명번호 | 10 | 품명에 대한 분류번호로서 10자리로 표시 |  |
-| `prdctClsfcNoNm` | 품명 | 200 | 물품분류번호 8자리에 해당하는 물품의 한글이름 |  |
+| `unit` | 단위 | 30 | 발주계획의 수량단위 | MCP 요약 노출(`unit`) |
+| `prdctClsfcNo` | 물품분류번호 | 11 | 품명에 대한 분류번호로서 8자리로 표시 | MCP 요약 노출(`prdctClsfcNo`) |
+| `dtilPrdctClsfcNo` | 세부품명번호 | 10 | 품명에 대한 분류번호로서 10자리로 표시 | MCP 요약 노출(`dtilPrdctClsfcNo`) |
+| `prdctClsfcNoNm` | 품명 | 200 | 물품분류번호 8자리에 해당하는 물품의 한글이름 | MCP 요약 노출(`prdctClsfcNoNm`) |
 | `ntceNticeYn` | 공고게시여부 | 1 | 발주계획의 공고게시여부 |  |
 | `sumOrderDolAmt` | 합계발주미화금액 | 16 | 발주계획의 합계발주미화금액(달러) |  |
 | `rcritRgstNo` | 모집등록번호 | 12 | 발주계획의 모집등록번호(외자규격모집공고번호) |  |
@@ -106,17 +107,17 @@
 | `specItemCntnts5` | 규격항목내용5 | 200 | 발주계획의 규격항목내용5 |  |
 | `bdgtDivCd` | 예산구분코드 | 25 | 발주계획의 예산구분코드 |  |
 | `cnstwkPrdCntnts` | 공사기간내용 | 30 | 발주계획의 공사기간내용 |  |
-| `nticeDt` | 게시일시 | 19 | 발주계획의 게시일시 "YYYY-MM-DD HH:MM:SS" |  |
+| `nticeDt` | 게시일시 | 19 | 발주계획의 게시일시 "YYYY-MM-DD HH:MM:SS" | MCP 요약 노출(`nticeDt`) |
 | `orderThtmContrctAmt` | 발주금차도급금액 | 25 | 발주계획의 발주금차도급금액(원화,원) |  |
 | `orderNtntrsAuxAmt` | 발주국고보조금액 | 25 | 발주계획의 발주국고보조금액(원화,원) |  |
-| `dtilPrdctClsfcNoNm` | 세부품명 | 200 | 세부품명번호 10자리에 대한 한글명 |  |
+| `dtilPrdctClsfcNoNm` | 세부품명 | 200 | 세부품명번호 10자리에 대한 한글명 | MCP 요약 노출(`dtilPrdctClsfcNoNm`) |
 | `specCntnts` | 규격내용 | 100 | 발주계획의 규격내용 |  |
 | `dsgnDocRdngPlceNm` | 설계문서열람장소명 | 100 | 발주계획의 설계서열람장소명 |  |
 | `dsgnDocRdngPrdCntnts` | 설계문서열람기간내용 | 100 | 발주계획의 설계서열람기간내용 |  |
 | `rmrkCntnts` | 비고내용 | 4000 | 발주계획의 비고내용(담당부서 정보) |  |
-| `orderPlanUntyNo` | 발주계획통합번호 | 30 | 발주계획관리번호 *차세대나라장터 번호체계 개편 : R+년도(2)+DD+순번(8) 총 13자리 구성 조회구분이 2인 경우 필수 |  |
+| `orderPlanUntyNo` | 발주계획통합번호 | 30 | 발주계획관리번호 *차세대나라장터 번호체계 개편 : R+년도(2)+DD+순번(8) 총 13자리 구성 조회구분이 2인 경우 필수 | MCP 요약 노출(`orderPlanUntyNo`) |
 | `bidNtceNoList` | 입찰공고번호목록 | 1000 | 관련된 입찰공고번호 정보 "입찰공고번호1,입찰공고번호2" |  |
-| `chgDt` | 변경일시 | 19 | 발주계획의 변경일시 "YYYY-MM-DD HH:MM:SS" |  |
+| `chgDt` | 변경일시 | 19 | 발주계획의 변경일시 "YYYY-MM-DD HH:MM:SS" | MCP 요약 노출(`chgDt`) |
 | `orderPlanDtlUrl` | 발주계획상세URL | 512 | 나라장터시스템의 발주계획상세화면 링크URL |  |
 | `atchFileExistnceYn` | 첨부파일존재여부 | 1 | 첨부파일 존재여부 |  |
 | `cnstwkMngNo` | 공사관리번호 |  |  |  |
@@ -130,6 +131,7 @@
 - 트래픽: 일일 100,000회, 초당 최대 30 tps
 - 기본 파라미터: `inqryDiv=1`
 - 실응답 확인: 응답 필드가 카탈로그와 일치 (2026-11-10)
+- 호출 조건: inqryDiv=1 needs both ranges, orderBgnYm/orderEndYm (YYYYMM) and inqryBgnDt/inqryEndDt, or the API returns 08. inqryDiv=2 looks up one plan by orderPlanUntyNo.
 
 **요청변수**
 
@@ -179,10 +181,10 @@
 | `agrmntYn` | 협정여부 | 1 | 발주계획의 협정여부 |  |
 | `usgCntnts` | 용도내용 | 50 | 발주계획의 용도내용 |  |
 | `qtyCntnts` | 수량내용 | 12 | 발주계획의 수량내용 |  |
-| `unit` | 단위 | 30 | 발주계획의 수량단위 |  |
-| `prdctClsfcNo` | 물품분류번호 | 11 | 품명에 대한 분류번호로서 8자리로 표시 |  |
-| `dtilPrdctClsfcNo` | 세부품명번호 | 10 | 품명에 대한 분류번호로서 10자리로 표시 |  |
-| `prdctClsfcNoNm` | 품명 | 200 | 물품분류번호 8자리에 해당하는 물품의 한글이름 |  |
+| `unit` | 단위 | 30 | 발주계획의 수량단위 | MCP 요약 노출(`unit`) |
+| `prdctClsfcNo` | 물품분류번호 | 11 | 품명에 대한 분류번호로서 8자리로 표시 | MCP 요약 노출(`prdctClsfcNo`) |
+| `dtilPrdctClsfcNo` | 세부품명번호 | 10 | 품명에 대한 분류번호로서 10자리로 표시 | MCP 요약 노출(`dtilPrdctClsfcNo`) |
+| `prdctClsfcNoNm` | 품명 | 200 | 물품분류번호 8자리에 해당하는 물품의 한글이름 | MCP 요약 노출(`prdctClsfcNoNm`) |
 | `ntceNticeYn` | 공고게시여부 | 1 | 발주계획의 공고게시여부 |  |
 | `sumOrderDolAmt` | 합계발주미화금액 | 16 | 발주계획의 합계발주미화금액(달러) |  |
 | `rcritRgstNo` | 모집등록번호 | 12 | 발주계획의 모집등록번호(외자규격모집공고번호) |  |
@@ -198,17 +200,17 @@
 | `specItemCntnts5` | 규격항목내용5 | 200 | 발주계획의 규격항목내용5 |  |
 | `bdgtDivCd` | 예산구분코드 | 25 | 발주계획의 예산구분코드 |  |
 | `cnstwkPrdCntnts` | 공사기간내용 | 30 | 발주계획의 공사기간내용 |  |
-| `nticeDt` | 게시일시 | 19 | 발주계획의 게시일시 "YYYY-MM-DD HH:MM:SS" |  |
+| `nticeDt` | 게시일시 | 19 | 발주계획의 게시일시 "YYYY-MM-DD HH:MM:SS" | MCP 요약 노출(`nticeDt`) |
 | `orderThtmContrctAmt` | 발주금차도급금액 | 25 | 발주계획의 발주금차도급금액(원화,원) |  |
 | `orderNtntrsAuxAmt` | 발주국고보조금액 | 25 | 발주계획의 발주국고보조금액(원화,원) |  |
-| `dtilPrdctClsfcNoNm` | 세부품명 | 200 | 세부품명번호 10자리에 대한 한글명 |  |
+| `dtilPrdctClsfcNoNm` | 세부품명 | 200 | 세부품명번호 10자리에 대한 한글명 | MCP 요약 노출(`dtilPrdctClsfcNoNm`) |
 | `specCntnts` | 규격내용 | 100 | 발주계획의 규격내용 |  |
 | `dsgnDocRdngPlceNm` | 설계문서열람장소명 | 100 | 발주계획의 설계서열람장소명 |  |
 | `dsgnDocRdngPrdCntnts` | 설계문서열람기간내용 | 100 | 발주계획의 설계서열람기간내용 |  |
 | `rmrkCntnts` | 비고내용 | 4000 | 발주계획의 비고내용(담당부서 정보) |  |
-| `orderPlanUntyNo` | 발주계획통합번호 | 30 | 발주계획관리번호 *차세대나라장터 번호체계 개편 : R+년도(2)+DD+순번(8) 총 13자리 구성 조회구분이 2인 경우 필수 |  |
+| `orderPlanUntyNo` | 발주계획통합번호 | 30 | 발주계획관리번호 *차세대나라장터 번호체계 개편 : R+년도(2)+DD+순번(8) 총 13자리 구성 조회구분이 2인 경우 필수 | MCP 요약 노출(`orderPlanUntyNo`) |
 | `bidNtceNoList` | 입찰공고번호목록 | 1000 | 관련된 입찰공고번호 정보 "입찰공고번호1,입찰공고번호2" |  |
-| `chgDt` | 변경일시 | 19 | 발주계획의 변경일시 "YYYY-MM-DD HH:MM:SS" |  |
+| `chgDt` | 변경일시 | 19 | 발주계획의 변경일시 "YYYY-MM-DD HH:MM:SS" | MCP 요약 노출(`chgDt`) |
 | `orderPlanDtlUrl` | 발주계획상세URL | 512 | 나라장터시스템의 발주계획상세화면 링크URL |  |
 | `atchFileExistnceYn` | 첨부파일존재여부 | 1 | 첨부파일 존재여부 |  |
 | `orderOrd` | 발주차수 |  |  |  |
@@ -222,6 +224,7 @@
 - 트래픽: 일일 100,000회, 초당 최대 30 tps
 - 기본 파라미터: `inqryDiv=1`
 - 실응답 확인: 응답 필드가 카탈로그와 일치 (2026-11-10)
+- 호출 조건: inqryDiv=1 needs both ranges, orderBgnYm/orderEndYm (YYYYMM) and inqryBgnDt/inqryEndDt, or the API returns 08. inqryDiv=2 looks up one plan by orderPlanUntyNo.
 
 **요청변수**
 
@@ -271,10 +274,10 @@
 | `agrmntYn` | 협정여부 | 1 | 발주계획의 협정여부 |  |
 | `usgCntnts` | 용도내용 | 50 | 발주계획의 용도내용 |  |
 | `qtyCntnts` | 수량내용 | 12 | 발주계획의 수량내용 |  |
-| `unit` | 단위 | 30 | 발주계획의 수량단위 |  |
-| `prdctClsfcNo` | 물품분류번호 | 8 | 품명에 대한 분류번호로서 8자리로 표시 |  |
-| `dtilPrdctClsfcNo` | 세부품명번호 | 10 | 품명에 대한 분류번호로서 10자리로 표시 |  |
-| `prdctClsfcNoNm` | 품명 | 200 | 물품분류번호 8자리에 해당하는 물품의 한글이름 |  |
+| `unit` | 단위 | 30 | 발주계획의 수량단위 | MCP 요약 노출(`unit`) |
+| `prdctClsfcNo` | 물품분류번호 | 8 | 품명에 대한 분류번호로서 8자리로 표시 | MCP 요약 노출(`prdctClsfcNo`) |
+| `dtilPrdctClsfcNo` | 세부품명번호 | 10 | 품명에 대한 분류번호로서 10자리로 표시 | MCP 요약 노출(`dtilPrdctClsfcNo`) |
+| `prdctClsfcNoNm` | 품명 | 200 | 물품분류번호 8자리에 해당하는 물품의 한글이름 | MCP 요약 노출(`prdctClsfcNoNm`) |
 | `ntceNticeYn` | 공고게시여부 | 1 | 발주계획의 공고게시여부 |  |
 | `sumOrderDolAmt` | 합계발주미화금액 | 16 | 발주계획의 합계발주미화금액(달러) |  |
 | `rcritRgstNo` | 모집등록번호 | 12 | 발주계획의 모집등록번호(외자규격모집공고번호) |  |
@@ -290,17 +293,17 @@
 | `specItemCntnts5` | 규격항목내용5 | 200 | 발주계획의 규격항목내용5 |  |
 | `bdgtDivCd` | 예산구분코드 | 25 | 발주계획의 예산구분코드 |  |
 | `cnstwkPrdCntnts` | 공사기간내용 | 30 | 발주계획의 공사기간내용 |  |
-| `nticeDt` | 게시일시 | 19 | 발주계획의 게시일시 "YYYY-MM-DD HH:MM:SS" |  |
+| `nticeDt` | 게시일시 | 19 | 발주계획의 게시일시 "YYYY-MM-DD HH:MM:SS" | MCP 요약 노출(`nticeDt`) |
 | `orderThtmContrctAmt` | 발주금차도급금액 | 25 | 발주계획의 발주금차도급금액(원화,원) |  |
 | `orderNtntrsAuxAmt` | 발주국고보조금액 | 25 | 발주계획의 발주국고보조금액(원화,원) |  |
-| `dtilPrdctClsfcNoNm` | 세부품명 | 200 | 세부품명번호 10자리에 대한 한글명 |  |
+| `dtilPrdctClsfcNoNm` | 세부품명 | 200 | 세부품명번호 10자리에 대한 한글명 | MCP 요약 노출(`dtilPrdctClsfcNoNm`) |
 | `specCntnts` | 규격내용 | 100 | 발주계획의 규격내용 |  |
 | `dsgnDocRdngPlceNm` | 설계문서열람장소명 | 100 | 발주계획의 설계서열람장소명 |  |
 | `dsgnDocRdngPrdCntnts` | 설계문서열람기간내용 | 100 | 발주계획의 설계서열람기간내용 |  |
 | `rmrkCntnts` | 비고내용 | 4000 | 발주계획의 비고내용(담당부서 정보) |  |
-| `orderPlanUntyNo` | 발주계획통합번호 | 30 | 발주계획관리번호 *차세대나라장터 번호체계 개편 : R+년도(2)+DD+순번(8) 총 13자리 구성 조회구분이 2인 경우 필수 |  |
+| `orderPlanUntyNo` | 발주계획통합번호 | 30 | 발주계획관리번호 *차세대나라장터 번호체계 개편 : R+년도(2)+DD+순번(8) 총 13자리 구성 조회구분이 2인 경우 필수 | MCP 요약 노출(`orderPlanUntyNo`) |
 | `bidNtceNoList` | 입찰공고번호목록 | 1000 | 관련된 입찰공고번호 정보 "입찰공고번호1,입찰공고번호2" |  |
-| `chgDt` | 변경일시 | 19 | 발주계획의 변경일시 "YYYY-MM-DD HH:MM:SS" |  |
+| `chgDt` | 변경일시 | 19 | 발주계획의 변경일시 "YYYY-MM-DD HH:MM:SS" | MCP 요약 노출(`chgDt`) |
 | `orderPlanDtlUrl` | 발주계획상세URL | 512 | 나라장터시스템의 발주계획상세화면 링크URL |  |
 | `atchFileExistnceYn` | 첨부파일존재여부 | 1 | 첨부파일 존재여부 |  |
 | `cnstwkMngNo` | 공사관리번호 |  |  |  |
@@ -314,6 +317,7 @@
 - 트래픽: 일일 100,000회, 초당 최대 30 tps
 - 기본 파라미터: `inqryDiv=1`
 - 실응답 확인: 응답 필드가 카탈로그와 일치 (2026-11-10)
+- 호출 조건: inqryDiv=1 needs both ranges, orderBgnYm/orderEndYm (YYYYMM) and inqryBgnDt/inqryEndDt, or the API returns 08. inqryDiv=2 looks up one plan by orderPlanUntyNo.
 
 **요청변수**
 
@@ -363,10 +367,10 @@
 | `agrmntYn` | 협정여부 | 1 | 발주계획의 협정여부 |  |
 | `usgCntnts` | 용도내용 | 50 | 발주계획의 용도내용 |  |
 | `qtyCntnts` | 수량내용 | 12 | 발주계획의 수량내용 |  |
-| `unit` | 단위 | 30 | 발주계획의 수량단위 |  |
-| `prdctClsfcNo` | 물품분류번호 | 8 | 품명에 대한 분류번호로서 8자리로 표시 |  |
-| `dtilPrdctClsfcNo` | 세부품명번호 | 10 | 품명에 대한 분류번호로서 10자리로 표시 |  |
-| `prdctClsfcNoNm` | 품명 | 200 | 물품분류번호 8자리에 해당하는 물품의 한글이름 |  |
+| `unit` | 단위 | 30 | 발주계획의 수량단위 | MCP 요약 노출(`unit`) |
+| `prdctClsfcNo` | 물품분류번호 | 8 | 품명에 대한 분류번호로서 8자리로 표시 | MCP 요약 노출(`prdctClsfcNo`) |
+| `dtilPrdctClsfcNo` | 세부품명번호 | 10 | 품명에 대한 분류번호로서 10자리로 표시 | MCP 요약 노출(`dtilPrdctClsfcNo`) |
+| `prdctClsfcNoNm` | 품명 | 200 | 물품분류번호 8자리에 해당하는 물품의 한글이름 | MCP 요약 노출(`prdctClsfcNoNm`) |
 | `ntceNticeYn` | 공고게시여부 | 1 | 발주계획의 공고게시여부 |  |
 | `sumOrderDolAmt` | 합계발주미화금액 | 16 | 발주계획의 합계발주미화금액(달러) |  |
 | `rcritRgstNo` | 모집등록번호 | 12 | 발주계획의 모집등록번호(외자규격모집공고번호) |  |
@@ -382,17 +386,17 @@
 | `specItemCntnts5` | 규격항목내용5 | 200 | 발주계획의 규격항목내용5 |  |
 | `bdgtDivCd` | 예산구분코드 | 25 | 발주계획의 예산구분코드 |  |
 | `cnstwkPrdCntnts` | 공사기간내용 | 30 | 발주계획의 공사기간내용 |  |
-| `nticeDt` | 게시일시 | 19 | 발주계획의 게시일시 "YYYY-MM-DD HH:MM:SS" |  |
+| `nticeDt` | 게시일시 | 19 | 발주계획의 게시일시 "YYYY-MM-DD HH:MM:SS" | MCP 요약 노출(`nticeDt`) |
 | `orderThtmContrctAmt` | 발주금차도급금액 | 25 | 발주계획의 발주금차도급금액(원화,원) |  |
 | `orderNtntrsAuxAmt` | 발주국고보조금액 | 25 | 발주계획의 발주국고보조금액(원화,원) |  |
-| `dtilPrdctClsfcNoNm` | 세부품명 | 200 | 세부품명번호 10자리에 대한 한글명 |  |
+| `dtilPrdctClsfcNoNm` | 세부품명 | 200 | 세부품명번호 10자리에 대한 한글명 | MCP 요약 노출(`dtilPrdctClsfcNoNm`) |
 | `specCntnts` | 규격내용 | 100 | 발주계획의 규격내용 |  |
 | `dsgnDocRdngPlceNm` | 설계문서열람장소명 | 100 | 발주계획의 설계서열람장소명 |  |
 | `dsgnDocRdngPrdCntnts` | 설계문서열람기간내용 | 100 | 발주계획의 설계서열람기간내용 |  |
 | `rmrkCntnts` | 비고내용 | 4000 | 발주계획의 비고내용(담당부서 정보) |  |
-| `orderPlanUntyNo` | 발주계획통합번호 | 30 | 발주계획관리번호 *차세대나라장터 번호체계 개편 : R+년도(2)+DD+순번(8) 총 13자리 구성 조회구분이 2인 경우 필수 |  |
+| `orderPlanUntyNo` | 발주계획통합번호 | 30 | 발주계획관리번호 *차세대나라장터 번호체계 개편 : R+년도(2)+DD+순번(8) 총 13자리 구성 조회구분이 2인 경우 필수 | MCP 요약 노출(`orderPlanUntyNo`) |
 | `bidNtceNoList` | 입찰공고번호목록 | 1000 | 관련된 입찰공고번호 정보 "입찰공고번호1,입찰공고번호2" |  |
-| `chgDt` | 변경일시 | 19 | 발주계획의 변경일시 "YYYY-MM-DD HH:MM:SS" |  |
+| `chgDt` | 변경일시 | 19 | 발주계획의 변경일시 "YYYY-MM-DD HH:MM:SS" | MCP 요약 노출(`chgDt`) |
 | `orderPlanDtlUrl` | 발주계획상세URL | 512 | 나라장터시스템의 발주계획상세화면 링크URL |  |
 | `atchFileExistnceYn` | 첨부파일존재여부 | 1 | 첨부파일 존재여부 |  |
 | `orderOrd` | 발주차수 |  |  |  |
@@ -457,10 +461,10 @@
 | `agrmntYn` | 협정여부 | 1 | 발주계획의 협정여부 |  |
 | `usgCntnts` | 용도내용 | 50 | 발주계획의 용도내용 |  |
 | `qtyCntnts` | 수량내용 | 12 | 발주계획의 수량내용 |  |
-| `unit` | 단위 | 30 | 발주계획의 수량단위 |  |
-| `prdctClsfcNo` | 물품분류번호 | 11 | 품명에 대한 분류번호로서 8자리로 표시 |  |
-| `dtilPrdctClsfcNo` | 세부품명번호 | 10 | 품명에 대한 분류번호로서 10자리로 표시 |  |
-| `prdctClsfcNoNm` | 품명 | 200 | 물품분류번호 8자리에 해당하는 물품의 한글이름 |  |
+| `unit` | 단위 | 30 | 발주계획의 수량단위 | MCP 요약 노출(`unit`) |
+| `prdctClsfcNo` | 물품분류번호 | 11 | 품명에 대한 분류번호로서 8자리로 표시 | MCP 요약 노출(`prdctClsfcNo`) |
+| `dtilPrdctClsfcNo` | 세부품명번호 | 10 | 품명에 대한 분류번호로서 10자리로 표시 | MCP 요약 노출(`dtilPrdctClsfcNo`) |
+| `prdctClsfcNoNm` | 품명 | 200 | 물품분류번호 8자리에 해당하는 물품의 한글이름 | MCP 요약 노출(`prdctClsfcNoNm`) |
 | `ntceNticeYn` | 공고게시여부 | 1 | 발주계획의 공고게시여부 |  |
 | `sumOrderDolAmt` | 합계발주미화금액 | 16 | 발주계획의 합계발주미화금액(달러) |  |
 | `rcritRgstNo` | 모집등록번호 | 12 | 발주계획의 모집등록번호(외자규격모집공고번호) |  |
@@ -476,17 +480,17 @@
 | `specItemCntnts5` | 규격항목내용5 | 200 | 발주계획의 규격항목내용5 |  |
 | `bdgtDivCd` | 예산구분코드 | 25 | 발주계획의 예산구분코드 |  |
 | `cnstwkPrdCntnts` | 공사기간내용 | 30 | 발주계획의 공사기간내용 |  |
-| `nticeDt` | 게시일시 | 19 | 발주계획의 게시일시 "YYYY-MM-DD HH:MM:SS" |  |
+| `nticeDt` | 게시일시 | 19 | 발주계획의 게시일시 "YYYY-MM-DD HH:MM:SS" | MCP 요약 노출(`nticeDt`) |
 | `orderThtmContrctAmt` | 발주금차도급금액 | 25 | 발주계획의 발주금차도급금액(원화,원) |  |
 | `orderNtntrsAuxAmt` | 발주국고보조금액 | 25 | 발주계획의 발주국고보조금액(원화,원) |  |
-| `dtilPrdctClsfcNoNm` | 세부품명 | 200 | 세부품명번호 10자리에 대한 한글명 |  |
+| `dtilPrdctClsfcNoNm` | 세부품명 | 200 | 세부품명번호 10자리에 대한 한글명 | MCP 요약 노출(`dtilPrdctClsfcNoNm`) |
 | `specCntnts` | 규격내용 | 100 | 발주계획의 규격내용 |  |
 | `dsgnDocRdngPlceNm` | 설계문서열람장소명 | 100 | 발주계획의 설계서열람장소명 |  |
 | `dsgnDocRdngPrdCntnts` | 설계문서열람기간내용 | 100 | 발주계획의 설계서열람기간내용 |  |
 | `rmrkCntnts` | 비고내용 | 4000 | 발주계획의 비고내용(담당부서 정보) |  |
-| `orderPlanUntyNo` | 발주계획통합번호 | 30 | 발주계획관리번호 *차세대나라장터 번호체계 개편 : R+년도(2)+DD+순번(8) 총 13자리 구성 조회구분이 2인 경우 필수 |  |
+| `orderPlanUntyNo` | 발주계획통합번호 | 30 | 발주계획관리번호 *차세대나라장터 번호체계 개편 : R+년도(2)+DD+순번(8) 총 13자리 구성 조회구분이 2인 경우 필수 | MCP 요약 노출(`orderPlanUntyNo`) |
 | `bidNtceNoList` | 입찰공고번호목록 | 1000 | 관련된 입찰공고번호 정보 "입찰공고번호1,입찰공고번호2" |  |
-| `chgDt` | 변경일시 | 19 | 발주계획의 변경일시 "YYYY-MM-DD HH:MM:SS" |  |
+| `chgDt` | 변경일시 | 19 | 발주계획의 변경일시 "YYYY-MM-DD HH:MM:SS" | MCP 요약 노출(`chgDt`) |
 | `orderPlanDtlUrl` | 발주계획상세URL | 512 | 나라장터시스템의 발주계획상세화면 링크URL |  |
 | `atchFileExistnceYn` | 첨부파일존재여부 | 1 | 첨부파일 존재여부 |  |
 | `cnstwkMngNo` | 공사관리번호 |  |  |  |
@@ -512,7 +516,7 @@
 | `inqryEndDt` | 조회종료일시 | 필수 | 12 | 검색하고자하는 게시일시 기준 조회종료 'YYYYMMDDHHmm' * 입력값이 없을 경우 현재일로부터 하루기준 조회 *최대 1개월 |
 | `orderBgnYm` | 발주시작년월 | 필수 | 6 | 검색하고자하는 발주년도, 발주월 기준 조회시작 'YYYYMM' * 입력값이 없을 경우 현재일로부터 한달기준 조회 *최대 1달 |
 | `orderEndYm` | 발주종료년월 | 필수 | 6 | 검색하고자하는 발주년도, 발주월 기준 조회종료 'YYYYMM' * 입력값이 없을 경우 현재일로부터 한달기준 조회 *최대 1달 |
-| `bizNm` | 사업명 | 필수 | 400 | 검색하고자하는 발주계획의 사업명 |
+| `bizNm` | 사업명 | 선택 | 400 | 검색하고자하는 발주계획의 사업명 |
 | `bsnsTyCd` | 업무유형코드 | 선택 | 7 | 업무유형코드 WTO:WTO 신120001 : 신규(단기) 신120002 : 장기 신120003 : 계속비 신120004 : 신규(장기) 신120005 : 장기(계속비) |
 | `bsnsTyNm` | 업무유형명 | 선택 | 20 | 검색하고자하는 업무유형명 업무유형코드 1이면 신규, 2면 장기 나머지는 "해당없음" |
 | `cnsttyDivNm` | 공종구분명 | 선택 | 20 | 검색하고자하는 발주계획의 공종구분명 |
@@ -552,10 +556,10 @@
 | `agrmntYn` | 협정여부 | 1 | 발주계획의 협정여부 |  |
 | `usgCntnts` | 용도내용 | 50 | 발주계획의 용도내용 |  |
 | `qtyCntnts` | 수량내용 | 12 | 발주계획의 수량내용 |  |
-| `unit` | 단위 | 30 | 발주계획의 수량단위 |  |
-| `prdctClsfcNo` | 물품분류번호 | 11 | 품명에 대한 분류번호로서 8자리로 표시 |  |
-| `dtilPrdctClsfcNo` | 세부품명번호 | 10 | 품명에 대한 분류번호로서 10자리로 표시 |  |
-| `prdctClsfcNoNm` | 품명 | 200 | 물품분류번호 8자리에 해당하는 물품의 한글이름 |  |
+| `unit` | 단위 | 30 | 발주계획의 수량단위 | MCP 요약 노출(`unit`) |
+| `prdctClsfcNo` | 물품분류번호 | 11 | 품명에 대한 분류번호로서 8자리로 표시 | MCP 요약 노출(`prdctClsfcNo`) |
+| `dtilPrdctClsfcNo` | 세부품명번호 | 10 | 품명에 대한 분류번호로서 10자리로 표시 | MCP 요약 노출(`dtilPrdctClsfcNo`) |
+| `prdctClsfcNoNm` | 품명 | 200 | 물품분류번호 8자리에 해당하는 물품의 한글이름 | MCP 요약 노출(`prdctClsfcNoNm`) |
 | `ntceNticeYn` | 공고게시여부 | 1 | 발주계획의 공고게시여부 |  |
 | `sumOrderDolAmt` | 합계발주미화금액 | 16 | 발주계획의 합계발주미화금액(달러) |  |
 | `rcritRgstNo` | 모집등록번호 | 12 | 발주계획의 모집등록번호(외자규격모집공고번호) |  |
@@ -571,17 +575,17 @@
 | `specItemCntnts5` | 규격항목내용5 | 200 | 발주계획의 규격항목내용5 |  |
 | `bdgtDivCd` | 예산구분코드 | 25 | 발주계획의 예산구분코드 |  |
 | `cnstwkPrdCntnts` | 공사기간내용 | 30 | 발주계획의 공사기간내용 |  |
-| `nticeDt` | 게시일시 | 19 | 발주계획의 게시일시 "YYYY-MM-DD HH:MM:SS" |  |
+| `nticeDt` | 게시일시 | 19 | 발주계획의 게시일시 "YYYY-MM-DD HH:MM:SS" | MCP 요약 노출(`nticeDt`) |
 | `orderThtmContrctAmt` | 발주금차도급금액 | 25 | 발주계획의 발주금차도급금액(원화,원) |  |
 | `orderNtntrsAuxAmt` | 발주국고보조금액 | 25 | 발주계획의 발주국고보조금액(원화,원) |  |
-| `dtilPrdctClsfcNoNm` | 세부품명 | 200 | 세부품명번호 10자리에 대한 한글명 |  |
+| `dtilPrdctClsfcNoNm` | 세부품명 | 200 | 세부품명번호 10자리에 대한 한글명 | MCP 요약 노출(`dtilPrdctClsfcNoNm`) |
 | `specCntnts` | 규격내용 | 100 | 발주계획의 규격내용 |  |
 | `dsgnDocRdngPlceNm` | 설계문서열람장소명 | 100 | 발주계획의 설계서열람장소명 |  |
 | `dsgnDocRdngPrdCntnts` | 설계문서열람기간내용 | 100 | 발주계획의 설계서열람기간내용 |  |
 | `rmrkCntnts` | 비고내용 | 4000 | 발주계획의 비고내용(담당부서 정보) |  |
-| `orderPlanUntyNo` | 발주계획통합번호 | 30 | 발주계획관리번호 *차세대나라장터 번호체계 개편 : R+년도(2)+DD+순번(8) 총 13자리 구성 조회구분이 2인 경우 필수 |  |
+| `orderPlanUntyNo` | 발주계획통합번호 | 30 | 발주계획관리번호 *차세대나라장터 번호체계 개편 : R+년도(2)+DD+순번(8) 총 13자리 구성 조회구분이 2인 경우 필수 | MCP 요약 노출(`orderPlanUntyNo`) |
 | `bidNtceNoList` | 입찰공고번호목록 | 1000 | 관련된 입찰공고번호 정보 "입찰공고번호1,입찰공고번호2" |  |
-| `chgDt` | 변경일시 | 19 | 발주계획의 변경일시 "YYYY-MM-DD HH:MM:SS" |  |
+| `chgDt` | 변경일시 | 19 | 발주계획의 변경일시 "YYYY-MM-DD HH:MM:SS" | MCP 요약 노출(`chgDt`) |
 | `orderPlanDtlUrl` | 발주계획상세URL | 512 | 나라장터시스템의 발주계획상세화면 링크URL |  |
 | `atchFileExistnceYn` | 첨부파일존재여부 | 1 | 첨부파일 존재여부 |  |
 | `cnstwkMngNo` | 공사관리번호 |  |  |  |
@@ -607,7 +611,7 @@
 | `inqryEndDt` | 조회종료일시 | 필수 | 12 | 검색하고자하는 게시일시 기준 조회종료 'YYYYMMDDHHmm' * 입력값이 없을 경우 현재일로부터 하루기준 조회 *최대 1개월 |
 | `orderBgnYm` | 발주시작년월 | 필수 | 6 | 검색하고자하는 발주년도, 발주월 기준 조회시작 'YYYYMM' * 입력값이 없을 경우 현재일로부터 한달기준 조회 *최대 1달 |
 | `orderEndYm` | 발주종료년월 | 필수 | 6 | 검색하고자하는 발주년도, 발주월 기준 조회종료 'YYYYMM' * 입력값이 없을 경우 현재일로부터 한달기준 조회 *최대 1달 |
-| `bizNm` | 사업명 | 필수 | 400 | 검색하고자하는 발주계획의 사업명 |
+| `bizNm` | 사업명 | 선택 | 400 | 검색하고자하는 발주계획의 사업명 |
 | `bsnsTyCd` | 업무유형코드 | 선택 | 7 | 업무유형코드 WTO:WTO 신120001 : 신규(단기) 신120002 : 장기 신120003 : 계속비 신120004 : 신규(장기) 신120005 : 장기(계속비) |
 | `bsnsTyNm` | 업무유형명 | 선택 | 20 | 검색하고자하는 업무유형명 업무유형코드 1이면 신규, 2면 장기 나머지는 "해당없음" |
 | `cnsttyDivNm` | 공종구분명 | 선택 | 20 | 검색하고자하는 발주계획의 공종구분명 |
@@ -647,10 +651,10 @@
 | `agrmntYn` | 협정여부 | 1 | 발주계획의 협정여부 |  |
 | `usgCntnts` | 용도내용 | 50 | 발주계획의 용도내용 |  |
 | `qtyCntnts` | 수량내용 | 12 | 발주계획의 수량내용 |  |
-| `unit` | 단위 | 30 | 발주계획의 수량단위 |  |
-| `prdctClsfcNo` | 물품분류번호 | 8 | 품명에 대한 분류번호로서 8자리로 표시 |  |
-| `dtilPrdctClsfcNo` | 세부품명번호 | 10 | 품명에 대한 분류번호로서 10자리로 표시 |  |
-| `prdctClsfcNoNm` | 품명 | 200 | 물품분류번호 8자리에 해당하는 물품의 한글이름 |  |
+| `unit` | 단위 | 30 | 발주계획의 수량단위 | MCP 요약 노출(`unit`) |
+| `prdctClsfcNo` | 물품분류번호 | 8 | 품명에 대한 분류번호로서 8자리로 표시 | MCP 요약 노출(`prdctClsfcNo`) |
+| `dtilPrdctClsfcNo` | 세부품명번호 | 10 | 품명에 대한 분류번호로서 10자리로 표시 | MCP 요약 노출(`dtilPrdctClsfcNo`) |
+| `prdctClsfcNoNm` | 품명 | 200 | 물품분류번호 8자리에 해당하는 물품의 한글이름 | MCP 요약 노출(`prdctClsfcNoNm`) |
 | `ntceNticeYn` | 공고게시여부 | 1 | 발주계획의 공고게시여부 |  |
 | `sumOrderDolAmt` | 합계발주미화금액 | 16 | 발주계획의 합계발주미화금액(달러) |  |
 | `rcritRgstNo` | 모집등록번호 | 12 | 발주계획의 모집등록번호(외자규격모집공고번호) |  |
@@ -666,17 +670,17 @@
 | `specItemCntnts5` | 규격항목내용5 | 200 | 발주계획의 규격항목내용5 |  |
 | `bdgtDivCd` | 예산구분코드 | 25 | 발주계획의 예산구분코드 |  |
 | `cnstwkPrdCntnts` | 공사기간내용 | 30 | 발주계획의 공사기간내용 |  |
-| `nticeDt` | 게시일시 | 19 | 발주계획의 게시일시 "YYYY-MM-DD HH:MM:SS" |  |
+| `nticeDt` | 게시일시 | 19 | 발주계획의 게시일시 "YYYY-MM-DD HH:MM:SS" | MCP 요약 노출(`nticeDt`) |
 | `orderThtmContrctAmt` | 발주금차도급금액 | 25 | 발주계획의 발주금차도급금액(원화,원) |  |
 | `orderNtntrsAuxAmt` | 발주국고보조금액 | 25 | 발주계획의 발주국고보조금액(원화,원) |  |
-| `dtilPrdctClsfcNoNm` | 세부품명 | 200 | 세부품명번호 10자리에 대한 한글명 |  |
+| `dtilPrdctClsfcNoNm` | 세부품명 | 200 | 세부품명번호 10자리에 대한 한글명 | MCP 요약 노출(`dtilPrdctClsfcNoNm`) |
 | `specCntnts` | 규격내용 | 100 | 발주계획의 규격내용 |  |
 | `dsgnDocRdngPlceNm` | 설계문서열람장소명 | 100 | 발주계획의 설계서열람장소명 |  |
 | `dsgnDocRdngPrdCntnts` | 설계문서열람기간내용 | 100 | 발주계획의 설계서열람기간내용 |  |
 | `rmrkCntnts` | 비고내용 | 4000 | 발주계획의 비고내용(담당부서 정보) |  |
-| `orderPlanUntyNo` | 발주계획통합번호 | 30 | 발주계획관리번호 *차세대나라장터 번호체계 개편 : R+년도(2)+DD+순번(8) 총 13자리 구성 조회구분이 2인 경우 필수 |  |
+| `orderPlanUntyNo` | 발주계획통합번호 | 30 | 발주계획관리번호 *차세대나라장터 번호체계 개편 : R+년도(2)+DD+순번(8) 총 13자리 구성 조회구분이 2인 경우 필수 | MCP 요약 노출(`orderPlanUntyNo`) |
 | `bidNtceNoList` | 입찰공고번호목록 | 1000 | 관련된 입찰공고번호 정보 "입찰공고번호1,입찰공고번호2" |  |
-| `chgDt` | 변경일시 | 19 | 발주계획의 변경일시 "YYYY-MM-DD HH:MM:SS" |  |
+| `chgDt` | 변경일시 | 19 | 발주계획의 변경일시 "YYYY-MM-DD HH:MM:SS" | MCP 요약 노출(`chgDt`) |
 | `orderPlanDtlUrl` | 발주계획상세URL | 512 | 나라장터시스템의 발주계획상세화면 링크URL |  |
 | `atchFileExistnceYn` | 첨부파일존재여부 | 1 | 첨부파일 존재여부 |  |
 | `cnstwkMngNo` | 공사관리번호 |  |  |  |
@@ -702,7 +706,7 @@
 | `inqryEndDt` | 조회종료일시 | 필수 | 12 | 검색하고자하는 게시일시 기준 조회종료 'YYYYMMDDHHmm' * 입력값이 없을 경우 현재일로부터 하루기준 조회 |
 | `orderBgnYm` | 발주시작년월 | 필수 | 6 | 검색하고자하는 발주년도, 발주월 기준 조회시작 'YYYYMM' * 입력값이 없을 경우 현재일로부터 한달기준 조회 *최대 1달 |
 | `orderEndYm` | 발주종료년월 | 필수 | 6 | 검색하고자하는 발주년도, 발주월 기준 조회종료 'YYYYMM' * 입력값이 없을 경우 현재일로부터 한달기준 조회 *최대 1달 |
-| `bizNm` | 사업명 | 필수 | 400 | 검색하고자하는 발주계획의 사업명 |
+| `bizNm` | 사업명 | 선택 | 400 | 검색하고자하는 발주계획의 사업명 |
 | `bsnsTyCd` | 업무유형코드 | 선택 | 7 | 업무유형코드 WTO:WTO 신120001 : 신규(단기) 신120002 : 장기 신120003 : 계속비 신120004 : 신규(장기) 신120005 : 장기(계속비) |
 | `bsnsTyNm` | 업무유형명 | 선택 | 20 | 검색하고자하는 업무유형명 업무유형코드 1이면 신규, 2면 장기 나머지는 "해당없음" |
 | `insttLctNm` | 기관소재지명 | 선택 | 100 | 검색하고자 하는 기관의 소재지 |
@@ -741,10 +745,10 @@
 | `agrmntYn` | 협정여부 | 1 | 발주계획의 협정여부 |  |
 | `usgCntnts` | 용도내용 | 50 | 발주계획의 용도내용 |  |
 | `qtyCntnts` | 수량내용 | 12 | 발주계획의 수량내용 |  |
-| `unit` | 단위 | 30 | 발주계획의 수량단위 |  |
-| `prdctClsfcNo` | 물품분류번호 | 8 | 품명에 대한 분류번호로서 8자리로 표시 |  |
-| `dtilPrdctClsfcNo` | 세부품명번호 | 10 | 품명에 대한 분류번호로서 10자리로 표시 |  |
-| `prdctClsfcNoNm` | 품명 | 200 | 물품분류번호 8자리에 해당하는 물품의 한글이름 |  |
+| `unit` | 단위 | 30 | 발주계획의 수량단위 | MCP 요약 노출(`unit`) |
+| `prdctClsfcNo` | 물품분류번호 | 8 | 품명에 대한 분류번호로서 8자리로 표시 | MCP 요약 노출(`prdctClsfcNo`) |
+| `dtilPrdctClsfcNo` | 세부품명번호 | 10 | 품명에 대한 분류번호로서 10자리로 표시 | MCP 요약 노출(`dtilPrdctClsfcNo`) |
+| `prdctClsfcNoNm` | 품명 | 200 | 물품분류번호 8자리에 해당하는 물품의 한글이름 | MCP 요약 노출(`prdctClsfcNoNm`) |
 | `ntceNticeYn` | 공고게시여부 | 1 | 발주계획의 공고게시여부 |  |
 | `sumOrderDolAmt` | 합계발주미화금액 | 16 | 발주계획의 합계발주미화금액(달러) |  |
 | `rcritRgstNo` | 모집등록번호 | 12 | 발주계획의 모집등록번호(외자규격모집공고번호) |  |
@@ -760,17 +764,17 @@
 | `specItemCntnts5` | 규격항목내용5 | 200 | 발주계획의 규격항목내용5 |  |
 | `bdgtDivCd` | 예산구분코드 | 25 | 발주계획의 예산구분코드 |  |
 | `cnstwkPrdCntnts` | 공사기간내용 | 30 | 발주계획의 공사기간내용 |  |
-| `nticeDt` | 게시일시 | 19 | 발주계획의 게시일시 "YYYY-MM-DD HH:MM:SS" |  |
+| `nticeDt` | 게시일시 | 19 | 발주계획의 게시일시 "YYYY-MM-DD HH:MM:SS" | MCP 요약 노출(`nticeDt`) |
 | `orderThtmContrctAmt` | 발주금차도급금액 | 25 | 발주계획의 발주금차도급금액(원화,원) |  |
 | `orderNtntrsAuxAmt` | 발주국고보조금액 | 25 | 발주계획의 발주국고보조금액(원화,원) |  |
-| `dtilPrdctClsfcNoNm` | 세부품명 | 200 | 세부품명번호 10자리에 대한 한글명 |  |
+| `dtilPrdctClsfcNoNm` | 세부품명 | 200 | 세부품명번호 10자리에 대한 한글명 | MCP 요약 노출(`dtilPrdctClsfcNoNm`) |
 | `specCntnts` | 규격내용 | 100 | 발주계획의 규격내용 |  |
 | `dsgnDocRdngPlceNm` | 설계문서열람장소명 | 100 | 발주계획의 설계서열람장소명 |  |
 | `dsgnDocRdngPrdCntnts` | 설계문서열람기간내용 | 100 | 발주계획의 설계서열람기간내용 |  |
 | `rmrkCntnts` | 비고내용 | 4000 | 발주계획의 비고내용(담당부서 정보) |  |
-| `orderPlanUntyNo` | 발주계획통합번호 | 30 | 발주계획관리번호 *차세대나라장터 번호체계 개편 : R+년도(2)+DD+순번(8) 총 13자리 구성 조회구분이 2인 경우 필수 |  |
+| `orderPlanUntyNo` | 발주계획통합번호 | 30 | 발주계획관리번호 *차세대나라장터 번호체계 개편 : R+년도(2)+DD+순번(8) 총 13자리 구성 조회구분이 2인 경우 필수 | MCP 요약 노출(`orderPlanUntyNo`) |
 | `bidNtceNoList` | 입찰공고번호목록 | 1000 | 관련된 입찰공고번호 정보 "입찰공고번호1,입찰공고번호2" |  |
-| `chgDt` | 변경일시 | 19 | 발주계획의 변경일시 "YYYY-MM-DD HH:MM:SS" |  |
+| `chgDt` | 변경일시 | 19 | 발주계획의 변경일시 "YYYY-MM-DD HH:MM:SS" | MCP 요약 노출(`chgDt`) |
 | `orderPlanDtlUrl` | 발주계획상세URL | 512 | 나라장터시스템의 발주계획상세화면 링크URL |  |
 | `atchFileExistnceYn` | 첨부파일존재여부 | 1 | 첨부파일 존재여부 |  |
 | `cnstwkMngNo` | 공사관리번호 |  |  |  |

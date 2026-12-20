@@ -66,7 +66,7 @@
 |---|---|---|---|---|
 | `bsnsDivNm` | 업무구분명 | 20 | 업무구분명 | MCP 요약 노출(`procurement_type`) |
 | `refNo` | 참조번호 | 105 | 참조번호 |  |
-| `prdctClsfcNoNm` | 품명 | 200 | 품명(사업명)/물품분류명 |  |
+| `prdctClsfcNoNm` | 품명 | 200 | 품명(사업명)/물품분류명 | MCP 요약 노출(`prdctClsfcNoNm`) |
 | `orderInsttNm` | 발주기관명 | 200 | 발주기관의 명 |  |
 | `rlDminsttNm` | 실수요기관명 | 200 | 실수요기관의 명 |  |
 | `asignBdgtAmt` | 배정예산금액 | 22 | 배정예산액(원화,원) | MCP 요약 노출(`amount_band`, 금액대만) |
@@ -76,16 +76,16 @@
 | `ofclNm` | 담당자명 | 35 | 사전규격정보의 담당자명 | 민감: 담당자 |
 | `swBizObjYn` | SW사업대상여부 | 1 | SW사업대상여부 |  |
 | `dlvrTmlmtDt` | 납품기한일시 | 19 | 납품기한일시 ‘YYYY-MM-DD HH:MM:SS’ |  |
-| `dlvrDaynum` | 납품일수 | 5 | 납품일수 |  |
-| `bfSpecRgstNo` | 사전규격등록번호 | 13 | 사전규격등록번호 |  |
+| `dlvrDaynum` | 납품일수 | 5 | 납품일수 | MCP 요약 노출(`dlvrDaynum`) |
+| `bfSpecRgstNo` | 사전규격등록번호 | 13 | 사전규격등록번호 | MCP 요약 노출(`bfSpecRgstNo`) |
 | `specDocFileUrl1` | 규격문서파일URL1 | 200 | 규격서화일1 |  |
 | `specDocFileUrl2` | 규격문서파일URL2 | 200 | 규격서화일2 |  |
 | `specDocFileUrl3` | 규격문서파일URL3 | 200 | 규격서화일3 |  |
 | `specDocFileUrl4` | 규격문서파일URL4 | 200 | 규격서화일4 |  |
 | `specDocFileUrl5` | 규격문서파일URL5 | 200 | 규격서화일5 |  |
 | `prdctDtlList` | 물품상세목록 | 4000 | 물품상세목록 [사전규격물품순번^세부품명번호^세부품명],[사전규격물품순번^세부품명번호^세부품명] |  |
-| `rgstDt` | 등록일시 | 19 | 등록일시 ‘YYYY-MM-DD HH:MM:SS’ |  |
-| `chgDt` | 변경일시 | 19 | 변경일시 ‘YYYY-MM-DD HH:MM:SS’ |  |
+| `rgstDt` | 등록일시 | 19 | 등록일시 ‘YYYY-MM-DD HH:MM:SS’ | MCP 요약 노출(`rgstDt`) |
+| `chgDt` | 변경일시 | 19 | 변경일시 ‘YYYY-MM-DD HH:MM:SS’ | MCP 요약 노출(`chgDt`) |
 | `bidNtceNoList` | 입찰공고번호목록 | 1000 | 관련된 입찰공고번호 목록 ‘입찰공고번호1,입찰공고번호2’ |  |
 
 ### `getInsttAcctoThngListInfoThng` — 사전규격 물품 기관별 목록 조회
@@ -116,7 +116,7 @@
 |---|---|---|---|---|
 | `bsnsDivNm` | 업무구분명 | 20 | 업무구분명 | MCP 요약 노출(`procurement_type`) |
 | `refNo` | 참조번호 | 105 | 참조번호 |  |
-| `prdctClsfcNoNm` | 품명 | 200 | 품명(사업명)/물품분류명 |  |
+| `prdctClsfcNoNm` | 품명 | 200 | 품명(사업명)/물품분류명 | MCP 요약 노출(`prdctClsfcNoNm`) |
 | `orderInsttNm` | 발주기관명 | 200 | 발주기관의 명 |  |
 | `rlDminsttNm` | 실수요기관명 | 200 | 실수요기관의 명 |  |
 | `asignBdgtAmt` | 배정예산금액 | 22 | 배정예산액(원화,원) | MCP 요약 노출(`amount_band`, 금액대만) |
@@ -126,16 +126,16 @@
 | `ofclNm` | 담당자명 | 35 | 사전규격정보의 담당자명 | 민감: 담당자 |
 | `swBizObjYn` | SW사업대상여부 | 1 | SW사업대상여부 |  |
 | `dlvrTmlmtDt` | 납품기한일시 | 19 | 납품기한일시 “YYYY-MM-DD HH:MM:SS” |  |
-| `dlvrDaynum` | 납품일수 | 5 | 납품일수 |  |
-| `bfSpecRgstNo` | 사전규격등록번호 | 13 | 사전규격등록번호 |  |
+| `dlvrDaynum` | 납품일수 | 5 | 납품일수 | MCP 요약 노출(`dlvrDaynum`) |
+| `bfSpecRgstNo` | 사전규격등록번호 | 13 | 사전규격등록번호 | MCP 요약 노출(`bfSpecRgstNo`) |
 | `specDocFileUrl1` | 규격문서파일URL1 | 200 | 규격서화일1 |  |
 | `specDocFileUrl2` | 규격문서파일URL2 | 200 | 규걱서화일2 |  |
 | `specDocFileUrl3` | 규격문서파일URL3 | 200 | 규격서화일3 |  |
 | `specDocFileUrl4` | 규격문서파일URL4 | 200 | 규격서화일4 |  |
 | `specDocFileUrl5` | 규격문서파일URL5 | 200 | 규격서화일5 |  |
 | `prdctDtlList` | 물품상세목록 | 4000 | 물품상세목록 [사전규격물품순번^세부품명번호^세부품명],[사전규격물품순번^세부품명번호^세부품명] |  |
-| `rgstDt` | 등록일시 | 19 | 등록일시 ‘YYYY-MM-DD HH:MM:SS |  |
-| `chgDt` | 변경일시 | 19 | 변경일시 “YYYY-MM-DD HH:MM:SS” |  |
+| `rgstDt` | 등록일시 | 19 | 등록일시 ‘YYYY-MM-DD HH:MM:SS | MCP 요약 노출(`rgstDt`) |
+| `chgDt` | 변경일시 | 19 | 변경일시 “YYYY-MM-DD HH:MM:SS” | MCP 요약 노출(`chgDt`) |
 | `bidNtceNoList` | 입찰공고번호목록 |  | 관련된 입찰공고번호 목록 입찰공고번호1,입찰공고번호2 |  |
 
 ### `getThngDetailMetaInfoThng` — 사전규격 물품 품목별 목록 조회
@@ -167,7 +167,7 @@
 |---|---|---|---|---|
 | `bsnsDivNm` | 업무구분명 | 20 | 업무구분명 | MCP 요약 노출(`procurement_type`) |
 | `refNo` | 참조번호 | 105 | 참조번호 |  |
-| `prdctClsfcNoNm` | 품명 | 200 | 품명(사업명)/물품분류명 |  |
+| `prdctClsfcNoNm` | 품명 | 200 | 품명(사업명)/물품분류명 | MCP 요약 노출(`prdctClsfcNoNm`) |
 | `orderInsttNm` | 발주기관명 | 200 | 발주기관의 명 |  |
 | `rlDminsttNm` | 실수요기관명 | 200 | 실수요기관의 명 |  |
 | `asignBdgtAmt` | 배정예산금액 | 22 | 배정예산액(원화,원) | MCP 요약 노출(`amount_band`, 금액대만) |
@@ -177,16 +177,16 @@
 | `ofclNm` | 담당자명 | 35 | 사전규격정보의 담당자명 | 민감: 담당자 |
 | `swBizObjYn` | SW사업대상여부 | 1 | SW사업대상여부 |  |
 | `dlvrTmlmtDt` | 납품기한일시 | 19 | 납품기한일시 “YYYY-MM-DD HH:MM:SS” |  |
-| `dlvrDaynum` | 납품일수 | 5 | 납품일수 |  |
-| `bfSpecRgstNo` | 사전규격등록번호 | 13 | 사전규격등록번호 |  |
+| `dlvrDaynum` | 납품일수 | 5 | 납품일수 | MCP 요약 노출(`dlvrDaynum`) |
+| `bfSpecRgstNo` | 사전규격등록번호 | 13 | 사전규격등록번호 | MCP 요약 노출(`bfSpecRgstNo`) |
 | `specDocFileUrl1` | 규격문서파일URL1 | 200 | 규격서화일1 |  |
 | `specDocFileUrl2` | 규격문서파일URL2 | 200 | 규걱서화일2 |  |
 | `specDocFileUrl3` | 규격문서파일URL3 | 200 | 규격서화일3 |  |
 | `specDocFileUrl4` | 규격문서파일URL4 | 200 | 규격서화일4 |  |
 | `specDocFileUrl5` | 규격문서파일URL5 | 200 | 규격서화일5 |  |
 | `prdctDtlList` | 물품상세목록 | 4000 | 물품상세목록 [사전규격물품순번^세부품명번호^세부품명],[사전규격물품순번^세부품명번호^세부품명] |  |
-| `rgstDt` | 등록일시 | 19 | 등록일시 “YYYY-MM-DD HH:MM:SS” |  |
-| `chgDt` | 변경일시 | 19 | 변경일시 “YYYY-MM-DD HH:MM:SS” |  |
+| `rgstDt` | 등록일시 | 19 | 등록일시 “YYYY-MM-DD HH:MM:SS” | MCP 요약 노출(`rgstDt`) |
+| `chgDt` | 변경일시 | 19 | 변경일시 “YYYY-MM-DD HH:MM:SS” | MCP 요약 노출(`chgDt`) |
 | `bidNtceNoList` | 입찰공고번호목록 |  | 관련된 입찰공고번호 목록 입찰공고번호1,입찰공고번호2 |  |
 
 ### `getPublicPrcureThngInfoFrgcpt` — 사전규격 외자 목록 조회
@@ -217,7 +217,7 @@
 |---|---|---|---|---|
 | `bsnsDivNm` | 업무구분명 | 20 | 업무구분명 | MCP 요약 노출(`procurement_type`) |
 | `refNo` | 참조번호 | 105 | 참조번호 |  |
-| `prdctClsfcNoNm` | 품명 | 200 | 품명(사업명)/물품분류명 |  |
+| `prdctClsfcNoNm` | 품명 | 200 | 품명(사업명)/물품분류명 | MCP 요약 노출(`prdctClsfcNoNm`) |
 | `orderInsttNm` | 발주기관명 | 200 | 발주기관명 |  |
 | `rlDminsttNm` | 실수요기관명 | 200 | 실수요기관명 |  |
 | `asignBdgtAmt` | 배정예산금액 | 22 | 배정예산액(달러) | MCP 요약 노출(`amount_band`, 금액대만) |
@@ -227,15 +227,15 @@
 | `ofclNm` | 담당자명 | 35 | 사전규격정보의 담당자명 | 민감: 담당자 |
 | `swBizObjYn` | SW사업대상여부 | 1 | SW사업대상여부 |  |
 | `dlvrTmlmtDt` | 납품기한일시 | 19 | 납품기한일시 ‘YYYY-MM-DD HH:MM:SS’ |  |
-| `dlvrDaynum` | 납품일수 | 5 | 납품일수 |  |
-| `bfSpecRgstNo` | 사전규격등록번호 | 13 | 사전규격등록번호 |  |
+| `dlvrDaynum` | 납품일수 | 5 | 납품일수 | MCP 요약 노출(`dlvrDaynum`) |
+| `bfSpecRgstNo` | 사전규격등록번호 | 13 | 사전규격등록번호 | MCP 요약 노출(`bfSpecRgstNo`) |
 | `specDocFileUrl1` | 규격문서파일URL1 | 255 | 규격서화일1 |  |
 | `specDocFileUrl2` | 규격문서파일URL2 | 255 | 규격서화일2 |  |
 | `specDocFileUrl3` | 규격문서파일URL3 | 255 | 규격서화일3 |  |
 | `specDocFileUrl4` | 규격문서파일URL4 | 255 | 규격서화일4 |  |
 | `specDocFileUrl5` | 규격문서파일URL5 | 255 | 규격서화일5 |  |
-| `rgstDt` | 등록일시 | 19 | 등록일시 ‘YYYY-MM-DD HH:MM:SS’ |  |
-| `chgDt` | 변경일시 | 19 | 변경일시 ‘YYYY-MM-DD HH:MM:SS’ |  |
+| `rgstDt` | 등록일시 | 19 | 등록일시 ‘YYYY-MM-DD HH:MM:SS’ | MCP 요약 노출(`rgstDt`) |
+| `chgDt` | 변경일시 | 19 | 변경일시 ‘YYYY-MM-DD HH:MM:SS’ | MCP 요약 노출(`chgDt`) |
 | `bidNtceNoList` | 입찰공고번호목록 | 1000 | 관련된 입찰공고번호 목록 입찰공고번호1,입찰공고번호2 |  |
 
 ### `getInsttAcctoThngListInfoFrgcpt` — 사전규격 외자 기관별 목록 조회
@@ -266,7 +266,7 @@
 |---|---|---|---|---|
 | `bsnsDivNm` | 업무구분명 | 20 | 업무구분명 | MCP 요약 노출(`procurement_type`) |
 | `refNo` | 참조번호 | 105 | 참조번호 |  |
-| `prdctClsfcNoNm` | 품명 | 200 | 품명(사업명)/물품분류명 |  |
+| `prdctClsfcNoNm` | 품명 | 200 | 품명(사업명)/물품분류명 | MCP 요약 노출(`prdctClsfcNoNm`) |
 | `orderInsttNm` | 발주기관명 | 200 | 발주기관명 |  |
 | `rlDminsttNm` | 실수요기관명 | 200 | 실수요기관명 |  |
 | `asignBdgtAmt` | 배정예산금액 | 22 | 배정예산액(달러) | MCP 요약 노출(`amount_band`, 금액대만) |
@@ -276,15 +276,15 @@
 | `ofclNm` | 담당자명 | 35 | 사전규격정보의 담당자명 | 민감: 담당자 |
 | `swBizObjYn` | SW사업대상여부 | 1 | SW사업대상여부 |  |
 | `dlvrTmlmtDt` | 납품기한일시 | 19 | 납품기한일시 “YYYY-MM-DD HH:MM:SS” |  |
-| `dlvrDaynum` | 납품일수 | 5 | 납품일수 |  |
-| `bfSpecRgstNo` | 사전규격등록번호 | 13 | 사전규격등록번호 |  |
+| `dlvrDaynum` | 납품일수 | 5 | 납품일수 | MCP 요약 노출(`dlvrDaynum`) |
+| `bfSpecRgstNo` | 사전규격등록번호 | 13 | 사전규격등록번호 | MCP 요약 노출(`bfSpecRgstNo`) |
 | `specDocFileUrl1` | 규격문서파일URL1 | 255 | 규격서화일1 |  |
 | `specDocFileUrl2` | 규격문서파일URL2 | 255 | 규걱서화일2 |  |
 | `specDocFileUrl3` | 규격문서파일URL3 | 255 | 규격서화일3 |  |
 | `specDocFileUrl4` | 규격문서파일URL4 | 255 | 규격서화일4 |  |
 | `specDocFileUrl5` | 규격문서파일URL5 | 255 | 규격서화일5 |  |
-| `rgstDt` | 등록일시 | 19 | 등록일시 “YYYY-MM-DD HH:MM:SS” |  |
-| `chgDt` | 변경일시 | 19 | 변경일시 “YYYY-MM-DD HH:MM:SS” |  |
+| `rgstDt` | 등록일시 | 19 | 등록일시 “YYYY-MM-DD HH:MM:SS” | MCP 요약 노출(`rgstDt`) |
+| `chgDt` | 변경일시 | 19 | 변경일시 “YYYY-MM-DD HH:MM:SS” | MCP 요약 노출(`chgDt`) |
 | `bidNtceNoList` | 입찰공고번호목록 | 1000 | 관련된 입찰공고번호 목록 입찰공고번호1,입찰공고번호2 |  |
 
 ### `getThngDetailMetaInfoFrgcpt` — 사전규격 외자 품목별 목록 조회
@@ -314,7 +314,7 @@
 |---|---|---|---|---|
 | `bsnsDivNm` | 업무구분명 | 20 | 업무구분명 | MCP 요약 노출(`procurement_type`) |
 | `refNo` | 참조번호 | 105 | 참조번호 |  |
-| `prdctClsfcNoNm` | 품명 | 200 | 품명(사업명)/물품분류명 |  |
+| `prdctClsfcNoNm` | 품명 | 200 | 품명(사업명)/물품분류명 | MCP 요약 노출(`prdctClsfcNoNm`) |
 | `orderInsttNm` | 발주기관명 | 200 | 발주기관명 |  |
 | `rlDminsttNm` | 실수요기관명 | 200 | 실수요기관명 |  |
 | `asignBdgtAmt` | 배정예산금액 | 22 | 배정예산액(달러) | MCP 요약 노출(`amount_band`, 금액대만) |
@@ -324,15 +324,15 @@
 | `ofclNm` | 담당자명 | 35 | 사전규격정보의 담당자명 | 민감: 담당자 |
 | `swBizObjYn` | SW사업대상여부 | 1 | SW사업대상여부 |  |
 | `dlvrTmlmtDt` | 납품기한일시 | 19 | 납품기한일시 “YYYY-MM-DD HH:MM:SS” |  |
-| `dlvrDaynum` | 납품일수 | 5 | 납품일수 |  |
-| `bfSpecRgstNo` | 사전규격등록번호 | 13 | 사전규격등록번호 |  |
+| `dlvrDaynum` | 납품일수 | 5 | 납품일수 | MCP 요약 노출(`dlvrDaynum`) |
+| `bfSpecRgstNo` | 사전규격등록번호 | 13 | 사전규격등록번호 | MCP 요약 노출(`bfSpecRgstNo`) |
 | `specDocFileUrl1` | 규격문서파일URL1 | 255 | 규격서화일1 |  |
 | `specDocFileUrl2` | 규격문서파일URL2 | 255 | 규걱서화일2 |  |
 | `specDocFileUrl3` | 규격문서파일URL3 | 255 | 규격서화일3 |  |
 | `specDocFileUrl4` | 규격문서파일URL4 | 255 | 규격서화일4 |  |
 | `specDocFileUrl5` | 규격문서파일URL5 | 255 | 규격서화일5 |  |
-| `rgstDt` | 등록일시 | 19 | 등록일시 “YYYY-MM-DD HH:MM:SS” |  |
-| `chgDt` | 변경일시 | 19 | 변경일시 “YYYY-MM-DD HH:MM:SS” |  |
+| `rgstDt` | 등록일시 | 19 | 등록일시 “YYYY-MM-DD HH:MM:SS” | MCP 요약 노출(`rgstDt`) |
+| `chgDt` | 변경일시 | 19 | 변경일시 “YYYY-MM-DD HH:MM:SS” | MCP 요약 노출(`chgDt`) |
 | `bidNtceNoList` | 입찰공고번호목록 | 1000 | 관련된 입찰공고번호 목록 입찰공고번호1,입찰공고번호2 |  |
 
 ### `getPublicPrcureThngInfoServc` — 사전규격 용역 목록 조회
@@ -363,7 +363,7 @@
 |---|---|---|---|---|
 | `bsnsDivNm` | 업무구분명 | 20 | 업무구분명 | MCP 요약 노출(`procurement_type`) |
 | `refNo` | 참조번호 | 105 | 참조번호 |  |
-| `prdctClsfcNoNm` | 품명 | 200 | 품명(사업명)/물품분류명 |  |
+| `prdctClsfcNoNm` | 품명 | 200 | 품명(사업명)/물품분류명 | MCP 요약 노출(`prdctClsfcNoNm`) |
 | `orderInsttNm` | 발주기관명 | 200 | 발주기관명 |  |
 | `rlDminsttNm` | 실수요기관명 | 200 | 실수요기관명 |  |
 | `asignBdgtAmt` | 배정예산금액 | 22 | 배정예산액(원화,원) | MCP 요약 노출(`amount_band`, 금액대만) |
@@ -373,16 +373,16 @@
 | `ofclNm` | 담당자명 | 35 | 사전규격정보의 담당자명 | 민감: 담당자 |
 | `swBizObjYn` | SW사업대상여부 | 1 | SW사업대상여부 |  |
 | `dlvrTmlmtDt` | 납품기한일시 | 19 | 납품기한일시 ‘YYYY-MM-DD HH:MM:SS’ |  |
-| `dlvrDaynum` | 납품일수 | 5 | 납품일수 |  |
-| `bfSpecRgstNo` | 사전규격등록번호 | 13 | 사전규격등록번호 |  |
+| `dlvrDaynum` | 납품일수 | 5 | 납품일수 | MCP 요약 노출(`dlvrDaynum`) |
+| `bfSpecRgstNo` | 사전규격등록번호 | 13 | 사전규격등록번호 | MCP 요약 노출(`bfSpecRgstNo`) |
 | `specDocFileUrl1` | 규격문서파일URL1 | 255 | 규격서화일1 |  |
 | `specDocFileUrl2` | 규격문서파일URL2 | 255 | 규격서화일2 |  |
 | `specDocFileUrl3` | 규격문서파일URL3 | 255 | 규격서화일3 |  |
 | `specDocFileUrl4` | 규격문서파일URL4 | 255 | 규격서화일4 |  |
 | `specDocFileUrl5` | 규격문서파일URL5 | 255 | 규격서화일5 |  |
 | `prdctDtlList` | 물품상세목록 | 4000 | 물품상세목록 [사전규격물품순번^세부품명번호^세부품명],[사전규격물품순번^세부품명번호^세부품명] |  |
-| `rgstDt` | 등록일시 | 19 | 등록일시 ‘YYYY-MM-DD HH:MM:SS’ |  |
-| `chgDt` | 변경일시 | 19 | 변경일시 ‘YYYY-MM-DD HH:MM:SS’ |  |
+| `rgstDt` | 등록일시 | 19 | 등록일시 ‘YYYY-MM-DD HH:MM:SS’ | MCP 요약 노출(`rgstDt`) |
+| `chgDt` | 변경일시 | 19 | 변경일시 ‘YYYY-MM-DD HH:MM:SS’ | MCP 요약 노출(`chgDt`) |
 | `bidNtceNoList` | 입찰공고번호목록 | 1000 | 관련된 입찰공고번호 목록 입찰공고번호1,입찰공고번호2 |  |
 
 ### `getInsttAcctoThngListInfoServc` — 사전규격 용역 기관별 목록 조회
@@ -413,7 +413,7 @@
 |---|---|---|---|---|
 | `bsnsDivNm` | 업무구분명 | 20 | 업무구분명 | MCP 요약 노출(`procurement_type`) |
 | `refNo` | 참조번호 | 105 | 참조번호 |  |
-| `prdctClsfcNoNm` | 품명 | 200 | 품명(사업명)/물품분류명 |  |
+| `prdctClsfcNoNm` | 품명 | 200 | 품명(사업명)/물품분류명 | MCP 요약 노출(`prdctClsfcNoNm`) |
 | `orderInsttNm` | 발주기관명 | 200 | 발주기관명 |  |
 | `rlDminsttNm` | 실수요기관명 | 200 | 실수요기관명 |  |
 | `asignBdgtAmt` | 배정예산금액 | 22 | 배정예산액(원화,원) | MCP 요약 노출(`amount_band`, 금액대만) |
@@ -423,16 +423,16 @@
 | `ofclNm` | 담당자명 | 35 | 사전규격정보의 담당자명 | 민감: 담당자 |
 | `swBizObjYn` | SW사업대상여부 | 1 | SW사업대상여부 |  |
 | `dlvrTmlmtDt` | 납품기한일시 | 19 | 납품기한일시 “YYYY-MM-DD HH:MM:SS” |  |
-| `dlvrDaynum` | 납품일수 | 5 | 납품일수 |  |
-| `bfSpecRgstNo` | 사전규격등록번호 | 13 | 사전규격등록번호 |  |
+| `dlvrDaynum` | 납품일수 | 5 | 납품일수 | MCP 요약 노출(`dlvrDaynum`) |
+| `bfSpecRgstNo` | 사전규격등록번호 | 13 | 사전규격등록번호 | MCP 요약 노출(`bfSpecRgstNo`) |
 | `specDocFileUrl1` | 규격문서파일URL1 | 255 | 규격서화일1 |  |
 | `specDocFileUrl2` | 규격문서파일URL2 | 255 | 규걱서화일2 |  |
 | `specDocFileUrl3` | 규격문서파일URL3 | 255 | 규격서화일3 |  |
 | `specDocFileUrl4` | 규격문서파일URL4 | 255 | 규격서화일4 |  |
 | `specDocFileUrl5` | 규격문서파일URL5 | 255 | 규격서화일5 |  |
 | `prdctDtlList` | 물품상세목록 | 4000 | 물품상세목록 [사전규격물품순번^세부품명번호^세부품명],[사전규격물품순번^세부품명번호^세부품명] |  |
-| `rgstDt` | 등록일시 | 19 | 등록일시 “YYYY-MM-DD HH:MM:SS” |  |
-| `chgDt` | 변경일시 | 19 | 변경일시 “YYYY-MM-DD HH:MM:SS” |  |
+| `rgstDt` | 등록일시 | 19 | 등록일시 “YYYY-MM-DD HH:MM:SS” | MCP 요약 노출(`rgstDt`) |
+| `chgDt` | 변경일시 | 19 | 변경일시 “YYYY-MM-DD HH:MM:SS” | MCP 요약 노출(`chgDt`) |
 | `bidNtceNoList` | 입찰공고번호목록 | 1000 | 관련된 입찰공고번호 목록 입찰공고번호1,입찰공고번호2 |  |
 
 ### `getThngDetailMetaInfoServc` — 사전규격 용역 품목별 목록 조회
@@ -464,7 +464,7 @@
 |---|---|---|---|---|
 | `bsnsDivNm` | 업무구분명 | 20 | 업무구분명 | MCP 요약 노출(`procurement_type`) |
 | `refNo` | 참조번호 | 105 | 참조번호 |  |
-| `prdctClsfcNoNm` | 품명 | 200 | 품명(사업명)/물품분류명 |  |
+| `prdctClsfcNoNm` | 품명 | 200 | 품명(사업명)/물품분류명 | MCP 요약 노출(`prdctClsfcNoNm`) |
 | `orderInsttNm` | 발주기관명 | 200 | 발주기관명 |  |
 | `rlDminsttNm` | 실수요기관명 | 200 | 실수요기관명 |  |
 | `asignBdgtAmt` | 배정예산금액 | 22 | 배정예산액(원화,원) | MCP 요약 노출(`amount_band`, 금액대만) |
@@ -474,16 +474,16 @@
 | `ofclNm` | 담당자명 | 35 | 사전규격정보의 담당자명 | 민감: 담당자 |
 | `swBizObjYn` | SW사업대상여부 | 1 | SW사업대상여부 |  |
 | `dlvrTmlmtDt` | 납품기한일시 | 19 | 납품기한일시 “YYYY-MM-DD HH:MM:SS” |  |
-| `dlvrDaynum` | 납품일수 | 5 | 납품일수 |  |
-| `bfSpecRgstNo` | 사전규격등록번호 | 13 | 사전규격등록번호 |  |
+| `dlvrDaynum` | 납품일수 | 5 | 납품일수 | MCP 요약 노출(`dlvrDaynum`) |
+| `bfSpecRgstNo` | 사전규격등록번호 | 13 | 사전규격등록번호 | MCP 요약 노출(`bfSpecRgstNo`) |
 | `specDocFileUrl1` | 규격문서파일URL1 | 255 | 규격서화일1 |  |
 | `specDocFileUrl2` | 규격문서파일URL2 | 255 | 규걱서화일2 |  |
 | `specDocFileUrl3` | 규격문서파일URL3 | 255 | 규격서화일3 |  |
 | `specDocFileUrl4` | 규격문서파일URL4 | 255 | 규격서화일4 |  |
 | `specDocFileUrl5` | 규격문서파일URL5 | 255 | 규격서화일5 |  |
 | `prdctDtlList` | 물품상세목록 | 4000 | 물품상세목록 [사전규격물품순번^세부품명번호^세부품명],[사전규격물품순번^세부품명번호^세부품명] |  |
-| `rgstDt` | 등록일시 | 19 | 등록일시 “YYYY-MM-DD HH:MM:SS” |  |
-| `chgDt` | 변경일시 | 19 | 변경일시 “YYYY-MM-DD HH:MM:SS” |  |
+| `rgstDt` | 등록일시 | 19 | 등록일시 “YYYY-MM-DD HH:MM:SS” | MCP 요약 노출(`rgstDt`) |
+| `chgDt` | 변경일시 | 19 | 변경일시 “YYYY-MM-DD HH:MM:SS” | MCP 요약 노출(`chgDt`) |
 | `bidNtceNoList` | 입찰공고번호목록 | 1000 | 관련된 입찰공고번호 목록 입찰공고번호1,입찰공고번호2 |  |
 
 ### `getPublicPrcureThngInfoCnstwk` — 사전규격 공사 목록 조회
@@ -514,7 +514,7 @@
 |---|---|---|---|---|
 | `bsnsDivNm` | 업무구분명 | 20 | 업무구분명 | MCP 요약 노출(`procurement_type`) |
 | `refNo` | 참조번호 | 105 | 참조번호 |  |
-| `prdctClsfcNoNm` | 품명 | 200 | 품명(사업명)/물품분류명 |  |
+| `prdctClsfcNoNm` | 품명 | 200 | 품명(사업명)/물품분류명 | MCP 요약 노출(`prdctClsfcNoNm`) |
 | `orderInsttNm` | 발주기관명 | 200 | 발주기관명 |  |
 | `rlDminsttNm` | 실수요기관명 | 200 | 실수요기관명 |  |
 | `asignBdgtAmt` | 배정예산금액 | 22 | 배정예산액(원화,원) | MCP 요약 노출(`amount_band`, 금액대만) |
@@ -524,15 +524,15 @@
 | `ofclNm` | 담당자명 | 35 | 사전규격정보의 담당자명 | 민감: 담당자 |
 | `swBizObjYn` | SW사업대상여부 | 1 | SW사업대상여부 |  |
 | `dlvrTmlmtDt` | 납품기한일시 | 19 | 납품기한일시 ‘YYYY-MM-DD HH:MM:SS’ |  |
-| `dlvrDaynum` | 납품일수 | 5 | 납품일수 |  |
-| `bfSpecRgstNo` | 사전규격등록번호 | 13 | 사전규격등록번호 |  |
+| `dlvrDaynum` | 납품일수 | 5 | 납품일수 | MCP 요약 노출(`dlvrDaynum`) |
+| `bfSpecRgstNo` | 사전규격등록번호 | 13 | 사전규격등록번호 | MCP 요약 노출(`bfSpecRgstNo`) |
 | `specDocFileUrl1` | 규격문서파일URL1 | 255 | 규격서화일1 |  |
 | `specDocFileUrl2` | 규격문서파일URL2 | 255 | 규격서화일2 |  |
 | `specDocFileUrl3` | 규격문서파일URL3 | 255 | 규격서화일3 |  |
 | `specDocFileUrl4` | 규격문서파일URL4 | 255 | 규격서화일4 |  |
 | `specDocFileUrl5` | 규격문서파일URL5 | 255 | 규격서화일5 |  |
-| `rgstDt` | 등록일시 | 19 | 등록일시 ‘YYYY-MM-DD HH:MM:SS’ |  |
-| `chgDt` | 변경일시 | 19 | 변경일시 ‘YYYY-MM-DD HH:MM:SS’ |  |
+| `rgstDt` | 등록일시 | 19 | 등록일시 ‘YYYY-MM-DD HH:MM:SS’ | MCP 요약 노출(`rgstDt`) |
+| `chgDt` | 변경일시 | 19 | 변경일시 ‘YYYY-MM-DD HH:MM:SS’ | MCP 요약 노출(`chgDt`) |
 | `bidNtceNoList` | 입찰공고번호목록 | 1000 | 관련된 입찰공고번호 목록 입찰공고번호1,입찰공고번호2 |  |
 
 ### `getInsttAcctoThngListInfoCnstwk` — 사전규격 공사 기관별 목록 조회
@@ -563,7 +563,7 @@
 |---|---|---|---|---|
 | `bsnsDivNm` | 업무구분명 | 20 | 업무구분명 | MCP 요약 노출(`procurement_type`) |
 | `refNo` | 참조번호 | 105 | 참조번호 |  |
-| `prdctClsfcNoNm` | 품명 | 200 | 품명(사업명)/물품분류명 |  |
+| `prdctClsfcNoNm` | 품명 | 200 | 품명(사업명)/물품분류명 | MCP 요약 노출(`prdctClsfcNoNm`) |
 | `orderInsttNm` | 발주기관명 | 200 | 발주기관명 |  |
 | `rlDminsttNm` | 실수요기관명 | 200 | 실수요기관명 |  |
 | `asignBdgtAmt` | 배정예산금액 | 22 | 배정예산액(원화,원) | MCP 요약 노출(`amount_band`, 금액대만) |
@@ -573,15 +573,15 @@
 | `ofclNm` | 담당자명 | 35 | 사전규격정보의 담당자명 | 민감: 담당자 |
 | `swBizObjYn` | SW사업대상여부 | 1 | SW사업대상여부 |  |
 | `dlvrTmlmtDt` | 납품기한일시 | 19 | 납품기한일시 “YYYY-MM-DD HH:MM:SS” |  |
-| `dlvrDaynum` | 납품일수 | 5 | 납품일수 |  |
-| `bfSpecRgstNo` | 사전규격등록번호 | 13 | 사전규격등록번호 |  |
+| `dlvrDaynum` | 납품일수 | 5 | 납품일수 | MCP 요약 노출(`dlvrDaynum`) |
+| `bfSpecRgstNo` | 사전규격등록번호 | 13 | 사전규격등록번호 | MCP 요약 노출(`bfSpecRgstNo`) |
 | `specDocFileUrl1` | 규격문서파일URL1 | 255 | 규격서화일1 |  |
 | `specDocFileUrl2` | 규격문서파일URL2 | 255 | 규걱서화일2 |  |
 | `specDocFileUrl3` | 규격문서파일URL3 | 255 | 규격서화일3 |  |
 | `specDocFileUrl4` | 규격문서파일URL4 | 255 | 규격서화일4 |  |
 | `specDocFileUrl5` | 규격문서파일URL5 | 255 | 규격서화일5 |  |
-| `rgstDt` | 등록일시 | 19 | 등록일시 “YYYY-MM-DD HH:MM:SS” |  |
-| `chgDt` | 변경일시 | 19 | 변경일시 “YYYY-MM-DD HH:MM:SS” |  |
+| `rgstDt` | 등록일시 | 19 | 등록일시 “YYYY-MM-DD HH:MM:SS” | MCP 요약 노출(`rgstDt`) |
+| `chgDt` | 변경일시 | 19 | 변경일시 “YYYY-MM-DD HH:MM:SS” | MCP 요약 노출(`chgDt`) |
 | `bidNtceNoList` | 입찰공고번호목록 | 1000 | 관련된 입찰공고번호 목록 입찰공고번호1,입찰공고번호2 |  |
 
 ### `getThngDetailMetaInfoCnstwk` — 사전규격 공사 품목별 목록 조회
@@ -611,7 +611,7 @@
 |---|---|---|---|---|
 | `bsnsDivNm` | 업무구분명 | 20 | 업무구분명 | MCP 요약 노출(`procurement_type`) |
 | `refNo` | 참조번호 | 105 | 참조번호 |  |
-| `prdctClsfcNoNm` | 품명 | 200 | 품명(사업명)/물품분류명 |  |
+| `prdctClsfcNoNm` | 품명 | 200 | 품명(사업명)/물품분류명 | MCP 요약 노출(`prdctClsfcNoNm`) |
 | `orderInsttNm` | 발주기관명 | 200 | 발주기관명 |  |
 | `rlDminsttNm` | 실수요기관명 | 200 | 실수요기관명 |  |
 | `asignBdgtAmt` | 배정예산금액 | 22 | 배정예산액(원화,원) | MCP 요약 노출(`amount_band`, 금액대만) |
@@ -621,15 +621,15 @@
 | `ofclNm` | 담당자명 | 35 | 사전규격정보의 담당자명 | 민감: 담당자 |
 | `swBizObjYn` | SW사업대상여부 | 1 | SW사업대상여부 |  |
 | `dlvrTmlmtDt` | 납품기한일시 | 19 | 납품기한일시 “YYYY-MM-DD HH:MM:SS” |  |
-| `dlvrDaynum` | 납품일수 | 5 | 납품일수 |  |
-| `bfSpecRgstNo` | 사전규격등록번호 | 13 | 사전규격등록번호 |  |
+| `dlvrDaynum` | 납품일수 | 5 | 납품일수 | MCP 요약 노출(`dlvrDaynum`) |
+| `bfSpecRgstNo` | 사전규격등록번호 | 13 | 사전규격등록번호 | MCP 요약 노출(`bfSpecRgstNo`) |
 | `specDocFileUrl1` | 규격문서파일URL1 | 255 | 규격서화일1 |  |
 | `specDocFileUrl2` | 규격문서파일URL2 | 255 | 규걱서화일2 |  |
 | `specDocFileUrl3` | 규격문서파일URL3 | 255 | 규격서화일3 |  |
 | `specDocFileUrl4` | 규격문서파일URL4 | 255 | 규격서화일4 |  |
 | `specDocFileUrl5` | 규격문서파일URL5 | 255 | 규격서화일5 |  |
-| `rgstDt` | 등록일시 | 19 | 등록일시 “YYYY-MM-DD HH:MM:SS” |  |
-| `chgDt` | 변경일시 | 19 | 변경일시 “YYYY-MM-DD HH:MM:SS” |  |
+| `rgstDt` | 등록일시 | 19 | 등록일시 “YYYY-MM-DD HH:MM:SS” | MCP 요약 노출(`rgstDt`) |
+| `chgDt` | 변경일시 | 19 | 변경일시 “YYYY-MM-DD HH:MM:SS” | MCP 요약 노출(`chgDt`) |
 | `bidNtceNoList` | 입찰공고번호목록 | 1000 | 관련된 입찰공고번호 목록 입찰공고번호1,입찰공고번호2 |  |
 
 ### `getPublicPrcureThngInfoThngPPSSrch` — 나라장터 검색조건에 의한 사전규격 물품 목록 조회
@@ -668,7 +668,7 @@
 |---|---|---|---|---|
 | `bsnsDivNm` | 업무구분명 | 20 | 업무구분명 | MCP 요약 노출(`procurement_type`) |
 | `refNo` | 참조번호 | 105 | 참조번호 |  |
-| `prdctClsfcNoNm` | 품명 | 200 | 품명(사업명)/물품분류명 |  |
+| `prdctClsfcNoNm` | 품명 | 200 | 품명(사업명)/물품분류명 | MCP 요약 노출(`prdctClsfcNoNm`) |
 | `orderInsttNm` | 발주기관명 | 200 | 발주기관의 명 |  |
 | `rlDminsttNm` | 실수요기관명 | 200 | 실수요기관의 명 |  |
 | `asignBdgtAmt` | 배정예산금액 | 22 | 배정예산액(원화,원) | MCP 요약 노출(`amount_band`, 금액대만) |
@@ -678,16 +678,16 @@
 | `ofclNm` | 담당자명 | 35 | 사전규격정보의 담당자명 | 민감: 담당자 |
 | `swBizObjYn` | SW사업대상여부 | 1 | SW사업대상여부 |  |
 | `dlvrTmlmtDt` | 납품기한일시 | 19 | 납품기한일시 ‘YYYY-MM-DD HH:MM:SS’ |  |
-| `dlvrDaynum` | 납품일수 | 5 | 납품일수 |  |
-| `bfSpecRgstNo` | 사전규격등록번호 | 13 | 사전규격등록번호 |  |
+| `dlvrDaynum` | 납품일수 | 5 | 납품일수 | MCP 요약 노출(`dlvrDaynum`) |
+| `bfSpecRgstNo` | 사전규격등록번호 | 13 | 사전규격등록번호 | MCP 요약 노출(`bfSpecRgstNo`) |
 | `specDocFileUrl1` | 규격문서파일URL1 | 200 | 규격서화일1 |  |
 | `specDocFileUrl2` | 규격문서파일URL2 | 200 | 규격서화일2 |  |
 | `specDocFileUrl3` | 규격문서파일URL3 | 200 | 규격서화일3 |  |
 | `specDocFileUrl4` | 규격문서파일URL4 | 200 | 규격서화일4 |  |
 | `specDocFileUrl5` | 규격문서파일URL5 | 200 | 규격서화일5 |  |
 | `prdctDtlList` | 물품상세목록 | 4000 | 물품상세목록 [사전규격물품순번^세부품명번호^세부품명],[사전규격물품순번^세부품명번호^세부품명] |  |
-| `rgstDt` | 등록일시 | 19 | 등록일시 ‘YYYY-MM-DD HH:MM:SS’ |  |
-| `chgDt` | 변경일시 | 19 | 변경일시 ‘YYYY-MM-DD HH:MM:SS’ |  |
+| `rgstDt` | 등록일시 | 19 | 등록일시 ‘YYYY-MM-DD HH:MM:SS’ | MCP 요약 노출(`rgstDt`) |
+| `chgDt` | 변경일시 | 19 | 변경일시 ‘YYYY-MM-DD HH:MM:SS’ | MCP 요약 노출(`chgDt`) |
 | `bidNtceNoList` | 입찰공고번호목록 | 1000 | 관련된 입찰공고번호 목록 ‘입찰공고번호1,입찰공고번호2’ |  |
 
 ### `getPublicPrcureThngInfoFrgcptPPSSrch` — 나라장터 검색조건에 의한 사전규격 외자 목록 조회
@@ -725,7 +725,7 @@
 |---|---|---|---|---|
 | `bsnsDivNm` | 업무구분명 | 20 | 업무구분명 | MCP 요약 노출(`procurement_type`) |
 | `refNo` | 참조번호 | 105 | 참조번호 |  |
-| `prdctClsfcNoNm` | 품명 | 200 | 품명(사업명)/물품분류명 |  |
+| `prdctClsfcNoNm` | 품명 | 200 | 품명(사업명)/물품분류명 | MCP 요약 노출(`prdctClsfcNoNm`) |
 | `orderInsttNm` | 발주기관명 | 200 | 발주기관명 |  |
 | `rlDminsttNm` | 실수요기관명 | 200 | 실수요기관명 |  |
 | `asignBdgtAmt` | 배정예산금액 | 22 | 배정예산액(달러) | MCP 요약 노출(`amount_band`, 금액대만) |
@@ -735,15 +735,15 @@
 | `ofclNm` | 담당자명 | 35 | 사전규격정보의 담당자명 | 민감: 담당자 |
 | `swBizObjYn` | SW사업대상여부 | 1 | SW사업대상여부 |  |
 | `dlvrTmlmtDt` | 납품기한일시 | 19 | 납품기한일시 ‘YYYY-MM-DD HH:MM:SS’ |  |
-| `dlvrDaynum` | 납품일수 | 5 | 납품일수 |  |
-| `bfSpecRgstNo` | 사전규격등록번호 | 13 | 사전규격등록번호 |  |
+| `dlvrDaynum` | 납품일수 | 5 | 납품일수 | MCP 요약 노출(`dlvrDaynum`) |
+| `bfSpecRgstNo` | 사전규격등록번호 | 13 | 사전규격등록번호 | MCP 요약 노출(`bfSpecRgstNo`) |
 | `specDocFileUrl1` | 규격문서파일URL1 | 255 | 규격서화일1 |  |
 | `specDocFileUrl2` | 규격문서파일URL2 | 255 | 규격서화일2 |  |
 | `specDocFileUrl3` | 규격문서파일URL3 | 255 | 규격서화일3 |  |
 | `specDocFileUrl4` | 규격문서파일URL4 | 255 | 규격서화일4 |  |
 | `specDocFileUrl5` | 규격문서파일URL5 | 255 | 규격서화일5 |  |
-| `rgstDt` | 등록일시 | 19 | 등록일시 ‘YYYY-MM-DD HH:MM:SS’ |  |
-| `chgDt` | 변경일시 | 19 | 변경일시 ‘YYYY-MM-DD HH:MM:SS’ |  |
+| `rgstDt` | 등록일시 | 19 | 등록일시 ‘YYYY-MM-DD HH:MM:SS’ | MCP 요약 노출(`rgstDt`) |
+| `chgDt` | 변경일시 | 19 | 변경일시 ‘YYYY-MM-DD HH:MM:SS’ | MCP 요약 노출(`chgDt`) |
 | `bidNtceNoList` | 입찰공고번호목록 | 1000 | 관련된 입찰공고번호 목록 ‘입찰공고번호1,입찰공고번호2’ |  |
 
 ### `getPublicPrcureThngInfoServcPPSSrch` — 나라장터 검색조건에 의한 사전규격 용역 목록 조회
@@ -782,7 +782,7 @@
 |---|---|---|---|---|
 | `bsnsDivNm` | 업무구분명 | 20 | 업무구분명 | MCP 요약 노출(`procurement_type`) |
 | `refNo` | 참조번호 | 105 | 참조번호 |  |
-| `prdctClsfcNoNm` | 품명 | 200 | 품명(사업명)/물품분류명 |  |
+| `prdctClsfcNoNm` | 품명 | 200 | 품명(사업명)/물품분류명 | MCP 요약 노출(`prdctClsfcNoNm`) |
 | `orderInsttNm` | 발주기관명 | 200 | 발주기관명 |  |
 | `rlDminsttNm` | 실수요기관명 | 200 | 실수요기관명 |  |
 | `asignBdgtAmt` | 배정예산금액 | 22 | 배정예산액(원화,원) | MCP 요약 노출(`amount_band`, 금액대만) |
@@ -792,16 +792,16 @@
 | `ofclNm` | 담당자명 | 35 | 사전규격정보의 담당자명 | 민감: 담당자 |
 | `swBizObjYn` | SW사업대상여부 | 1 | SW사업대상여부 |  |
 | `dlvrTmlmtDt` | 납품기한일시 | 19 | 납품기한일시 ‘YYYY-MM-DD HH:MM:SS’ |  |
-| `dlvrDaynum` | 납품일수 | 5 | 납품일수 |  |
-| `bfSpecRgstNo` | 사전규격등록번호 | 13 | 사전규격등록번호 |  |
+| `dlvrDaynum` | 납품일수 | 5 | 납품일수 | MCP 요약 노출(`dlvrDaynum`) |
+| `bfSpecRgstNo` | 사전규격등록번호 | 13 | 사전규격등록번호 | MCP 요약 노출(`bfSpecRgstNo`) |
 | `specDocFileUrl1` | 규격문서파일URL1 | 255 | 규격서화일1 |  |
 | `specDocFileUrl2` | 규격문서파일URL2 | 255 | 규격서화일2 |  |
 | `specDocFileUrl3` | 규격문서파일URL3 | 255 | 규격서화일3 |  |
 | `specDocFileUrl4` | 규격문서파일URL4 | 255 | 규격서화일4 |  |
 | `specDocFileUrl5` | 규격문서파일URL5 | 255 | 규격서화일5 |  |
 | `prdctDtlList` | 물품상세목록 | 4000 | 물품상세목록 [사전규격물품순번^세부품명번호^세부품명],[사전규격물품순번^세부품명번호^세부품명] |  |
-| `rgstDt` | 등록일시 | 19 | 등록일시 ‘YYYY-MM-DD HH:MM:SS’ |  |
-| `chgDt` | 변경일시 | 19 | 변경일시 ‘YYYY-MM-DD HH:MM:SS’ |  |
+| `rgstDt` | 등록일시 | 19 | 등록일시 ‘YYYY-MM-DD HH:MM:SS’ | MCP 요약 노출(`rgstDt`) |
+| `chgDt` | 변경일시 | 19 | 변경일시 ‘YYYY-MM-DD HH:MM:SS’ | MCP 요약 노출(`chgDt`) |
 | `bidNtceNoList` | 입찰공고번호목록 | 1000 | 관련된 입찰공고번호 목록 |  |
 
 ### `getPublicPrcureThngInfoCnstwkPPSSrch` — 나라장터 검색조건에 의한 사전규격 공사 목록 조회
@@ -838,7 +838,7 @@
 |---|---|---|---|---|
 | `bsnsDivNm` | 업무구분명 | 20 | 업무구분명 | MCP 요약 노출(`procurement_type`) |
 | `refNo` | 참조번호 | 105 | 참조번호 |  |
-| `prdctClsfcNoNm` | 품명 | 200 | 품명(사업명)/물품분류명 |  |
+| `prdctClsfcNoNm` | 품명 | 200 | 품명(사업명)/물품분류명 | MCP 요약 노출(`prdctClsfcNoNm`) |
 | `orderInsttNm` | 발주기관명 | 200 | 발주기관명 |  |
 | `rlDminsttNm` | 실수요기관명 | 200 | 실수요기관명 |  |
 | `asignBdgtAmt` | 배정예산금액 | 22 | 배정예산액(원화,원) | MCP 요약 노출(`amount_band`, 금액대만) |
@@ -848,15 +848,15 @@
 | `ofclNm` | 담당자명 | 35 | 사전규격정보의 담당자명 | 민감: 담당자 |
 | `swBizObjYn` | SW사업대상여부 | 1 | SW사업대상여부 |  |
 | `dlvrTmlmtDt` | 납품기한일시 | 19 | 납품기한일시 ‘YYYY-MM-DD HH:MM:SS’ |  |
-| `dlvrDaynum` | 납품일수 | 5 | 납품일수 |  |
-| `bfSpecRgstNo` | 사전규격등록번호 | 13 | 사전규격등록번호 |  |
+| `dlvrDaynum` | 납품일수 | 5 | 납품일수 | MCP 요약 노출(`dlvrDaynum`) |
+| `bfSpecRgstNo` | 사전규격등록번호 | 13 | 사전규격등록번호 | MCP 요약 노출(`bfSpecRgstNo`) |
 | `specDocFileUrl1` | 규격문서파일URL1 | 255 | 규격서화일1 |  |
 | `specDocFileUrl2` | 규격문서파일URL2 | 255 | 규격서화일2 |  |
 | `specDocFileUrl3` | 규격문서파일URL3 | 255 | 규격서화일3 |  |
 | `specDocFileUrl4` | 규격문서파일URL4 | 255 | 규격서화일4 |  |
 | `specDocFileUrl5` | 규격문서파일URL5 | 255 | 규격서화일5 |  |
-| `rgstDt` | 등록일시 | 19 | 등록일시 ‘YYYY-MM-DD HH:MM:SS’ |  |
-| `chgDt` | 변경일시 | 19 | 변경일시 ‘YYYY-MM-DD HH:MM:SS’ |  |
+| `rgstDt` | 등록일시 | 19 | 등록일시 ‘YYYY-MM-DD HH:MM:SS’ | MCP 요약 노출(`rgstDt`) |
+| `chgDt` | 변경일시 | 19 | 변경일시 ‘YYYY-MM-DD HH:MM:SS’ | MCP 요약 노출(`chgDt`) |
 | `bidNtceNoList` | 입찰공고번호목록 | 1000 | 관련된 입찰공고번호 목록 입찰공고번호1,입찰공고번호2 |  |
 
 ### `getPublicPrcureThngOpinionInfoThng` — 나라장터 사전규격 물품 규격서 의견 목록 조회
@@ -885,14 +885,14 @@
 
 | 이름 | 국문명 | 크기 | 설명 | 비고 |
 |---|---|---|---|---|
-| `bfSpecRgstNo` | 사전규격등록번호 | 13 | 사전규격등록번호 |  |
+| `bfSpecRgstNo` | 사전규격등록번호 | 13 | 사전규격등록번호 | MCP 요약 노출(`bfSpecRgstNo`) |
 | `refNo` | 참조번호 | 6 | 참조번호 |  |
-| `opninNo` | 의견번호 | 10 | 사전규격정보의 의견번호 |  |
+| `opninNo` | 의견번호 | 10 | 사전규격정보의 의견번호 | MCP 요약 노출(`opninNo`) |
 | `rplyNo` | 답변번호 | 10 | 사전규격정보의 답변번호 |  |
 | `opninTitl` | 의견제목 | 300 | 사전규격정보 의견/답변 제목 |  |
 | `mkngCorpNm` | 작성업체명 | 100 | 사전규격정보 의견/답변 제출 업체명 |  |
 | `mkrNm` | 작성자명 | 35 | 사전규격정보 의견/답변 작성자명 |  |
-| `inptDt` | 입력일시 | 19 | 사전규격정보 의견/답변 등록일시 |  |
+| `inptDt` | 입력일시 | 19 | 사전규격정보 의견/답변 등록일시 | MCP 요약 노출(`inptDt`) |
 | `mkrTel` | 작성자전화번호 | 25 | 사전규격정보 의견/답변 제출 작성자 전화번호 | 민감: 전화/팩스 |
 | `mkrEmail` | 작성자이메일 | 100 | 사전규격정보 의견/답변 작성자 이메일 주소 | 민감: 이메일 |
 | `specDocOpninFileUrl1` | 규격서의견파일URL1 | 200 | 사전규격정보 의견/답변 등록시 첨부한 파일1 |  |
@@ -927,14 +927,14 @@
 
 | 이름 | 국문명 | 크기 | 설명 | 비고 |
 |---|---|---|---|---|
-| `bfSpecRgstNo` | 사전규격등록번호 | 13 | 사전규격등록번호 |  |
+| `bfSpecRgstNo` | 사전규격등록번호 | 13 | 사전규격등록번호 | MCP 요약 노출(`bfSpecRgstNo`) |
 | `refNo` | 참조번호 | 6 | 참조번호 |  |
-| `opninNo` | 의견번호 | 10 | 사전규격정보의 의견번호 |  |
+| `opninNo` | 의견번호 | 10 | 사전규격정보의 의견번호 | MCP 요약 노출(`opninNo`) |
 | `rplyNo` | 답변번호 | 10 | 사전규격정보의 답변번호 |  |
 | `opninTitl` | 의견제목 | 300 | 사전규격정보 의견/답변 제목 |  |
 | `mkngCorpNm` | 작성업체명 | 100 | 사전규격정보 의견/답변 제출 업체명 |  |
 | `mkrNm` | 작성자명 | 35 | 사전규격정보 의견/답변 작성자명 |  |
-| `inptDt` | 입력일시 | 19 | 사전규격정보 의견/답변 등록일시 |  |
+| `inptDt` | 입력일시 | 19 | 사전규격정보 의견/답변 등록일시 | MCP 요약 노출(`inptDt`) |
 | `mkrTel` | 작성자전화번호 | 25 | 사전규격정보 의견/답변 제출 작성자 전화번호 | 민감: 전화/팩스 |
 | `mkrEmail` | 작성자이메일 | 100 | 사전규격정보 의견/답변 작성자 이메일 주소 | 민감: 이메일 |
 | `specDocOpninFileUrl1` | 규격서의견파일URL1 | 200 | 사전규격정보 의견/답변 등록시 첨부한 파일1 |  |
@@ -970,14 +970,14 @@
 
 | 이름 | 국문명 | 크기 | 설명 | 비고 |
 |---|---|---|---|---|
-| `bfSpecRgstNo` | 사전규격등록번호 | 13 | 사전규격등록번호 |  |
+| `bfSpecRgstNo` | 사전규격등록번호 | 13 | 사전규격등록번호 | MCP 요약 노출(`bfSpecRgstNo`) |
 | `refNo` | 참조번호 | 6 | 참조번호 |  |
-| `opninNo` | 의견번호 | 10 | 사전규격정보의 의견번호 |  |
+| `opninNo` | 의견번호 | 10 | 사전규격정보의 의견번호 | MCP 요약 노출(`opninNo`) |
 | `rplyNo` | 답변번호 | 10 | 사전규격정보의 답변번호 |  |
 | `opninTitl` | 의견제목 | 300 | 사전규격정보 의견/답변 제목 |  |
 | `mkngCorpNm` | 작성업체명 | 100 | 사전규격정보 의견/답변 제출 업체명 |  |
 | `mkrNm` | 작성자명 | 35 | 사전규격정보 의견/답변 작성자명 |  |
-| `inptDt` | 입력일시 | 19 | 사전규격정보 의견/답변 등록일시 |  |
+| `inptDt` | 입력일시 | 19 | 사전규격정보 의견/답변 등록일시 | MCP 요약 노출(`inptDt`) |
 | `mkrTel` | 작성자전화번호 | 25 | 사전규격정보 의견/답변 제출 작성자 전화번호 | 민감: 전화/팩스 |
 | `mkrEmail` | 작성자이메일 | 100 | 사전규격정보 의견/답변 작성자 이메일 주소 | 민감: 이메일 |
 | `specDocOpninFileUrl1` | 규격서의견파일URL1 | 200 | 사전규격정보 의견/답변 등록시 첨부한 파일1 |  |
@@ -1013,14 +1013,14 @@
 
 | 이름 | 국문명 | 크기 | 설명 | 비고 |
 |---|---|---|---|---|
-| `bfSpecRgstNo` | 사전규격등록번호 | 13 | 사전규격등록번호 |  |
+| `bfSpecRgstNo` | 사전규격등록번호 | 13 | 사전규격등록번호 | MCP 요약 노출(`bfSpecRgstNo`) |
 | `refNo` | 참조번호 | 6 | 참조번호 |  |
-| `opninNo` | 의견번호 | 10 | 사전규격정보의 의견번호 |  |
+| `opninNo` | 의견번호 | 10 | 사전규격정보의 의견번호 | MCP 요약 노출(`opninNo`) |
 | `rplyNo` | 답변번호 | 10 | 사전규격정보의 답변번호 |  |
 | `opninTitl` | 의견제목 | 300 | 사전규격정보 의견/답변 제목 |  |
 | `mkngCorpNm` | 작성업체명 | 100 | 사전규격정보 의견/답변 제출 업체명 |  |
 | `mkrNm` | 작성자명 | 35 | 사전규격정보 의견/답변 작성자명 |  |
-| `inptDt` | 입력일시 | 19 | 사전규격정보 의견/답변 등록일시 |  |
+| `inptDt` | 입력일시 | 19 | 사전규격정보 의견/답변 등록일시 | MCP 요약 노출(`inptDt`) |
 | `mkrTel` | 작성자전화번호 | 25 | 사전규격정보 의견/답변 제출 작성자 전화번호 | 민감: 전화/팩스 |
 | `mkrEmail` | 작성자이메일 | 100 | 사전규격정보 의견/답변 작성자 이메일 주소 | 민감: 이메일 |
 | `specDocOpninFileUrl1` | 규격서의견파일URL1 | 200 | 사전규격정보 의견/답변 등록시 첨부한 파일1 |  |

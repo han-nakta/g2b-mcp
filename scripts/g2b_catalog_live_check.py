@@ -1,176 +1,186 @@
-"""Live catalog check: one call per operation, stores ONLY field names/status, never values or the key.
+#!/usr/bin/env python3
+"""Call every catalog operation through the MCP server code path, with inputs the API accepts.
 
 Usage: python scripts/g2b_catalog_live_check.py OUT.json [operation-or-service-slug ...]
-Reads G2B_SERVICE_KEY from ~/.config/g2b-mcp/.env. Set WINDOW_DAYS to widen the date window (default 6).
-Operations that need identifiers or filters (see docs/catalog-verification.md) may return empty results.
+
+Reads G2B_SERVICE_KEY from the environment or ~/.config/g2b-mcp/.env and uses the hosted app's
+timeout and retry settings. Many operations need an identifier or filter; those are read from a
+matching list operation and kept in memory only. OUT.json holds result codes, counts, timings and
+field names, never row values or the key.
+
+``empty`` means the API answered normally with no rows. Some operations have data only in older
+periods, see docs/catalog-verification.md.
 """
 
+from __future__ import annotations
+
+import collections
 import datetime as dt
 import json
 import os
-import re
 import sys
 import time
-import urllib.error
-import urllib.parse
-import urllib.request
 from pathlib import Path
+from typing import Any
 
-env = {}
-for line in (Path.home() / ".config/g2b-mcp/.env").read_text().splitlines():
-    if "=" in line and not line.lstrip().startswith("#"):
-        k, v = line.split("=", 1)
-        env[k.strip()] = v.strip().strip('"').strip("'")
-KEY = env["G2B_SERVICE_KEY"]
-cat = json.load(
-    open(Path(__file__).resolve().parents[1] / "artifacts" / "catalog.json")
-)
-only = set(sys.argv[2:]) if len(sys.argv) > 2 else None
-out_path = sys.argv[1]
-today = dt.date.today()
-end = today - dt.timedelta(days=1)
-bgn = end - dt.timedelta(days=int(os.environ.get("WINDOW_DAYS", "6")))
-pm = today.replace(day=1) - dt.timedelta(days=1)
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from g2b_mcp import server  # noqa: E402
+
+TODAY = dt.date.today()
+CATALOG = json.loads((ROOT / "artifacts" / "catalog.json").read_text(encoding="utf-8"))
+OPERATIONS = {o["operation"]: (s["slug"], o) for s in CATALOG["services"] for o in s["operations"]}
+OPENING_STATUS = {"OpengCompt": "개찰완료", "Failing": "유찰", "Rebid": "재입찰"}
 
 
-def fmt(sample, is_end, name=""):
-    n = len(re.sub(r"\D", "", sample or ""))
-    if n not in (4, 6, 8, 12):
-        n = (
-            12
-            if name.endswith("Dt")
-            else 8
-            if name.endswith("Date")
-            else 6
-            if name.endswith("Ym")
-            else 4
-            if name.endswith("Year")
-            else 0
-        )
-    d = end if is_end else bgn
-    if n == 12:
-        return d.strftime("%Y%m%d") + ("2359" if is_end else "0000")
-    if n == 8:
-        return d.strftime("%Y%m%d")
-    if n == 6:
-        return pm.strftime("%Y%m")
-    if n == 4:
-        return str(pm.year)
-    return sample
+def day(days_ago: int, width: int = 12, end: bool = False) -> str:
+    text = (TODAY - dt.timedelta(days=days_ago)).strftime("%Y%m%d")
+    return text + ("2359" if end else "0000") if width == 12 else text
 
 
-def scrub(t):
-    return (
-        str(t).replace(KEY, "[KEY]").replace(urllib.parse.quote(KEY, safe=""), "[KEY]")
-    )
+def span(days: int, ago: int = 1, begin: str = "inqryBgnDt", end: str = "inqryEndDt", width: int = 12) -> dict[str, str]:
+    return {begin: day(ago + days - 1, width), end: day(ago, width, end=True)}
 
 
-def fieldnames(items):
-    names = []
-    for it in items:
-        if isinstance(it, dict):
-            for k in it:
-                if k not in names:
-                    names.append(k)
-    return names
+def rows(operation: str, params: dict[str, Any], count: int = 30) -> list[dict[str, Any]]:
+    """Raw rows of a list operation, used only to pick identifiers."""
+    _slug, op = OPERATIONS[operation]
+    _env, key = server._configured_api_key()
+    url = server._build_live_url(op["endpoint"], {"type": "json", "pageNo": 1, "numOfRows": count, **params}, "ServiceKey", str(key))
+    payload = server._fetch_live_payload(server.urllib.request.Request(url, headers={"User-Agent": "g2b-mcp-validate"}), 60)
+    time.sleep(0.2)
+    return server._body_items(server._response_envelope(payload).get("body", {}))
 
 
-results = []
-for s in cat["services"]:
-    for o in s["operations"]:
-        if only and o["operation"] not in only and s["slug"] not in only:
+def first_answering(operation: str, candidates: list[dict[str, Any]], tries: int = 15) -> dict[str, Any]:
+    """The first candidate parameter set that returns rows (else the last one tried)."""
+    params: dict[str, Any] = {}
+    for params in candidates[:tries]:
+        if rows(operation, params, 1):
+            break
+    return params
+
+
+def inputs(slug: str, name: str, op: dict[str, Any]) -> dict[str, Any]:
+    accepted = {p["name"] for p in op["request_params"]}
+
+    def base(days: int = 7, ago: int = 1) -> dict[str, Any]:
+        params: dict[str, Any] = {"inqryDiv": "1"} if "inqryDiv" in accepted else {}
+        for begin, end, width in (("inqryBgnDt", "inqryEndDt", 12), ("inqryBgnDate", "inqryEndDate", 8)):
+            if begin in accepted:
+                params.update(span(days, ago, begin, end, width))
+        return params
+
+    month = TODAY.strftime("%Y%m")
+    if name == "getDataSetOpnStdBidPblancInfo":
+        return span(1, 3, "bidNtceBgnDt", "bidNtceEndDt")
+    if name == "getDataSetOpnStdScsbidInfo":
+        return {"bsnsDivCd": "1", **span(1, 3, "opengBgnDt", "opengEndDt")}
+    if name == "getDataSetOpnStdCntrctInfo":
+        return span(1, 3, "cntrctCnclsBgnDate", "cntrctCnclsEndDate", 8)
+    if slug == "pub_prcrmnt_stat_info":
+        year = str(TODAY.year - 1)
+        return {"srchBssYear": year} if "srchBssYear" in accepted else {"srchBssYmBgn": year + "01", "srchBssYmEnd": year + "12"}
+    if name.startswith("getSpcifyPrdlst"):
+        return {**base(30), "inqryPrdctDiv": "1", "prdctClsfcNoNm": "데스크톱컴퓨터"}
+    if name == "getThngListClChangeHistInfo02":
+        return {"inqryDiv": "2", **span(365)}
+    if name in ("getLsfgdNdPrdlstChghstlnfoSttus02", "getPrcrmntCorpIndstrytyInfo02", "getPrcrmntCorpSplyPrdctInfo02"):
+        return {"inqryDiv": "2", **span(7)}
+    if slug == "order_plan_sttus":
+        return {**base(), "orderBgnYm": month, "orderEndYm": month}
+    if slug == "cntrct_procss_intg_open":
+        notices = rows("getScsbidListSttus" + name.removeprefix("getCntrctProcssIntgOpen"), {"inqryDiv": 1, **span(7)}, 5)
+        return first_answering(name, [{"inqryDiv": "1", "bidNtceNo": row["bidNtceNo"]} for row in notices])
+    for prefix in ("getOpengResultListInfo", "getPrvtOpengResultListInfo"):
+        status = OPENING_STATUS.get(name.removeprefix(prefix)) if name.startswith(prefix) else None
+        if status:
+            source = "getOpengResultListInfoServc" if prefix == "getOpengResultListInfo" else prefix
+            results = rows(source, {"inqryDiv": 1, **span(7)}, 999)
+            match = next((r for r in results if status in str(r.get("progrsDivCdNm", ""))), results[0])
+            return {"bidNtceNo": match["bidNtceNo"]}
+    if name == "getPrvtScsbidListSttus" or name.startswith("getPrvt") and name.endswith("PPSSrch") and "bidNtceNo" in accepted:
+        return base(7, 730)  # private awards have no recent rows
+    if name.startswith("getPrcrmntReqInfoList") and name.endswith("Detail") and "inqryBgnDt" not in accepted:
+        requests = rows(name.removesuffix("Detail"), {"inqryDiv": 1, **span(30)}, 15)
+        return first_answering(name, [{"prcrmntReqNo": row["prcrmntReqNo"]} for row in requests])
+    if name.endswith("ServcInfo"):
+        source = "getCntrctInfoListCnstwk" if "Cnstwk" in name else "getCntrctInfoListServc"
+        contracts = rows(source, {"inqryDiv": 1, **span(7)}, 40)
+        return first_answering(name, [{"untyCntrctNo": row["untyCntrctNo"]} for row in contracts], 25)
+    if slug == "cntrct_info" and name.endswith("Hstry"):
+        return base(7, 730)  # recent ranges are usually empty
+    if name in ("getMASCntrctPrdctInfoList", "getUcntrctPrdctInfoList", "getThptyUcntrctPrdctInfoList"):
+        return span(30, 1, "rgstDtBgnDt", "rgstDtEndDt")
+    if name == "getShoppingMallPrdctInfoList":
+        return base(30)
+    if name in ("getStdMarkUprcinfoList", "getPriceInfoListFcltyCmmnMtrilTotal", "getUnptRsttCorpInfo02"):
+        return base(365)
+    if name == "getPrdctClsfcNoChgHstry02":
+        return {"chgPrdBgnDt": day(365, 8), "chgPrdEndDt": day(1, 8)}
+    if name == "getPrdctIndvAtrbInfoList02":
+        return {"prdctIdntNo": rows("getMASCntrctPrdctInfoList", {}, 1)[0]["prdctIdntNo"]}
+    if name == "getThngPrdnmLocplcAccotListInfoInfoPrdnmSearch02":
+        return {"prdctClsfcNoNm": "데스크톱컴퓨터"}
+    if name == "getIndstrytyBaseLawrgltInfoList":
+        return {}
+    if name == "getBidPblancIncntvRgnListInfo02":
+        return base(1, 3)
+    if name.startswith("getPublicPrcureThngOpinionInfo"):
+        return base(7, 30 if name.endswith("Frgcpt") else 8)
+    return base()
+
+
+def check(slug: str, name: str, op: dict[str, Any]) -> dict[str, Any]:
+    record: dict[str, Any] = {"service": slug, "operation": name}
+    try:
+        params = inputs(slug, name, op)
+    except Exception as exc:  # the list operation used for identifiers failed
+        return {**record, "status": "no_inputs", "detail": type(exc).__name__}
+    started = time.time()
+    result = server.g2b_call_operation_summary(slug, name, params, num_rows=3)
+    error = (result.get("error") or {}).get("code")
+    items = result.get("sanitized_items") or []
+    return {
+        **record,
+        "status": error or ("ok_data" if result.get("item_count") else "ok_empty"),
+        "result_code": result.get("result_code", ""),
+        "total_count": result.get("total_count"),
+        "seconds": round(time.time() - started, 1),
+        "params_used": sorted(params),
+        "ignored_params": result.get("ignored_params", []),
+        "response_fields": result.get("field_names", []),
+        "summary_fields": sorted({key for item in items for key in item}),
+    }
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = sys.argv[1:] if argv is None else argv
+    if not args:
+        print(__doc__)
+        return 2
+    out, only = Path(args[0]), set(args[1:])
+    server.load_env_file()
+    os.environ["G2B_ENABLE_LIVE_FETCH"] = "1"
+    if not server._configured_api_key()[1]:
+        print("G2B_SERVICE_KEY is not set", file=sys.stderr)
+        return 2
+    # Same defaults as the hosted app (g2b_mcp.remote).
+    server.LIVE_FETCH_TIMEOUT_SECONDS, server.LIVE_FETCH_RETRY_DELAYS = 15, (1.0,)
+    results = []
+    for name, (slug, op) in OPERATIONS.items():
+        if only and name not in only and slug not in only:
             continue
-        params = {"ServiceKey": KEY, "numOfRows": "1", "pageNo": "1", "type": "json"}
-        used = {}
-        for p in o["request_params"]:
-            n = p["name"]
-            if n.lower() in ("servicekey", "numofrows", "pageno", "type"):
-                continue
-            if not p.get("required") and not re.match(r"inqry(Bgn|End)", n):
-                continue
-            smp = p.get("sample") or p.get("default") or "1"
-            if re.search(r"Bgn", n):
-                smp = fmt(p.get("sample"), False, n)
-            elif re.search(r"End", n):
-                smp = fmt(p.get("sample"), True, n)
-            params[n] = smp
-            used[n] = smp
-        url = o["endpoint"] + "?" + urllib.parse.urlencode(params)
-        rec = {
-            "service": s["slug"],
-            "operation": o["operation"],
-            "params_used": sorted(used),
-        }
-        try:
-            with urllib.request.urlopen(
-                urllib.request.Request(url, headers={"User-Agent": "g2b-mcp-validate"}),
-                timeout=40,
-            ) as r:
-                body = r.read(5_000_000).decode("utf-8", "replace")
-                rec["http"] = r.status
-        except urllib.error.HTTPError as e:
-            body = e.read(200_000).decode("utf-8", "replace")
-            rec["http"] = e.code
-        except Exception as e:
-            rec.update(status="network_error", detail=scrub(repr(e))[:120])
-            results.append(rec)
-            continue
-        try:
-            j = json.loads(body)
-            resp = j.get("response", j)
-            hdr = resp.get("header", {}) if isinstance(resp, dict) else {}
-            b = resp.get("body", {}) if isinstance(resp, dict) else {}
-            rec["result_code"] = str(hdr.get("resultCode", ""))
-            rec["result_msg"] = scrub(hdr.get("resultMsg", ""))[:80]
-            items = b.get("items", []) if isinstance(b, dict) else []
-            if isinstance(items, dict):
-                items = items.get("item", [])
-            if isinstance(items, dict):
-                items = [items]
-            rec["total_count"] = b.get("totalCount", "") if isinstance(b, dict) else ""
-            rec["item_count"] = len(items) if isinstance(items, list) else 0
-            rec["response_fields"] = (
-                fieldnames(items) if isinstance(items, list) else []
-            )
-            if not hdr:
-                rec["raw_keys"] = list(j)[:5] if isinstance(j, dict) else []
-                rec["detail"] = scrub(body)[:160]
-        except ValueError:
-            rec["result_code"] = (
-                re.search(r"<(?:resultCode|returnReasonCode)>([^<]*)", body)
-                or [None, ""]
-            )[1]
-            rec["result_msg"] = scrub(
-                (
-                    re.search(r"<(?:resultMsg|returnAuthMsg|errMsg)>([^<]*)", body)
-                    or [None, ""]
-                )[1]
-            )[:80]
-            rec["non_json"] = True
-            rec["detail"] = scrub(re.sub(r"\s+", " ", body))[:160]
-        rec["status"] = (
-            "ok_data"
-            if rec.get("item_count")
-            else ("ok_empty" if rec.get("result_code") == "00" else "error")
-        )
-        cf = [
-            f["name"]
-            for f in o.get("sample_output_fields", [])
-            if f.get("in_reference_doc", True) is not False
-        ]
-        cfo = [
-            f["name"]
-            for f in o.get("sample_output_fields", [])
-            if f.get("in_reference_doc", True) is False
-        ]
-        if rec.get("response_fields"):
-            rf = set(rec["response_fields"])
-            rec["resp_not_in_catalog"] = sorted(rf - set(cf) - set(cfo))
-            rec["doc_fields_missing_in_resp"] = sorted(set(cf) - rf)
-            rec["catalog_only_fields_seen"] = sorted(set(cfo) & rf)
-        results.append(rec)
-        time.sleep(0.25)
-json.dump(results, open(out_path, "w"), ensure_ascii=False, indent=1)
-import collections
+        results.append(check(slug, name, op))
+        out.write_text(json.dumps(results, ensure_ascii=False, indent=1), encoding="utf-8")
+        time.sleep(0.2)
+    print(dict(collections.Counter(r["status"] for r in results)))
+    for r in results:
+        if r["status"] not in ("ok_data", "ok_empty"):
+            print(r["operation"], r["status"], r.get("result_code", ""))
+    return 0 if all(r["status"].startswith("ok_") for r in results) else 1
 
-print(collections.Counter(r.get("status") for r in results))
+
+if __name__ == "__main__":
+    raise SystemExit(main())

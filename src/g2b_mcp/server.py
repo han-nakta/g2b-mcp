@@ -287,6 +287,7 @@ def _safe_operation_summary(op: dict[str, Any], include_fields: bool = False) ->
         "sensitive_field_categories": sensitive,
         "daily_traffic_limit": op.get("daily_traffic_limit", ""),
         "query_windows": op.get("query_windows", []),
+        "call_hints": op.get("call_hints", []),
         "notes": op.get("notes", ""),
     }
     if include_fields:
@@ -403,6 +404,16 @@ def _auth_param_name(op: dict[str, Any]) -> str:
     return str(op.get("auth_param") or "ServiceKey")
 
 
+AUTO_FILLED_PARAMS = {"numofrows", "pageno", "type"}
+
+
+def _ignored_params(op: dict[str, Any], params: dict[str, Any]) -> list[str]:
+    """Caller-supplied names this operation does not accept (they are not sent upstream)."""
+    allowed = _operation_param_names(op)
+    auth_like = {_auth_param_name(op).lower(), "servicekey", "service_key", "api_key", "apikey"}
+    return [str(_safe_value(k)) for k in params or {} if k not in allowed and k.lower() not in auth_like | AUTO_FILLED_PARAMS]
+
+
 def _coerce_num_rows(value: Any, default: int = 10) -> int:
     try:
         num = int(value)
@@ -455,7 +466,10 @@ def g2b_validate_operation_params(service: str, operation: str, params: dict[str
     missing = [
         str(p.get("name"))
         for p in op.get("request_params", []) or []
-        if p.get("required") and p.get("name") not in auth_like and p.get("name") not in params
+        if p.get("required")
+        and p.get("name") not in auth_like
+        and str(p.get("name")).lower() not in AUTO_FILLED_PARAMS
+        and p.get("name") not in params
     ]
     unknown = [k for k in params if k not in allowed and k not in auth_like]
     auth_policy = {k: "ignored_from_params_use_env" for k in params if k in auth_like}
@@ -473,6 +487,7 @@ def g2b_validate_operation_params(service: str, operation: str, params: dict[str
             "auth_source": "environment_only",
             "preferred_api_key_env": "G2B_SERVICE_KEY",
             "service_specific_fallback_env": svc.get("api_key_env", ""),
+            "call_hints": op.get("call_hints", []),
         },
         "privacy": _live_privacy(),
     }
@@ -577,6 +592,39 @@ SAFE_ITEM_ALIASES = {
 }
 # Amount fields reported only as a coarse ``amount_band``.
 AMOUNT_BAND_FIELDS = {"presmptPrce", "asignBdgtAmt", "bdgtAmt", "bssamt", "thtmCntrctAmt"}
+# Public lookup identifiers, passed through under their own names so they can be sent back as
+# request parameters (several detail operations accept nothing else).
+SAFE_IDENTIFIER_FIELDS = (
+    "bidNtceNo", "bidNtceOrd", "bidClsfcNo", "rbidNo", "bfSpecRgstNo", "orderPlanUntyNo", "prcrmntReqNo",
+    "untyCntrctNo", "dcsnCntrctNo", "cntrctRefNo", "shopngCntrctNo", "dlvrReqNo", "dlvrReqChgOrd", "opninNo",
+    "prdctClsfcNo", "dtilPrdctClsfcNo", "prdctIdntNo", "bfchgPrdctClsfcNo", "afchgPrdctClsfcNo",
+    "indstrytyCd", "dminsttCd",
+)
+# Non-personal descriptive fields (product, industry, region, status and date values), also passed
+# through under their own names. No person or company names, contacts, URLs or exact amounts.
+SAFE_REFERENCE_FIELDS = (
+    "prdctClsfcNoNm", "prdctClsfcNoEngNm", "dtilPrdctClsfcNoNm", "prdctIdntNoNm", "krnPrdctNm",
+    "bfchgPrdctClsfcNoNm", "afchgPrdctClsfcNm", "afchgPrdctClsfcNoNm",
+    "attrNm", "attrVal", "attrUnit", "prdnm", "spec", "unit", "prdctUnit", "prdctQty", "uprcDivNm",
+    "cnsttyClsfcNm", "cnstwkDivNm", "cnstwkDivCdNm", "qtyCalcCtyclNm", "netRsceCd", "rsceNm", "rsceSpecNm",
+    "lvlRsceClsfcNm1", "splyJrsdctRgnNm",
+    "lcnsLmtNm", "prtcptPsblRgnNm", "IncntvRgnNm", "JntcontrctDutyRgnNm", "rgnDutyJntcontrctRt",
+    "subsiCnsttyNm", "indstrytyNm", "indstrytyStatsNm", "rgnNm", "cnstrtsiteRgnNm",
+    "opengRsltDivNm", "opengRank", "bidprcrt", "nobidRsn", "prearngPrceDcsnMthdNm",
+    "chgDivNm", "atchDocDivNm", "eorderDocDivNm", "corpBsnsDivNm", "mnfctDivNm", "mnfctYn", "useYn",
+    "dlvrReqNm", "dlvrDaynum",
+    "rgstDt", "chgDt", "chgDate", "dltDt", "inptDt", "pblctDate", "nticeDt", "vldPrdExprtDt",
+)
+MAX_SUMMARY_VALUE_CHARS = 200
+_IDENTIFIER_VALUE = re.compile(r"[A-Za-z0-9-]{1,40}")
+
+
+def _safe_identifier(value: Any) -> Any:
+    """Pass plain public identifiers through; a 10-digit product code must not be read as a business number."""
+    text = str(value).strip()
+    if _IDENTIFIER_VALUE.fullmatch(text) and not any(secret in text for secret in _credential_values_for_redaction()):
+        return text
+    return _safe_value(value)
 
 
 def _sanitize_item(item: dict[str, Any]) -> dict[str, Any]:
@@ -594,8 +642,10 @@ def _sanitize_item(item: dict[str, Any]) -> dict[str, Any]:
             band = _amount_band(value) if currency == "KRW" else ""
             if band:
                 safe["amount_band"] = band
-        elif key in {"bidNtceNm", "dminsttNm", "bidNtceDt", "bidClseDt"} and value not in (None, ""):
-            safe[key] = _safe_value(value)
+        elif key in SAFE_IDENTIFIER_FIELDS and value not in (None, ""):
+            safe[key] = _safe_identifier(value)
+        elif key in SAFE_REFERENCE_FIELDS and value not in (None, ""):
+            safe[key] = str(_safe_value(value))[:MAX_SUMMARY_VALUE_CHARS]
     return safe
 
 
@@ -720,12 +770,26 @@ def _attach_service_notice(result: dict[str, Any], svc: dict[str, Any]) -> dict[
     return result
 
 
-def _fetch_live_payload(req: urllib.request.Request) -> dict[str, Any]:
-    with urllib.request.urlopen(req, timeout=LIVE_FETCH_TIMEOUT_SECONDS) as response:
+def _fetch_live_payload(req: urllib.request.Request, timeout: float | None = None) -> dict[str, Any]:
+    with urllib.request.urlopen(req, timeout=timeout or LIVE_FETCH_TIMEOUT_SECONDS) as response:
         body = response.read(MAX_LIVE_RESPONSE_BYTES + 1)
     if len(body) > MAX_LIVE_RESPONSE_BYTES:
         raise ValueError("live response exceeds size limit")
     return _parse_json_or_xml(body)
+
+
+def _is_timeout_error(exc: BaseException) -> bool:
+    reason = getattr(exc, "reason", None)
+    return isinstance(exc, TimeoutError) or isinstance(reason, TimeoutError) or getattr(exc, "code", None) == 504
+
+
+def _with_call_notes(result: dict[str, Any], op: dict[str, Any], ignored: list[str]) -> dict[str, Any]:
+    """Tell the caller which inputs were dropped and, when nothing came back, how this operation is called."""
+    if ignored:
+        result["ignored_params"] = ignored
+    if op.get("call_hints") and (result.get("error") or not result.get("item_count")):
+        result["call_hints"] = op["call_hints"]
+    return result
 
 
 def _is_retryable_fetch_error(exc: BaseException) -> bool:
@@ -759,10 +823,11 @@ def g2b_call_operation_summary(service: str, operation: str, params: dict[str, A
             "next_queries": _next_queries("market_scan"),
         }
     cleaned = _clean_params_for_operation(op, params or {}, num_rows=num_rows)
+    ignored = _ignored_params(op, params or {})
     preview = g2b_build_safe_request_preview(service, operation, cleaned)
     violation = _query_window_violation(op, cleaned)
     if violation is not None:
-        return _attach_service_notice({
+        return _attach_service_notice(_with_call_notes({
             "marker": _failure_marker("INVALID_DATE_RANGE"),
             "error": violation,
             "request": preview,
@@ -770,31 +835,36 @@ def g2b_call_operation_summary(service: str, operation: str, params: dict[str, A
             "operation": op.get("operation", operation),
             "privacy": _live_privacy(),
             "next_queries": _next_queries("market_scan"),
-        }, svc)
+        }, op, ignored), svc)
     url = _build_live_url(str(op.get("endpoint", "")), cleaned, _auth_param_name(op), api_key)
     req = urllib.request.Request(url, method="GET", headers={"User-Agent": "g2b-mcp/0.3-live-alpha"})
+    slow_timeout = float(op.get("fetch_timeout_seconds") or 0)
+    timeout = max(LIVE_FETCH_TIMEOUT_SECONDS, slow_timeout)
     max_attempts = 1 + len(LIVE_FETCH_RETRY_DELAYS)
     attempts = 0
     while True:
         attempts += 1
         try:
-            payload = _fetch_live_payload(req)
+            payload = _fetch_live_payload(req, timeout)
             break
         except Exception as exc:
-            if attempts < max_attempts and _is_retryable_fetch_error(exc):
+            timed_out = _is_timeout_error(exc)
+            # A slow operation that used its full time budget is not tried again.
+            if attempts < max_attempts and _is_retryable_fetch_error(exc) and not (timed_out and slow_timeout):
                 time.sleep(LIVE_FETCH_RETRY_DELAYS[attempts - 1])
                 continue
-            return _attach_service_notice({
+            return _attach_service_notice(_with_call_notes({
                 "marker": _failure_marker("LIVE_FETCH_FAILED"),
                 "error": {
                     "code": "LIVE_FETCH_FAILED",
                     "message": "Live G2B request failed. Credential values, authenticated URLs, and upstream bodies are intentionally redacted.",
                     "attempts": attempts,
+                    "reason": "timeout" if timed_out else "request_failed",
                 },
                 "request": preview,
                 "privacy": _live_privacy(),
                 "next_queries": _next_queries("market_scan"),
-            }, svc)
+            }, op, ignored), svc)
     summary = _summarize_payload(payload, preview)
     summary.update({"service": svc.get("slug", service), "operation": op.get("operation", operation)})
     if attempts > 1:
@@ -830,7 +900,7 @@ def g2b_call_operation_summary(service: str, operation: str, params: dict[str, A
     if env_name:
         summary["credential_source"] = env_name
     summary.setdefault("next_queries", _next_queries("market_scan"))
-    return _attach_service_notice(summary, svc)
+    return _attach_service_notice(_with_call_notes(summary, op, ignored), svc)
 
 
 def _date_yyyymmddhhmm(value: str, end: bool = False) -> str:
@@ -845,13 +915,31 @@ def _date_yyyymmdd(value: str) -> str:
     return digits[:8]
 
 
+SEARCH_CATEGORIES = {
+    "goods": ("Thng", {"goods", "good", "thng", "물품"}),
+    "services": ("Servc", {"services", "service", "servc", "용역"}),
+    "works": ("Cnstwk", {"works", "work", "construction", "cnstwk", "공사"}),
+    "foreign": ("Frgcpt", {"foreign", "frgcpt", "외자"}),
+}
+
+
 def _category_operation_suffix(category: str) -> tuple[str, str]:
+    """Return (category, operation suffix); the suffix is empty for an unknown category."""
     normalized = (category or "goods").strip().lower()
-    if normalized in {"services", "service", "servc"}:
-        return "services", "Servc"
-    if normalized in {"works", "construction", "cnstwk"}:
-        return "works", "Cnstwk"
-    return "goods", "Thng"
+    for name, (suffix, aliases) in SEARCH_CATEGORIES.items():
+        if normalized in aliases:
+            return name, suffix
+    return normalized, ""
+
+
+def _category_error(category: str) -> dict[str, Any]:
+    supported = ", ".join(SEARCH_CATEGORIES)
+    return {
+        "marker": _failure_marker("INVALID_CATEGORY"),
+        "error": {"code": "INVALID_CATEGORY", "message": f"category must be one of: {supported}."},
+        "input_category": _safe_value(category),
+        "privacy": _live_privacy(),
+    }
 
 
 def _date_window_params_for_allowed(allowed: set[str], start_date: str, end_date: str) -> dict[str, Any]:
@@ -867,14 +955,15 @@ def _date_window_params_for_allowed(allowed: set[str], start_date: str, end_date
     return params
 
 
-def _add_first_supported_keyword(params: dict[str, Any], allowed: set[str], keyword: str, candidates: list[str]) -> bool:
+def _add_first_supported_keyword(params: dict[str, Any], allowed: set[str], keyword: str, candidates: list[str]) -> str:
+    """Put the keyword in the first parameter the operation accepts and return that name."""
     if not keyword:
-        return False
+        return ""
     for candidate in candidates:
         if candidate in allowed:
             params[candidate] = keyword
-            return True
-    return False
+            return candidate
+    return ""
 
 
 def _search_window_error(start_date: str, end_date: str, max_days: int = MAX_SEARCH_WINDOW_DAYS) -> dict[str, Any] | None:
@@ -917,6 +1006,8 @@ def _run_search(
 ) -> dict[str, Any]:
     """Shared bounded search: validate window, pick operation, call, annotate."""
     normalized, suffix = _category_operation_suffix(category)
+    if not suffix:
+        return _category_error(category)
     operation = operation.format(suffix=suffix)
     keyword_operation = keyword_operation.format(suffix=suffix)
     if keyword:
@@ -932,18 +1023,21 @@ def _run_search(
         allowed = _operation_param_names(op)
         params: dict[str, Any] = {"inqryDiv": "1", "numOfRows": _coerce_num_rows(limit), "pageNo": 1, "type": "json"}
         params.update(_date_window_params_for_allowed(allowed, start_date, end_date))
-        keyword_added = _add_first_supported_keyword(params, allowed, keyword, keyword_candidates)
+        keyword_param = _add_first_supported_keyword(params, allowed, keyword, keyword_candidates)
         result = g2b_call_operation_summary(service, operation, params, num_rows=limit)
         result.setdefault("service", service)
         result.setdefault("operation", operation)
-        if keyword and not keyword_added:
+        if keyword_param:
+            # e.g. goods and foreign contracts can only be filtered by product class name, not by title.
+            result["keyword_param"] = keyword_param
+        elif keyword:
             result["keyword_note"] = "No cataloged keyword parameter for this operation; searched by date window only."
     result["category"] = normalized
     return _attach_next_queries(result, kind, keyword, start_date, end_date, normalized)
 
 
 def g2b_search_bid_notices(keyword: str, start_date: str, end_date: str, category: str = "goods", limit: int = 10) -> dict[str, Any]:
-    """Small opt-in live bid notice search over common notice categories.
+    """Small opt-in live bid notice search over goods/services/works/foreign notices.
 
     The window may span at most 7 calendar days. A keyword switches to the
     PPSSrch02 search operation, which filters by notice title (bidNtceNm).
@@ -963,7 +1057,7 @@ def g2b_search_bid_notices(keyword: str, start_date: str, end_date: str, categor
 
 
 def g2b_search_successful_bids(keyword: str = "", start_date: str = "", end_date: str = "", category: str = "goods", limit: int = 10) -> dict[str, Any]:
-    """Small opt-in live successful-bid search over goods/services/works summaries (max 7-day window)."""
+    """Small opt-in live successful-bid search over goods/services/works/foreign summaries (max 7-day window)."""
     return _run_search(
         "successful_bids",
         "scsbid_info",
@@ -979,7 +1073,7 @@ def g2b_search_successful_bids(keyword: str = "", start_date: str = "", end_date
 
 
 def g2b_search_contracts(keyword: str = "", start_date: str = "", end_date: str = "", category: str = "goods", limit: int = 10) -> dict[str, Any]:
-    """Small opt-in live contract search over goods/services/works summaries (max 7-day window)."""
+    """Small opt-in live contract search over goods/services/works/foreign summaries (max 7-day window)."""
     return _run_search(
         "contracts",
         "cntrct_info",
@@ -1011,7 +1105,7 @@ def _normalize_research_task(task: str) -> str:
 def g2b_procurement_research(task: str, query: str = "", start_date: str = "", end_date: str = "", category: str = "goods", limit: int = 5) -> dict[str, Any]:
     """Consolidated procurement research router for notices, awards, contracts, and market scans."""
     normalized_task = _normalize_research_task(task)
-    normalized_category, _suffix = _category_operation_suffix(category)
+    normalized_category, suffix = _category_operation_suffix(category)
     safe_query = _safe_value(query)
     safe_task_input = _safe_value(task)
     safe_start_date = _safe_value(start_date)
@@ -1039,6 +1133,9 @@ def g2b_procurement_research(task: str, query: str = "", start_date: str = "", e
         result = g2b_search_contracts(query, start_date, end_date, normalized_category, safe_limit)
         result["routed_task"] = normalized_task
         return result
+
+    if not suffix:
+        return _category_error(category)
 
     workflow_steps = [
         {"step": 1, "task": "bid_notices", "tool": "g2b_search_bid_notices"},

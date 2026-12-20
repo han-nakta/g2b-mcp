@@ -58,6 +58,94 @@ EXPLICIT_WINDOWS: dict[str, dict[str, Any]] = {
 }
 
 
+# How to call operations that need more than the catalog's required flags say. Every statement was
+# checked with live calls on 2026-12-21 (the 사업자등록번호 searches come from the reference documents).
+_NEEDS_PRDCT_FILTER = (
+    "Needs a product filter, or the API returns 08: inqryPrdctDiv=1 with prdctClsfcNoNm (품명), "
+    "or inqryPrdctDiv=2 with dtilPrdctClsfcNoNm (세부품명)."
+)
+_ORDER_PLAN_LIST = (
+    "inqryDiv=1 needs both ranges, orderBgnYm/orderEndYm (YYYYMM) and inqryBgnDt/inqryEndDt, or the API returns 08. "
+    "inqryDiv=2 looks up one plan by orderPlanUntyNo."
+)
+_PROCESS_LOOKUP = (
+    "Looks up one procurement by identifier; a date range is not accepted. inqryDiv=1 with bidNtceNo, "
+    "2 with bfSpecRgstNo, 3 with orderPlanNo, 4 with prcrmntReqNo."
+)
+_CORP_DIV = (
+    "inqryDiv=1 searches by bizno (business number); inqryDiv=2 by registration date and 3 by change date "
+    "(inqryBgnDt/inqryEndDt). Dates with inqryDiv=1 return 08."
+)
+_HISTORY = (
+    "Change and delete history is sparse: recent date ranges often return nothing although older ones have rows. "
+    "inqryDiv=2 with untyCntrctNo looks up one contract."
+)
+_DETAIL_FROM_LIST = "Takes prcrmntReqNo from the matching procurement request list operation."
+
+CALL_HINTS: dict[str, str] = {
+    "getSpcifyPrdlstPrcureInfoList": _NEEDS_PRDCT_FILTER,
+    "getSpcifyPrdlstPrcureTotList": _NEEDS_PRDCT_FILTER,
+    "getThngListClChangeHistInfo02": (
+        "inqryDiv=1 searches by prdctClsfcNo; inqryDiv=2 searches by change date (inqryBgnDt/inqryEndDt). "
+        "Dates with inqryDiv=1 return 08."
+    ),
+    "getLsfgdNdPrdlstChghstlnfoSttus02": (
+        "inqryDiv=1 searches by prdctIdntNo; inqryDiv=2 searches by change date (inqryBgnDt/inqryEndDt)."
+    ),
+    "getPrcrmntCorpIndstrytyInfo02": _CORP_DIV,
+    "getPrcrmntCorpSplyPrdctInfo02": _CORP_DIV,
+    **{f"getOrderPlanSttusList{k}": _ORDER_PLAN_LIST for k in ("Thng", "Cnstwk", "Servc", "Frgcpt")},
+    **{f"getCntrctProcssIntgOpen{k}": _PROCESS_LOOKUP for k in ("Thng", "Cnstwk", "Servc", "Frgcpt")},
+    **{f"getCntrctInfoList{k}{h}Hstry": _HISTORY for k in ("Thng", "Cnstwk", "Servc", "Frgcpt") for h in ("Chg", "Dlt")},
+    "getPrcrmntReqInfoListThngDetail": _DETAIL_FROM_LIST,
+    "getPrcrmntReqInfoListFrgcptDetail": _DETAIL_FROM_LIST,
+    "getDataSetOpnStdScsbidInfo": "bsnsDivCd is required: 1=물품, 2=외자, 3=공사, 5=용역.",
+    "getBidPblancIncntvRgnListInfo02": (
+        "Very slow at the provider: use a 1-day range. On 2026-12-21 a 2-day range took about 49 s and "
+        "4 days or more did not answer within 60 s."
+    ),
+    "getShoppingMallPrdctInfoList": (
+        "Large and slow: keep the range to 1 month (about 5 s); 6 to 12 months took 20 to 28 s on 2026-12-21."
+    ),
+}
+
+# Seconds to wait for operations that regularly need longer than the hosted default.
+SLOW_OPERATIONS: dict[str, int] = {
+    "getBidPblancIncntvRgnListInfo02": 55,
+    "getShoppingMallPrdctInfoList": 45,
+    "getMASCntrctPrdctInfoList": 45,
+    "getThptyUcntrctPrdctInfoList": 45,
+    "getPrcrmntCorpSplyPrdctInfo02": 45,
+    **{f"getCntrctInfoList{k}ChgHstry": 45 for k in ("Thng", "Cnstwk", "Servc", "Frgcpt")},
+}
+
+# Parameters flagged required in the catalog that the live API answers without (2026-12-21).
+NOT_ACTUALLY_REQUIRED: dict[str, tuple[str, ...]] = {
+    **{f"getOrderPlanSttusList{k}PPSSrch": ("bizNm",) for k in ("Cnstwk", "Servc", "Frgcpt")},
+    "getPrvtScsbidListSttusPPSSrch": ("bidNtceNo",),
+    "getPrvtOpengResultListInfoPPSSrch": ("bidNtceNo",),
+    "getShoppingMallPrdctInfoList": ("shopngCntrctNo",),
+    "getThptyUcntrctPrdctInfoList": ("rgstDtBgnDt", "rgstDtEndDt"),
+}
+
+
+def apply_call_facts(op: dict[str, Any]) -> None:
+    name = op["operation"]
+    for key, table, value in (
+        ("call_hints", CALL_HINTS, [CALL_HINTS[name]] if name in CALL_HINTS else None),
+        ("fetch_timeout_seconds", SLOW_OPERATIONS, SLOW_OPERATIONS.get(name)),
+    ):
+        if name in table:
+            op[key] = value
+        else:
+            op.pop(key, None)
+    for param in op.get("request_params", []) or []:
+        if param.get("name") == "PageNo":  # the API reads pageNo; the captured spelling was wrong
+            param["name"] = "pageNo"
+        if param.get("name") in NOT_ACTUALLY_REQUIRED.get(name, ()):
+            param["required"] = False
+
+
 LIVE_PROBE = SOURCES / "live-window-probe.json"
 OK_CODES = {"00", "03"}  # 03: 데이터없음 — the range itself was accepted
 RANGE_ERROR = "07"  # 입력범위값 초과 에러
@@ -399,6 +487,7 @@ def main() -> int:
                 op["query_windows"] = windows
             else:
                 op.pop("query_windows", None)
+            apply_call_facts(op)
         touched += 1
     catalog["result_codes"] = result_codes()
     catalog["provider_docs_applied"] = {

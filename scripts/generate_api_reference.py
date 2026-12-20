@@ -26,7 +26,9 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from g2b_mcp.server import (  # noqa: E402
     AMOUNT_BAND_FIELDS,
+    SAFE_IDENTIFIER_FIELDS,
     SAFE_ITEM_ALIASES,
+    SAFE_REFERENCE_FIELDS,
     SENSITIVE_FIELD_PATTERNS,
 )
 
@@ -62,6 +64,8 @@ def field_remark(name: str, description: str) -> str:
         notes.append(f"MCP 요약 노출(`{SAFE_ITEM_ALIASES[name]}`)")
     elif name in AMOUNT_BAND_FIELDS:
         notes.append("MCP 요약 노출(`amount_band`, 금액대만)")
+    elif name in SAFE_IDENTIFIER_FIELDS or name in SAFE_REFERENCE_FIELDS:
+        notes.append(f"MCP 요약 노출(`{name}`)")
     labels = sensitive_labels(name)
     if labels:
         notes.append("민감: " + "/".join(labels))
@@ -169,6 +173,8 @@ def operation_section(op: dict[str, Any], ref_op: dict[str, Any] | None) -> list
     lines.append(f"- 실응답 확인: {live_check_text(op)}")
     if op.get("notes"):
         lines.append(f"- 참고: {cell(op['notes'], 500)}")
+    for hint in op.get("call_hints", []):
+        lines.append(f"- 호출 조건: {cell(hint, 500)}")
     lines += ["", "**요청변수**", "", "| 이름 | 국문명 | 필수 | 크기 | 설명 |", "|---|---|---|---|---|"]
     for row in requests:
         if row["name"].lower() == "servicekey":

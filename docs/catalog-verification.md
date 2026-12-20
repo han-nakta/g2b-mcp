@@ -87,6 +87,31 @@ Notes:
 - The reference document for the order-plan service lists `getOrderPlanSttusAtchFileList`, which is not part of the approved
   service and is not in the catalog.
 
+## Full call check through the MCP code path (2026-12-21)
+
+`scripts/g2b_catalog_live_check.py` calls all 195 operations with `g2b_call_operation_summary`, taking identifiers from the
+matching list operations. Result: 168 returned rows, 27 answered `00` with no rows, none failed.
+
+```bash
+python scripts/g2b_catalog_live_check.py /tmp/g2b-live-check.json          # all operations, about 5 minutes
+```
+
+What the check needed beyond the catalog's required flags is stored per operation as `call_hints`
+(`scripts/apply_api_sources_to_catalog.py`). `numOfRows`/`pageNo` flagged required are filled by the server; the other
+required flags the API does not enforce were cleared.
+
+The 27 empty operations are the 14 of the suspended statistics service and 13 others. Rows were seen with other inputs for:
+`getCntrctInfoListCnstwkServcInfo`, `getCntrctInfoListTechServcServcInfo` (other contract numbers, 2026-11-10 check),
+`getScsbidListSttusFrgcptPPSSrch`, `getOpengResultListInfoFrgcptPPSSrch` (other weeks),
+`getPublicPrcureThngOpinionInfoFrgcpt` (other weeks), `getCntrctInfoListFrgcptChgHstry` (`inqryDiv=2`) and
+`getPrvtCntrctInfoListChgHstry` (about two years back).
+
+No rows found with any input tried (besides the statistics service): `getOpengResultListInfoRebid`,
+`getBidPblancListPPIFnlRfpIssAtchFileInfo02`, `getPrvtBidPblancListInfoEtc`, `getPrvtBidPblancListInfoEtcPPSSrch`,
+`getUnptRsttCorpInfo02`, `getPrvtCntrctInfoListDltHstry`.
+
+The list below is the earlier 2026-11 state; many of its operations have since returned rows.
+
 ## Not verified against a live response (34 operations)
 
 Every call below returned result code `00` (normal) with zero rows for all windows and identifiers tried

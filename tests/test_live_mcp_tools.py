@@ -184,6 +184,85 @@ class LiveMcpToolTests(unittest.TestCase):
         self.assertEqual(server._sanitize_item({**method, **division}), both)
         self.assertEqual(server._sanitize_item(method), {"contract_method": "일반경쟁"})
 
+    def _payload(self, items, code="00"):
+        return {"response": {"header": {"resultCode": code, "resultMsg": "-"}, "body": {"totalCount": len(items), "items": items}}}
+
+    def test_summaries_keep_lookup_identifiers_and_reference_fields_without_names(self):
+        item = {
+            "bidNtceNo": "R26BK00000001", "dtilPrdctClsfcNo": "4321150701", "prdctClsfcNoNm": "노트북컴퓨터",
+            "nobidRsn": "x" * 500, "prcbdrNm": "Private Company", "ceoNm": "Private Person", "bidprcAmt": "23456789",
+        }
+        safe = server._sanitize_item(item)
+        self.assertEqual(safe["bidNtceNo"], "R26BK00000001")
+        # A 10-digit product code looks like a business registration number; it must still come back.
+        self.assertEqual(safe["dtilPrdctClsfcNo"], "4321150701")
+        self.assertEqual(safe["prdctClsfcNoNm"], "노트북컴퓨터")
+        self.assertEqual(len(safe["nobidRsn"]), server.MAX_SUMMARY_VALUE_CHARS)
+        self.assertNotIn("Private", repr(safe))
+        self.assertNotIn("23456789", repr(safe))
+
+    def test_identifier_fields_still_redact_urls_and_the_key(self):
+        os.environ["G2B_SERVICE_KEY"] = "TOPSECRET"
+        safe = server._sanitize_item({"bidNtceNo": "TOPSECRET", "untyCntrctNo": "https://example.test/x"})
+        self.assertNotIn("TOPSECRET", repr(safe))
+        self.assertNotIn("example.test", repr(safe))
+
+    def test_no_field_is_both_shown_and_sensitive(self):
+        for name in server.SAFE_IDENTIFIER_FIELDS + server.SAFE_REFERENCE_FIELDS:
+            self.assertEqual(server._sensitive_categories([name]), {}, name)
+
+    def test_validate_does_not_report_auto_filled_parameters_as_missing(self):
+        result = server.g2b_validate_operation_params("bid_public_info", "getBidPblancListInfoThng02", {"inqryDiv": "1"})
+        self.assertEqual(result["missing_required_non_auth_params"], [])
+        self.assertTrue(result["valid"])
+
+    def test_dropped_parameters_and_call_hints_are_reported(self):
+        self._enable_live()
+        with patch("urllib.request.urlopen", return_value=_FakeResponse(self._payload([], code="08"))):
+            result = server.g2b_call_operation_summary(
+                "shopping_mall_prdct_info",
+                "getSpcifyPrdlstPrcureInfoList",
+                {"inqryDiv": "1", "inqryPrdctDiv": "1", "bogusFilter": "x"},
+            )
+        self.assertEqual(result["error"]["code"], "UPSTREAM_ERROR")
+        self.assertEqual(result["ignored_params"], ["bogusFilter"])
+        self.assertIn("prdctClsfcNoNm", result["call_hints"][0])
+
+    def test_slow_operation_gets_a_longer_timeout_and_is_not_retried(self):
+        self._enable_live()
+        with patch("urllib.request.urlopen", side_effect=TimeoutError()) as urlopen:
+            result = server.g2b_call_operation_summary("bid_public_info", "getBidPblancIncntvRgnListInfo02", {"inqryDiv": "1"})
+        self.assertEqual(urlopen.call_count, 1)
+        self.assertEqual(urlopen.call_args.kwargs["timeout"], 55)
+        self.assertEqual(result["error"]["reason"], "timeout")
+        self.assertIn("1-day", result["call_hints"][0])
+
+    def test_search_tools_query_foreign_procurement_and_reject_unknown_categories(self):
+        self._enable_live()
+        searches = (server.g2b_search_bid_notices, server.g2b_search_successful_bids, server.g2b_search_contracts)
+        for search in searches:
+            with self.subTest(search=search.__name__):
+                with patch("urllib.request.urlopen", return_value=_FakeResponse(self._payload([]))):
+                    result = search("", "20261214", "20261220", category="외자")
+                self.assertEqual(result["category"], "foreign")
+                self.assertIn("Frgcpt", result["operation"])
+                with patch("urllib.request.urlopen") as urlopen:
+                    result = search("", "20261214", "20261220", category="laptops")
+                self.assertEqual(result["error"]["code"], "INVALID_CATEGORY")
+                urlopen.assert_not_called()
+        with patch("urllib.request.urlopen") as urlopen:
+            result = server.g2b_procurement_research("market scan", "", "20261214", "20261220", category="laptops")
+        self.assertEqual(result["error"]["code"], "INVALID_CATEGORY")
+        urlopen.assert_not_called()
+
+    def test_search_reports_which_parameter_the_keyword_filtered(self):
+        self._enable_live()
+        expected = {"goods": "prdctClsfcNoNm", "services": "cntrctNm", "works": "cnstwkNm", "foreign": "prdctClsfcNoNm"}
+        for category, name in expected.items():
+            with self.subTest(category=category), patch("urllib.request.urlopen", return_value=_FakeResponse(self._payload([]))):
+                result = server.g2b_search_contracts("word", "20261214", "20261220", category=category)
+                self.assertEqual(result["keyword_param"], name)
+
     def test_no_operation_returns_two_fields_with_the_same_summary_key(self):
         # Two fields may share a key (cntrctNm / cnstwkNm) only if no response contains both.
         catalog = json.loads((Path(__file__).resolve().parents[1] / "artifacts" / "catalog.json").read_text(encoding="utf-8"))

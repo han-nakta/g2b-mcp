@@ -54,12 +54,12 @@
 
 | 이름 | 국문명 | 크기 | 설명 | 비고 |
 |---|---|---|---|---|
-| `dtilPrdctClsfcNo` | 세부품명번호 | 10 | UNSPSC에서 분류된 세뷴류의 품명보다 세분화가 필요한 품명에 부여한 10자리 번호 |  |
-| `prdctIdntNo` | 물품식별번호 | 8 | 품목 고유번호인 8자리 번호 |  |
-| `prdctIdntNoNm` | 물품규격명 | 500 | 세부품명, 제조업체명, 제작국/모델명, 특성값 등 기본전인 규격사항등이 기록된 품목의 명칭 |  |
-| `attrNm` | 속성명 | 200 | 규격에 대한 속성명 |  |
-| `attrVal` | 속성값 | 4000 | 규격에 대한 속성의 값 |  |
-| `attrUnit` | 측정단위 | 150 | 규격에 대한 속성의 측정 단위 |  |
+| `dtilPrdctClsfcNo` | 세부품명번호 | 10 | UNSPSC에서 분류된 세뷴류의 품명보다 세분화가 필요한 품명에 부여한 10자리 번호 | MCP 요약 노출(`dtilPrdctClsfcNo`) |
+| `prdctIdntNo` | 물품식별번호 | 8 | 품목 고유번호인 8자리 번호 | MCP 요약 노출(`prdctIdntNo`) |
+| `prdctIdntNoNm` | 물품규격명 | 500 | 세부품명, 제조업체명, 제작국/모델명, 특성값 등 기본전인 규격사항등이 기록된 품목의 명칭 | MCP 요약 노출(`prdctIdntNoNm`) |
+| `attrNm` | 속성명 | 200 | 규격에 대한 속성명 | MCP 요약 노출(`attrNm`) |
+| `attrVal` | 속성값 | 4000 | 규격에 대한 속성의 값 | MCP 요약 노출(`attrVal`) |
+| `attrUnit` | 측정단위 | 150 | 규격에 대한 속성의 측정 단위 | MCP 요약 노출(`attrUnit`) |
 
 ### `getThngGuidanceMapInfo02` — 목록정보(일반검색) 물품안내지도 조회
 
@@ -84,8 +84,8 @@
 
 | 이름 | 국문명 | 크기 | 설명 | 비고 |
 |---|---|---|---|---|
-| `prdctClsfcNo` | 물품분류번호 | 10 | 결과메세지 |  |
-| `prdctClsfcNoNm` | 품명 | 200 | 전체 결과 수 |  |
+| `prdctClsfcNo` | 물품분류번호 | 10 | 결과메세지 | MCP 요약 노출(`prdctClsfcNo`) |
+| `prdctClsfcNoNm` | 품명 | 200 | 전체 결과 수 | MCP 요약 노출(`prdctClsfcNoNm`) |
 | `prdctClsfcRltnDscrpt` | 물품분류관련설명 | 4000 | 품명에 대한 분류번호 |  |
 | `prdctClsfcNoAplYn` | 물품분류번호적용여부 | 1 | 물품분류번호의 적용여부 |  |
 | `prdctClsfcNoUseYn` | 물품분류번호사용여부 | 1 | 물품분류번호의 사용여부 |  |
@@ -125,21 +125,21 @@
 |---|---|---|---|---|
 | `sno` | 순번 | 5 | 순번 |  |
 | `prdctImgLrge` | 물품이미지(대) | 256 | 물품이미지(대) |  |
-| `prdctClsfcNo` | 물품분류번호 | 8 | 품명에 대한 분류번호로서 8자리로 표시 |  |
-| `prdctIdntNo` | 물품식별번호 | 8 | 품목에 대한 고유번호로서 8자리로 표시 |  |
-| `dtilPrdctClsfcNo` | 세부품명번호 | 10 | 품명에 대한 분류번호로서 10자리로 표시 |  |
-| `prdctClsfcNoNm` | 품명 | 200 | 물품분류번호 8자리에 해당하는 물품의 한글이름 |  |
-| `prdctClsfcNoEngNm` | 영문품명 | 200 | 한글품명에 대한 영문이름 |  |
+| `prdctClsfcNo` | 물품분류번호 | 8 | 품명에 대한 분류번호로서 8자리로 표시 | MCP 요약 노출(`prdctClsfcNo`) |
+| `prdctIdntNo` | 물품식별번호 | 8 | 품목에 대한 고유번호로서 8자리로 표시 | MCP 요약 노출(`prdctIdntNo`) |
+| `dtilPrdctClsfcNo` | 세부품명번호 | 10 | 품명에 대한 분류번호로서 10자리로 표시 | MCP 요약 노출(`dtilPrdctClsfcNo`) |
+| `prdctClsfcNoNm` | 품명 | 200 | 물품분류번호 8자리에 해당하는 물품의 한글이름 | MCP 요약 노출(`prdctClsfcNoNm`) |
+| `prdctClsfcNoEngNm` | 영문품명 | 200 | 한글품명에 대한 영문이름 | MCP 요약 노출(`prdctClsfcNoEngNm`) |
 | `prdlstDiv` | 품목구분 | 4 | 품목에 대한 구분 |  |
 | `cmpntYn` | 부품여부 | 1 | 부품여부 |  |
-| `krnPrdctNm` | 한글품목명 | 200 | 세부품명, 제조업체명, 제작국/모델명, 특성값 등 기본적인 규격사항 등이 기록된 품목의 명칭 |  |
+| `krnPrdctNm` | 한글품목명 | 200 | 세부품명, 제조업체명, 제작국/모델명, 특성값 등 기본적인 규격사항 등이 기록된 품목의 명칭 | MCP 요약 노출(`krnPrdctNm`) |
 | `dltYn` | 삭제유무 | 1 | 삭제유무 |  |
-| `useYn` | 사용여부 | 1 | 사용여부 |  |
+| `useYn` | 사용여부 | 1 | 사용여부 | MCP 요약 노출(`useYn`) |
 | `prcrmntCorpRgstNo` | 조달업체등록번호 | 8 | 조달업체등록번호 |  |
 | `mnfctCorpNm` | 제조업체명 | 4000 | 물품의 제조업체명 |  |
-| `rgstDt` | 등록일시 | 19 | 물품식별번호에 대한 정보 등록일시 'YYYY-MM-DD HH24:MI' |  |
+| `rgstDt` | 등록일시 | 19 | 물품식별번호에 대한 정보 등록일시 'YYYY-MM-DD HH24:MI' | MCP 요약 노출(`rgstDt`) |
 | `prodctCertList` | 제품인증목록 | 4000 | 해당 제품이 취득한 인증목록 |  |
-| `chgDt` | 변경일시 | 19 | 물품식별번호에 대한 정보 변경일시 'YYYY-MM-DD HH24:MI' |  |
+| `chgDt` | 변경일시 | 19 | 물품식별번호에 대한 정보 변경일시 'YYYY-MM-DD HH24:MI' | MCP 요약 노출(`chgDt`) |
 
 ### `getThngPrdnmLocplcAccotListInfoInfoPrdnmSearch02` — 목록정보(일반검색) 품명 목록 조회
 
@@ -168,11 +168,11 @@
 | 이름 | 국문명 | 크기 | 설명 | 비고 |
 |---|---|---|---|---|
 | `sno` | 순번 | 5 | 순번 |  |
-| `prdctClsfcNo` | 물품분류번호 | 10 | 품명에 대한 분류번호로서 8자리로 표시 |  |
-| `prdctClsfcNoNm` | 품명 | 200 | 물품분류번호 8자리에 해당하는 물품의 한글이름 |  |
-| `prdctClsfcNoEngNm` | 영문품명 | 200 | 한글품명에 대한 영문이름 |  |
-| `dtilPrdctClsfcNo` | 세부품명번호 | 10 | 품명에 대한 분류번호로서 10자리로 표시 |  |
-| `dtilPrdctClsfcNoNm` | 세부품명 | 200 | 세부품명번호 10자리에 대한 한글명 |  |
+| `prdctClsfcNo` | 물품분류번호 | 10 | 품명에 대한 분류번호로서 8자리로 표시 | MCP 요약 노출(`prdctClsfcNo`) |
+| `prdctClsfcNoNm` | 품명 | 200 | 물품분류번호 8자리에 해당하는 물품의 한글이름 | MCP 요약 노출(`prdctClsfcNoNm`) |
+| `prdctClsfcNoEngNm` | 영문품명 | 200 | 한글품명에 대한 영문이름 | MCP 요약 노출(`prdctClsfcNoEngNm`) |
+| `dtilPrdctClsfcNo` | 세부품명번호 | 10 | 품명에 대한 분류번호로서 10자리로 표시 | MCP 요약 노출(`dtilPrdctClsfcNo`) |
+| `dtilPrdctClsfcNoNm` | 세부품명 | 200 | 세부품명번호 10자리에 대한 한글명 | MCP 요약 노출(`dtilPrdctClsfcNoNm`) |
 | `dtilPrdctClsfcNoEngNm` | 세부영문품명 | 200 | 세부품명번호 10자리에 대한 영문명 |  |
 | `dtilPrdctClsfcNoNum` | 세부품명번호건수 | 5 | 세부품명번호 10자리에 대한 매핑건수 |  |
 
@@ -204,19 +204,19 @@
 | 이름 | 국문명 | 크기 | 설명 | 비고 |
 |---|---|---|---|---|
 | `sno` | 순번 | 5 | 순번 |  |
-| `prdctClsfcNo` | 물품분류번호 | 8 | 품명에 대한 고유번호로서 8자리로 표시 |  |
-| `prdctIdntNo` | 물품식별번호 | 8 | 품목에 대한 고유번호로서 8자리로 표시 |  |
-| `dtilPrdctClsfcNo` | 세부품명번호 | 10 | 품명에 대한 고유번호로서 10자리로 표시 |  |
-| `prdctClsfcNoNm` | 품명 | 200 | 물품분류번호 8자리에 해당하는 물품의 한글이름 |  |
-| `prdctClsfcNoEngNm` | 영문품명 | 100 | 한글품명에 대한 영문이름 |  |
-| `krnPrdctNm` | 한글품목명 | 200 | 세부품명, 제조업체명, 제작국/모델명, 특성값 등 기본전인 규격사항등이 기록된 품목의 명칭 |  |
+| `prdctClsfcNo` | 물품분류번호 | 8 | 품명에 대한 고유번호로서 8자리로 표시 | MCP 요약 노출(`prdctClsfcNo`) |
+| `prdctIdntNo` | 물품식별번호 | 8 | 품목에 대한 고유번호로서 8자리로 표시 | MCP 요약 노출(`prdctIdntNo`) |
+| `dtilPrdctClsfcNo` | 세부품명번호 | 10 | 품명에 대한 고유번호로서 10자리로 표시 | MCP 요약 노출(`dtilPrdctClsfcNo`) |
+| `prdctClsfcNoNm` | 품명 | 200 | 물품분류번호 8자리에 해당하는 물품의 한글이름 | MCP 요약 노출(`prdctClsfcNoNm`) |
+| `prdctClsfcNoEngNm` | 영문품명 | 100 | 한글품명에 대한 영문이름 | MCP 요약 노출(`prdctClsfcNoEngNm`) |
+| `krnPrdctNm` | 한글품목명 | 200 | 세부품명, 제조업체명, 제작국/모델명, 특성값 등 기본전인 규격사항등이 기록된 품목의 명칭 | MCP 요약 노출(`krnPrdctNm`) |
 | `dltYn` | 삭제여부 | 1 | 삭제유무 |  |
-| `useYn` | 사용여부 | 1 | 사용여부 |  |
+| `useYn` | 사용여부 | 1 | 사용여부 | MCP 요약 노출(`useYn`) |
 | `mnfctCorpNm` | 제조업체명 | 100 | 물품의 제조업체명 |  |
 | `rgnCd` | 지역코드 | 10 | 제조업체의 지역코드 |  |
-| `rgnNm` | 지역명 | 200 | 제조업체의 지역명 |  |
-| `rgstDt` | 등록일시 | 19 | 물품식별번호에 대한 정보 등록일시 'YYYY-MM-DD HH24:MI' |  |
-| `chgDt` | 변경일시 | 10 | 물품식별번호에 대한 정보 변경일자 'YYYY-MM-DD HH24:MI' |  |
+| `rgnNm` | 지역명 | 200 | 제조업체의 지역명 | MCP 요약 노출(`rgnNm`) |
+| `rgstDt` | 등록일시 | 19 | 물품식별번호에 대한 정보 등록일시 'YYYY-MM-DD HH24:MI' | MCP 요약 노출(`rgstDt`) |
+| `chgDt` | 변경일시 | 10 | 물품식별번호에 대한 정보 변경일자 'YYYY-MM-DD HH24:MI' | MCP 요약 노출(`chgDt`) |
 
 ### `getThngListClChangeHistInfo02` — 목록정보(일반검색) 분류변경이력 조회
 
@@ -226,6 +226,7 @@
 - 트래픽: 일일 100,000회, 초당 최대 30 tps
 - 실응답 확인: 응답 필드가 카탈로그와 일치 (2026-11-10)
 - 참고: 조달청 물품목록정보 조회. Live verification: `inqryDiv=1`, `prdctClsfcNo=811015`, and sample date window returned totalCount 7.
+- 호출 조건: inqryDiv=1 searches by prdctClsfcNo; inqryDiv=2 searches by change date (inqryBgnDt/inqryEndDt). Dates with inqryDiv=1 return 08.
 
 **요청변수**
 
@@ -246,11 +247,11 @@
 |---|---|---|---|---|
 | `sno` | 순번 | 5 | 순번 |  |
 | `prdctClsfcDiv` | 물품분류구분 | 10 | "물품분류" |  |
-| `bfchgPrdctClsfcNo` | 변경전물품분류번호 | 10 | 변경전 물품분류번호 |  |
-| `bfchgPrdctClsfcNoNm` | 번경전품명 | 200 | 번경전 품명 |  |
-| `afchgPrdctClsfcNo` | 변경후물품분류번호 | 10 | 현재 물품분류번호 |  |
-| `afchgPrdctClsfcNm` | 변경후품명 | 200 | 현재 품명 |  |
-| `chgDivNm` | 변경구분명 | 50 | N:품명변경, C:분류이동 |  |
+| `bfchgPrdctClsfcNo` | 변경전물품분류번호 | 10 | 변경전 물품분류번호 | MCP 요약 노출(`bfchgPrdctClsfcNo`) |
+| `bfchgPrdctClsfcNoNm` | 번경전품명 | 200 | 번경전 품명 | MCP 요약 노출(`bfchgPrdctClsfcNoNm`) |
+| `afchgPrdctClsfcNo` | 변경후물품분류번호 | 10 | 현재 물품분류번호 | MCP 요약 노출(`afchgPrdctClsfcNo`) |
+| `afchgPrdctClsfcNm` | 변경후품명 | 200 | 현재 품명 | MCP 요약 노출(`afchgPrdctClsfcNm`) |
+| `chgDivNm` | 변경구분명 | 50 | N:품명변경, C:분류이동 | MCP 요약 노출(`chgDivNm`) |
 | `prdctChgreqNo` | 물품변경요청번호 | 13 | 물품변경 요청번호 |  |
 | `prdctClsfcDivCd` | 물품분류구분코드 | 2 | "물품분류구분코드 sp:8단위이하품목분류, sn:10단위품목분류" |  |
 | `chgDivCd` | 변경구분코드 | 4 | 변경구분코드 |  |
@@ -263,6 +264,7 @@
 - 트래픽: 일일 100,000회, 초당 최대 30 tps
 - 실응답 확인: 응답 필드가 카탈로그와 일치 (2026-11-10)
 - 참고: 조달청 물품목록정보 조회. Live verification: `inqryDiv=1`, `prdctIdntNo=10001136`, and sample date window returned totalCount 5.
+- 호출 조건: inqryDiv=1 searches by prdctIdntNo; inqryDiv=2 searches by change date (inqryBgnDt/inqryEndDt).
 
 **요청변수**
 
@@ -282,9 +284,9 @@
 | 이름 | 국문명 | 크기 | 설명 | 비고 |
 |---|---|---|---|---|
 | `sno` | 순번 | 5 | 순번 |  |
-| `prdctIdntNo` | 물품식별번호 | 8 | 물품식별번호(품목에 대한 고유번호로서 8자리로 표시) |  |
-| `bfchgPrdctClsfcNo` | 변경전물품분류번호 | 11 | 변경전 물품분류번호 |  |
-| `afchgPrdctClsfcNo` | 변경후물품분류번호 | 11 | 변경후 물품분류번호 |  |
+| `prdctIdntNo` | 물품식별번호 | 8 | 물품식별번호(품목에 대한 고유번호로서 8자리로 표시) | MCP 요약 노출(`prdctIdntNo`) |
+| `bfchgPrdctClsfcNo` | 변경전물품분류번호 | 11 | 변경전 물품분류번호 | MCP 요약 노출(`bfchgPrdctClsfcNo`) |
+| `afchgPrdctClsfcNo` | 변경후물품분류번호 | 11 | 변경후 물품분류번호 | MCP 요약 노출(`afchgPrdctClsfcNo`) |
 | `bfchgPrdctAttrbtVal` | 변경전물품속성값 | 2000 | 변경전 물품 속성 값 |  |
 | `afchgPrdctAttrbtVal` | 변경후물품속성값 | 2000 | 변경후 물품 속성 값 |  |
 | `prdctInfoChgDate` | 물품정보변경일자 | 10 | 물품분류 정보의 변경일자 "YYYY-MM-DD" |  |
@@ -315,12 +317,12 @@
 
 | 이름 | 국문명 | 크기 | 설명 | 비고 |
 |---|---|---|---|---|
-| `prdctClsfcNo` | 물품분류번호(2단위) | 2 | 2단위 물품 분류번호 |  |
-| `prdctClsfcNoNm` | 품명(2단위) | 200 | 물품에 대한 2단위 물품분류명 |  |
-| `prdctClsfcNoEngNm` | 영문품명(2단위) | 100 | 물품에 대한 2단위 물품분류 영문명 |  |
+| `prdctClsfcNo` | 물품분류번호(2단위) | 2 | 2단위 물품 분류번호 | MCP 요약 노출(`prdctClsfcNo`) |
+| `prdctClsfcNoNm` | 품명(2단위) | 200 | 물품에 대한 2단위 물품분류명 | MCP 요약 노출(`prdctClsfcNoNm`) |
+| `prdctClsfcNoEngNm` | 영문품명(2단위) | 100 | 물품에 대한 2단위 물품분류 영문명 | MCP 요약 노출(`prdctClsfcNoEngNm`) |
 | `prdctClsfcNoNmDscrpt` | 품명해설 | 4000 | 물품 분류에 대한 상세설명 |  |
-| `useYn` | 사용여부 | 1 | 물품분류번호의 사용여부 |  |
-| `chgDate` | 변경일자 | 10 | 물품분류번호에 대한 정보 변경일자 "YYYY-MM-DD" |  |
+| `useYn` | 사용여부 | 1 | 물품분류번호의 사용여부 | MCP 요약 노출(`useYn`) |
+| `chgDate` | 변경일자 | 10 | 물품분류번호에 대한 정보 변경일자 "YYYY-MM-DD" | MCP 요약 노출(`chgDate`) |
 
 ### `getPrdctClsfcNoUnit4Info02` — 물품분류4단위 내역조회
 
@@ -348,12 +350,12 @@
 
 | 이름 | 국문명 | 크기 | 설명 | 비고 |
 |---|---|---|---|---|
-| `prdctClsfcNo` | 물품분류번호(4단위) | 4 | 4단위 물품 분류번호 |  |
-| `prdctClsfcNoNm` | 품명(4단위) | 200 | 물품에 대한 4단위 물품분류명 |  |
-| `prdctClsfcNoEngNm` | 영문품명(4단위) | 100 | 물품에 대한 4단위 물품분류 영문명 |  |
+| `prdctClsfcNo` | 물품분류번호(4단위) | 4 | 4단위 물품 분류번호 | MCP 요약 노출(`prdctClsfcNo`) |
+| `prdctClsfcNoNm` | 품명(4단위) | 200 | 물품에 대한 4단위 물품분류명 | MCP 요약 노출(`prdctClsfcNoNm`) |
+| `prdctClsfcNoEngNm` | 영문품명(4단위) | 100 | 물품에 대한 4단위 물품분류 영문명 | MCP 요약 노출(`prdctClsfcNoEngNm`) |
 | `prdctClsfcNoNmDscrpt` | 품명해설 | 4000 | 물품 분류에 대한 상세설명 |  |
-| `useYn` | 사용여부 | 1 | 물품분류번호의 사용여부 |  |
-| `chgDate` | 변경일자 | 10 | 물품분류번호에 대한 정보 변경일자 "YYYY-MM-DD" |  |
+| `useYn` | 사용여부 | 1 | 물품분류번호의 사용여부 | MCP 요약 노출(`useYn`) |
+| `chgDate` | 변경일자 | 10 | 물품분류번호에 대한 정보 변경일자 "YYYY-MM-DD" | MCP 요약 노출(`chgDate`) |
 
 ### `getPrdctClsfcNoUnit6Info02` — 물품분류6단위 내역조회
 
@@ -381,12 +383,12 @@
 
 | 이름 | 국문명 | 크기 | 설명 | 비고 |
 |---|---|---|---|---|
-| `prdctClsfcNo` | 물품분류번호(6단위) | 6 | 6단위 물품 분류번호 |  |
-| `prdctClsfcNoNm` | 품명(6단위) | 200 | 물품에 대한 6단위 물품분류명 |  |
-| `prdctClsfcNoEngNm` | 영문품명(6단위) | 100 | 물품에 대한 6단위 물품분류 영문명 |  |
+| `prdctClsfcNo` | 물품분류번호(6단위) | 6 | 6단위 물품 분류번호 | MCP 요약 노출(`prdctClsfcNo`) |
+| `prdctClsfcNoNm` | 품명(6단위) | 200 | 물품에 대한 6단위 물품분류명 | MCP 요약 노출(`prdctClsfcNoNm`) |
+| `prdctClsfcNoEngNm` | 영문품명(6단위) | 100 | 물품에 대한 6단위 물품분류 영문명 | MCP 요약 노출(`prdctClsfcNoEngNm`) |
 | `prdctClsfcNoNmDscrpt` | 품명해설 | 4000 | 물품 분류에 대한 상세설명 |  |
-| `useYn` | 사용여부 | 1 | 물품분류번호의 사용여부 |  |
-| `chgDate` | 변경일자 | 10 | 물품분류번호에 대한 정보 변경일자 "YYYY-MM-DD" |  |
+| `useYn` | 사용여부 | 1 | 물품분류번호의 사용여부 | MCP 요약 노출(`useYn`) |
+| `chgDate` | 변경일자 | 10 | 물품분류번호에 대한 정보 변경일자 "YYYY-MM-DD" | MCP 요약 노출(`chgDate`) |
 
 ### `getPrdctClsfcNoUnit8Info02` — 물품분류8단위 내역조회
 
@@ -414,12 +416,12 @@
 
 | 이름 | 국문명 | 크기 | 설명 | 비고 |
 |---|---|---|---|---|
-| `prdctClsfcNo` | 물품분류번호 | 8 | 품명에 대한 분류번호로서 8자리로 표시 |  |
-| `prdctClsfcNoNm` | 품명 | 200 | 물품분류번호 8자리에 해당하는 물품의 한글이름 |  |
-| `prdctClsfcNoEngNm` | 영문품명 | 100 | 한글품명에 대한 영문이름 |  |
+| `prdctClsfcNo` | 물품분류번호 | 8 | 품명에 대한 분류번호로서 8자리로 표시 | MCP 요약 노출(`prdctClsfcNo`) |
+| `prdctClsfcNoNm` | 품명 | 200 | 물품분류번호 8자리에 해당하는 물품의 한글이름 | MCP 요약 노출(`prdctClsfcNoNm`) |
+| `prdctClsfcNoEngNm` | 영문품명 | 100 | 한글품명에 대한 영문이름 | MCP 요약 노출(`prdctClsfcNoEngNm`) |
 | `prdctClsfcNoNmDscrpt` | 품명해설 | 4000 | 물품 분류에 대한 상세설명 |  |
-| `useYn` | 사용여부 | 1 | 물품분류번호의 사용여부 |  |
-| `chgDate` | 변경일자 | 10 | 물품분류번호에 대한 정보 변경일자 "YYYY-MM-DD" |  |
+| `useYn` | 사용여부 | 1 | 물품분류번호의 사용여부 | MCP 요약 노출(`useYn`) |
+| `chgDate` | 변경일자 | 10 | 물품분류번호에 대한 정보 변경일자 "YYYY-MM-DD" | MCP 요약 노출(`chgDate`) |
 
 ### `getPrdctClsfcNoUnit10Info02` — 물품분류10단위 내역조회
 
@@ -447,12 +449,12 @@
 
 | 이름 | 국문명 | 크기 | 설명 | 비고 |
 |---|---|---|---|---|
-| `dtilPrdctClsfcNo` | 세부품명번호 | 10 | 10단위 물품 분류번호 |  |
-| `dtilPrdctClsfcNoNm` | 세부품명 | 200 | 세부품명번호 10자리에 대한 한글명 |  |
+| `dtilPrdctClsfcNo` | 세부품명번호 | 10 | 10단위 물품 분류번호 | MCP 요약 노출(`dtilPrdctClsfcNo`) |
+| `dtilPrdctClsfcNoNm` | 세부품명 | 200 | 세부품명번호 10자리에 대한 한글명 | MCP 요약 노출(`dtilPrdctClsfcNoNm`) |
 | `dtilPrdctClsfcNoEngNm` | 세부영문품명 | 100 | 세부품명에 대한 영문명 |  |
 | `dtilPrdctClsfcNoNmDscrpt` | 세부품명해설 | 100 | 세부품명에 대한 상세설명 |  |
-| `useYn` | 사용여부 | 1 | 물품분류번호의 사용여부 |  |
-| `chgDate` | 변경일자 | 10 | 물품분류번호에 대한 정보 변경일자 "YYYY-MM-DD" |  |
+| `useYn` | 사용여부 | 1 | 물품분류번호의 사용여부 | MCP 요약 노출(`useYn`) |
+| `chgDate` | 변경일자 | 10 | 물품분류번호에 대한 정보 변경일자 "YYYY-MM-DD" | MCP 요약 노출(`chgDate`) |
 
 ### `getPrdctClsfcNoChgHstry02` — 물품분류변경 이력조회
 
@@ -480,14 +482,14 @@
 | 이름 | 국문명 | 크기 | 설명 | 비고 |
 |---|---|---|---|---|
 | `chgTyCd` | 변경유형코드 | 1 | 변경유형 타입 신규추가시 "I", 변경시 "U", 삭제시 "D" |  |
-| `prdctClsfcNo` | 물품분류번호 | 10 | 품명에 대한 분류번호로서 8자리로 표시 |  |
-| `prdctClsfcNoNm` | 품명 | 200 | 물품분류번호 8자리에 대한 한글명 |  |
-| `prdctClsfcNoEngNm` | 영문품명 | 200 | 물품에 대한 분류 영문명 |  |
+| `prdctClsfcNo` | 물품분류번호 | 10 | 품명에 대한 분류번호로서 8자리로 표시 | MCP 요약 노출(`prdctClsfcNo`) |
+| `prdctClsfcNoNm` | 품명 | 200 | 물품분류번호 8자리에 대한 한글명 | MCP 요약 노출(`prdctClsfcNoNm`) |
+| `prdctClsfcNoEngNm` | 영문품명 | 200 | 물품에 대한 분류 영문명 | MCP 요약 노출(`prdctClsfcNoEngNm`) |
 | `prdctClsfcNoNmDscrpt` | 품명해설 | 4000 | 물품 분류에 대한 상세설명 |  |
-| `rgstDt` | 등록일시 | 10 | 물품분류번호에 대한 정보 등록일자 "YYYY-MM-DD HH24:MI" |  |
-| `chgDt` | 변경일시 | 10 | 물품분류번호에 대한 정보 변경일자 "YYYY-MM-DD HH24:MI" |  |
-| `afchgPrdctClsfcNo` | 변경후물품분류번호 | 8 | 변경 후 물품분류번호 |  |
-| `afchgPrdctClsfcNoNm` | 변경후물품분류번호명 | 200 | 변경 후 물품분류명 |  |
-| `bfchgPrdctClsfcNo` | 변경전물품분류번호 | 8 | 변경 전 물품분류번호 |  |
-| `bfchgPrdctClsfcNoNm` | 변경전물품분류번호명 | 200 | 변경 전 물품분류명 |  |
+| `rgstDt` | 등록일시 | 10 | 물품분류번호에 대한 정보 등록일자 "YYYY-MM-DD HH24:MI" | MCP 요약 노출(`rgstDt`) |
+| `chgDt` | 변경일시 | 10 | 물품분류번호에 대한 정보 변경일자 "YYYY-MM-DD HH24:MI" | MCP 요약 노출(`chgDt`) |
+| `afchgPrdctClsfcNo` | 변경후물품분류번호 | 8 | 변경 후 물품분류번호 | MCP 요약 노출(`afchgPrdctClsfcNo`) |
+| `afchgPrdctClsfcNoNm` | 변경후물품분류번호명 | 200 | 변경 후 물품분류명 | MCP 요약 노출(`afchgPrdctClsfcNoNm`) |
+| `bfchgPrdctClsfcNo` | 변경전물품분류번호 | 8 | 변경 전 물품분류번호 | MCP 요약 노출(`bfchgPrdctClsfcNo`) |
+| `bfchgPrdctClsfcNoNm` | 변경전물품분류번호명 | 200 | 변경 전 물품분류명 | MCP 요약 노출(`bfchgPrdctClsfcNoNm`) |
 | `chgRsnCntnts` | 변경사유내용 | 4000 | 물품분류번호나 물품분류명이 변경된 사유 |  |
