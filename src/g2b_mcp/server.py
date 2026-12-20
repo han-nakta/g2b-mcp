@@ -569,7 +569,7 @@ SAFE_ITEM_ALIASES = {
     "opengDt": "opening_date",
     "bidClseDt": "close_date",
     "bsnsDivNm": "procurement_type",
-    "cntrctCnclsMthdNm": "procurement_type",
+    "cntrctCnclsMthdNm": "contract_method",
 }
 # Amount fields reported only as a coarse ``amount_band``.
 AMOUNT_BAND_FIELDS = {"presmptPrce", "asignBdgtAmt", "bdgtAmt", "bssamt"}

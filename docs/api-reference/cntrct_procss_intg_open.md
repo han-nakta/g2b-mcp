@@ -57,7 +57,7 @@
 | `orderInsttNm` | 발주기관명 | 200 | 발주기관의 명 |  |
 | `orderYm` | 발주년월 | 7 | 발주 년월 "YYYY-MM" |  |
 | `prcrmntMethdNm` | 조달방식명 | 200 | 조달 방식에 대한 명 |  |
-| `cntrctCnclsMthdNm` | 계약체결방법명 | 200 | 계약체결방법에 대한 명 | MCP 요약 노출(`procurement_type`) |
+| `cntrctCnclsMthdNm` | 계약체결방법명 | 200 | 계약체결방법에 대한 명 | MCP 요약 노출(`contract_method`) |
 | `bfSpecRgstNo` | 사전규격등록번호 | 10 | 사전규격 등록번호 |  |
 | `bfSpecBizNm` | 사전규격사업명 | 200 | 사전규격 사업명 |  |
 | `bfSpecDminsttNm` | 사전규격수요기관명 | 200 | 사전규격 수요기관명 |  |
@@ -107,7 +107,7 @@
 | `orderInsttNm` | 발주기관명 | 200 | 발주기관의 명 |  |
 | `orderYm` | 발주년월 | 7 | 발주 년월 "YYYY-MM" |  |
 | `prcrmntMethdNm` | 조달방식명 | 200 | 조달 방식에 대한 명 |  |
-| `cntrctCnclsMthdNm` | 계약체결방법명 | 200 | 계약체결방법에 대한 명 | MCP 요약 노출(`procurement_type`) |
+| `cntrctCnclsMthdNm` | 계약체결방법명 | 200 | 계약체결방법에 대한 명 | MCP 요약 노출(`contract_method`) |
 | `bfSpecRgstNo` | 사전규격등록번호 | 10 | 사전규격 등록번호 |  |
 | `bfSpecBizNm` | 사전규격사업명 | 200 | 사전규격 사업명 |  |
 | `bfSpecDminsttNm` | 사전규격수요기관명 | 200 | 사전규격 수요기관명 |  |
@@ -157,7 +157,7 @@
 | `orderInsttNm` | 발주기관명 | 200 | 발주기관의 명 |  |
 | `orderYm` | 발주년월 | 7 | 발주 년월 "YYYY-MM" |  |
 | `prcrmntMethdNm` | 조달방식명 | 200 | 조달 방식에 대한 명 |  |
-| `cntrctCnclsMthdNm` | 계약체결방법명 | 200 | 계약체결방법에 대한 명 | MCP 요약 노출(`procurement_type`) |
+| `cntrctCnclsMthdNm` | 계약체결방법명 | 200 | 계약체결방법에 대한 명 | MCP 요약 노출(`contract_method`) |
 | `bfSpecRgstNo` | 사전규격등록번호 | 10 | 사전규격 등록번호 |  |
 | `bfSpecBizNm` | 사전규격사업명 | 200 | 사전규격 사업명 |  |
 | `bfSpecDminsttNm` | 사전규격수요기관명 | 200 | 사전규격 수요기관명 |  |
@@ -207,7 +207,7 @@
 | `orderInsttNm` | 발주기관명 | 200 | 발주기관의 명 |  |
 | `orderYm` | 발주년월 | 7 | 발주 년월 "YYYY-MM" |  |
 | `prcrmntMethdNm` | 조달방식명 | 200 | 조달 방식에 대한 명 |  |
-| `cntrctCnclsMthdNm` | 계약체결방법명 | 200 | 계약체결방법에 대한 명 | MCP 요약 노출(`procurement_type`) |
+| `cntrctCnclsMthdNm` | 계약체결방법명 | 200 | 계약체결방법에 대한 명 | MCP 요약 노출(`contract_method`) |
 | `bfSpecRgstNo` | 사전규격등록번호 | 10 | 사전규격 등록번호 |  |
 | `bfSpecBizNm` | 사전규격사업명 | 200 | 사전규격 사업명 |  |
 | `bfSpecDminsttNm` | 사전규격수요기관명 | 200 | 사전규격 수요기관명 |  |
