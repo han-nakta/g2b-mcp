@@ -8,7 +8,7 @@ Configuration is read from environment variables (see docs/deploy-vercel.md):
     G2B_SERVICE_KEY       the shared 공공데이터포털 key (live lookups are off without it)
     G2B_AUTH_SECRET       signing secret, >= 32 characters
     G2B_ACCESS_CODES      name:code,name:code  (one access code per person)
-    G2B_PUBLIC_URL        https://<domain>; defaults to Vercel's production URL variable
+    G2B_PUBLIC_URL        https://<domain>; defaults to Railway's or Vercel's public domain variable
     G2B_LIMIT_*           unit budgets (see remote_limits.LimitConfig)
     UPSTASH_REDIS_REST_*  optional shared counter store (also KV_REST_API_*)
 """
@@ -68,11 +68,11 @@ def public_url_from_env(env: Mapping[str, str]) -> str:
     explicit = env.get("G2B_PUBLIC_URL", "").strip().rstrip("/")
     if explicit:
         return explicit
-    for name in ("VERCEL_PROJECT_PRODUCTION_URL", "VERCEL_URL"):
+    for name in ("RAILWAY_PUBLIC_DOMAIN", "VERCEL_PROJECT_PRODUCTION_URL", "VERCEL_URL"):
         host = env.get(name, "").strip()
         if host:
             return f"https://{host}"
-    raise ConfigError("G2B_PUBLIC_URL is not set (for example https://my-g2b.vercel.app)")
+    raise ConfigError("G2B_PUBLIC_URL is not set (for example https://my-g2b.up.railway.app)")
 
 
 def load_config(env: Mapping[str, str] | None = None) -> RemoteConfig:
@@ -111,7 +111,7 @@ def load_config(env: Mapping[str, str] | None = None) -> RemoteConfig:
 
 def _allowed_hosts(config: RemoteConfig, env: Mapping[str, str]) -> list[str]:
     hosts = {urlsplit(config.public_url).netloc}
-    for name in ("VERCEL_URL", "VERCEL_PROJECT_PRODUCTION_URL", "VERCEL_BRANCH_URL"):
+    for name in ("RAILWAY_PUBLIC_DOMAIN", "VERCEL_URL", "VERCEL_PROJECT_PRODUCTION_URL", "VERCEL_BRANCH_URL"):
         if env.get(name):
             hosts.add(env[name])
     hosts.update(h.strip() for h in env.get("G2B_ALLOWED_HOSTS", "").split(",") if h.strip())
@@ -206,7 +206,7 @@ def create_remote_app(env: Mapping[str, str] | None = None) -> RestartableApp:
     limiter = Limiter(config.limits, backend)
     if backend.name == "memory":
         logger.warning(
-            "no Upstash Redis configured: request limits are per serverless instance, not global. "
+            "no Upstash Redis configured: request limits are kept in memory per process (lost on restart, not shared between instances). "
             "Set UPSTASH_REDIS_REST_URL/TOKEN to enforce the daily and monthly caps."
         )
     settings = AuthSettings(
