@@ -74,7 +74,7 @@
 | `ofclEmail` | 담당자이메일 | 100 | 누리장터 입찰공고의 담당자 메일주소 | 민감: 이메일/담당자 |
 | `bidBeginDt` | 입찰개시일시 | 19 | 누리장터 입찰공고의 입찰개시일시 "YYYY-MM-DD HH:MM:SS" |  |
 | `bidClseDt` | 입찰마감일시 | 19 | 누리장터 입찰공고의 입찰마감일시 "YYYY-MM-DD HH:MM:SS" | MCP 요약 노출(`close_date`) |
-| `opengDt` | 개찰일시 | 19 | 누리장터 입찰공고의 개찰(입찰)일시 "YYYY-MM-DD HH:MM:SS" | MCP 요약 노출(`notice_date`) |
+| `opengDt` | 개찰일시 | 19 | 누리장터 입찰공고의 개찰(입찰)일시 "YYYY-MM-DD HH:MM:SS" | MCP 요약 노출(`opening_date`) |
 | `opengPlce` | 개찰장소 | 100 | 누리장터 입찰공고의 개찰장소 |  |
 | `bidWgrnteeRcptClseDt` | 입찰보증서접수마감일시 | 19 | 누리장터 입찰공고의 접수마감일시 "YYYY-MM-DD HH:MM:SS" |  |
 | `sptDscrptDt` | 현장설명일시 | 19 | 누리장터 입찰공고의 현장설명일시 "YYYY-MM-DD HH:MM:SS" |  |
@@ -172,7 +172,7 @@
 | `ofclEmail` | 담당자이메일 | 100 | 누리장터 입찰공고의 담당자 메일주소 | 민감: 이메일/담당자 |
 | `bidBeginDt` | 입찰개시일시 | 19 | 누리장터 입찰공고의 입찰개시일시 "YYYY-MM-DD HH:MM:SS" |  |
 | `bidClseDt` | 입찰마감일시 | 19 | 누리장터 입찰공고의 입찰마감일시 "YYYY-MM-DD HH:MM:SS" | MCP 요약 노출(`close_date`) |
-| `opengDt` | 개찰일시 | 19 | 누리장터 입찰공고의 개찰(입찰)일시 "YYYY-MM-DD HH:MM:SS" | MCP 요약 노출(`notice_date`) |
+| `opengDt` | 개찰일시 | 19 | 누리장터 입찰공고의 개찰(입찰)일시 "YYYY-MM-DD HH:MM:SS" | MCP 요약 노출(`opening_date`) |
 | `opengPlce` | 개찰장소 | 100 | 누리장터 입찰공고의 개찰장소 |  |
 | `bidWgrnteeRcptClseDt` | 입찰보증서접수마감일시 | 19 | 누리장터 입찰공고의 접수마감일시 "YYYY-MM-DD HH:MM:SS" |  |
 | `sptDscrptDt` | 현장설명일시 | 19 | 누리장터 입찰공고의 현장설명일시 "YYYY-MM-DD HH:MM:SS" |  |
@@ -270,7 +270,7 @@
 | `ofclEmail` | 담당자이메일 | 100 | 누리장터 입찰공고의 담당자 메일주소 | 민감: 이메일/담당자 |
 | `bidBeginDt` | 입찰개시일시 | 19 | 누리장터 입찰공고의 입찰개시일시 "YYYY-MM-DD HH:MM:SS" |  |
 | `bidClseDt` | 입찰마감일시 | 19 | 누리장터 입찰공고의 입찰마감일시 "YYYY-MM-DD HH:MM:SS" | MCP 요약 노출(`close_date`) |
-| `opengDt` | 개찰일시 | 19 | 누리장터 입찰공고의 개찰(입찰)일시 "YYYY-MM-DD HH:MM:SS" | MCP 요약 노출(`notice_date`) |
+| `opengDt` | 개찰일시 | 19 | 누리장터 입찰공고의 개찰(입찰)일시 "YYYY-MM-DD HH:MM:SS" | MCP 요약 노출(`opening_date`) |
 | `opengPlce` | 개찰장소 | 100 | 누리장터 입찰공고의 개찰장소 |  |
 | `bidWgrnteeRcptClseDt` | 입찰보증서접수마감일시 | 19 | 누리장터 입찰공고의 접수마감일시 "YYYY-MM-DD HH:MM:SS" |  |
 | `sptDscrptDt` | 현장설명일시 | 19 | 누리장터 입찰공고의 현장설명일시 "YYYY-MM-DD HH:MM:SS" |  |
@@ -368,7 +368,7 @@
 | `ofclEmail` | 담당자이메일 | 100 | 누리장터 입찰공고의 담당자 메일주소 | 민감: 이메일/담당자 |
 | `bidBeginDt` | 입찰개시일시 | 19 | 누리장터 입찰공고의 입찰개시일시 "YYYY-MM-DD HH:MM:SS" |  |
 | `bidClseDt` | 입찰마감일시 | 19 | 누리장터 입찰공고의 입찰마감일시 "YYYY-MM-DD HH:MM:SS" | MCP 요약 노출(`close_date`) |
-| `opengDt` | 개찰일시 | 19 | 누리장터 입찰공고의 개찰(입찰)일시 "YYYY-MM-DD HH:MM:SS" | MCP 요약 노출(`notice_date`) |
+| `opengDt` | 개찰일시 | 19 | 누리장터 입찰공고의 개찰(입찰)일시 "YYYY-MM-DD HH:MM:SS" | MCP 요약 노출(`opening_date`) |
 | `opengPlce` | 개찰장소 | 100 | 누리장터 입찰공고의 개찰장소 |  |
 | `bidWgrnteeRcptClseDt` | 입찰보증서접수마감일시 | 19 | 누리장터 입찰공고의 접수마감일시 "YYYY-MM-DD HH:MM:SS" |  |
 | `sptDscrptDt` | 현장설명일시 | 19 | 누리장터 입찰공고의 현장설명일시 "YYYY-MM-DD HH:MM:SS" |  |
@@ -551,7 +551,7 @@
 | `ofclEmail` | 담당자이메일 | 100 | 누리장터 입찰공고의 담당자 메일주소 | 민감: 이메일/담당자 |
 | `bidBeginDt` | 입찰개시일시 | 19 | 누리장터 입찰공고의 입찰개시일시 "YYYY-MM-DD HH:MM:SS" |  |
 | `bidClseDt` | 입찰마감일시 | 19 | 누리장터 입찰공고의 입찰마감일시 "YYYY-MM-DD HH:MM:SS" | MCP 요약 노출(`close_date`) |
-| `opengDt` | 개찰일시 | 19 | 누리장터 입찰공고의 개찰(입찰)일시 "YYYY-MM-DD HH:MM:SS" | MCP 요약 노출(`notice_date`) |
+| `opengDt` | 개찰일시 | 19 | 누리장터 입찰공고의 개찰(입찰)일시 "YYYY-MM-DD HH:MM:SS" | MCP 요약 노출(`opening_date`) |
 | `opengPlce` | 개찰장소 | 100 | 누리장터 입찰공고의 개찰장소 |  |
 | `bidWgrnteeRcptClseDt` | 입찰보증서접수마감일시 | 19 | 누리장터 입찰공고의 접수마감일시 "YYYY-MM-DD HH:MM:SS" |  |
 | `sptDscrptDt` | 현장설명일시 | 19 | 누리장터 입찰공고의 현장설명일시 "YYYY-MM-DD HH:MM:SS" |  |
@@ -665,7 +665,7 @@
 | `ofclEmail` | 담당자이메일 | 100 | 누리장터 입찰공고의 담당자 메일주소 | 민감: 이메일/담당자 |
 | `bidBeginDt` | 입찰개시일시 | 19 | 누리장터 입찰공고의 입찰개시일시 "YYYY-MM-DD HH:MM:SS" |  |
 | `bidClseDt` | 입찰마감일시 | 19 | 누리장터 입찰공고의 입찰마감일시 "YYYY-MM-DD HH:MM:SS" | MCP 요약 노출(`close_date`) |
-| `opengDt` | 개찰일시 | 19 | 누리장터 입찰공고의 개찰(입찰)일시 "YYYY-MM-DD HH:MM:SS" | MCP 요약 노출(`notice_date`) |
+| `opengDt` | 개찰일시 | 19 | 누리장터 입찰공고의 개찰(입찰)일시 "YYYY-MM-DD HH:MM:SS" | MCP 요약 노출(`opening_date`) |
 | `opengPlce` | 개찰장소 | 100 | 누리장터 입찰공고의 개찰장소 |  |
 | `bidWgrnteeRcptClseDt` | 입찰보증서접수마감일시 | 19 | 누리장터 입찰공고의 접수마감일시 "YYYY-MM-DD HH:MM:SS" |  |
 | `sptDscrptDt` | 현장설명일시 | 19 | 누리장터 입찰공고의 현장설명일시 "YYYY-MM-DD HH:MM:SS" |  |
@@ -779,7 +779,7 @@
 | `ofclEmail` | 담당자이메일 | 100 | 누리장터 입찰공고의 담당자 메일주소 | 민감: 이메일/담당자 |
 | `bidBeginDt` | 입찰개시일시 | 19 | 누리장터 입찰공고의 입찰개시일시 "YYYY-MM-DD HH:MM:SS" |  |
 | `bidClseDt` | 입찰마감일시 | 19 | 누리장터 입찰공고의 입찰마감일시 "YYYY-MM-DD HH:MM:SS" | MCP 요약 노출(`close_date`) |
-| `opengDt` | 개찰일시 | 19 | 누리장터 입찰공고의 개찰(입찰)일시 "YYYY-MM-DD HH:MM:SS" | MCP 요약 노출(`notice_date`) |
+| `opengDt` | 개찰일시 | 19 | 누리장터 입찰공고의 개찰(입찰)일시 "YYYY-MM-DD HH:MM:SS" | MCP 요약 노출(`opening_date`) |
 | `opengPlce` | 개찰장소 | 100 | 누리장터 입찰공고의 개찰장소 |  |
 | `bidWgrnteeRcptClseDt` | 입찰보증서접수마감일시 | 19 | 누리장터 입찰공고의 접수마감일시 "YYYY-MM-DD HH:MM:SS" |  |
 | `sptDscrptDt` | 현장설명일시 | 19 | 누리장터 입찰공고의 현장설명일시 "YYYY-MM-DD HH:MM:SS" |  |
@@ -893,7 +893,7 @@
 | `ofclEmail` | 담당자이메일 | 100 | 누리장터 입찰공고의 담당자 메일주소 | 민감: 이메일/담당자 |
 | `bidBeginDt` | 입찰개시일시 | 19 | 누리장터 입찰공고의 입찰개시일시 "YYYY-MM-DD HH:MM:SS" |  |
 | `bidClseDt` | 입찰마감일시 | 19 | 누리장터 입찰공고의 입찰마감일시 "YYYY-MM-DD HH:MM:SS" | MCP 요약 노출(`close_date`) |
-| `opengDt` | 개찰일시 | 19 | 누리장터 입찰공고의 개찰(입찰)일시 "YYYY-MM-DD HH:MM:SS" | MCP 요약 노출(`notice_date`) |
+| `opengDt` | 개찰일시 | 19 | 누리장터 입찰공고의 개찰(입찰)일시 "YYYY-MM-DD HH:MM:SS" | MCP 요약 노출(`opening_date`) |
 | `opengPlce` | 개찰장소 | 100 | 누리장터 입찰공고의 개찰장소 |  |
 | `bidWgrnteeRcptClseDt` | 입찰보증서접수마감일시 | 19 | 누리장터 입찰공고의 접수마감일시 "YYYY-MM-DD HH:MM:SS" |  |
 | `sptDscrptDt` | 현장설명일시 | 19 | 누리장터 입찰공고의 현장설명일시 "YYYY-MM-DD HH:MM:SS" |  |

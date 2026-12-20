@@ -185,7 +185,7 @@
 | `cmmnSpldmdCorpRgnLmtYn` | 공동수급업체지역제한여부 | 1 | 공동수급협정시 구성원의 지역제한을 적용할지 여부. 지역제한인경우 협정 구성업체가 참가제한지역에 포함되어야 함.(Y/N) |  |
 | `bidBeginDt` | 입찰개시일시 | 19 | 입찰서의 제출을 개시하는 일시 “YYYY-MM-DD HH:MM:SS” |  |
 | `bidClseDt` | 입찰마감일시 | 19 | 입찰서의 제출을 마감하는 일시 “YYYY-MM-DD HH:MM:SS” | MCP 요약 노출(`close_date`) |
-| `opengDt` | 개찰일시 | 19 | 집행관이 개찰을 수행할 수 있는 시작일시이며 개찰일시 이후에 개찰이 가능함 실제 개찰을 수행한 시간을 의미하지 않음 “YYYY-MM-DD HH:MM:SS” | MCP 요약 노출(`notice_date`) |
+| `opengDt` | 개찰일시 | 19 | 집행관이 개찰을 수행할 수 있는 시작일시이며 개찰일시 이후에 개찰이 가능함 실제 개찰을 수행한 시간을 의미하지 않음 “YYYY-MM-DD HH:MM:SS” | MCP 요약 노출(`opening_date`) |
 | `ntceSpecDocUrl1` | 공고규격서URL1 | 800 | 공고의 공고규격서URL |  |
 | `ntceSpecDocUrl2` | 공고규격서URL2 | 800 | 공고의 공고규격서URL |  |
 | `ntceSpecDocUrl3` | 공고규격서URL3 | 800 | 공고의 공고규격서URL |  |
@@ -342,7 +342,7 @@
 | `cmmnSpldmdCorpRgnLmtYn` | 공동수급업체지역제한여부 | 1 | 공동수급협정시 구성원의 지역제한을 적용할지 여부. 지역제한인경우 협정 구성업체가 참가제한지역에 포함되어야 함.(Y/N) |  |
 | `bidBeginDt` | 입찰개시일시 | 19 | 입찰서의 제출을 개시하는 일시 “YYYY-MM-DD HH:MM:SS” |  |
 | `bidClseDt` | 입찰마감일시 | 19 | 입찰서의 제출을 마감하는 일시 “YYYY-MM-DD HH:MM:SS” | MCP 요약 노출(`close_date`) |
-| `opengDt` | 개찰일시 | 19 | 집행관이 개찰을 수행할 수 있는 시작일시이며 개찰일시 이후에 개찰이 가능함 실제 개찰을 수행한 시간을 의미하지 않음 “YYYY-MM-DD HH:MM:SS” | MCP 요약 노출(`notice_date`) |
+| `opengDt` | 개찰일시 | 19 | 집행관이 개찰을 수행할 수 있는 시작일시이며 개찰일시 이후에 개찰이 가능함 실제 개찰을 수행한 시간을 의미하지 않음 “YYYY-MM-DD HH:MM:SS” | MCP 요약 노출(`opening_date`) |
 | `ntceSpecDocUrl1` | 공고규격서URL1 | 800 | 공고의 공고규격서URL |  |
 | `ntceSpecDocUrl2` | 공고규격서URL2 | 800 | 공고의 공고규격서URL |  |
 | `ntceSpecDocUrl3` | 공고규격서URL3 | 800 | 공고의 공고규격서URL |  |
@@ -547,7 +547,7 @@
 | `cmmnSpldmdCorpRgnLmtYn` | 공동수급업체지역제한여부 | 1 | 공동수급협정시 구성원의 지역제한을 적용할지 여부. 지역제한인경우 협정 구성업체가 참가제한지역에 포함되어야 함.(Y/N) |  |
 | `bidBeginDt` | 입찰개시일시 | 19 | 입찰서의 제출을 개시하는 일시 “YYYY-MM-DD HH:MM:SS” |  |
 | `bidClseDt` | 입찰마감일시 | 19 | 입찰서의 제출을 마감하는 일시 “YYYY-MM-DD HH:MM:SS” | MCP 요약 노출(`close_date`) |
-| `opengDt` | 개찰일시 | 19 | 집행관이 개찰을 수행할 수 있는 시작일시이며 개찰일시 이후에 개찰이 가능함 실제 개찰을 수행한 시간을 의미하지 않음 “YYYY-MM-DD HH:MM:SS” | MCP 요약 노출(`notice_date`) |
+| `opengDt` | 개찰일시 | 19 | 집행관이 개찰을 수행할 수 있는 시작일시이며 개찰일시 이후에 개찰이 가능함 실제 개찰을 수행한 시간을 의미하지 않음 “YYYY-MM-DD HH:MM:SS” | MCP 요약 노출(`opening_date`) |
 | `ntceSpecDocUrl1` | 공고규격서URL1 | 800 | 공고의 공고규격서URL |  |
 | `ntceSpecDocUrl2` | 공고규격서URL2 | 800 | 공고의 공고규격서URL |  |
 | `ntceSpecDocUrl3` | 공고규격서URL3 | 800 | 공고의 공고규격서URL |  |
@@ -690,7 +690,7 @@
 | `cmmnSpldmdCorpRgnLmtYn` | 공동수급업체지역제한여부 | 1 | 공동수급협정시 구성원의 지역제한을 적용할지 여부. 지역제한인경우 협정 구성업체가 참가제한지역에 포함되어야 함.(Y/N) |  |
 | `bidBeginDt` | 입찰개시일시 | 19 | 입찰서의 제출을 개시하는 일시 “YYYY-MM-DD HH:MM:SS” |  |
 | `bidClseDt` | 입찰마감일시 | 19 | 입찰서의 제출을 마감하는 일시 “YYYY-MM-DD HH:MM:SS” | MCP 요약 노출(`close_date`) |
-| `opengDt` | 개찰일시 | 19 | 집행관이 개찰을 수행할 수 있는 시작일시이며 개찰일시 이후에 개찰이 가능함 실제 개찰을 수행한 시간을 의미하지 않음 “YYYY-MM-DD HH:MM:SS” | MCP 요약 노출(`notice_date`) |
+| `opengDt` | 개찰일시 | 19 | 집행관이 개찰을 수행할 수 있는 시작일시이며 개찰일시 이후에 개찰이 가능함 실제 개찰을 수행한 시간을 의미하지 않음 “YYYY-MM-DD HH:MM:SS” | MCP 요약 노출(`opening_date`) |
 | `ntceSpecDocUrl1` | 공고규격서URL1 | 800 | 공고의 공고규격서URL |  |
 | `ntceSpecDocUrl2` | 공고규격서URL2 | 800 | 공고의 공고규격서URL |  |
 | `ntceSpecDocUrl3` | 공고규격서URL3 | 800 | 공고의 공고규격서URL |  |
@@ -814,7 +814,7 @@
 | `cmmnSpldmdCorpRgnLmtYn` | 공동수급업체지역제한여부 | 1 | 공동수급협정시 구성원의 지역제한을 적용할지 여부. 지역제한인경우 협정 구성업체가 참가제한지역에 포함되어야 함.(Y/N) |  |
 | `bidBeginDt` | 입찰개시일시 | 19 | 입찰서의 제출을 개시하는 일시 “YYYY-MM-DD HH:MM:SS” |  |
 | `bidClseDt` | 입찰마감일시 | 19 | 입찰서의 제출을 마감하는 일시 “YYYY-MM-DD HH:MM:SS” | MCP 요약 노출(`close_date`) |
-| `opengDt` | 개찰일시 | 19 | 집행관이 개찰을 수행할 수 있는 시작일시이며 개찰일시 이후에 개찰이 가능함 실제 개찰을 수행한 시간을 의미하지 않음 “YYYY-MM-DD HH:MM:SS” | MCP 요약 노출(`notice_date`) |
+| `opengDt` | 개찰일시 | 19 | 집행관이 개찰을 수행할 수 있는 시작일시이며 개찰일시 이후에 개찰이 가능함 실제 개찰을 수행한 시간을 의미하지 않음 “YYYY-MM-DD HH:MM:SS” | MCP 요약 노출(`opening_date`) |
 | `ntceSpecDocUrl1` | 공고규격서URL1 | 800 | 공고의 공고규격서URL |  |
 | `ntceSpecDocUrl2` | 공고규격서URL2 | 800 | 공고의 공고규격서URL |  |
 | `ntceSpecDocUrl3` | 공고규격서URL3 | 800 | 공고의 공고규격서URL |  |
@@ -1063,7 +1063,7 @@
 | `cmmnSpldmdCorpRgnLmtYn` | 공동수급업체지역제한여부 | 1 | 공동수급협정시 구성원의 지역제한을 적용할지 여부. 지역제한인경우 협정 구성업체가 참가제한지역에 포함되어야 함.(Y/N) |  |
 | `bidBeginDt` | 입찰개시일시 | 19 | 입찰서의 제출을 개시하는 일시 “YYYY-MM-DD HH:MM:SS” |  |
 | `bidClseDt` | 입찰마감일시 | 19 | 입찰서의 제출을 마감하는 일시 “YYYY-MM-DD HH:MM:SS” | MCP 요약 노출(`close_date`) |
-| `opengDt` | 개찰일시 | 19 | 집행관이 개찰을 수행할 수 있는 시작일시이며 개찰일시 이후에 개찰이 가능함 실제 개찰을 수행한 시간을 의미하지 않음 “YYYY-MM-DD HH:MM:SS” | MCP 요약 노출(`notice_date`) |
+| `opengDt` | 개찰일시 | 19 | 집행관이 개찰을 수행할 수 있는 시작일시이며 개찰일시 이후에 개찰이 가능함 실제 개찰을 수행한 시간을 의미하지 않음 “YYYY-MM-DD HH:MM:SS” | MCP 요약 노출(`opening_date`) |
 | `ntceSpecDocUrl1` | 공고규격서URL1 | 800 | 공고의 공고규격서URL |  |
 | `ntceSpecDocUrl2` | 공고규격서URL2 | 800 | 공고의 공고규격서URL |  |
 | `ntceSpecDocUrl3` | 공고규격서URL3 | 800 | 공고의 공고규격서URL |  |
@@ -1203,7 +1203,7 @@
 | `cmmnSpldmdCorpRgnLmtYn` | 공동수급업체지역제한여부 | 1 | 공동수급협정시 구성원의 지역제한을 적용할지 여부. 지역제한인경우 협정 구성업체가 참가제한지역에 포함되어야 함.(Y/N) |  |
 | `bidBeginDt` | 입찰개시일시 | 19 | 입찰서의 제출을 개시하는 일시 “YYYY-MM-DD HH:MM:SS” |  |
 | `bidClseDt` | 입찰마감일시 | 19 | 입찰서의 제출을 마감하는 일시 “YYYY-MM-DD HH:MM:SS” | MCP 요약 노출(`close_date`) |
-| `opengDt` | 개찰일시 | 19 | 집행관이 개찰을 수행할 수 있는 시작일시이며 개찰일시 이후에 개찰이 가능함 실제 개찰을 수행한 시간을 의미하지 않음 “YYYY-MM-DD HH:MM:SS” | MCP 요약 노출(`notice_date`) |
+| `opengDt` | 개찰일시 | 19 | 집행관이 개찰을 수행할 수 있는 시작일시이며 개찰일시 이후에 개찰이 가능함 실제 개찰을 수행한 시간을 의미하지 않음 “YYYY-MM-DD HH:MM:SS” | MCP 요약 노출(`opening_date`) |
 | `ntceSpecDocUrl1` | 공고규격서URL1 | 800 | 공고의 공고규격서URL |  |
 | `ntceSpecDocUrl2` | 공고규격서URL2 | 800 | 공고의 공고규격서URL |  |
 | `ntceSpecDocUrl3` | 공고규격서URL3 | 800 | 공고의 공고규격서URL |  |
@@ -1788,7 +1788,7 @@
 | `cntrctCnclsMthdNm` | 계약체결방법명 | 500 | 계약체결의 방법을 구분하는 명 *일반경쟁계약은 계약 대상 물품의 규격 및 시방서와 계약조건 등을 널리 공고하여 일정한 자격을 가진 불특정 다수인의 입찰희망자를 모두 경쟁 입찰하는 계약방법 *제한경쟁계약은 일반•지명경쟁계약제도의 단점을 보완하기 위해 실적제한, 기술보유제한, 특정물품제한, 지역제한 등을 두는 계약방법 *지명경쟁계약은 계약상대자의 신용과 실적 등에 있어 적당하다고 인정하는 특정 다수의 경쟁 참가자를 지명하여 계약 상대방을 결정하는 계약방법 *수의계약은 계약상대자를 결정함에 있어 경쟁방법에 의하지 않고 특정인을 선정하여 계약하는 계약방법 | MCP 요약 노출(`procurement_type`) |
 | `bidBeginDt` | 입찰개시일시 | 19 | 입찰서의 제출을 개시하는 일시 “YYYY-MM-DD HH:MM:SS” |  |
 | `bidClseDt` | 입찰마감일시 | 19 | 입찰서의 제출을 마감하는 일시 “YYYY-MM-DD HH:MM:SS” | MCP 요약 노출(`close_date`) |
-| `opengDt` | 개찰일시 | 19 | 집행관이 개찰을 수행할 수 있는 시작일시이며 개찰일시 이후에 개찰이 가능함 실제 개찰을 수행한 시간을 의미하지 않음 “YYYY-MM-DD HH:MM:SS” | MCP 요약 노출(`notice_date`) |
+| `opengDt` | 개찰일시 | 19 | 집행관이 개찰을 수행할 수 있는 시작일시이며 개찰일시 이후에 개찰이 가능함 실제 개찰을 수행한 시간을 의미하지 않음 “YYYY-MM-DD HH:MM:SS” | MCP 요약 노출(`opening_date`) |
 | `ntceSpecDocUrl1` | 공고규격서URL1 | 800 | 공고의 공고규격서URL |  |
 | `ntceSpecDocUrl2` | 공고규격서URL2 | 800 | 공고의 공고규격서URL |  |
 | `ntceSpecDocUrl3` | 공고규격서URL3 | 800 | 공고의 공고규격서URL |  |
@@ -1859,7 +1859,7 @@
 | `cntrctCnclsMthdNm` | 계약체결방법명 | 500 | 계약체결의 방법을 구분하는 명 *일반경쟁계약은 계약 대상 물품의 규격 및 시방서와 계약조건 등을 널리 공고하여 일정한 자격을 가진 불특정 다수인의 입찰희망자를 모두 경쟁 입찰하는 계약방법 *제한경쟁계약은 일반•지명경쟁계약제도의 단점을 보완하기 위해 실적제한, 기술보유제한, 특정물품제한, 지역제한 등을 두는 계약방법 *지명경쟁계약은 계약상대자의 신용과 실적 등에 있어 적당하다고 인정하는 특정 다수의 경쟁 참가자를 지명하여 계약 상대방을 결정하는 계약방법 *수의계약은 계약상대자를 결정함에 있어 경쟁방법에 의하지 않고 특정인을 선정하여 계약하는 계약방법 | MCP 요약 노출(`procurement_type`) |
 | `bidBeginDt` | 입찰개시일시 | 19 | 입찰서의 제출을 개시하는 일시 “YYYY-MM-DD HH:MM:SS” |  |
 | `bidClseDt` | 입찰마감일시 | 19 | 입찰서의 제출을 마감하는 일시 “YYYY-MM-DD HH:MM:SS” | MCP 요약 노출(`close_date`) |
-| `opengDt` | 개찰일시 | 19 | 집행관이 개찰을 수행할 수 있는 시작일시이며 개찰일시 이후에 개찰이 가능함 실제 개찰을 수행한 시간을 의미하지 않음 “YYYY-MM-DD HH:MM:SS” | MCP 요약 노출(`notice_date`) |
+| `opengDt` | 개찰일시 | 19 | 집행관이 개찰을 수행할 수 있는 시작일시이며 개찰일시 이후에 개찰이 가능함 실제 개찰을 수행한 시간을 의미하지 않음 “YYYY-MM-DD HH:MM:SS” | MCP 요약 노출(`opening_date`) |
 | `ntceSpecDocUrl1` | 공고규격서URL1 | 800 | 공고의 공고규격서URL |  |
 | `ntceSpecDocUrl2` | 공고규격서URL2 | 800 | 공고의 공고규격서URL |  |
 | `ntceSpecDocUrl3` | 공고규격서URL3 | 800 | 공고의 공고규격서URL |  |
@@ -2059,7 +2059,7 @@
 | `cmmnSpldmdCorpRgnLmtYn` | 공동수급업체지역제한여부 | 1 | 공동수급협정시 구성원의 지역제한을 적용할지 여부. 지역제한인경우 협정 구성업체가 참가제한지역에 포함되어야 함.(Y/N) |  |
 | `bidBeginDt` | 입찰개시일시 | 19 | 입찰서의 제출을 개시하는 일시 “YYYY-MM-DD HH:MM:SS” |  |
 | `bidClseDt` | 입찰마감일시 | 19 | 입찰서의 제출을 마감하는 일시 “YYYY-MM-DD HH:MM:SS” | MCP 요약 노출(`close_date`) |
-| `opengDt` | 개찰일시 | 19 | 집행관이 개찰을 수행할 수 있는 시작일시이며 개찰일시 이후에 개찰이 가능함 실제 개찰을 수행한 시간을 의미하지 않음 “YYYY-MM-DD HH:MM:SS” | MCP 요약 노출(`notice_date`) |
+| `opengDt` | 개찰일시 | 19 | 집행관이 개찰을 수행할 수 있는 시작일시이며 개찰일시 이후에 개찰이 가능함 실제 개찰을 수행한 시간을 의미하지 않음 “YYYY-MM-DD HH:MM:SS” | MCP 요약 노출(`opening_date`) |
 | `ntceSpecDocUrl1` | 공고규격서URL1 | 800 | 공고의 공고규격서URL |  |
 | `ntceSpecDocUrl2` | 공고규격서URL2 | 800 | 공고의 공고규격서URL |  |
 | `ntceSpecDocUrl3` | 공고규격서URL3 | 800 | 공고의 공고규격서URL |  |

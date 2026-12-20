@@ -159,6 +159,24 @@ class LiveMcpToolTests(unittest.TestCase):
         self.assertIn("next_queries", result)
         urlopen.assert_called_once()
 
+    def test_notice_and_opening_dates_are_reported_separately(self):
+        os.environ["G2B_ENABLE_LIVE_FETCH"] = "1"
+        os.environ["G2B_SERVICE_KEY"] = "TOPSECRET"
+        notice, opening = {"bidNtceDt": "2026-12-15 09:00:00"}, {"opengDt": "2026-12-22 15:00:00"}
+        # The result must not depend on the order in which the API returns the two fields.
+        items = [{**notice, **opening}, {**opening, **notice}, opening]
+        payload = {"response": {"header": {"resultCode": "00", "resultMsg": "OK"}, "body": {"totalCount": 3, "items": items}}}
+        searches = {
+            "bid_notices": lambda: server.g2b_search_bid_notices("laptop", "20261214", "20261220"),
+            "successful_bids": lambda: server.g2b_search_successful_bids("laptop", "20261214", "20261220"),
+        }
+        both = {"notice_date": "2026-12-15 09:00:00", "opening_date": "2026-12-22 15:00:00"}
+        for name, search in searches.items():
+            with self.subTest(search=name), patch("urllib.request.urlopen", return_value=_FakeResponse(payload)):
+                result = search()
+                self.assertEqual(result["result_code"], "00", result)
+                self.assertEqual(result["sanitized_items"], [both, both, {"opening_date": "2026-12-22 15:00:00"}])
+
     def test_oversized_live_response_is_rejected_as_fetch_failure(self):
         os.environ["G2B_ENABLE_LIVE_FETCH"] = "1"
         os.environ["G2B_SERVICE_KEY"] = "TOPSECRET"
