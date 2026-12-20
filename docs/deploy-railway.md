@@ -6,7 +6,8 @@
 
 ## 구성
 
-- `railway.json`: 기존 `Dockerfile`로 빌드하고 `python -m g2b_mcp.remote`로 시작합니다. 헬스체크는 `/healthz`입니다. (공개 카탈로그용 `Dockerfile`의 `CMD`는 바꾸지 않았습니다. 이 설정이 시작 명령을 덮어씁니다.)
+- `railway.json`: 기존 `Dockerfile`로 빌드하고 `python -m g2b_mcp.remote`로 시작하며 헬스체크는 `/healthz`입니다. 공개 카탈로그용 `Dockerfile`의 `CMD`는 바꾸지 않았습니다.
+- **주의(2026-12 실제 배포에서 확인):** 새로 만든 서비스는 이 `railway.json`을 읽지 않았습니다(Railway가 Config as Code를 더 이상 권장하지 않는다고 표시합니다). 그대로 두면 `Dockerfile`의 `CMD`인 **인증 없는 공개 카탈로그 서버**가 뜨고 `/healthz`가 404입니다. 아래 4-1처럼 서비스 설정 화면에 직접 입력하세요.
 - 인스턴스는 1개로 고정(`numReplicas: 1`)입니다. 요청 제한 카운터가 프로세스 메모리에 있기 때문입니다.
 - 포트는 Railway가 주입하는 `PORT`를 앱이 읽고, `HOST`는 `Dockerfile`의 `0.0.0.0`을 씁니다.
 
@@ -32,6 +33,11 @@
    | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | 선택. 재시작해도 유지되는 호출 한도 카운터 |
 
    한도 값(`G2B_LIMIT_*`)의 기본값은 Vercel Hobby 사용량에 맞춘 것입니다. Railway에서는 서비스 키의 호출 한도와 Railway 크레딧을 기준으로 다시 정하세요(`src/g2b_mcp/remote_limits.py`의 `LimitConfig` 참고).
+4-1. 서비스 **Settings**에서 입력합니다.
+   - Deploy → **Custom Start Command**: `python -m g2b_mcp.remote`
+   - Deploy → **Healthcheck Path**: `/healthz`
+   - Networking → 도메인의 **Target port**: Railway가 주입하는 `PORT` 값(실제 배포에서는 `8080`). 처음에 공개 카탈로그 서버가 떠 있으면 도메인이 8000으로 잡혀서 502가 납니다. 앱 로그의 `Uvicorn running on http://0.0.0.0:<포트>` 값과 맞추세요.
+   - 지역은 **Southeast Asia (Singapore)**를 고릅니다.
 5. 배포가 끝나면 확인합니다.
 
    ```bash
