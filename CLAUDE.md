@@ -19,6 +19,13 @@
 - Railway가 `railway.json`을 읽지 않아 시작 명령(`python -m g2b_mcp.remote`)·헬스체크(`/healthz`)·도메인 포트(8080)는 Railway 설정 화면에 직접 입력했음. 비밀값 3개는 Railway Variables에만 있음.
 - 아직 안 한 것: claude.ai 커스텀 커넥터 등록과 실제 조회 1건으로 싱가포르 → 조달청 API 응답 확인, Upstash 설정(없으면 재시작 때 호출 카운터 초기화), `G2B_LIMIT_*` 조정, PR 생성·`main` 병합.
 
+## 다음 작업 (개인 계정 세션에서 이어서)
+- 회사 계정은 claude.ai 커스텀 커넥터를 등록할 수 없어서, 개인 계정으로 이어서 진행함.
+- 1) 개인 계정 claude.ai에서 커스텀 커넥터 추가: 이름 `g2b-mcp`, 주소 `https://g2b-mcp-production-a7d0cde1.up.railway.app/mcp`. 서버 로그인 화면의 접속 코드는 사람이 직접 입력(Claude는 입력하지 않음).
+- 2) 연결 후 실제 조회 1건(예: 입찰공고 검색)으로 싱가포르 → 조달청 API 응답과 지연을 확인하고 결과를 이 파일에 기록.
+- 3) 결과가 좋으면 `feat/railway-deploy`를 PR로 `main`에 병합하고, Railway 배포 브랜치를 `main`으로 되돌림. 느리거나 막히면 Vercel(서울) 쪽을 다시 검토.
+- claude.ai 화면은 Claude가 클릭·입력할 수 없으므로 커넥터 등록은 사람이 직접 함.
+
 ## 이전 진행 상황 (2026-12-20)
 - 로컬 `main`을 GitHub `main`(`460c55a`)과 맞춤. 테스트 통과 확인.
 - 브랜치 `feat/railway-deploy`: Railway 배포 설정 추가(`railway.json`, `RAILWAY_PUBLIC_DOMAIN` 대체값, 문서, 테스트). PR은 아직 만들지 않음.
