@@ -12,19 +12,19 @@
 ## 구조
 - `src/g2b_mcp/server.py`: 공개 카탈로그 MCP 서버. `src/g2b_mcp/remote*.py`: 호스팅용 앱(OAuth, 접속 코드, 요청 제한, `/healthz`).
 - 배포: Vercel(`api/index.py`, `vercel.json`, `docs/deploy-vercel.md`), Railway(`railway.json`, `docs/deploy-railway.md`).
-- 테스트: `PYTHONPATH=src python -m pytest tests -q` (현재 89개 통과, 네트워크 불필요).
+- 테스트: `PYTHONPATH=src python -m pytest tests -q` (현재 90개 통과, 네트워크 불필요).
 
 ## 진행 상황 (2026-12-20, 갱신)
-- Railway 배포 완료: 프로젝트 `authentic-spirit`(싱가포르), 서비스 `g2b-mcp`, 브랜치 `feat/railway-deploy`에서 자동 배포. `https://g2b-mcp-production-a7d0cde1.up.railway.app`에서 `/healthz` 200, 인증 없는 `/mcp`는 401, OAuth 메타데이터 정상, 응답 약 0.23초(한국에서).
+- Railway 배포 완료: 프로젝트 `authentic-spirit`(싱가포르), 서비스 `g2b-mcp`, 브랜치 `main`에서 자동 배포(2026-12-20에 `feat/railway-deploy`에서 전환). `https://g2b-mcp-production-a7d0cde1.up.railway.app`에서 `/healthz` 200, 인증 없는 `/mcp`는 401, OAuth 메타데이터 정상, 응답 약 0.23초(한국에서).
 - Railway가 `railway.json`을 읽지 않아 시작 명령(`python -m g2b_mcp.remote`)·헬스체크(`/healthz`)·도메인 포트(8080)는 Railway 설정 화면에 직접 입력했음. 비밀값 3개는 Railway Variables에만 있음.
 - claude.ai 커스텀 커넥터 등록·로그인 완료(개인 계정). 실제 조회 1건 성공: `g2b_search_bid_notices`(노트북, 2026-12-14~12-20, 물품, 3건) → `result_code` 00, 총 17건, 호출 왕복 약 3.1초(Claude Code 세션 기준 상한, 1회 측정). 싱가포르에서 조달청 API 호출이 막히지 않음을 확인.
-- 아직 안 한 것: `main` 병합, Railway 배포 브랜치를 `main`으로 전환, Upstash 설정(없으면 재시작 때 호출 카운터 초기화), `G2B_LIMIT_*` 조정.
+- PR #1(Railway 배포, 로그인 수정)과 PR #2(공고일·개찰일 분리)를 `main`에 병합하고 Railway에 배포함(`b9d22d8`). 배포 후 `/healthz` 200, 인증 없는 `/mcp` 401, 같은 조회에서 `notice_date`(공고일)와 `opening_date`(개찰일)가 따로 나오는 것을 확인.
+- 아직 안 한 것: Upstash 설정(없으면 재시작 때 호출 카운터 초기화), `G2B_LIMIT_*` 조정, Vercel 배포에서 로그인 확인.
 
 ## 다음 작업
-- 1) `feat/railway-deploy` → `main` PR을 병합.
-- 2) 병합 후 Railway 서비스 설정에서 배포 브랜치를 `main`으로 바꾸고 `/healthz`와 커넥터 조회를 다시 확인.
-- 3) `notice_date` 버그 수정: `server.py`에서 `bidNtceDt`(공고일)와 `opengDt`(개찰일)가 둘 다 `notice_date`로 매핑되어, 실제 응답에서 공고일 자리에 개찰일이 나옴.
-- 4) Upstash 설정과 `G2B_LIMIT_*` 조정 여부 결정.
+- 1) Upstash 설정과 `G2B_LIMIT_*` 조정 여부 결정.
+- 2) `procurement_type` 충돌 검토: `server.py`에서 `bsnsDivNm`(업무구분)과 `cntrctCnclsMthdNm`(계약체결방법)이 같은 이름으로 나가 하나가 덮어써짐. 카탈로그의 응답 목록 22곳이 해당.
+- 3) `feat/railway-deploy`는 이제 배포에 쓰지 않으므로 삭제해도 됨.
 - 접속 코드는 Railway Variables의 `G2B_ACCESS_CODES`에서 콜론 뒤 값만 사용하고, 사람이 직접 입력함(Claude는 입력하지 않음).
 
 ## 로그인 멈춤 버그 (2026-12-20, 개인 계정 세션)
