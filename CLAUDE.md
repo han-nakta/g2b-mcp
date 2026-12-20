@@ -26,6 +26,10 @@
 - 3) 결과가 좋으면 `feat/railway-deploy`를 PR로 `main`에 병합하고, Railway 배포 브랜치를 `main`으로 되돌림. 느리거나 막히면 Vercel(서울) 쪽을 다시 검토.
 - claude.ai 화면은 Claude가 클릭·입력할 수 없으므로 커넥터 등록은 사람이 직접 함.
 
+## 로그인 멈춤 버그 (2026-12-20, 개인 계정 세션)
+- 증상: 맞는 접속 코드를 넣고 "연결"을 눌러도 화면이 그대로임. 원인: 로그인 성공 응답이 302였는데, 브라우저가 로그인 페이지의 CSP `form-action 'self'` 때문에 폼 제출 뒤 claude.ai로 가는 리다이렉트를 막음. 로컬 브라우저에서 재현함.
+- 수정: 성공하면 302 대신 자동 이동 페이지(meta refresh)를 돌려줌(`remote_auth.py`의 `_continue_page`). CSP는 그대로 둠. 로컬 브라우저에서 콜백까지 이동 확인. 배포 후 실제 claude.ai 연결은 아직 확인 전.
+
 ## 이전 진행 상황 (2026-12-20)
 - 로컬 `main`을 GitHub `main`(`460c55a`)과 맞춤. 테스트 통과 확인.
 - 브랜치 `feat/railway-deploy`: Railway 배포 설정 추가(`railway.json`, `RAILWAY_PUBLIC_DOMAIN` 대체값, 문서, 테스트). PR은 아직 만들지 않음.

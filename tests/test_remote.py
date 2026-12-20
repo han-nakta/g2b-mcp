@@ -3,8 +3,10 @@
 import base64
 import datetime as dt
 import hashlib
+import html
 import json
 import os
+import re
 import sys
 import time
 import unittest
@@ -92,8 +94,14 @@ class RemoteTests(unittest.TestCase):
         wrong = client.post("/login", data={"t": ticket, "code": "not-a-valid-code"})
         self.assertEqual(wrong.status_code, 401)
         done = client.post("/login", data={"t": ticket, "code": code})
-        self.assertEqual(done.status_code, 302, done.text)
-        target = urlsplit(done.headers["location"])
+        # Not a 3xx: form-action 'self' makes browsers block cross-origin redirects after a form post.
+        self.assertEqual(done.status_code, 200, done.text)
+        self.assertNotIn("location", done.headers)
+        self.assertIn("form-action 'self'", done.headers["content-security-policy"])
+        self.assertEqual(done.headers["cache-control"], "no-store")
+        refresh = re.search(r'<meta http-equiv="refresh" content="0;url=([^"]+)">', done.text)
+        self.assertIsNotNone(refresh, done.text)
+        target = urlsplit(html.unescape(refresh.group(1)))
         self.assertEqual(f"{target.scheme}://{target.netloc}{target.path}", CALLBACK)
         returned = parse_qs(target.query)
         self.assertEqual(returned["state"], ["st-123"])
